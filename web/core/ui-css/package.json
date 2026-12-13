@@ -1,0 +1,33 @@
+{
+  "name": "@keanui/ui-css",
+  "version": "0.0.0",
+  "description": "The styles of every UI component, for every framework: one stylesheet by class and state attribute, reading only the custom properties of @keanui/design",
+  "type": "module",
+  "exports": {
+    "./scss": {
+      "sass": "./scss/_index.scss",
+      "default": "./scss/_index.scss"
+    },
+    "./all.css": "./dist/all.css",
+    "./layered.css": "./dist/layered.css",
+    "./components/*": "./dist/components/*"
+  },
+  "files": [
+    "dist",
+    "scss"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@keanui/ui-core": "workspace:^",
+    "sass": "1.108.2"
+  },
+  "private": true
+}

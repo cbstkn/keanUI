@@ -1,0 +1,96 @@
+// keanu-agent-message: one message of the conversation. The person's own is a bubble of surface-accent at the end of
+// the line; the assistant's has no bubble and takes the column. Parts: -heading (the visually hidden "You" or
+// "Assistant"), -body (the parts of the message), -text (the person's own words, as they were written), -file (an
+// attachment: its name, never the file), -end (what says how an answer ended where it did not
+// finish), -grounding (the note about its sources), -actions (copy and what an application adds; not shown while
+// the answer is still arriving).
+// State: data-keanu-role (user, assistant), data-keanu-end (stopped, truncated, error), data-keanu-pending (true while
+// the answer has not finished).
+@use '../shared';
+
+@mixin agent-message() {
+  .keanu-agent-message {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-2);
+    min-inline-size: 0;
+    margin: 0;
+  }
+  .keanu-agent-message[data-keanu-role='user'] {
+    justify-self: end;
+    box-sizing: border-box;
+    max-inline-size: min(100%, 32rem);
+    padding: var(--keanu-space-3) var(--keanu-space-4);
+    // A modern style tucks the corner by the person's side in, as a speech bubble.
+    border-radius: var(--keanu-radius-large) var(--keanu-radius-large) var(--keanu-bubble-tail, var(--keanu-radius-large)) var(--keanu-radius-large);
+    background: var(--keanu-bubble-background, var(--keanu-color-surface-accent));
+    box-shadow: var(--keanu-shadow-raised, none);
+    color: var(--keanu-bubble-ink, var(--keanu-color-text));
+  }
+  .keanu-agent-message[data-keanu-role='assistant'] {
+    justify-self: stretch;
+  }
+
+  .keanu-agent-message-heading {
+    @include shared.hidden-text;
+    margin: 0;
+  }
+
+  .keanu-agent-message-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-3);
+    min-inline-size: 0;
+  }
+
+  // The person's words keep their own lines; nothing in them is read as markdown.
+  .keanu-agent-message-text {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    line-height: var(--keanu-line-height-body);
+  }
+  .keanu-agent-message-file {
+    justify-self: start;
+    max-inline-size: 100%;
+    margin: 0;
+    padding: var(--keanu-space-1) var(--keanu-space-2);
+    overflow-wrap: anywhere;
+    border: 1px solid var(--keanu-color-border);
+    border-radius: var(--keanu-radius-small);
+    background: var(--keanu-color-surface);
+    font-size: var(--keanu-font-size-small);
+  }
+
+  // Never by colour alone: the line has its words, the edge only repeats them.
+  .keanu-agent-message-end {
+    margin: 0;
+    padding-inline-start: var(--keanu-space-3);
+    border-inline-start: 3px solid var(--keanu-color-border-control);
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+  }
+  .keanu-agent-message[data-keanu-end='truncated'] .keanu-agent-message-end {
+    border-inline-start-color: var(--keanu-color-warning);
+  }
+  .keanu-agent-message[data-keanu-end='error'] .keanu-agent-message-end {
+    border-inline-start-color: var(--keanu-color-danger);
+  }
+
+  .keanu-agent-message-grounding {
+    margin: 0;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+  }
+
+  .keanu-agent-message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--keanu-space-2);
+  }
+  .keanu-agent-message[data-keanu-pending='true'] .keanu-agent-message-actions,
+  .keanu-agent-message-actions:empty {
+    display: none;
+  }
+}

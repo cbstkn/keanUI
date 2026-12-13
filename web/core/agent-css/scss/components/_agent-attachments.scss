@@ -1,0 +1,95 @@
+// keanu-agent-attachments: the files chosen, pasted or dropped, as chips over the composer. Parts: -item (one file),
+// -preview (a small thumbnail of an image), -name, -size, -progress (the upload, a <progress>), -error (why it failed), -remove (takes it away), -drop (the
+// zone that shows while files are dragged over the composer). State: data-keanu-state (on -item: uploading, ready,
+// failed), data-keanu-dragging (on the root: true while files are over it).
+@use '../shared';
+
+@mixin agent-attachments() {
+  .keanu-agent-attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--keanu-space-2);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // No file, nothing being dragged: no line, not even its gap.
+  .keanu-agent-attachments[hidden] {
+    display: none;
+  }
+
+  .keanu-agent-attachments-item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    max-inline-size: 100%;
+    min-block-size: var(--keanu-target-size);
+    padding-inline: var(--keanu-space-3) var(--keanu-space-1);
+    border: 1px solid var(--keanu-color-border);
+    border-radius: var(--keanu-radius-medium);
+    background: var(--keanu-color-surface-subtle);
+    font-size: var(--keanu-font-size-small);
+  }
+  // The edge repeats the state, which the words (the size, the progress, the error) also say.
+  .keanu-agent-attachments-item[data-keanu-state='uploading'] {
+    border-color: var(--keanu-color-accent);
+  }
+  .keanu-agent-attachments-item[data-keanu-state='failed'] {
+    border-color: var(--keanu-color-danger);
+    background: var(--keanu-color-danger-surface);
+  }
+
+  .keanu-agent-attachments-preview {
+    flex: none;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: var(--keanu-radius-small);
+    object-fit: cover;
+  }
+  .keanu-agent-attachments-name {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font-weight: var(--keanu-font-weight-medium);
+  }
+  .keanu-agent-attachments-size {
+    flex: none;
+    color: var(--keanu-color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  // The bar of @keanui/ui, in a chip: its label is the chip's own name for assistive technology, so it takes no room.
+  .keanu-agent-attachments-progress {
+    flex: 0 1 6rem;
+    min-inline-size: 3rem;
+  }
+  .keanu-agent-attachments-progress .keanu-progress-label {
+    @include shared.hidden-text;
+  }
+  .keanu-agent-attachments-error {
+    min-inline-size: 0;
+    color: var(--keanu-color-text);
+    overflow-wrap: anywhere;
+  }
+  .keanu-agent-attachments-remove {
+    @include shared.target;
+    flex: none;
+  }
+
+  .keanu-agent-attachments-drop {
+    display: none;
+    flex: 1 1 100%;
+    box-sizing: border-box;
+    padding: var(--keanu-space-4);
+    border: 2px dashed var(--keanu-color-accent);
+    border-radius: var(--keanu-radius-medium);
+    background: var(--keanu-color-surface-accent);
+    color: var(--keanu-color-text);
+    font-weight: var(--keanu-font-weight-medium);
+    text-align: center;
+  }
+  .keanu-agent-attachments[data-keanu-dragging='true'] .keanu-agent-attachments-drop {
+    display: block;
+  }
+}

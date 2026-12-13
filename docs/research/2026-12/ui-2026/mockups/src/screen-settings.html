@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings, quiet proposal (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<!-- Mockup: a settings screen as grouped rows (switches, values, selects, a destructive group) beside a section list. -->
+{{shell:people:Settings}}
+    <div class="page">
+      <header class="header">
+        <div><h1>Settings</h1><p>Your account and the Northwind workspace. Changes save as you make them</p></div>
+      </header>
+      <div class="set-layout">
+        <nav class="set-nav" aria-label="Settings sections">
+          <a href="#" aria-current="page">{{icon:person:small}}Account</a>
+          <a href="#">{{icon:notifications:small}}Notifications</a>
+          <a href="#">{{icon:lock:small}}Security</a>
+          <a href="#">{{icon:settings:small}}Workspace</a>
+          <a href="#">{{icon:receipt:small}}Billing</a>
+        </nav>
+        <div class="set-groups">
+          <section class="group" aria-labelledby="g-profile">
+            <h2 class="group-title" id="g-profile">Profile</h2>
+            <div class="group-rows">
+              <div class="row-item set-profile"><span class="avatar">AR</span><span class="row-text"><span>Ada Rossi</span><span class="row-hint">ada.rossi@northwind.example</span></span><span class="row-end"><button class="button small" type="button">{{icon:edit:small}}Edit</button></span></div>
+              <div class="row-item"><span class="row-icon">{{icon:person:small}}</span><span class="row-text"><span>Role</span><span class="row-hint">Set by an owner</span></span><span class="row-end">Site manager</span></div>
+              <div class="row-item link is-hover"><span class="row-icon">{{icon:language:small}}</span><span class="row-text"><span>Language</span></span><span class="row-end">English (UK){{icon:chevron-right:small}}</span></div>
+              <div class="row-item"><span class="row-icon">{{icon:dark-mode:small}}</span><span class="row-text"><span>Appearance</span></span><span class="row-end"><span class="select-box">Match system{{icon:chevron-down:small}}</span></span></div>
+              <div class="row-item"><span class="row-icon">{{icon:time:small}}</span><span class="row-text"><span>Time zone</span><span class="row-hint">Used for due dates and reminders</span></span><span class="row-end"><span class="select-box">Central European{{icon:chevron-down:small}}</span></span></div>
+            </div>
+          </section>
+
+          <section class="group" aria-labelledby="g-notify">
+            <h2 class="group-title" id="g-notify">Notifications</h2>
+            <div class="group-rows">
+              <div class="row-item"><span class="row-icon">{{icon:mail:small}}</span><span class="row-text"><span>Daily digest</span><span class="row-hint">By email at 07:30</span></span><span class="row-end"><span class="switch on" role="switch" aria-checked="true" aria-label="Daily digest"></span></span></div>
+              <div class="row-item"><span class="row-icon">{{icon:notifications:small}}</span><span class="row-text"><span>Mentions</span><span class="row-hint">On this device and your phone</span></span><span class="row-end"><span class="switch on" role="switch" aria-checked="true" aria-label="Mentions"></span></span></div>
+              <div class="row-item is-focus"><span class="row-icon">{{icon:check-circle:small}}</span><span class="row-text"><span>Approval requests</span><span class="row-hint">Invoices and timesheets waiting for you</span></span><span class="row-end"><span class="switch on" role="switch" aria-checked="true" aria-label="Approval requests"></span></span></div>
+              <div class="row-item"><span class="row-icon">{{icon:calendar:small}}</span><span class="row-text"><span>Weekend messages</span><span class="row-hint">Held until Monday 07:00</span></span><span class="row-end"><span class="switch" role="switch" aria-checked="false" aria-label="Weekend messages"></span></span></div>
+            </div>
+            <p class="group-note">Urgent site alerts always come through, whatever you choose here</p>
+          </section>
+
+          <section class="group" aria-labelledby="g-security">
+            <h2 class="group-title" id="g-security">Security</h2>
+            <div class="group-rows">
+              <div class="row-item link"><span class="row-icon">{{icon:lock:small}}</span><span class="row-text"><span>Password</span><span class="row-hint">Changed 3 months ago</span></span><span class="row-end">Change{{icon:chevron-right:small}}</span></div>
+              <div class="row-item link"><span class="row-icon">{{icon:check-circle:small}}</span><span class="row-text"><span>Two-step verification</span><span class="row-hint">Authenticator app</span></span><span class="row-end"><span class="badge success">On</span>{{icon:chevron-right:small}}</span></div>
+              <div class="row-item link"><span class="row-icon">{{icon:sign-in:small}}</span><span class="row-text"><span>Passkeys</span><span class="row-hint">Sign in with your fingerprint or face</span></span><span class="row-end"><span class="mono">2</span>{{icon:chevron-right:small}}</span></div>
+              <div class="row-item link"><span class="row-icon">{{icon:keyboard:small}}</span><span class="row-text"><span>Active sessions</span><span class="row-hint">This laptop, a phone and a tablet</span></span><span class="row-end"><span class="mono">3</span>{{icon:chevron-right:small}}</span></div>
+              <div class="row-item disabled"><span class="row-icon">{{icon:people:small}}</span><span class="row-text"><span>Single sign-on</span><span class="row-hint">Available on the Business plan</span></span><span class="row-end"><span class="switch" role="switch" aria-checked="false" aria-disabled="true" aria-label="Single sign-on"></span></span></div>
+            </div>
+          </section>
+
+          <section class="group" aria-labelledby="g-workspace">
+            <h2 class="group-title" id="g-workspace">Workspace</h2>
+            <div class="group-rows">
+              <div class="row-item link"><span class="row-icon">{{icon:home:small}}</span><span class="row-text"><span>Name</span></span><span class="row-end">Northwind{{icon:chevron-right:small}}</span></div>
+              <div class="row-item"><span class="row-icon">{{icon:receipt:small}}</span><span class="row-text"><span>Currency</span><span class="row-hint">For budgets and invoices</span></span><span class="row-end"><span class="select-box">EUR, euro{{icon:chevron-down:small}}</span></span></div>
+              <div class="row-item"><span class="row-icon">{{icon:calendar:small}}</span><span class="row-text"><span>Week starts on</span></span><span class="row-end"><span class="select-box">Monday{{icon:chevron-down:small}}</span></span></div>
+              <div class="row-item link"><span class="row-icon">{{icon:people:small}}</span><span class="row-text"><span>Members</span><span class="row-hint">5 owners, 36 members</span></span><span class="row-end"><span class="mono">41</span>{{icon:chevron-right:small}}</span></div>
+            </div>
+          </section>
+
+          <section class="group" aria-labelledby="g-danger">
+            <h2 class="group-title" id="g-danger">Danger zone</h2>
+            <div class="group-rows">
+              <div class="row-item link"><span class="row-icon">{{icon:sign-out:small}}</span><span class="row-text"><span>Leave workspace</span><span class="row-hint">You lose access to its projects</span></span><span class="row-end">{{icon:chevron-right:small}}</span></div>
+              <div class="row-item danger"><span class="row-icon">{{icon:delete:small}}</span><span class="row-text"><span>Delete workspace</span><span class="row-hint">Removes 23 projects and 41 people for good</span></span><span class="row-end"><button class="button small danger" type="button">Delete</button></span></div>
+            </div>
+            <p class="group-note">Only an owner can delete the workspace. You will be asked to type its name, and you can export everything first</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

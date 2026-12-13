@@ -1,0 +1,17 @@
+{
+  "schema": "ActionRequest",
+  "reason": "An entity id is domain.object_id in lower case.",
+  "expectedError": "does not match",
+  "value": {
+    "domain": "light",
+    "action": "turn_on",
+    "target": {
+      "entityIds": [
+        "Light Hall"
+      ]
+    },
+    "data": {
+      "brightness_pct": 60
+    }
+  }
+}

@@ -1,0 +1,18 @@
+...@../../../../docs/diagrams/_keanu
+direction: down
+
+send: "1 · send\nthe question is shown at once" {class: pkg}
+run: "2 · POST the run\nframes arrive with a sequence number" {class: pkg}
+fold: "3 · decode and reduce\nthe thread remembers the last number" {class: pkg}
+lost: "4 · the connection ends\nwith no terminal event" {class: outside}
+resume: "5 · GET the events after that number\nfrom the run's log, after a wait" {class: pkg}
+done: "6 · a terminal event\nthe run is closed" {class: contract}
+truncated: "No answer after the attempts allowed\nthe run is shown as truncated" {class: outside}
+
+send -> run
+run -> fold
+fold -> done: the stream ends properly
+fold -> lost
+lost -> resume: never a second POST
+resume -> fold: a frame seen twice changes nothing
+resume -> truncated: the log cannot be reached

@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist-test/spec",
+    // `node` is for the specs only: src/testing reads the recorded streams of the contract from the repository.
+    // The library itself is compiled without it (tsconfig.lib.json), so nothing that ships can reach for Node.
+    "types": ["vitest/globals", "@angular/localize", "node"]
+  },
+  "include": ["src/**/*.ts"]
+}

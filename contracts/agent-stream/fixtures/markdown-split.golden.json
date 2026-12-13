@@ -1,0 +1,36 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "## Terms\n\n| Item | Value |\n|---|---|\n| Notice | 30 days |\n\n```ts\nconst days = 30;\n```\n\nDone **bold**.",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "complete"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r1",
+    "end": "complete",
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {},
+  "lastSeq": 9,
+  "warnings": []
+}

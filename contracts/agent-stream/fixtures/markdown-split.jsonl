@@ -1,0 +1,9 @@
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r1"}}
+{"seq":2,"event":{"type":"TEXT_MESSAGE_START","messageId":"m1","role":"assistant"}}
+{"seq":3,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"## Terms\n\n| Item | Va"}}
+{"seq":4,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"lue |\n|---|---|\n| Notice | 30 days |\n\n``"}}
+{"seq":5,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"`ts\nconst days"}}
+{"seq":6,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":" = 30;\n```\n\nDone **bo"}}
+{"seq":7,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"ld**."}}
+{"seq":8,"event":{"type":"TEXT_MESSAGE_END","messageId":"m1"}}
+{"seq":9,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r1"}}

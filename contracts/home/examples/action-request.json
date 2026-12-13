@@ -1,0 +1,6 @@
+{
+  "domain": "light",
+  "action": "turn_on",
+  "target": { "areaIds": ["kitchen"] },
+  "data": { "brightness_pct": 60 }
+}

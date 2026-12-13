@@ -1,0 +1,206 @@
+openapi: 3.1.0
+info:
+  title: Agent stream
+  version: 1.0.0
+  summary: Run an agent, read its events, resume after a lost connection, and stop it.
+  description: |
+    The HTTP binding of the agent stream. The first operation is the AG-UI 1.0
+    HTTP + SSE binding unchanged; the other three are additions a plain AG-UI
+    client never calls. Paths are relative to the base address the application
+    gives its client.
+
+    Every SSE frame of a run carries `id: <seq>`: 1 for the first event of the
+    run, then one more for each event. A comment line (`: keep-alive`) carries
+    none. The replay operation serves the same frames again from the run log, so
+    reading a run twice never runs a model twice.
+servers:
+  - url: /api
+    description: The API prefix is each project's choice; `/api` is the default.
+paths:
+  /agent/threads/{threadId}/runs:
+    post:
+      operationId: startRun
+      summary: Start a run and stream its events.
+      description: |
+        The body is the AG-UI `RunAgentInput`. The client chooses `runId`; sending
+        the same `runId` again attaches to the run it already started instead of
+        starting another, and streams it from its first frame. A client sends the
+        same request again, unchanged, when no frame of the run reached it: the
+        first one may never have arrived. A run that continues an interrupted one
+        carries a `resume` entry for every open interrupt.
+
+        The response is `text/event-stream`: one AG-UI event as JSON per `data:`
+        field, LF line endings, an `id:` on every event. A failure after the
+        stream opened arrives as `RUN_ERROR`, never as a status code. The server
+        echoes on `RUN_STARTED.input` at least the messages and resume entries
+        that are new in this run, so a reader that did not make the request can
+        fold the stream on its own.
+      parameters:
+        - $ref: '#/components/parameters/ThreadId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'ag-ui-1.0.schema.json#/$defs/RunAgentInput'
+      responses:
+        '200':
+          description: The run's events, until its terminal event.
+          headers:
+            Cache-Control:
+              description: '`no-cache, no-transform`: a proxy must not hold or rewrite the stream.'
+              schema:
+                type: string
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: SSE frames whose data is one event of `ag-ui-1.0.schema.json`.
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '409':
+          description: Another run is active on this thread, or a resume answers an interrupt that is closed or expired.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /agent/threads/{threadId}/runs/{runId}/events:
+    get:
+      operationId: replayRun
+      summary: Read a run's events again from its log, after a sequence number.
+      description: |
+        Serves the frames whose sequence number is greater than `after`, with the
+        same `id:` and the same bytes of data as the first time, then follows the
+        run live until its terminal event. Never starts or re-runs anything.
+      parameters:
+        - $ref: '#/components/parameters/ThreadId'
+        - $ref: '#/components/parameters/RunId'
+        - name: after
+          in: query
+          description: The last sequence number the reader applied; 0 reads the run from its first event.
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+      responses:
+        '200':
+          description: The missed frames, then the rest of the run.
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        '204':
+          description: The run is finished and the reader already has its terminal event.
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+  /agent/threads/{threadId}/active-run:
+    get:
+      operationId: getActiveRun
+      summary: Tell a page that was reloaded whether a run is still going.
+      parameters:
+        - $ref: '#/components/parameters/ThreadId'
+      responses:
+        '200':
+          description: A run is active; attach to it with the replay operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActiveRun'
+        '204':
+          description: No run is active on this thread.
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+  /agent/threads/{threadId}/runs/{runId}/cancel:
+    post:
+      operationId: cancelRun
+      summary: Stop a run.
+      description: |
+        Idempotent: stopping a run twice, or a run that already ended, answers the
+        same way and changes nothing. The run's stream then closes what it opened
+        and ends with `RUN_FINISHED` whose outcome is `cancelled`. Closing the
+        connection does not stop a run; only this call does.
+
+        A run id the server does not know yet (the cancel overtook the request
+        that starts the run) is accepted with `202` and remembered: a request
+        with that run id that arrives later starts no model, and its stream is
+        `RUN_STARTED`, echoing its input as usual, then `RUN_FINISHED` with the
+        cancelled outcome. A client tries a cancel that failed again before it
+        tells anyone that the run did not stop.
+      parameters:
+        - $ref: '#/components/parameters/ThreadId'
+        - $ref: '#/components/parameters/RunId'
+      responses:
+        '202':
+          description: The run is stopping, had already ended, or is not known yet and will be stopped when its request arrives.
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+components:
+  parameters:
+    ThreadId:
+      name: threadId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 200
+    RunId:
+      name: runId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 200
+  responses:
+    Problem:
+      description: The request was refused before any run started; no event stream follows.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    ActiveRun:
+      type: object
+      additionalProperties: false
+      required: [runId]
+      properties:
+        runId:
+          type: string
+        lastSeq:
+          type: integer
+          minimum: 0
+          description: The sequence number of the newest frame in the run log, for a reader that wants to show progress.
+    Problem:
+      description: |
+        Problem details (RFC 9457). The shared definition lives in the errors
+        contract; this is the part a client of this contract reads.
+      type: object
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        code:
+          type: string

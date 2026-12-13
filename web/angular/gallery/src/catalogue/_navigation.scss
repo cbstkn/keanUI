@@ -1,0 +1,29 @@
+// The same workspace in both adapters. The sidebar keeps its own width when folded.
+.gallery-example:is([data-example='page-header'], [data-example='sidebar']) > .gallery-example-content {
+  inline-size: 100%;
+  max-inline-size: 68rem;
+}
+.gallery-workspace-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--keanu-space-2);
+  align-items: end;
+  margin-block-end: var(--keanu-space-4);
+}
+.gallery-workspace-tools .keanu-field {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+}
+.gallery-workspace-tools.keanu-field {
+  align-items: center;
+}
+.gallery-workspace-tools .keanu-select {
+  inline-size: auto;
+  max-inline-size: 100%;
+}
+// Leave room for both translated actions beside a full-size icon in a narrow pane.
+@container (max-width: 21rem) {
+  .keanu-workspace-body :is(.keanu-page-header-actions, .gallery-workspace-tools) .keanu-button:not(.keanu-button-icon-only) {
+    padding-inline: var(--keanu-space-2);
+  }
+}

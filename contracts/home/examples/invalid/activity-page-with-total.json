@@ -1,0 +1,62 @@
+{
+  "schema": "ActivityPage",
+  "reason": "The cursor profile has no total count.",
+  "expectedError": "'totalItems' was unexpected",
+  "value": {
+    "items": [
+      {
+        "at": "2026-12-09T08:00:05Z",
+        "kind": "confirmation",
+        "actorId": "anna",
+        "service": "cover.open_cover",
+        "entities": [
+          {
+            "entityId": "cover.garage_door",
+            "name": "Garage door"
+          }
+        ],
+        "entityCount": 1,
+        "reasons": [],
+        "argumentsHash": "79bfb08a9313014e875b3106fa76a654e96349e0c2e63a160805f7f7554c3fdf",
+        "confirmationId": "Vq3x9mJ2kP0aXzT4wB7nLg",
+        "confirmationState": "pending"
+      },
+      {
+        "at": "2026-12-09T08:00:04Z",
+        "kind": "guard_decision",
+        "actorId": "anna",
+        "service": "cover.open_cover",
+        "entities": [],
+        "entityCount": 0,
+        "reasons": [
+          "risk_high",
+          "tainted"
+        ],
+        "outcome": "confirm",
+        "risk": "high"
+      },
+      {
+        "at": "2026-12-09T07:59:00Z",
+        "kind": "tool_committed",
+        "actorId": "anna",
+        "service": "light.turn_on",
+        "entities": [
+          {
+            "entityId": "light.kitchen_ceiling",
+            "name": "Kitchen ceiling light"
+          },
+          {
+            "entityId": "light.kitchen_counter",
+            "name": null
+          }
+        ],
+        "entityCount": 2,
+        "reasons": [],
+        "argumentsHash": "0f41c82e5761e4c043e6ae4130165a6be32e81ffd6116ad706cb25c8ec4c5261",
+        "dryRun": false
+      }
+    ],
+    "nextCursor": "eyJrIjoxLCJ2IjoxfQ.c2lnbmF0dXJl",
+    "totalItems": 3
+  }
+}

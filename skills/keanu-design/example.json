@@ -1,0 +1,22 @@
+{
+  "id": "assistant-layout",
+  "revision": 1,
+  "question": {
+    "it": "Come vuoi lavorare con l’assistente?",
+    "en": "How do you want to work with the assistant?"
+  },
+  "options": [
+    {
+      "title": { "it": "Conversazione", "en": "Conversation" },
+      "detail": { "it": "Segui il dialogo e consulta le fonti quando servono.", "en": "Follow the conversation and check sources on demand." },
+      "style": "lucid",
+      "components": [{ "id": "assistant", "layout": "chat" }]
+    },
+    {
+      "title": { "it": "Accanto al progetto", "en": "Beside the project" },
+      "detail": { "it": "Apri la chat senza perdere di vista le attività.", "en": "Open the assistant while keeping the tasks in sight." },
+      "style": "quiet",
+      "components": [{ "id": "assistant", "layout": "sidecar" }]
+    }
+  ]
+}

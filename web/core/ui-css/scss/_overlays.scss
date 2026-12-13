@@ -1,0 +1,322 @@
+// The panes of dialogs and sheets. They render in an overlay, outside every component. The adapter marks what its
+// overlay draws with our classes: the pane `keanu-sheet` and its kind (`keanu-dialog`, `keanu-side-sheet`,
+// `keanu-bottom-sheet`), the box inside it `keanu-sheet-container`, the backdrop `keanu-backdrop`. The Angular adapter
+// opens them with the CDK dialog: load `@angular/cdk/overlay-prebuilt.css` too, which places the overlay itself.
+//
+// From 600 px up: a centred dialog (`keanu-dialog`) or a sheet at the right edge, the
+// full height, 480 px wide (`keanu-side-sheet`). On a phone every one is a bottom sheet
+// (`keanu-bottom-sheet`): the full width, as tall as its content up to 90 % of the
+// screen, the body scrolling between the title and the actions, which stay; rounded
+// top corners, a handle the finger can swipe down (Escape, the backdrop or a button
+// close it too), the actions sharing the width, clear of the home indicator.
+//
+// Each one leaves with an exit animation: KeanuSheets gives the pane the class
+// `keanu-sheet-closing` and closes it when the animation ends.
+
+// The top margin of a header's close button, given the top padding of the title beside it: the button's middle on
+// the middle of the title's first line.
+@use 'surfaces';
+
+@function close-top($title-top) {
+  @return calc(#{$title-top} + (var(--keanu-font-size-section) * var(--keanu-line-height-tight) - var(--keanu-target-size)) / 2);
+}
+
+@mixin overlays() {
+  // The page behind dims in both themes, whatever the brand's colours. In the dark theme dimming barely shows on a
+  // page already dark, so a translucent scrim of the page's own colour lays over it too, and the dialog stands out.
+  .keanu-backdrop {
+    background: light-dark(transparent, color-mix(in srgb, var(--keanu-color-background) 60%, transparent));
+    // A modern style also blurs the page behind (`--keanu-scrim-filter`).
+    -webkit-backdrop-filter: var(--keanu-scrim-filter, brightness(0.55));
+    backdrop-filter: var(--keanu-scrim-filter, brightness(0.55));
+  }
+  // The page comes back as the dialog leaves, not after it.
+  .keanu-backdrop.keanu-backdrop-closing {
+    opacity: 0;
+    transition: opacity var(--keanu-duration-medium) var(--keanu-easing-exit);
+  }
+  .keanu-sheet.keanu-sheet-closing {
+    pointer-events: none;
+  }
+
+  :is(.keanu-dialog, .keanu-side-sheet, .keanu-bottom-sheet) {
+    .keanu-sheet-container {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--keanu-color-surface);
+      color: var(--keanu-color-text);
+      box-shadow: var(--keanu-shadow-3);
+      outline: none;
+      @include surfaces.glass();
+    }
+    // The component inside: a column that lets its body scroll.
+    .keanu-sheet-container > * {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      min-height: 0;
+    }
+  }
+
+  .keanu-dialog-title {
+    flex: none;
+    margin: 0;
+    padding: var(--keanu-space-6) var(--keanu-space-6) var(--keanu-space-3);
+    font-family: var(--keanu-font-display);
+    font-size: var(--keanu-font-size-section);
+    font-weight: var(--keanu-font-weight-display);
+    letter-spacing: var(--keanu-tracking-display, normal);
+    line-height: var(--keanu-line-height-tight);
+    overflow-wrap: anywhere;
+  }
+  // A title with a close button at its end (KeanuDialogHeader). The title keeps its padding, which parts it from the
+  // button; the button's own room puts its icon in line with the content's edge.
+  .keanu-dialog-header {
+    display: flex;
+    flex: none;
+    align-items: flex-start;
+    padding-inline-end: var(--keanu-space-3);
+  }
+  .keanu-dialog-header > .keanu-dialog-title {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .keanu-dialog-close {
+    flex: none;
+    margin-block-start: close-top(var(--keanu-space-6));
+  }
+  .keanu-dialog-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    // The content fills a tall sheet, so the actions stay at its bottom; a grid or a wrapping row inside keeps
+    // its natural height and the free space stays below it, never shared among the rows of a form.
+    align-content: start;
+    padding: 0 var(--keanu-space-6) var(--keanu-space-6);
+    // A long value (a code, a name) wraps, also inside a word: nothing widens the pane past the window.
+    overflow-wrap: anywhere;
+  }
+  .keanu-dialog-actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--keanu-space-2);
+    padding: var(--keanu-space-3) var(--keanu-space-6);
+    border-top: 1px solid var(--keanu-dialog-divider, var(--keanu-color-border));
+  }
+
+  .keanu-dialog .keanu-sheet-container {
+    max-height: calc(100dvh - var(--keanu-space-8));
+    border: 1px solid var(--keanu-edge, var(--keanu-color-border));
+    border-radius: var(--keanu-radius-large);
+    animation: keanu-dialog-in var(--keanu-duration-medium) var(--keanu-easing-enter);
+  }
+  .keanu-sheet.keanu-dialog.keanu-sheet-closing .keanu-sheet-container {
+    animation: keanu-dialog-out var(--keanu-duration-short) var(--keanu-easing-exit) forwards;
+  }
+
+  .keanu-sheet.keanu-side-sheet {
+    width: 100vw;
+    .keanu-sheet-container {
+      animation: keanu-side-sheet-in var(--keanu-duration-long) var(--keanu-easing-enter);
+    }
+    @media (min-width: 600px) {
+      width: 480px;
+      .keanu-sheet-container {
+        border-radius: var(--keanu-radius-large) 0 0 var(--keanu-radius-large);
+      }
+    }
+  }
+  .keanu-sheet.keanu-side-sheet.keanu-sheet-closing .keanu-sheet-container {
+    animation: keanu-side-sheet-out var(--keanu-duration-medium) var(--keanu-easing-exit) forwards;
+  }
+
+  .keanu-sheet.keanu-bottom-sheet {
+    max-height: 90vh;
+    max-height: 90dvh;
+    .keanu-sheet-container {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      border-radius: var(--keanu-radius-large) var(--keanu-radius-large) 0 0;
+      animation: keanu-bottom-sheet-in var(--keanu-duration-long) var(--keanu-easing-enter);
+      // Let go short of closing, it goes back where it rests.
+      transition: transform var(--keanu-duration-medium) var(--keanu-easing-standard);
+    }
+    // The handle (KeanuSheets adds it): a 32 by 4 px pill, centred above the title, in a band the finger can take.
+    // No touch gesture of the browser starts there, nor on the title: they follow the finger down.
+    .keanu-sheet-handle {
+      flex: none;
+      align-self: stretch;
+      height: var(--keanu-space-8);
+      margin-bottom: calc(-1 * var(--keanu-space-1));
+      touch-action: none;
+      cursor: grab;
+    }
+    .keanu-sheet-handle::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 4px;
+      margin: var(--keanu-space-4) auto 0;
+      border-radius: 2px;
+      background: var(--keanu-color-text-muted);
+      opacity: 0.4;
+    }
+    :is(.keanu-dialog-header, .keanu-dialog-title) {
+      touch-action: none;
+    }
+    .keanu-dialog-title {
+      padding: var(--keanu-space-1) var(--keanu-space-4) var(--keanu-space-3);
+    }
+    .keanu-dialog-header {
+      padding-inline-end: var(--keanu-space-1);
+    }
+    .keanu-dialog-close {
+      margin-block-start: close-top(var(--keanu-space-1));
+    }
+    .keanu-dialog-content {
+      padding: 0 var(--keanu-space-4) var(--keanu-space-4);
+    }
+    .keanu-dialog-actions {
+      padding-inline: var(--keanu-space-4);
+    }
+    // The actions share the width, each at least as wide as its label; one that does not fit takes a line.
+    .keanu-dialog-actions > * {
+      flex: 1 1 0;
+      min-width: fit-content;
+    }
+  }
+  .keanu-sheet.keanu-bottom-sheet.keanu-sheet-dragging .keanu-sheet-container {
+    transition: none;
+    user-select: none;
+  }
+  .keanu-sheet.keanu-bottom-sheet.keanu-sheet-closing .keanu-sheet-container {
+    animation: keanu-bottom-sheet-out var(--keanu-duration-medium) var(--keanu-easing-exit) forwards;
+  }
+
+  // A density on the pane (`density` of KeanuSheets): the spacing of the title, the body and the actions.
+  .keanu-sheet:not(.keanu-bottom-sheet)[data-keanu-density='compact'] {
+    .keanu-dialog-title {
+      padding: var(--keanu-space-4) var(--keanu-space-4) var(--keanu-space-2);
+    }
+    .keanu-dialog-header {
+      padding-inline-end: var(--keanu-space-1);
+    }
+    .keanu-dialog-close {
+      margin-block-start: close-top(var(--keanu-space-4));
+    }
+    .keanu-dialog-content {
+      padding: 0 var(--keanu-space-4) var(--keanu-space-4);
+    }
+    .keanu-dialog-actions {
+      padding: var(--keanu-space-2) var(--keanu-space-4);
+    }
+  }
+  .keanu-sheet:not(.keanu-bottom-sheet)[data-keanu-density='comfortable'] {
+    .keanu-dialog-title {
+      padding: var(--keanu-space-8) var(--keanu-space-8) var(--keanu-space-4);
+    }
+    .keanu-dialog-header {
+      padding-inline-end: var(--keanu-space-5);
+    }
+    .keanu-dialog-close {
+      margin-block-start: close-top(var(--keanu-space-8));
+    }
+    .keanu-dialog-content {
+      padding: 0 var(--keanu-space-8) var(--keanu-space-8);
+    }
+    .keanu-dialog-actions {
+      padding: var(--keanu-space-4) var(--keanu-space-8);
+    }
+  }
+  .keanu-sheet.keanu-bottom-sheet[data-keanu-density='compact'] {
+    .keanu-dialog-title {
+      padding: var(--keanu-space-1) var(--keanu-space-3) var(--keanu-space-2);
+    }
+    .keanu-dialog-content {
+      padding: 0 var(--keanu-space-3) var(--keanu-space-3);
+    }
+    .keanu-dialog-actions {
+      padding: var(--keanu-space-2) var(--keanu-space-3);
+    }
+  }
+  .keanu-sheet.keanu-bottom-sheet[data-keanu-density='comfortable'] {
+    .keanu-dialog-title {
+      padding: var(--keanu-space-2) var(--keanu-space-6) var(--keanu-space-4);
+    }
+    .keanu-dialog-header {
+      padding-inline-end: var(--keanu-space-3);
+    }
+    .keanu-dialog-close {
+      margin-block-start: close-top(var(--keanu-space-2));
+    }
+    .keanu-dialog-content {
+      padding: 0 var(--keanu-space-6) var(--keanu-space-6);
+    }
+    .keanu-dialog-actions {
+      padding-inline: var(--keanu-space-6);
+    }
+  }
+
+  // The name of an icon-only control (KeanuTooltip), under it on hover and focus: the colours of the text,
+  // inverted, so it stands apart from whatever it covers, in both themes.
+  .keanu-tooltip-pane {
+    pointer-events: auto;
+  }
+  .keanu-tooltip {
+    display: block;
+    max-width: min(18rem, calc(100vw - var(--keanu-space-4)));
+    padding: var(--keanu-space-1) var(--keanu-space-2);
+    border-radius: var(--keanu-radius-small);
+    background: var(--keanu-color-text);
+    color: var(--keanu-color-surface);
+    box-shadow: var(--keanu-shadow-2);
+    font-size: var(--keanu-font-size-small);
+    line-height: var(--keanu-line-height-tight);
+    overflow-wrap: anywhere;
+  }
+
+  // A modern style starts the dialog smaller and lower, and its entry curve overshoots a little and settles.
+  @keyframes keanu-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--keanu-dialog-from-y, 0)) scale(var(--keanu-dialog-from-scale, 0.96));
+    }
+  }
+  @keyframes keanu-dialog-out {
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes keanu-side-sheet-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes keanu-side-sheet-out {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes keanu-bottom-sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  // From wherever a finger let it go.
+  @keyframes keanu-bottom-sheet-out {
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  // With reduced motion nothing slides or fades, in or out; KeanuSheets closes at once.
+  @media (prefers-reduced-motion: reduce) {
+    .keanu-sheet:is(.keanu-dialog, .keanu-side-sheet, .keanu-bottom-sheet) .keanu-sheet-container,
+    .keanu-sheet:is(.keanu-dialog, .keanu-side-sheet, .keanu-bottom-sheet).keanu-sheet-closing .keanu-sheet-container {
+      animation: none;
+    }
+  }
+}

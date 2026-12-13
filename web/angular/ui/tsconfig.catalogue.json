@@ -1,0 +1,9 @@
+{
+  // Only for `ng extract-i18n catalogue`: an application that renders every component,
+  // so the extractor lists every interface text the package has (test/catalogue.test.ts).
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist-test/catalogue-tsc"
+  },
+  "files": ["test/catalogue/main.ts"]
+}

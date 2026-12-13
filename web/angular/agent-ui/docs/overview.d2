@@ -1,0 +1,30 @@
+...@../../../../docs/diagrams/_keanu
+
+direction: down
+ui: Angular components {
+  class: tech
+  icon: ../../../../docs/diagrams/icons/angular.svg
+}
+assistant: "provideAssistant and standalone conversation" {class: pkg}
+mcp: "Optional MCP host for this thread" {class: pkg}
+apps: "Isolated MCP app" {class: contract}
+branches: "Shared alternate conversation snapshots" {class: pkg}
+store: Thread signal {class: pkg}
+core: Thread controller {class: pkg}
+view: Shared view model, agent-core/view {class: pkg}
+wire: Agent stream {class: contract}
+markdown: Safe Markdown tree {class: contract}
+controls: "@keanui/ui\nKeanuCard and KeanuButton" {class: pkg}
+ui -> controls: composes
+css: Agent styles and catalogues {class: pkg}
+assistant -> ui: composes
+ui -> mcp: answers verified prompts
+mcp -> apps: mounts through a sandbox proxy
+store -> branches: switches with an empty file queue
+store -> ui: updates messages and votes
+ui -> store: reads state and relays actions
+ui -> view: says and shows what it works out
+store -> core: subscribes and sends decisions
+core -> wire: reads frames
+ui -> markdown: renders answers
+ui -> css: uses parts and messages

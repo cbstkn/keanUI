@@ -1,0 +1,179 @@
+// keanu-agent-approval: the card that asks the person to approve what the assistant is about to do, or to answer
+// its question. It comes only from an open interrupt of the run; the server is authoritative, so the card states
+// what it will send and that the server checks it again. A warning edge and an icon, never colour alone.
+// Parts: -title (the heading, with its icon), -message (the interrupt's own words, as text), -summary (the rows of
+// the confirmation request), -term and -value (a row), -tainted (the warning that the request includes content from
+// outside sources), -sources (where that content came from), -arguments (the exact arguments, as text in <pre>),
+// -reference (the short hash and policy version), -help (what a stronger sign-in or a second person means, and that
+// the server checks the answer again), -expiry (how long it stays valid), -form (the answer to a
+// question), -actions (approve, reject, edit, or "Continue without it" once expired), -decided (what the person did).
+// State: data-keanu-state (open, decided, expired), data-keanu-level (confirm, step-up, dual; none and notify read as
+// confirm), data-keanu-effect (read, write, external), data-keanu-tainted (true), data-keanu-density.
+@use '../shared';
+
+@mixin agent-approval() {
+  .keanu-agent-approval {
+    --keanu-agent-edge: var(--keanu-color-warning);
+    --keanu-agent-edge-width: 4px;
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-3);
+    border-inline-start: var(--keanu-agent-edge-width) solid var(--keanu-agent-edge);
+  }
+  .keanu-agent-approval[data-keanu-density='compact'] {
+    padding: var(--keanu-space-3);
+  }
+  .keanu-agent-approval[data-keanu-density='comfortable'] {
+    padding: var(--keanu-space-6);
+  }
+  // What the action does sets the edge; a stronger check makes it thicker.
+  .keanu-agent-approval[data-keanu-effect='read'] {
+    --keanu-agent-edge: var(--keanu-color-info);
+  }
+  .keanu-agent-approval[data-keanu-effect='external'] {
+    --keanu-agent-edge: var(--keanu-color-danger);
+  }
+  .keanu-agent-approval[data-keanu-level='step-up'],
+  .keanu-agent-approval[data-keanu-level='dual'] {
+    --keanu-agent-edge-width: 8px;
+  }
+  .keanu-agent-approval[data-keanu-tainted='true'] {
+    border-block-start-color: var(--keanu-color-warning);
+  }
+  // Answered or expired: nothing more to ask, so the edge goes quiet.
+  .keanu-agent-approval[data-keanu-state='decided'],
+  .keanu-agent-approval[data-keanu-state='expired'] {
+    --keanu-agent-edge: var(--keanu-color-border-control);
+    border-block-start-color: var(--keanu-edge, var(--keanu-color-border));
+  }
+
+  .keanu-agent-approval-title {
+    display: flex;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    margin: 0;
+    font-size: var(--keanu-font-size-large);
+    font-weight: var(--keanu-font-weight-strong);
+    line-height: var(--keanu-line-height-tight);
+    // A long word of the title breaks rather than push the card wider (320 px, text at twice its size).
+    overflow-wrap: anywhere;
+  }
+  .keanu-agent-approval-title .keanu-icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+  .keanu-agent-approval-message {
+    margin: 0;
+    overflow-wrap: anywhere;
+    line-height: var(--keanu-line-height-body);
+  }
+
+  // The rows: a term over its value on a phone, side by side where the card is wide enough.
+  .keanu-agent-approval-summary {
+    display: grid;
+    gap: var(--keanu-space-1) var(--keanu-space-4);
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+  }
+  .keanu-agent-approval-term {
+    margin: 0;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+  }
+  .keanu-agent-approval-value {
+    margin: 0 0 var(--keanu-space-2);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    font-weight: var(--keanu-font-weight-medium);
+  }
+  @container (min-width: 28rem) {
+    .keanu-agent-approval-summary {
+      grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
+    }
+    .keanu-agent-approval-value {
+      margin-block-end: 0;
+    }
+  }
+
+  .keanu-agent-approval-tainted {
+    margin: 0;
+    padding: var(--keanu-space-2) var(--keanu-space-3);
+    border-inline-start: 3px solid var(--keanu-color-warning);
+    border-radius: var(--keanu-radius-small);
+    background: var(--keanu-color-warning-surface);
+    color: var(--keanu-color-text);
+    font-weight: var(--keanu-font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+  .keanu-agent-approval-sources {
+    margin: 0;
+    padding-inline-start: var(--keanu-space-5);
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+    overflow-wrap: anywhere;
+  }
+
+  // Untrusted text, as it is: wrapped, and scrolling inside itself if a long token will not wrap.
+  .keanu-agent-approval-arguments {
+    @include shared.quiet-text;
+    overflow-x: auto;
+    padding: var(--keanu-space-2) var(--keanu-space-3);
+    border-radius: var(--keanu-radius-small);
+    background: var(--keanu-color-surface-subtle);
+  }
+  .keanu-agent-approval-reference {
+    margin: 0;
+    color: var(--keanu-color-text-muted);
+    font-family: var(--keanu-font-mono);
+    font-size: var(--keanu-font-size-small);
+    overflow-wrap: anywhere;
+  }
+  .keanu-agent-approval-help {
+    margin: 0;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+    overflow-wrap: anywhere;
+  }
+  .keanu-agent-approval-expiry {
+    margin: 0;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+    font-variant-numeric: tabular-nums;
+  }
+  .keanu-agent-approval[data-keanu-state='expired'] .keanu-agent-approval-expiry {
+    color: var(--keanu-color-text);
+    font-weight: var(--keanu-font-weight-strong);
+  }
+
+  .keanu-agent-approval-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .keanu-agent-approval-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--keanu-space-2);
+  }
+  .keanu-agent-approval-actions .keanu-button {
+    flex: 1 1 auto;
+  }
+  .keanu-agent-approval-decided {
+    display: none;
+    margin: 0;
+    font-weight: var(--keanu-font-weight-medium);
+  }
+  .keanu-agent-approval[data-keanu-state='decided'] .keanu-agent-approval-decided,
+  .keanu-agent-approval[data-keanu-state='expired'] .keanu-agent-approval-decided {
+    display: block;
+  }
+  .keanu-agent-approval[data-keanu-state='decided'] .keanu-agent-approval-actions {
+    display: none;
+  }
+}

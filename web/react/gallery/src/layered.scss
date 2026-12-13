@@ -1,0 +1,32 @@
+// The gallery's global styles in cascade layers, loaded for `?cascade=layered` (`_gallery.scss`, `cascade.ts`).
+@use 'gallery';
+
+@include gallery.styles($layered: true);
+
+// The styles of the frame, the component styles of the Angular gallery's app.ts.
+.skip:focus-visible {
+  position: absolute;
+  z-index: 1000;
+  inset: var(--keanu-space-2) auto auto var(--keanu-space-2);
+  padding: var(--keanu-space-2) var(--keanu-space-3);
+  background: var(--keanu-color-surface);
+}
+.name {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--keanu-target-size);
+  color: var(--keanu-color-text);
+  font-family: var(--keanu-font-display);
+  font-weight: var(--keanu-font-weight-display);
+  text-decoration: none;
+}
+main {
+  display: block;
+  padding: var(--keanu-space-4);
+  outline: none;
+}
+@media (min-width: 600px) {
+  main {
+    padding: var(--keanu-space-6) var(--keanu-space-8);
+  }
+}

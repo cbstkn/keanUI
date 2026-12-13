@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command palette, quiet proposal (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+</head>
+<body>
+<!-- Mockup: the command palette over the dashboard. Results grouped, the match in bold, keys in keycaps. -->
+{{shell:overview:Overview}}
+    <div class="page">
+      <header class="header"><div><h1>December <span class="soft">2026</span></h1><p>Six sites active, two waiting for a delivery</p></div></header>
+      <div class="grid-4">
+        <section class="panel kpi"><span class="label">Invoiced this month</span><span class="value">{{money:231480.40}}</span><span class="trend"><span class="delta up">↑ 8.2%</span>vs November</span></section>
+        <section class="panel kpi"><span class="label">Hours on site</span><span class="value">3,412<span class="unit">h</span></span><span class="trend"><span class="delta up">↑ 4.1%</span>vs November</span></section>
+        <section class="panel kpi"><span class="label">Gross margin</span><span class="value">22.4<span class="unit">%</span></span><span class="trend"><span class="delta down">↓ 0.6 pt</span>vs November</span></section>
+        <section class="panel kpi"><span class="label">Overdue invoices</span><span class="value">5</span><span class="trend"><span class="delta up">3 fewer</span>vs November</span></section>
+      </div>
+      <section class="panel"><div class="panel-head"><h2>Revenue</h2></div><div class="chart">{{chart:revenue}}</div></section>
+    </div>
+  </div>
+</div>
+<div class="scrim"></div>
+<section class="palette" role="dialog" aria-label="Search or jump to">
+  <div class="query">{{icon:search}}<span class="typed">harb<span class="caret"></span></span><span class="key">esc</span></div>
+  <div class="group" role="listbox" aria-label="Results">
+    <span class="group-label">Projects</span>
+    <div class="result" role="option" aria-selected="true">{{icon:document:small}}<span class="grow"><mark>Harb</mark>our front offices</span><span class="mono muted">PRJ-1042</span><span class="key">↵</span></div>
+    <div class="result" role="option">{{icon:document:small}}<span class="grow">South quay lighting</span><span class="mono muted"><mark>Harb</mark>our</span></div>
+    <span class="group-label">People</span>
+    <div class="result" role="option"><span class="avatar small">HC</span><span class="grow"><mark>Harb</mark>our Council</span><span class="muted">Client</span></div>
+    <span class="group-label">Actions</span>
+    <div class="result" role="option">{{icon:add:small}}<span class="grow">New invoice for <mark>Harb</mark>our front offices</span><span class="keys"><span class="key">⌘</span><span class="key">I</span></span></div>
+    <div class="result" role="option">{{icon:assistant:small}}<span class="grow">Ask the assistant about “harb”</span><span class="keys"><span class="key">⌘</span><span class="key">J</span></span></div>
+  </div>
+  <div class="foot"><span><span class="key">↑</span><span class="key">↓</span>to move</span><span><span class="key">↵</span>to open</span><span><span class="key">esc</span>to close</span></div>
+</section>
+</body>
+</html>

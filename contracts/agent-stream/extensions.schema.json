@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://keanu.example/contracts/agent-stream/extensions.schema.json",
+  "title": "Agent stream extensions",
+  "description": "What this contract adds to AG-UI 1.0 without breaking a plain AG-UI client: four CUSTOM events in one namespace, two keys under that namespace in the open metadata object, the payload that answers a tool approval, and the sequence envelope of a recorded frame. The namespace is the name token and appears only in the event names and the metadata key, so an export renames it in one place. Validating a document against this file validates it as the value of one of the four CUSTOM events; every other definition is addressed by its own anchor.",
+  "oneOf": [
+    { "$ref": "#/$defs/Source" },
+    { "$ref": "#/$defs/Citation" },
+    { "$ref": "#/$defs/Grounding" },
+    { "$ref": "#/$defs/Suggestions" }
+  ],
+  "$defs": {
+    "CustomEvents": {
+      "$anchor": "CustomEvents",
+      "description": "Which definition the value of each CUSTOM event name follows. A name in the namespace that is not listed here is dropped with a warning by a client of this version.",
+      "type": "object",
+      "properties": {
+        "keanu.source": { "$ref": "#/$defs/Source" },
+        "keanu.citation": { "$ref": "#/$defs/Citation" },
+        "keanu.grounding": { "$ref": "#/$defs/Grounding" },
+        "keanu.suggestions": { "$ref": "#/$defs/Suggestions" }
+      },
+      "additionalProperties": false
+    },
+    "Source": {
+      "$anchor": "Source",
+      "description": "Something an answer may cite. Sent as soon as it is known, so a source card can appear before the first word. A second event with the same id replaces the first.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Unique in the thread; a citation names it." },
+        "kind": { "enum": ["document", "web", "record"] },
+        "title": { "type": "string" },
+        "uri": { "type": "string", "description": "An address the application knows how to open. Never fetched by the client on arrival." },
+        "origin": { "type": "string", "description": "Where it comes from, for a person: an archive, a site, a system." },
+        "publishedAt": { "type": "string" },
+        "snippet": { "type": "string" },
+        "documentId": { "type": "string", "description": "The retrieval layer's document identity, when the source is a stored document." },
+        "revisionId": { "type": "string", "description": "The immutable revision the locators of its citations address." }
+      },
+      "required": ["id", "kind", "title", "uri"],
+      "additionalProperties": false
+    },
+    "Span": {
+      "$anchor": "Span",
+      "description": "A range of text: zero-based, end-exclusive, counted in Unicode code points.",
+      "type": "object",
+      "properties": {
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["start", "end"]
+    },
+    "Citation": {
+      "$anchor": "Citation",
+      "description": "Ties a range of a streamed text message to a source. The range is counted in Unicode code points over the whole text of the message, never in UTF-16 units or bytes. It is sent after the text it covers and after its source.",
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/Span" }],
+      "properties": {
+        "messageId": { "type": "string", "description": "The text message (its TEXT_MESSAGE_START id) the range is in." },
+        "sourceId": { "type": "string" },
+        "start": true,
+        "end": true,
+        "unit": { "const": "codepoint", "description": "Stated on the wire so that no reader has to guess." },
+        "locator": { "$ref": "#/$defs/Locator" },
+        "quote": { "type": "string", "description": "The exact text of the source the claim rests on. Not the text of the answer." }
+      },
+      "required": ["messageId", "sourceId", "start", "end", "unit"],
+      "additionalProperties": false
+    },
+    "Locator": {
+      "$anchor": "Locator",
+      "description": "Where in the source's revision the evidence is.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "A span of the revision's plain text, in code points.",
+          "allOf": [{ "$ref": "#/$defs/Span" }],
+          "properties": { "kind": { "const": "text" }, "start": true, "end": true },
+          "required": ["kind"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "A page, one-based, with an optional region (left, top, right, bottom as fractions of the page), clause label and text span inside the page.",
+          "properties": {
+            "kind": { "const": "page" },
+            "page": { "type": "integer", "minimum": 1 },
+            "box": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+            "clause": { "type": "string" },
+            "start": { "type": "integer", "minimum": 0 },
+            "end": { "type": "integer", "minimum": 0 }
+          },
+          "required": ["kind", "page"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "A stretch of audio or video, in milliseconds.",
+          "properties": {
+            "kind": { "const": "media" },
+            "startMs": { "type": "integer", "minimum": 0 },
+            "endMs": { "type": "integer", "minimum": 0 }
+          },
+          "required": ["kind", "startMs", "endMs"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "A span of one message of a stored conversation.",
+          "allOf": [{ "$ref": "#/$defs/Span" }],
+          "properties": { "kind": { "const": "message" }, "messageId": { "type": "string" }, "start": true, "end": true },
+          "required": ["kind", "messageId"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "A cell of a table: the column is one-based.",
+          "properties": {
+            "kind": { "const": "table" },
+            "sheet": { "type": "string" },
+            "rowId": { "type": "string" },
+            "column": { "type": "integer", "minimum": 1 }
+          },
+          "required": ["kind", "sheet", "rowId", "column"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Grounding": {
+      "$anchor": "Grounding",
+      "description": "How well a text message is supported by its sources. A second event for the same message replaces the first.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string" },
+        "status": { "enum": ["grounded", "partial", "conflicting", "unsupported", "insufficient"] },
+        "claims": {
+          "type": "array",
+          "description": "The ranges of the text that are separate claims, in code points, so a claim without a citation keeps its boundary.",
+          "items": { "$ref": "#/$defs/Span", "unevaluatedProperties": false }
+        },
+        "limitations": { "type": "array", "items": { "type": "string" }, "description": "What a reader should know, as sentences for a person." },
+        "limitationCodes": { "type": "array", "items": { "type": "string" }, "description": "The same limits as stable codes, for an interface that words them itself." },
+        "explanationCode": { "type": "string", "description": "Why there is no supported answer, as a stable code. The explanation itself is the text of the message." }
+      },
+      "required": ["messageId", "status"],
+      "additionalProperties": false
+    },
+    "Suggestions": {
+      "$anchor": "Suggestions",
+      "description": "Follow-up questions offered after an answer. Each event replaces the list; a new run clears it.",
+      "type": "object",
+      "properties": {
+        "items": { "type": "array", "items": { "type": "string", "minLength": 1 }, "maxItems": 8 }
+      },
+      "required": ["items"],
+      "additionalProperties": false
+    },
+    "EventMetadata": {
+      "$anchor": "EventMetadata",
+      "description": "The one key this contract reads in an event's or an interrupt's open metadata object. Every other key is left alone.",
+      "type": "object",
+      "properties": {
+        "keanu": {
+          "type": "object",
+          "properties": {
+            "toolOutcome": {
+              "enum": ["failed", "denied"],
+              "description": "On TOOL_CALL_RESULT: the call did not succeed. AG-UI answers every call with a result, so a failure or a refusal is a result too; this says which. Absent means the call succeeded."
+            },
+            "confirmation": {
+              "$ref": "#/$defs/ConfirmationRequest",
+              "description": "On an interrupt: what exactly is waiting for a person's decision. Every interrupt that names a tool call carries one; a call whose interrupt has none cannot be approved, only refused or cancelled."
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "ConfirmationRequest": {
+      "$anchor": "ConfirmationRequest",
+      "description": "The confirmation a guard asks for before an action with an effect. Carried in an interrupt's metadata; the approval card is drawn from this and from nothing the model wrote.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tool": { "type": "string" },
+        "effect": { "enum": ["read", "write", "external"] },
+        "level": { "enum": ["none", "notify", "confirm", "step-up", "dual"] },
+        "summary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "label": { "type": "string" }, "value": { "type": "string" } },
+            "required": ["label", "value"],
+            "additionalProperties": false
+          }
+        },
+        "tainted": { "type": "boolean", "description": "Untrusted content was in the context that produced the call." },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "kind": { "type": "string" }, "ref": { "type": "string" } },
+            "required": ["kind", "ref"],
+            "additionalProperties": false
+          }
+        },
+        "argumentsHash": { "type": "string" },
+        "policyVersion": { "type": "string" },
+        "expiresAt": { "type": "string" }
+      },
+      "required": ["id", "tool", "effect", "level", "summary", "tainted", "sources", "argumentsHash", "policyVersion", "expiresAt"],
+      "additionalProperties": false
+    },
+    "ApprovalPayload": {
+      "$anchor": "ApprovalPayload",
+      "description": "The payload of a resolved resume entry that answers an interrupt naming a tool call. It names the confirmation it answers, so an answer is never applied to arguments the person did not see. Only `approved: true` with both names matching the interrupt's confirmation, and nothing more, runs the call; any other payload refuses it. Edited arguments are a proposal, never an approval: the server answers the call as shown with a denied result, checks the proposed arguments as a new call, and ends the run with a new interrupt and a new confirmation, which the person answers in turn. A server refuses (409) a resume whose approval names another confirmation than the interrupt's.",
+      "type": "object",
+      "properties": {
+        "approved": { "type": "boolean", "description": "true runs the call the confirmation describes; false refuses it." },
+        "confirmationId": { "type": "string", "minLength": 1, "description": "The id of the interrupt's confirmation." },
+        "argumentsHash": { "type": "string", "minLength": 1, "description": "The argumentsHash of the interrupt's confirmation: what is approved is what was shown." },
+        "proposedArgs": { "type": "object", "description": "Arguments the person wrote instead of the proposed ones, whole. Only with approved false: the server checks them as a new call." }
+      },
+      "required": ["approved", "confirmationId", "argumentsHash"],
+      "additionalProperties": false,
+      "if": { "required": ["proposedArgs"] },
+      "then": { "properties": { "approved": { "const": false } } }
+    },
+    "Frame": {
+      "$anchor": "Frame",
+      "description": "One line of a recorded stream: the sequence number the server sent as the SSE id, and the event as it travelled. The event is deliberately not constrained here: a recording may hold a frame that is wrong on purpose.",
+      "type": "object",
+      "properties": {
+        "seq": { "type": "integer", "minimum": 1 },
+        "event": { "type": "object" }
+      },
+      "required": ["seq", "event"],
+      "additionalProperties": false
+    }
+  }
+}

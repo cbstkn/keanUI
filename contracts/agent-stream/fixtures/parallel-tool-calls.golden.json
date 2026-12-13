@@ -1,0 +1,60 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "tool",
+          "id": "tc1",
+          "name": "weather",
+          "argsText": "{\"city\":\"Turin\"}",
+          "state": "failed",
+          "args": {
+            "city": "Turin"
+          },
+          "result": "timeout",
+          "resultMessageId": "tm1"
+        },
+        {
+          "type": "tool",
+          "id": "tc2",
+          "name": "calendar",
+          "argsText": "{\"day\":\"monday\"}",
+          "state": "done",
+          "args": {
+            "day": "monday"
+          },
+          "result": "free",
+          "resultMessageId": "tm2"
+        },
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "You are free on Monday; the forecast did not load.",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "complete"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r1",
+    "end": "complete",
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {},
+  "lastSeq": 14,
+  "warnings": []
+}

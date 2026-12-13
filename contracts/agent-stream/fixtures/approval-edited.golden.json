@@ -1,0 +1,85 @@
+{
+  "id": "t1",
+  "messages": {
+    "u1": {
+      "id": "u1",
+      "role": "user",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "text",
+          "id": "u1",
+          "text": "Send the summary to Ada.",
+          "streaming": false,
+          "citations": []
+        }
+      ]
+    },
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": "u1",
+      "parts": [
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "I will send it.",
+          "streaming": false,
+          "citations": []
+        },
+        {
+          "type": "tool",
+          "id": "tc1",
+          "name": "send_email",
+          "argsText": "{\"to\":\"ada@example.test\",\"subject\":\"Summary\"}",
+          "state": "denied",
+          "args": {
+            "to": "ada@example.test",
+            "subject": "Summary"
+          },
+          "result": "Replaced by the edited arguments.",
+          "resultMessageId": "tm1",
+          "parentMessageId": "m1"
+        },
+        {
+          "type": "tool",
+          "id": "tc2",
+          "name": "send_email",
+          "argsText": "{\"to\":\"ada@example.test\",\"subject\":\"Summary (final)\"}",
+          "state": "done",
+          "args": {
+            "to": "ada@example.test",
+            "subject": "Summary (final)"
+          },
+          "result": "sent",
+          "resultMessageId": "tm2",
+          "parentMessageId": "m1"
+        },
+        {
+          "type": "text",
+          "id": "m2",
+          "text": "Sent with your subject.",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "complete"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r3",
+    "end": "complete",
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {},
+  "lastSeq": 6,
+  "warnings": []
+}

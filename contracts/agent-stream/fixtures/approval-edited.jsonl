@@ -1,0 +1,20 @@
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r1","input":{"threadId":"t1","runId":"r1","messages":[{"id":"u1","role":"user","content":"Send the summary to Ada."}]}}}
+{"seq":2,"event":{"type":"TEXT_MESSAGE_START","messageId":"m1","role":"assistant"}}
+{"seq":3,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"I will send it."}}
+{"seq":4,"event":{"type":"TEXT_MESSAGE_END","messageId":"m1"}}
+{"seq":5,"event":{"type":"TOOL_CALL_START","toolCallId":"tc1","toolCallName":"send_email","parentMessageId":"m1"}}
+{"seq":6,"event":{"type":"TOOL_CALL_ARGS","toolCallId":"tc1","delta":"{\"to\":\"ada@example.test\",\"subject\":\"Summary\"}"}}
+{"seq":7,"event":{"type":"TOOL_CALL_END","toolCallId":"tc1"}}
+{"seq":8,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r1","outcome":{"type":"interrupt","interrupts":[{"id":"int1","reason":"tool_call","toolCallId":"tc1","message":"Send this email?","responseSchema":{"type":"object","properties":{"approved":{"type":"boolean"},"confirmationId":{"const":"cf1"},"argumentsHash":{"const":"sha256:9f2c"},"proposedArgs":{"type":"object"}},"required":["approved","confirmationId","argumentsHash"]},"expiresAt":"2026-12-09T12:00:00Z","metadata":{"keanu":{"confirmation":{"id":"cf1","tool":"send_email","effect":"external","level":"confirm","summary":[{"label":"To","value":"ada@example.test"},{"label":"Subject","value":"Summary"}],"tainted":false,"sources":[],"argumentsHash":"sha256:9f2c","policyVersion":"2026-12","expiresAt":"2026-12-09T12:00:00Z"}}}}]}}}
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r2","input":{"threadId":"t1","runId":"r2","messages":[],"resume":[{"interruptId":"int1","status":"resolved","payload":{"approved":false,"confirmationId":"cf1","argumentsHash":"sha256:9f2c","proposedArgs":{"to":"ada@example.test","subject":"Summary (final)"}}}]}}}
+{"seq":2,"event":{"type":"TOOL_CALL_RESULT","messageId":"tm1","toolCallId":"tc1","content":"Replaced by the edited arguments.","metadata":{"keanu":{"toolOutcome":"denied"}}}}
+{"seq":3,"event":{"type":"TOOL_CALL_START","toolCallId":"tc2","toolCallName":"send_email","parentMessageId":"m1"}}
+{"seq":4,"event":{"type":"TOOL_CALL_ARGS","toolCallId":"tc2","delta":"{\"to\":\"ada@example.test\",\"subject\":\"Summary (final)\"}"}}
+{"seq":5,"event":{"type":"TOOL_CALL_END","toolCallId":"tc2"}}
+{"seq":6,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r2","outcome":{"type":"interrupt","interrupts":[{"id":"int2","reason":"tool_call","toolCallId":"tc2","message":"Send this email?","responseSchema":{"type":"object","properties":{"approved":{"type":"boolean"},"confirmationId":{"const":"cf2"},"argumentsHash":{"const":"sha256:4b1e"},"proposedArgs":{"type":"object"}},"required":["approved","confirmationId","argumentsHash"]},"expiresAt":"2026-12-09T12:05:00Z","metadata":{"keanu":{"confirmation":{"id":"cf2","tool":"send_email","effect":"external","level":"confirm","summary":[{"label":"To","value":"ada@example.test"},{"label":"Subject","value":"Summary (final)"}],"tainted":false,"sources":[],"argumentsHash":"sha256:4b1e","policyVersion":"2026-12","expiresAt":"2026-12-09T12:05:00Z"}}}}]}}}
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r3","input":{"threadId":"t1","runId":"r3","messages":[],"resume":[{"interruptId":"int2","status":"resolved","payload":{"approved":true,"confirmationId":"cf2","argumentsHash":"sha256:4b1e"}}]}}}
+{"seq":2,"event":{"type":"TOOL_CALL_RESULT","messageId":"tm2","toolCallId":"tc2","content":"sent"}}
+{"seq":3,"event":{"type":"TEXT_MESSAGE_START","messageId":"m2","role":"assistant"}}
+{"seq":4,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m2","delta":"Sent with your subject."}}
+{"seq":5,"event":{"type":"TEXT_MESSAGE_END","messageId":"m2"}}
+{"seq":6,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r3"}}

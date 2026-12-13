@@ -1,0 +1,134 @@
+// The Sass entry point of @keanui/ui-css, which @keanui/ui ships as `@keanui/ui/scss`:
+//
+//   @use '@keanui/design/scss/brands/<id>' as brand;   // or the partial `keanu-design build` wrote
+//   @use '@keanui/design/scss' as design;
+//   @use '@keanui/ui/scss' as ui;                      // or '@keanui/ui-css/scss'
+//   @include brand.tokens();
+//   @include design.base();
+//   @include ui.styles();
+//
+// `styles()` holds every style of the components, for every framework: the buttons their templates and the
+// application's dialogs share, the field styles of its forms, the panes of dialogs and sheets (they render in an
+// overlay, outside every component), the layout utilities, then each component by its classes and state
+// attributes. The layout mixins are for the application's own component styles.
+//
+// Selectors use `keanu-<component>[-<part>]` classes, ARIA attributes and `data-*` attributes the components set;
+// never a framework's own attributes or classes (`ng-*`, `cdk-*`, Base UI's `data-open`): each adapter marks its
+// primitives with ours.
+@forward 'layout' show app-shell, scroll-area, visually-hidden, page-content, phone-fold, scroll-row, term-list, tabs, page-transitions;
+@forward 'surfaces' show glass;
+@use 'assistant';
+@use 'buttons';
+@use 'fields';
+@use 'layout';
+@use 'overlays';
+@use 'surfaces';
+@use 'components/button';
+@use 'components/carousel';
+@use 'components/password-field';
+@use 'components/login-page';
+@use 'components/courtesy-page';
+@use 'components/consent';
+@use 'components/card';
+@use 'components/command-palette';
+@use 'components/copy-feedback';
+@use 'components/empty-state';
+@use 'components/field-error';
+@use 'components/flag';
+@use 'components/icon';
+@use 'components/kpi';
+@use 'components/language-menu';
+@use 'components/messages';
+@use 'components/notice';
+@use 'components/page-header';
+@use 'components/pager';
+@use 'components/progress';
+@use 'components/question';
+@use 'components/segmented-control';
+@use 'components/sidebar';
+@use 'components/skeleton';
+@use 'components/status-chip';
+@use 'components/support-code';
+@use 'components/table';
+
+// The layers of the set, in the order they win. `styles($layered: true)` writes the order, then the rules of the
+// components in `keanu.components` and the layout utilities in `keanu.utilities`; the design's `base()` belongs in
+// `keanu.base`, which the application fills, and the application's own unlayered rules override every layer. Without
+// layers (the default) every rule is unlayered, as it has always been: an unlayered `base()` would otherwise win over
+// every rule of the set.
+//
+// The overlay rules (the panes of dialogs and sheets, their backdrop, the tooltip pane) stay unlayered either way: a
+// framework's overlay brings its own unlayered styles for the same elements (the CDK's `.cdk-overlay-pane`,
+// `.cdk-dialog-container`, `.cdk-overlay-backdrop-showing`), and an unlayered rule wins over any layered one, however
+// specific. Our rules on those elements must meet theirs in the unlayered cascade, where they win on specificity and
+// order as they do in the unlayered build.
+$layers: 'keanu.base, keanu.components, keanu.utilities';
+
+// The settings of the package, with their defaults; an application sets them after this.
+@mixin settings() {
+  :root {
+    // How far from the top of the viewport the floating messages float (keanu-messages): under a fixed top bar.
+    --keanu-messages-top: var(--keanu-space-2);
+    // A brand opts in to a page mark by providing its CSS shape and generated content.
+    --keanu-brand-mark-content: none;
+    --keanu-brand-mark-shape: none;
+  }
+}
+
+// Every component, after what they share: on equal weight a component's own rule wins.
+@mixin components() {
+  @include surfaces.surfaces();
+  @include card.card();
+  @include carousel.carousel();
+  @include password-field.password-field();
+  @include login-page.login-page();
+  @include courtesy-page.courtesy-page();
+  @include consent.consent();
+  @include assistant.assistant();
+  @include button.button();
+  @include icon.icon();
+  @include flag.flag();
+  @include page-header.page-header();
+  @include notice.notice();
+  @include question.question();
+  @include messages.messages();
+  @include support-code.support-code();
+  @include copy-feedback.copy-feedback();
+  @include empty-state.empty-state();
+  @include field-error.field-error();
+  @include progress.progress();
+  @include skeleton.skeleton();
+  @include pager.pager();
+  @include status-chip.status-chip();
+  @include segmented-control.segmented-control();
+  @include kpi.kpi();
+  @include table.table();
+  @include command-palette.command-palette();
+  @include sidebar.sidebar();
+  @include language-menu.language-menu();
+}
+
+@mixin styles($layered: false) {
+  @if $layered {
+    @layer #{$layers};
+    @include overlays.overlays();
+    @layer keanu.components {
+      @include settings();
+      @include buttons.buttons();
+      @include fields.fields();
+      @include components();
+    }
+    @layer keanu.utilities {
+      @include layout.utilities();
+    }
+  } @else {
+    @include settings();
+    @include buttons.buttons();
+    @include fields.fields();
+    @include overlays.overlays();
+    @include layout.utilities();
+    // The components, after what they share: on equal weight a component's own rule wins, as it did when each
+    // component carried its own styles.
+    @include components();
+  }
+}

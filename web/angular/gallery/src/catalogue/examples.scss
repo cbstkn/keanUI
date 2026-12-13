@@ -1,0 +1,135 @@
+@use 'assistant';
+@use 'navigation';
+
+// The same frame in both galleries. A tall example scrolls from the top in a short iframe.
+main.gallery-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-content: center;
+  min-block-size: 100dvh;
+  padding: var(--keanu-space-4);
+  box-sizing: border-box;
+}
+
+.gallery-example > .gallery-example-content {
+  display: grid;
+  gap: var(--keanu-space-3);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0 auto;
+  border: none;
+}
+
+.gallery-example-content {
+  > * {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .gallery-row {
+    justify-content: center;
+    align-items: center;
+  }
+
+  gallery-preview {
+    display: grid;
+    justify-items: center;
+    gap: var(--keanu-space-2);
+    grid-template-columns: minmax(0, 1fr);
+    inline-size: 100%;
+  }
+
+  :is(keanu-page-header, keanu-notice, keanu-empty-state, keanu-pager, .gallery-stack, .gallery-form, .gallery-tabs, .gallery-fold) {
+    justify-self: stretch;
+    inline-size: 100%;
+    margin-inline: auto;
+  }
+
+  .gallery-row > keanu-icon {
+    font-size: var(--keanu-font-size-section);
+  }
+
+  [role='status'].gallery-result {
+    margin: 0;
+  }
+}
+
+.gallery-example[data-example='card'] .keanu-card {
+  display: grid;
+  gap: var(--keanu-space-1);
+  inline-size: min(18rem, 100%);
+
+  strong {
+    font-size: var(--keanu-font-size-section);
+  }
+}
+
+.gallery-example[data-example='assistant'] {
+  padding: var(--keanu-space-2);
+}
+
+.gallery-example:is([data-example='login-page'], [data-example='courtesy-page'], [data-example='consent'], [data-example='carousel']) > .gallery-example-content {
+  inline-size: 100%;
+}
+
+.gallery-studio {
+  // The fictitious print studio owns the mark, so the library can ship without a built-in identity.
+  --keanu-brand-mark-content: '';
+  --keanu-brand-mark-shape: polygon(0 85%, 0 28%, 20% 8%, 20% 85%, 40% 65%, 40% 28%, 60% 8%, 60% 85%, 80% 65%, 80% 28%, 100% 8%, 100% 85%);
+  display: grid;
+  inline-size: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: start;
+  gap: var(--keanu-space-4);
+
+  > * {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  > :is(keanu-carousel, .keanu-carousel) {
+    inline-size: min(100%, 36rem);
+  }
+
+  > .keanu-field {
+    inline-size: min(100%, 22rem);
+  }
+
+  > .gallery-print {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--keanu-space-3);
+    inline-size: min(100%, 32rem);
+
+    > small {
+      inline-size: 100%;
+    }
+
+    small {
+      display: block;
+      color: var(--keanu-color-text-muted);
+      font-size: var(--keanu-font-size-small);
+    }
+
+    img {
+      inline-size: 100%;
+      aspect-ratio: 2 / 1;
+      border-radius: var(--keanu-radius-medium);
+    }
+
+    > div {
+      flex: 1 1 8rem;
+    }
+  }
+}
+
+// A centered grid child with size containment needs a definite preview width.
+// Keep recovery feedback and the scenario picker in view inside short frames.
+.gallery-studio > :is(.keanu-login-page, .keanu-courtesy-page) {
+  inline-size: 100%;
+  min-block-size: 0;
+}

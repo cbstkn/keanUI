@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue site, developer (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<!-- Mockup: the catalogue site, one component page in developer mode. Synthetic content. -->
+<div class="site">
+  {{site:button}}
+  <main class="doc">
+    <div class="doc-head">
+      <div class="crumb"><span>Actions</span>{{icon:chevron-right:small}}<span>Button</span></div>
+      <div class="doc-title">
+        <div><h1>Button</h1><p>Starts an action. One primary button per view; the label says what happens.</p></div>
+        <div class="facts"><span class="badge success">Angular and React</span><span class="badge">Parity checked</span><span class="badge">WCAG 2.2 AA</span></div>
+      </div>
+    </div>
+    <div class="modes">
+      <div class="segmented" role="group" aria-label="Mode"><button type="button" aria-pressed="false">Preview</button><button type="button" aria-pressed="true">Developer</button><button type="button" aria-pressed="false">Setup</button></div>
+      <button class="button" type="button" aria-label="Full screen">{{icon:open-in-new:small}}<span class="wide-only">Full screen</span></button>
+    </div>
+    <section class="panel code" aria-label="Code">
+      <div class="code-bar" role="tablist">
+        <a class="tab" role="tab" aria-selected="false" href="#">HTML</a>
+        <a class="tab" role="tab" aria-selected="false" href="#">CSS</a>
+        <a class="tab" role="tab" aria-selected="true" href="#">Angular</a>
+        <a class="tab" role="tab" aria-selected="false" href="#">React</a>
+        <span class="grow"></span>
+        <span class="copied wide-only">{{icon:check:small}}Copied</span>
+        <button class="button ghost small" type="button">{{icon:copy:small}}Copy</button>
+      </div>
+      <pre class="listing"><span class="line"><span class="at">import</span> { Component } <span class="at">from</span> <span class="st">'@angular/core'</span>;</span><span class="line"><span class="at">import</span> { KeanuButton } <span class="at">from</span> <span class="st">'@keanui/ui'</span>;</span><span class="line"> </span><span class="line">@Component({</span><span class="line">  selector: <span class="st">'app-invite-actions'</span>,</span><span class="line">  imports: [KeanuButton],</span><span class="line">  template: `</span><span class="line">    &lt;button type=<span class="st">"button"</span> keanuButton <span class="at">class</span>=<span class="st">"keanu-button-primary"</span> icon=<span class="st">"send"</span>&gt;Send invitation&lt;/button&gt;</span><span class="line">    &lt;button type=<span class="st">"button"</span> keanuButton&gt;Save draft&lt;/button&gt;</span><span class="line">  `,</span><span class="line">})</span><span class="line"><span class="at">export</span> <span class="at">class</span> InviteActions {}</span></pre>
+    </section>
+    <div class="ways">
+      <section class="panel table-wrap" aria-label="Tokens">
+        <div class="panel-head"><h2>Tokens it reads</h2><span class="muted">From @keanui/design</span></div>
+        <table class="table token-table">
+          <thead><tr><th>Token</th><th>Value</th><th class="wide-only">Role</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">--keanu-color-accent</td><td><span class="swatch-box" style="background:var(--keanu-color-accent)"></span><span class="mono v-ql">#2457d6</span><span class="mono v-qd">#7ea4ff</span><span class="mono v-ll">#0a63d6</span><span class="mono v-ld">#3d8bff</span></td><td class="wide-only">Primary fill</td></tr>
+            <tr><td class="mono">--keanu-color-on-accent</td><td><span class="swatch-box" style="background:var(--keanu-color-on-accent)"></span><span class="mono v-ql">#ffffff</span><span class="mono v-qd">#0b1633</span><span class="mono v-ll">#ffffff</span><span class="mono v-ld">#04122b</span></td><td class="wide-only">Primary label</td></tr>
+            <tr><td class="mono">--keanu-color-border-control</td><td><span class="swatch-box" style="background:var(--keanu-color-border-control)"></span><span class="mono v-ql">#8a8a93</span><span class="mono v-qd">#6e6e78</span><span class="mono v-ll">#8e8e96</span><span class="mono v-ld">#6f6f78</span></td><td class="wide-only">Plain outline</td></tr>
+            <tr><td class="mono">--keanu-radius-small</td><td><span class="mono v-ql">6px</span><span class="mono v-qd">6px</span><span class="mono v-ll">8px</span><span class="mono v-ld">8px</span></td><td class="wide-only">Corners</td></tr>
+            <tr><td class="mono">--keanu-control-height</td><td><span class="mono">36px, 44px on a phone</span></td><td class="wide-only">Visible height</td></tr>
+            <tr><td class="mono">--keanu-target-size</td><td><span class="mono">44px</span></td><td class="wide-only">Hit area</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="panel table-wrap" aria-label="Inputs">
+        <div class="panel-head"><h2>Inputs</h2><span class="muted">Same names in both</span></div>
+        <table class="table token-table">
+          <thead><tr><th>Name</th><th>Values</th><th class="wide-only">Default</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">icon</td><td>an icon of the set</td><td class="wide-only">none</td></tr>
+            <tr><td class="mono">icons</td><td class="mono">none, leading, only</td><td class="wide-only mono">leading</td></tr>
+            <tr><td class="mono">density</td><td class="mono">compact, standard, comfortable</td><td class="wide-only">the brand's</td></tr>
+            <tr><td class="mono">class</td><td class="mono">keanu-button-primary, -danger</td><td class="wide-only">plain</td></tr>
+            <tr><td class="mono">aria-busy</td><td class="mono">true, false</td><td class="wide-only mono">false</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+// The page defaults and the few classes every component relies on. Include once,
+// after the brand's tokens, at the top of the application's global styles.
+@mixin base() {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--keanu-color-background);
+    // A modern style lights the canvas (`--keanu-canvas`), fixed to the viewport so the light stays put as the page scrolls;
+    // classic has none.
+    background-image: var(--keanu-canvas, none);
+    background-attachment: fixed;
+    color: var(--keanu-color-text);
+    font-family: var(--keanu-font-sans);
+    font-size: var(--keanu-font-size-body);
+    line-height: var(--keanu-line-height-body);
+  }
+
+  a {
+    color: var(--keanu-color-accent);
+  }
+
+  // Keyboard focus is always visible, on every brand: the ring has 3:1 on every surface.
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--keanu-color-focus);
+    outline-offset: 2px;
+  }
+
+  // On a touch screen a browser zooms the page into a field whose text is under 16 px, and a brand's body text may
+  // be smaller: the fields take at least the root size there, or the size around them if it is larger. A class of
+  // the page or of a component still wins, as for any other field style.
+  // The checkboxes and radios of a modern style take its accent; classic keeps the browser's.
+  :where(input[type='checkbox'], input[type='radio']) {
+    accent-color: var(--keanu-control-accent, auto);
+  }
+
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: max(1rem, 1em);
+    }
+  }
+
+  // Read by assistive technology, not shown; shown again while it has the keyboard focus.
+  .keanu-visually-hidden:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  // An inline icon from the set: as tall as the text, in its colour.
+  .keanu-icon {
+    display: inline-block;
+    flex: none;
+    width: 1.5em;
+    height: 1.5em;
+    vertical-align: middle;
+    fill: currentColor;
+  }
+
+  // With reduced motion the duration tokens are zero; this stops what does not read them.
+  // Transitions go to zero, not to a short time: every property of every element would
+  // transition, and an inherited colour would reach the text one frame per level.
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

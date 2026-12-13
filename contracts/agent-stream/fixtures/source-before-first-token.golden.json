@@ -1,0 +1,71 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "activity",
+          "id": "act1",
+          "activityType": "retrieval",
+          "content": {
+            "phase": "done",
+            "sources": 2
+          }
+        },
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "According to the supply contract, delivery takes five days.",
+          "streaming": false,
+          "citations": [
+            {
+              "sourceId": "s1",
+              "start": 17,
+              "end": 32,
+              "locator": {
+                "kind": "table",
+                "sheet": "Terms",
+                "rowId": "r12",
+                "column": 2
+              }
+            }
+          ]
+        }
+      ],
+      "runId": "r1",
+      "end": "complete"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {
+    "s1": {
+      "id": "s1",
+      "kind": "document",
+      "title": "Supply contract",
+      "uri": "archive://document/7@rev2",
+      "origin": "Archive"
+    },
+    "s2": {
+      "id": "s2",
+      "kind": "record",
+      "title": "Order 1184",
+      "uri": "orders://1184"
+    }
+  },
+  "suggestions": [],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r1",
+    "end": "complete",
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {},
+  "lastSeq": 10,
+  "warnings": []
+}

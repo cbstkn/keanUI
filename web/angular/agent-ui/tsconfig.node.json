@@ -1,0 +1,11 @@
+{
+  // The tests that Node runs as they are (test/**/*.test.ts: the catalogue, the sources and the
+  // package).
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true
+  },
+  "include": ["test/**/*.test.ts", "test/*.ts"]
+}

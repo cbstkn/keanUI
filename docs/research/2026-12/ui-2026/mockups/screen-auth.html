@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in, quiet proposal (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="screens.css">
+<link rel="stylesheet" href="lucid.css">
+</head>
+<body>
+<!-- Mockup: sign in and two-step verification side by side (one column on a phone); no shell, no marketing imagery. -->
+<div class="auth">
+  <span class="auth-brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 13V3h2.2l5.6 6.6V3H13v10h-2.2L5.2 6.4V13z"/></svg></span>Northwind</span>
+  <div class="auth-cards">
+    <section class="panel auth-card" aria-labelledby="sign-in">
+      <div class="auth-head">
+        <h1 id="sign-in">Sign in</h1>
+        <p>Use your work email and password</p>
+      </div>
+      <div class="auth-alert" role="alert"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M503.5-289.48q9.5-9.48 9.5-23.5t-9.48-23.52q-9.48-9.5-23.5-9.5t-23.52 9.48q-9.5 9.48-9.5 23.5t9.48 23.52q9.48 9.5 23.5 9.5t23.52-9.48ZM453-433h60v-253h-60v253Zm27.27 353q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/></svg><span>That email and password do not match. Two tries left before a 5 minute pause</span></div>
+      <div class="form">
+        <div class="field"><span class="label">Work email</span><div class="input"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm340-302L140-685v465h680v-465L480-462Zm0-60 336-218H145l335 218ZM140-685v-55 520-465Z"/></svg><span class="value">ada.rossi@northwind.example</span></div></div>
+        <div class="field">
+          <span class="label">Password<a class="text-link" href="#">Forgot password</a></span>
+          <div class="input focus"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Zm0-60h520v-434H220v434Zm314.5-162.03Q557-324.06 557-355q0-30-22.67-54.5t-54.5-24.5q-31.83 0-54.33 24.5t-22.5 55q0 30.5 22.67 52.5t54.5 22q31.83 0 54.33-22.03ZM350-634h260v-96q0-54.17-37.88-92.08-37.88-37.92-92-37.92T388-822.08q-38 37.91-38 92.08v96ZM220-140v-434 434Z"/></svg><span class="value secret">••••••••••</span><button class="reveal" type="button" aria-pressed="false"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M600.5-379.5Q650-429 650-500t-49.5-120.5Q551-670 480-670t-120.5 49.5Q310-571 310-500t49.5 120.5Q409-330 480-330t120.5-49.5Zm-200-41Q368-453 368-500t32.5-79.5Q433-612 480-612t79.5 32.5Q592-547 592-500t-32.5 79.5Q527-388 480-388t-79.5-32.5ZM216-283Q98-366 40-500q58-134 176-217t264-83q146 0 264 83t176 217q-58 134-176 217t-264 83q-146 0-264-83Zm264-217Zm222.5 174.5Q804-391 857-500q-53-109-154.5-174.5T480-740q-121 0-222.5 65.5T102-500q54 109 155.5 174.5T480-260q121 0 222.5-65.5Z"/></svg>Show</button></div>
+        </div>
+        <span class="option"><span class="check on"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg></span><span>Keep me signed in for 30 days</span></span>
+      </div>
+      <div class="auth-actions">
+        <button class="button primary" type="button">Sign in</button>
+        <span class="auth-or">or</span>
+        <button class="button" type="button"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M481-120v-60h299v-600H481v-60h299q24 0 42 18t18 42v600q0 24-18 42t-42 18H481Zm-55-185-43-43 102-102H120v-60h363L381-612l43-43 176 176-174 174Z"/></svg>Sign in with a passkey</button>
+      </div>
+      <p class="auth-foot">No account yet? Ask an owner of your workspace for an invitation</p>
+    </section>
+
+    <section class="panel auth-card" aria-labelledby="two-step">
+      <div class="auth-head">
+        <h1 id="two-step">Two-step verification</h1>
+        <p>Enter the 6-digit code from your authenticator app for <strong>ada.rossi@northwind.example</strong></p>
+      </div>
+      <div class="field">
+        <span class="label">Code</span>
+        <div class="code" role="group" aria-label="6-digit code">
+          <span class="digit">4</span><span class="digit">8</span><span class="digit">1</span><span class="dash" aria-hidden="true"></span><span class="digit focus"></span><span class="digit"></span><span class="digit"></span>
+        </div>
+      </div>
+      <div class="resend"><span>Did not get it?</span><span>Send a new code in <span class="mono">0:42</span></span></div>
+      <span class="option"><span class="check"></span><span>Trust this browser for 30 days</span></span>
+      <div class="auth-actions">
+        <button class="button primary" type="button" disabled>Verify</button>
+        <button class="button ghost" type="button"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="m274-450 248 248-42 42-320-320 320-320 42 42-248 248h526v60H274Z"/></svg>Back to sign in</button>
+      </div>
+      <p class="auth-foot">Lost your phone? <a class="text-link" href="#">Use a recovery code</a></p>
+    </section>
+  </div>
+  <footer class="auth-legal"><span>© 2026 Northwind</span><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Status</a><a href="#" class="auth-lang"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M323-111.5Q250-143 196-197t-85-127.5Q80-398 80-482t31-156.5Q142-711 196-765t127-84.5Q396-880 480-880t157 30.5Q710-819 764-765t85 126.5Q880-566 880-482t-31 157.5Q818-251 764-197t-127 85.5Q564-80 480-80t-157-31.5ZM480-138q35-36 58.5-82.5T577-331H384q14 60 37.5 108t58.5 85Zm-85-12q-25-38-43-82t-30-99H172q38 71 88 111.5T395-150Zm171-1q72-23 129.5-69T788-331H639q-13 54-30.5 98T566-151ZM152-391h159q-3-27-3.5-48.5T307-482q0-25 1-44.5t4-43.5H152q-7 24-9.5 43t-2.5 45q0 26 2.5 46.5T152-391Zm221 0h215q4-31 5-50.5t1-40.5q0-20-1-38.5t-5-49.5H373q-4 31-5 49.5t-1 38.5q0 21 1 40.5t5 50.5Zm275 0h160q7-24 9.5-44.5T820-482q0-26-2.5-45t-9.5-43H649q3 35 4 53.5t1 34.5q0 22-1.5 41.5T648-391Zm-10-239h150q-33-69-90.5-115T565-810q25 37 42.5 80T638-630Zm-254 0h194q-11-53-37-102.5T480-820q-32 27-54 71t-42 119Zm-212 0h151q11-54 28-96.5t43-82.5q-75 19-131 64t-91 115Z"/></svg>English</a></footer>
+</div>
+</body>
+</html>

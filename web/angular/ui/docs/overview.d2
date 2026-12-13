@@ -1,0 +1,46 @@
+...@../../../../docs/diagrams/_keanu
+direction: right
+
+app: "Project application\nAngular" {class: tech; icon: ../../../../docs/diagrams/icons/angular.svg}
+
+ui: web/angular/ui/ {
+  class: group
+  layout: "Layout\nlogin · recovery · carousel · consent\ncard · page header · phone fold\nscroll row · workspace menu\npassword field · native input" {class: pkg}
+  sheets: "KeanuSheets\ndialog · side sheet\nbottom sheet · confirm" {class: pkg}
+  feedback: "KeanuFeedback\noutcomes · incidents · question" {class: pkg}
+  messages: "Floating messages\nkeanu-messages · notice\ncountdown · support code" {class: pkg}
+  states: "States of a region\nempty · skeleton · progress\nfield error" {class: pkg}
+  lists: "Lists and formats\npager · status chip\ndates · references" {class: pkg}
+  languages: "Language menu\nflags · it · en" {class: pkg}
+  variants: "Variants\nwidth · density · icons · layout\nkeanuButton · tooltip · provideKeanuUi" {class: pkg}
+  catalogues: "Catalogues\ni18n/messages.it.json\ni18n/messages.en.json" {class: contract}
+  messages -> feedback: shows
+  sheets -> states: confirms with
+}
+
+design: "@keanui/design\ntokens · icons" {class: pkg}
+cdk: "Angular CDK\ndialog · menu · layout" {class: outside}
+
+app -> ui.feedback: reports to
+app -> ui.sheets: opens with
+app -> ui.catalogues: translates with
+app -> ui.variants: sets defaults with
+ui.layout -> design: reads tokens of
+ui.messages -> design: reads tokens and icons of
+ui.sheets -> cdk: opens with
+ui.languages -> cdk: opens with
+ui.variants -> design: reads densities of
+
+core: "@keanui/ui-core\nstores · manifest" {class: pkg}
+css: "@keanui/ui-css\nevery style" {class: pkg}
+ui.feedback -> core: wraps the store of
+ui.sheets -> core: decides with
+ui.layout -> css: is drawn by
+ui.messages -> css: is drawn by
+
+forms: "Reactive Forms\nstandard and custom rules\npending · error · submission" {class: outside}
+ui.states -> forms: "KeanuField · segmented control"
+
+ui.controllers: "injectDataTable · injectFilters\nsearch · files · preferences · theme\nshortcuts · reorder" {class: pkg}
+ui.controllers -> core: "signal and destroy callback"
+app -> ui.controllers: injects

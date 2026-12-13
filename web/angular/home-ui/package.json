@@ -1,0 +1,36 @@
+{
+  "name": "@keanui/home-ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Home panel components for Angular",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "ngc -p tsconfig.build.json",
+    "lint": "eslint src test",
+    "typecheck": "pnpm run --silent build && ngc -p tsconfig.json",
+    "test": "pnpm run --silent build && node --test --test-isolation=none \"test/**/*.test.ts\""
+  },
+  "peerDependencies": {
+    "@angular/cdk": ">=22.0.0 <23.0.0",
+    "@angular/core": ">=22.0.0 <23.0.0",
+    "@keanui/ui": "workspace:^"
+  },
+  "devDependencies": {
+    "@angular/cdk": "^22.3.2",
+    "@angular/compiler": "~22.3.2",
+    "@angular/compiler-cli": "~22.3.2",
+    "@angular/core": "^22.3.2",
+    "@keanui/ui": "workspace:^",
+    "rxjs": "~7.8.2"
+  }
+}

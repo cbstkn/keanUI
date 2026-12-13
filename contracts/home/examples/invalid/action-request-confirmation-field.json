@@ -1,0 +1,18 @@
+{
+  "schema": "ActionRequest",
+  "reason": "A request cannot carry a confirmation: a held action is answered only by the decision operation.",
+  "expectedError": "'confirmationId' was unexpected",
+  "value": {
+    "domain": "light",
+    "action": "turn_on",
+    "target": {
+      "areaIds": [
+        "kitchen"
+      ]
+    },
+    "data": {
+      "brightness_pct": 60
+    },
+    "confirmationId": "Vq3x9mJ2kP0aXzT4wB7nLg"
+  }
+}

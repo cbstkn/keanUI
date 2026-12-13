@@ -1,0 +1,6 @@
+{
+  "status": "denied",
+  "risk": "admin",
+  "entities": [],
+  "reasons": ["admin"]
+}

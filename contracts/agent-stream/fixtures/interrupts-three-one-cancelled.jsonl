@@ -1,0 +1,15 @@
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r1"}}
+{"seq":2,"event":{"type":"TOOL_CALL_START","toolCallId":"tc1","toolCallName":"delete_note"}}
+{"seq":3,"event":{"type":"TOOL_CALL_ARGS","toolCallId":"tc1","delta":"{\"id\":\"n1\"}"}}
+{"seq":4,"event":{"type":"TOOL_CALL_END","toolCallId":"tc1"}}
+{"seq":5,"event":{"type":"TOOL_CALL_START","toolCallId":"tc2","toolCallName":"delete_note"}}
+{"seq":6,"event":{"type":"TOOL_CALL_ARGS","toolCallId":"tc2","delta":"{\"id\":\"n2\"}"}}
+{"seq":7,"event":{"type":"TOOL_CALL_END","toolCallId":"tc2"}}
+{"seq":8,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r1","outcome":{"type":"interrupt","interrupts":[{"id":"int1","reason":"tool_call","toolCallId":"tc1","message":"Delete note n1?","responseSchema":{"type":"object","properties":{"approved":{"type":"boolean"},"confirmationId":{"const":"cf1"},"argumentsHash":{"const":"sha256:1a01"},"proposedArgs":{"type":"object"}},"required":["approved","confirmationId","argumentsHash"]},"metadata":{"keanu":{"confirmation":{"id":"cf1","tool":"delete_note","effect":"write","level":"confirm","summary":[{"label":"Note","value":"n1"}],"tainted":false,"sources":[],"argumentsHash":"sha256:1a01","policyVersion":"2026-12","expiresAt":"2026-12-09T12:00:00Z"}}}},{"id":"int2","reason":"tool_call","toolCallId":"tc2","message":"Delete note n2?","responseSchema":{"type":"object","properties":{"approved":{"type":"boolean"},"confirmationId":{"const":"cf2"},"argumentsHash":{"const":"sha256:2b02"},"proposedArgs":{"type":"object"}},"required":["approved","confirmationId","argumentsHash"]},"metadata":{"keanu":{"confirmation":{"id":"cf2","tool":"delete_note","effect":"write","level":"confirm","summary":[{"label":"Note","value":"n2"}],"tainted":false,"sources":[],"argumentsHash":"sha256:2b02","policyVersion":"2026-12","expiresAt":"2026-12-09T12:00:00Z"}}}},{"id":"int3","reason":"input_required","message":"Which folder should the rest go to?","responseSchema":{"type":"object","properties":{"folder":{"type":"string"}},"required":["folder"]}}]}}}
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r2","input":{"threadId":"t1","runId":"r2","messages":[],"resume":[{"interruptId":"int1","status":"resolved","payload":{"approved":true,"confirmationId":"cf1","argumentsHash":"sha256:1a01"}},{"interruptId":"int2","status":"cancelled"},{"interruptId":"int3","status":"resolved","payload":{"folder":"Archive"}}]}}}
+{"seq":2,"event":{"type":"TOOL_CALL_RESULT","messageId":"tm1","toolCallId":"tc1","content":"deleted"}}
+{"seq":3,"event":{"type":"TOOL_CALL_RESULT","messageId":"tm2","toolCallId":"tc2","content":"not run","metadata":{"keanu":{"toolOutcome":"denied"}}}}
+{"seq":4,"event":{"type":"TEXT_MESSAGE_START","messageId":"m1","role":"assistant"}}
+{"seq":5,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"Deleted n1, kept n2, and moved the rest to Archive."}}
+{"seq":6,"event":{"type":"TEXT_MESSAGE_END","messageId":"m1"}}
+{"seq":7,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r2"}}

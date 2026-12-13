@@ -1,0 +1,819 @@
+function applyDensity: (element: HTMLElement, density: 'compact' | 'standard' | 'comfortable' | undefined) => void
+
+type AssistantAction = { readonly id: string; readonly type: 'edit'; readonly text: string; } | { readonly id: string; readonly type: 'fork' | 'retry' | 'previous' | 'next'; } | { readonly id: string; readonly type: 'feedback'; readonly value: AssistantFeedback; }
+
+interface AssistantApproval
+  detail?: string | undefined
+  id: string
+  label: string
+
+interface AssistantBranch
+  position: number
+  total: number
+
+interface AssistantDecision
+  approved: boolean
+  id: string
+
+type AssistantFeedback = 'up' | 'down' | null
+
+type AssistantLayout = 'inline' | 'chat' | 'workbench' | 'sidecar' | 'floating'
+
+interface AssistantMessage
+  approval?: AssistantApproval | undefined
+  branch?: AssistantBranch | undefined
+  feedback?: AssistantFeedback | undefined
+  id: string
+  role: 'assistant' | 'user'
+  sources?: ReadonlyArray<AssistantSource> | undefined
+  summary?: string | undefined
+  text: string
+  tools?: ReadonlyArray<AssistantTool> | undefined
+
+interface AssistantSource
+  detail?: string | undefined
+  id: string
+  label: string
+
+interface AssistantTool
+  detail?: string | undefined
+  label: string
+  status: 'done' | 'running' | 'failed'
+
+type CardPadding = 'standard' | 'none'
+
+type CardSurface = 'panel' | 'raised' | 'glass'
+
+type CarouselLayout = 'compact' | 'feature' | 'poster'
+
+type CarouselSlide = CarouselSlide<'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume'>
+
+interface Command
+  disabled?: boolean | undefined
+  group?: string | undefined
+  hint?: string | undefined
+  icon?: string | undefined
+  id: string
+  keywords?: ReadonlyArray<string> | undefined
+  label: string
+
+interface CommandsOptions
+  commands: ReadonlyArray<Command>
+  label?: string | undefined
+  placeholder?: string | undefined
+
+interface ConfirmationOptions
+  cancelLabel?: string | undefined
+  confirmLabel: string
+  destructive?: boolean | undefined
+  message: string
+  title: string
+
+interface ConsentController
+  acceptAll: () => void
+  allows: (purpose: ConsentPurpose) => boolean
+  gate: (purpose: ConsentPurpose, start: () => () => void) => () => void
+  get: () => ConsentDecision | null
+  purposes: ReadonlyArray<ConsentPurpose>
+  rejectAll: () => void
+  save: (granted: ReadonlyArray<ConsentPurpose>) => void
+  subscribe: (listener: () => void) => () => void
+
+interface ConsentDecision
+  granted: ReadonlyArray<ConsentPurpose>
+  version: string
+
+interface ConsentLabels
+  accept: string
+  analytics: string
+  description: string
+  manage: string
+  media: string
+  necessary: string
+  reject: string
+  save: string
+  title: string
+
+interface ConsentOptions
+  onError?: ((error: unknown) => void) | undefined
+  purposes?: ReadonlyArray<ConsentPurpose> | undefined
+  storage?: ConsentStorage | undefined
+  version: string
+
+type ConsentPurpose = 'analytics' | 'media'
+
+interface ConsentStorage
+  read: () => unknown
+  write: (decision: ConsentDecision) => void
+
+interface CourtesyPageCopy
+  action?: string | undefined
+  brand: string
+  description: string
+  heading: string
+  offline?: string | undefined
+  secondaryAction?: string | undefined
+
+type CourtesyStatus = 403 | 404 | 500 | 503 | 'offline'
+
+function createConsent: ({ version, purposes: requested, storage, onError }: ConsentOptions) => ConsentController
+
+function dateFormatter: (locale: string, withTime?: boolean | undefined, timeZone?: string | undefined) => DateTimeFormat
+
+type Density = 'compact' | 'standard' | 'comfortable'
+
+function displayReference: (value: string | null | undefined, person?: KnownPerson | null | undefined) => string
+
+type EmptyStateKind = 'first-use' | 'filtered-empty' | 'no-permission' | 'no-data'
+
+interface FeedbackIncident
+  code: string
+  deadline: number | null
+  kind: string
+  message: string
+  tone?: IncidentTone | undefined
+
+interface FeedbackOutcome
+  message: string
+  undo?: (() => void) | undefined
+
+interface FeedbackQuestion
+  accept: string
+  decline: string
+  message: string
+
+type FlagCode = 'it' | 'gb'
+
+type Icons = 'none' | 'leading' | 'only'
+
+const ICONS: readonly ['none', 'leading', 'only']
+
+type IncidentTone = 'error' | 'warning'
+
+function injectAutocomplete: <T>(options: AutocompleteOptions<T>) => { state: Signal<AutocompleteState<T>>; search(query: string): void; cancel(): void; get(): AutocompleteState<T>; subscribe(listener: () => void): () => void; }
+
+function injectDataTable: <T>(options: Omit<DataTableOptions<T>, 'locale'> & { locale?: string | undefined; }) => { state: Signal<DataTableState<T>>; get(): DataTableState<T>; columns: ReadonlyArray<TableColumn>; rowKey: (row: T) => string; setQuery(query: string): void; sortBy(key: string): void; setSort(sort: TableSort | null): void; toggle(id: string): void; togglePage(): void; clear(): void; setSelected(ids: ReadonlyArray<string>): void; setPage(page: number): void; setSize(size: number): void; setRows(rows: ReadonlyArray<T>): void; subscribe(listener: () => void): () => void; }
+
+function injectDragDrop: <T>(items: ReadonlyArray<T>) => { state: Signal<DragDropState<T>>; start(index: number): void; drop(index: number): void; move(from: number, to: number): void; cancel(): void; replace(items: ReadonlyArray<T>): void; get(): DragDropState<T>; subscribe(listener: () => void): () => void; }
+
+function injectFilters: <T extends object>(initial: T) => { state: Signal<Readonly<T>>; patch(values: Partial<T>): void; reset(): void; get(): Readonly<T>; subscribe(listener: () => void): () => void; }
+
+function injectHotkeys: (bindings: Readonly<Record<string, () => void>>) => void
+
+function injectPreferences: <T>(key: string, initial: T, valid: (candidate: unknown) => candidate is T) => { state: Signal<T>; set(value: T): void; reset(): void; connect(storage: () => PreferencesStorage): () => void; get(): T; subscribe(listener: () => void): () => void; }
+
+function injectStore: <T>(store: Store<T>) => Signal<T>
+
+function injectTheme: (initial?: Appearance | undefined, target?: HTMLElement | undefined) => { state: Signal<Appearance>; patch(options: Appearance): void; reset(): void; connect(target: AttributeTarget): () => void; get(): Appearance; subscribe(listener: () => void): () => void; }
+
+function injectUpload: <T>(options: UploadOptions<T>) => { state: Signal<UploadState<T>>; upload(file: File): Promise<void>; retry(): Promise<void>; cancel(): void; reset(): void; get(): UploadState<T>; subscribe(listener: () => void): () => void; }
+
+function isPhone: () => boolean
+
+function isUuid: (value: string) => boolean
+
+const KEANU_LANGUAGES: ReadonlyArray<Language>
+
+const KEANU_MESSAGE_TIMES: InjectionToken<MessageTimes>
+
+const KEANU_SUPPORT_CODE_PREFIX: InjectionToken<string>
+
+const KEANU_TIME_ZONE: InjectionToken<string | undefined>
+
+const KEANU_UI_OPTIONS: InjectionToken<KeanuUiOptions>
+
+class KeanuAssistant
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuAssistant, "keanu-assistant", never, { "messages": { "alias": "messages"; "required": true; "isSignal": true; }; "suggestions": { "alias": "suggestions"; "required": false; "isSignal": true; }; "layout": { "alias": "layout"; "required": false; "isSignal": true; }; "busy": { "alias": "busy"; "required": false; "isSignal": true; }; "sendDisabled": { "alias": "sendDisabled"; "required": false; "isSignal": true; }; "hasAttachments": { "alias": "hasAttachments"; "required": false; "isSignal": true; }; "statusText": { "alias": "statusText"; "required": false; "isSignal": true; }; }, { "action": "action"; "send": "send"; "stop": "stop"; "source": "source"; "decision": "decision"; }, never, ["*"], true, never>
+  action: EventEmitter<AssistantAction>
+  busy: InputSignal<boolean>
+  decision: EventEmitter<AssistantDecision>
+  hasAttachments: InputSignal<boolean>
+  layout: InputSignal<'inline' | 'chat' | 'workbench' | 'sidecar' | 'floating'>
+  messages: InputSignal<ReadonlyArray<AssistantMessage>>
+  protected assistantLabel: string
+  protected busyLabel: string
+  protected cancelEdit: (event: KeyboardEvent) => void
+  protected commands: (message: AssistantMessage) => Array<{ readonly name: 'fork'; readonly icon: 'fork'; readonly pressed: undefined; readonly action: { readonly id: string; readonly type: 'fork'; }; } | { readonly name: 'retry'; readonly icon: 'refresh'; readonly pressed: undefined; readonly action: { readonly id: string; readonly type: 'retry'; }; } | { readonly name: 'up' | 'down'; readonly icon: 'thumb-up' | 'thumb-down'; readonly pressed: boolean; readonly action: { readonly id: string; readonly type: 'feedback'; readonly value: 'up' | 'down' | null; }; }>
+  protected detail: WritableSignal<{ message: string; source: string; } | null>
+  protected draft: WritableSignal<string>
+  protected editId: WritableSignal<string | null>
+  protected editedText: WritableSignal<string>
+  protected finish: (save: boolean) => void
+  protected following: boolean
+  protected help: string
+  protected hideLabel: string
+  protected inspect: (message: string, source: AssistantSource, shown: boolean) => void
+  protected keydown: (event: KeyboardEvent, field: HTMLTextAreaElement) => void
+  protected names: { retry: string; fork: string; up: string; down: string; }
+  protected open: WritableSignal<boolean>
+  protected openLabel: string
+  protected sendLabel: string
+  protected shortcut: Signal<boolean>
+  protected startEdit: (item: AssistantMessage, event: MouseEvent) => void
+  protected statuses: { done: string; running: string; failed: string; }
+  protected stepsLabel: string
+  protected stopLabel: string
+  protected submit: (field: HTMLTextAreaElement) => void
+  protected suggest: (prompt: string, field: HTMLTextAreaElement) => void
+  protected userLabel: string
+  send: EventEmitter<string>
+  sendDisabled: InputSignal<boolean>
+  source: EventEmitter<AssistantSource>
+  statusText: InputSignal<string | undefined>
+  stop: EventEmitter<void>
+  suggestions: InputSignal<ReadonlyArray<string>>
+
+class KeanuButton
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuButton, "button[keanuButton], a[keanuButton]", never, { "icon": { "alias": "icon"; "required": false; "isSignal": true; }; "icons": { "alias": "icons"; "required": false; "isSignal": true; }; }, {}, never, ["*"], true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }, { directive: typeof KeanuTooltip; inputs: {}; outputs: {}; }]>
+  icon: InputSignal<'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | undefined>
+  icons: InputSignal<'none' | 'leading' | 'only' | undefined>
+  protected shown: Signal<'none' | 'leading' | 'only'>
+
+class KeanuCard
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuCard, "[keanuCard]", never, { "surface": { "alias": "surface"; "required": false; "isSignal": true; }; "padding": { "alias": "padding"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
+  padding: InputSignal<'standard' | 'none'>
+  surface: InputSignal<'panel' | 'raised' | 'glass'>
+
+class KeanuCarousel
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuCarousel, "keanu-carousel", never, { "label": { "alias": "label"; "required": true; "isSignal": true; }; "slides": { "alias": "slides"; "required": true; "isSignal": true; }; "index": { "alias": "index"; "required": false; "isSignal": true; }; "layout": { "alias": "layout"; "required": false; "isSignal": true; }; }, { "index": "indexChange"; }, never, never, true, never>
+  index: ModelSignal<number>
+  label: InputSignal<string>
+  layout: InputSignal<'compact' | 'feature' | 'poster'>
+  protected begin: (event: TouchEvent) => void
+  protected cancel: () => void
+  protected current: Signal<number>
+  protected end: (event: TouchEvent) => void
+  protected image: Signal<string | undefined>
+  protected keydown: (event: KeyboardEvent) => void
+  protected position: Signal<string>
+  protected role: string
+  protected select: (target: number) => void
+  protected slide: Signal<CarouselSlide | undefined>
+  slides: InputSignal<ReadonlyArray<CarouselSlide>>
+
+class KeanuCell
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuCell, "ng-template[keanuCell]", never, { "key": { "alias": "keanuCell"; "required": true; "isSignal": true; }; }, {}, never, never, true, never>
+  key: InputSignal<string>
+  template: TemplateRef<{ $implicit: unknown; }>
+
+class KeanuCommandPalette
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuCommandPalette, "keanu-command-palette", never, {}, {}, never, never, true, never>
+  protected activeId: Signal<string | null>
+  protected choose: (command: Command) => void
+  protected emptyText: string
+  protected iconOf: (command: Command) => 'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume'
+  protected id: string
+  protected keys: (event: KeyboardEvent) => void
+  protected label: string
+  protected optionId: (command: Command) => string
+  protected placeholder: string
+  protected search: (event: Event) => void
+  protected state: WritableSignal<CommandState>
+
+class KeanuCommands
+  static ɵprov: i0.ɵɵInjectableDeclaration<any>
+  open: (options: CommandsOptions) => Promise<string | null>
+
+class KeanuCommandsTrigger
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuCommandsTrigger, "button[keanuCommands]", never, { "commands": { "alias": "commands"; "required": true; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; "placeholder": { "alias": "placeholder"; "required": false; "isSignal": true; }; }, { "chosen": "chosen"; }, never, never, true, never>
+  chosen: OutputEmitterRef<string>
+  commands: InputSignal<ReadonlyArray<Command>>
+  label: InputSignal<string | undefined>
+  placeholder: InputSignal<string | undefined>
+  protected open: () => Promise<void>
+  protected shortcut: (event: KeyboardEvent) => void
+
+class KeanuConfirmation
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuConfirmation, "keanu-confirmation", never, {}, {}, never, never, true, never>
+  protected data: ConfirmationOptions
+  protected ref: DialogRef<boolean, KeanuConfirmation>
+
+class KeanuConsent
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuConsent, "keanu-consent", never, { "controller": { "alias": "controller"; "required": true; "isSignal": true; }; "labels": { "alias": "labels"; "required": true; "isSignal": true; }; }, {}, never, never, true, never>
+  controller: InputSignal<ConsentController>
+  labels: InputSignal<ConsentLabels>
+  protected choices: Signal<Array<{ purpose: ConsentPurpose; }>>
+  protected draft: WritableSignal<ReadonlyArray<ConsentPurpose> | null>
+  protected manage: () => void
+  protected save: (granted: ReadonlyArray<ConsentPurpose>) => void
+  protected toggle: (key: ConsentPurpose, checked: boolean) => void
+
+class KeanuCopyFeedback
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuCopyFeedback, "keanu-copy-feedback", never, { "value": { "alias": "value"; "required": true; "isSignal": true; }; "label": { "alias": "label"; "required": true; "isSignal": true; }; "copiedMessage": { "alias": "copiedMessage"; "required": true; "isSignal": true; }; "manualMessage": { "alias": "manualMessage"; "required": true; "isSignal": true; }; "fieldLabel": { "alias": "fieldLabel"; "required": false; "isSignal": true; }; "compact": { "alias": "compact"; "required": false; "isSignal": true; }; "resetAfter": { "alias": "resetAfter"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
+  compact: InputSignal<boolean>
+  copiedMessage: InputSignal<string>
+  fieldLabel: InputSignal<string>
+  label: InputSignal<string>
+  manualMessage: InputSignal<string>
+  protected copy: () => Promise<void>
+  protected result: WritableSignal<'copied' | 'manual' | null>
+  resetAfter: InputSignal<number>
+  value: InputSignal<string>
+
+class KeanuCountdown
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuCountdown, "keanu-countdown", never, { "deadline": { "alias": "deadline"; "required": true; "isSignal": true; }; }, { "elapsed": "elapsed"; }, never, never, true, never>
+  deadline: InputSignal<number>
+  elapsed: OutputEmitterRef<void>
+  protected seconds: WritableSignal<number>
+
+class KeanuCourtesyPage
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuCourtesyPage, "keanu-courtesy-page", never, { "copy": { "alias": "copy"; "required": true; "isSignal": true; }; "status": { "alias": "status"; "required": true; "isSignal": true; }; }, { "action": "action"; "secondaryAction": "secondaryAction"; }, never, ["*"], true, never>
+  action: EventEmitter<void>
+  copy: InputSignal<CourtesyPageCopy>
+  protected icons: { readonly 403: 'lock'; readonly 404: 'search-off'; readonly 500: 'error'; readonly 503: 'time'; readonly offline: 'offline'; }
+  secondaryAction: EventEmitter<void>
+  status: InputSignal<CourtesyStatus>
+
+class KeanuDataTable
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuDataTable<any>, "keanu-data-table", never, { "label": { "alias": "label"; "required": true; "isSignal": true; }; "controller": { "alias": "controller"; "required": true; "isSignal": true; }; }, {}, never, never, true, never>
+  T: any
+  controller: InputSignal<DataTable<T> & { readonly state: Signal<DataTableState<T>>; }>
+  label: InputSignal<string>
+
+class KeanuDatePipe
+  static ɵpipe: i0.ɵɵPipeDeclaration<KeanuDatePipe, "keanuDate", true>
+  transform: (value: string | null | undefined, withTime?: boolean | undefined, timeZone?: string | undefined) => string
+
+class KeanuDensity
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuDensity, "[keanuDensity]", never, { "density": { "alias": "keanuDensity"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
+  density: InputSignal<'' | 'compact' | 'standard' | 'comfortable' | undefined>
+  protected sizes: Signal<{ block: string | null; inline: string | null; gap: string | null; row: string | null; }>
+  value: Signal<'compact' | 'standard' | 'comfortable' | undefined>
+
+class KeanuDialogActions
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuDialogActions, "[keanuDialogActions]", never, {}, {}, never, never, true, never>
+
+class KeanuDialogClose
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuDialogClose, "button[keanuDialogClose]", never, { "result": { "alias": "keanuDialogClose"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
+  protected close: () => void
+  result: InputSignal<unknown>
+
+class KeanuDialogContent
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuDialogContent, "[keanuDialogContent]", never, {}, {}, never, never, true, never>
+
+class KeanuDialogHeader
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuDialogHeader, "[keanuDialogHeader]", never, {}, {}, never, ["*"], true, never>
+  protected closable: boolean
+  protected close: () => void
+
+class KeanuDialogTitle
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuDialogTitle, "[keanuDialogTitle]", never, {}, {}, never, never, true, never>
+  protected id: string
+
+class KeanuEmptyState
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuEmptyState, "keanu-empty-state", never, { "kind": { "alias": "kind"; "required": false; "isSignal": true; }; "title": { "alias": "title"; "required": false; "isSignal": true; }; "icon": { "alias": "icon"; "required": false; "isSignal": true; }; "headingLevel": { "alias": "headingLevel"; "required": false; "isSignal": true; }; "icons": { "alias": "icons"; "required": false; "isSignal": true; }; }, {}, never, ["*"], true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }]>
+  headingLevel: InputSignalWithTransform<number, unknown>
+  icon: InputSignal<'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | undefined>
+  icons: InputSignal<'none' | 'leading' | 'only' | undefined>
+  kind: InputSignal<EmptyStateKind>
+  protected level: Signal<number>
+  protected shownIcon: Signal<'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume'>
+  protected shownIcons: Signal<'none' | 'leading' | 'only'>
+  title: InputSignal<string>
+
+class KeanuFeedback
+  static ɵprov: i0.ɵɵInjectableDeclaration<any>
+  announced: (code?: string | null | undefined) => boolean
+  answer: (question: FeedbackQuestion, accepted: boolean) => void
+  ask: (question: FeedbackQuestion) => Promise<boolean>
+  clear: () => void
+  clearIncidents: () => void
+  dismiss: (failure: FeedbackIncident) => void
+  dismissKind: (kind: string) => void
+  dismissOutcome: (outcome: FeedbackOutcome) => void
+  incidents: Signal<Array<FeedbackIncident>>
+  markAnnounced: (code: string) => void
+  outcome: Signal<FeedbackOutcome | null>
+  postpone: () => void
+  question: Signal<FeedbackQuestion | null>
+  recovered: (key: string) => void
+  report: (key: string, failure: FeedbackIncident) => void
+  reported: (code?: string | null | undefined, message?: string | undefined) => boolean
+  success: (message: string, undo?: (() => void) | undefined) => () => void
+  supportCode: WritableSignal<string>
+  undo: (outcome: FeedbackOutcome) => void
+
+class KeanuField
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuField, "[keanuField]", never, { "keanuField": { "alias": "keanuField"; "required": true; "isSignal": true; }; }, {}, never, never, true, never>
+  keanuField: InputSignal<Readonly<Record<string, string>>>
+  ngDoCheck: () => void
+  protected description: string | null
+  protected invalid: boolean
+  protected pending: boolean
+
+class KeanuFieldError
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuFieldError, "[keanuFieldError]", never, {}, {}, never, ["*"], true, never>
+
+class KeanuFlag
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuFlag, "keanu-flag", never, { "code": { "alias": "code"; "required": true; "isSignal": true; }; }, {}, never, never, true, never>
+  code: InputSignal<FlagCode>
+  protected clip: string
+
+class KeanuIcon
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuIcon, "keanu-icon", never, { "name": { "alias": "name"; "required": true; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
+  label: InputSignal<string | undefined>
+  name: InputSignal<'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume'>
+  protected path: Signal<string>
+
+class KeanuIconsAround
+  icons: () => 'none' | 'leading' | 'only' | undefined
+
+class KeanuKpi
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuKpi, "keanu-kpi", never, { "label": { "alias": "label"; "required": true; "isSignal": true; }; "value": { "alias": "value"; "required": true; "isSignal": true; }; "format": { "alias": "format"; "required": false; "isSignal": true; }; "delta": { "alias": "delta"; "required": false; "isSignal": true; }; "period": { "alias": "period"; "required": false; "isSignal": true; }; "series": { "alias": "series"; "required": false; "isSignal": true; }; "state": { "alias": "state"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
+  delta: InputSignal<KpiDelta | undefined>
+  format: InputSignal<KpiFormat>
+  label: InputSignal<string>
+  period: InputSignal<string | undefined>
+  protected directionIcon: Signal<'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume'>
+  protected drawing: Signal<{ line: string; last: { x: number; y: number; } | null; }>
+  protected labelId: string
+  protected loadingLabel: string
+  protected shownDelta: Signal<string>
+  protected shownValue: Signal<string>
+  protected summary: Signal<string | null>
+  protected viewBox: '0 0 120 32'
+  series: InputSignal<ReadonlyArray<number>>
+  state: InputSignal<KpiState>
+  value: InputSignal<number>
+
+class KeanuLanguageMenu
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuLanguageMenu, "keanu-language-menu", never, { "languages": { "alias": "languages"; "required": false; "isSignal": true; }; "labelled": { "alias": "labelled"; "required": false; "isSignal": true; }; "href": { "alias": "href"; "required": false; "isSignal": true; }; "flags": { "alias": "flags"; "required": false; "isSignal": true; }; "icons": { "alias": "icons"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
+  flags: InputSignalWithTransform<boolean, unknown>
+  href: InputSignal<LanguageHref | undefined>
+  icons: InputSignal<'none' | 'leading' | 'only' | undefined>
+  labelled: InputSignalWithTransform<boolean, unknown>
+  languages: InputSignal<ReadonlyArray<Language>>
+  protected address: (language: Language) => string
+  protected current: Signal<Language>
+  protected shown: Signal<'none' | 'leading' | 'only'>
+  protected tooltip: Signal<string>
+
+class KeanuLoginPage
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuLoginPage, "keanu-login-page", never, { "copy": { "alias": "copy"; "required": true; "isSignal": true; }; "busy": { "alias": "busy"; "required": false; "isSignal": true; }; "error": { "alias": "error"; "required": false; "isSignal": true; }; }, { "signIn": "signIn"; "resetPassword": "resetPassword"; }, never, ["*"], true, never>
+  busy: InputSignal<boolean>
+  copy: InputSignal<LoginPageCopy>
+  error: InputSignal<string | undefined>
+  protected clearPassword: (secret: HTMLInputElement) => void
+  protected enter: (event: KeyboardEvent, account: HTMLInputElement, secret: HTMLInputElement) => void
+  protected id: string
+  protected missingPassword: WritableSignal<boolean>
+  protected missingUser: WritableSignal<boolean>
+  protected submit: (account: HTMLInputElement, secret: HTMLInputElement) => void
+  protected visible: WritableSignal<boolean>
+  resetPassword: EventEmitter<void>
+  signIn: EventEmitter<LoginCredentials>
+
+class KeanuMessages
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuMessages, "keanu-messages", never, { "paused": { "alias": "paused"; "required": false; "isSignal": true; }; "connection": { "alias": "connection"; "required": false; "isSignal": true; }; "width": { "alias": "width"; "required": false; "isSignal": true; }; }, {}, never, never, true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }]>
+  connection: InputSignalWithTransform<boolean, unknown>
+  paused: InputSignalWithTransform<boolean, unknown>
+  protected close: (event: Event) => void
+  protected entered: (event: FocusEvent) => void
+  protected expire: (item: FeedbackIncident) => void
+  protected feedback: KeanuFeedback
+  protected focused: WritableSignal<boolean>
+  protected folded: Signal<Array<object>>
+  protected hover: WritableSignal<boolean>
+  protected keepFocus: () => void
+  protected offline: Signal<boolean>
+  protected offlineMessage: string
+  protected offlineNotice: WritableSignal<object | null>
+  protected polite: WritableSignal<string>
+  protected shown: Signal<boolean>
+  protected shownIncidents: Signal<Array<FeedbackIncident>>
+  protected shownOffline: Signal<boolean>
+  protected shownOutcome: Signal<FeedbackOutcome | null>
+  protected shownWidth: Signal<'narrow' | 'regular' | 'wide'>
+  protected tone: (item: FeedbackIncident) => 'error' | 'warning'
+  protected unfold: () => void
+  protected urgent: WritableSignal<string>
+  width: InputSignal<'narrow' | 'regular' | 'wide' | undefined>
+
+class KeanuNotice
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuNotice, "keanu-notice", never, { "tone": { "alias": "tone"; "required": false; "isSignal": true; }; "surface": { "alias": "surface"; "required": false; "isSignal": true; }; "message": { "alias": "message"; "required": true; "isSignal": true; }; "announce": { "alias": "announce"; "required": false; "isSignal": true; }; "messageId": { "alias": "messageId"; "required": false; "isSignal": true; }; "code": { "alias": "code"; "required": false; "isSignal": true; }; "dismissible": { "alias": "dismissible"; "required": false; "isSignal": true; }; "heading": { "alias": "heading"; "required": false; "isSignal": true; }; "icons": { "alias": "icons"; "required": false; "isSignal": true; }; }, { "dismissed": "dismissed"; }, never, ["*"], true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }]>
+  announce: InputSignalWithTransform<boolean, unknown>
+  code: InputSignal<string | null | undefined>
+  dismissed: OutputEmitterRef<void>
+  dismissible: InputSignalWithTransform<boolean, unknown>
+  heading: InputSignal<string>
+  icons: InputSignal<'none' | 'leading' | 'only' | undefined>
+  message: InputSignal<string>
+  messageId: InputSignal<string | undefined>
+  protected icon: Signal<string>
+  protected live: () => boolean
+  protected own: () => boolean
+  protected repeated: () => boolean
+  protected shownIcons: Signal<'none' | 'leading' | 'only'>
+  surface: InputSignal<NoticeSurface>
+  tone: InputSignal<NoticeTone>
+
+class KeanuPageHeader
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuPageHeader, "keanu-page-header", never, { "title": { "alias": "title"; "required": true; "isSignal": true; }; "context": { "alias": "context"; "required": false; "isSignal": true; }; "description": { "alias": "description"; "required": false; "isSignal": true; }; "layout": { "alias": "layout"; "required": false; "isSignal": true; }; "phoneDetails": { "alias": "phoneDetails"; "required": false; "isSignal": true; }; "icons": { "alias": "icons"; "required": false; "isSignal": true; }; }, {}, never, ["*"], true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }]>
+  context: InputSignal<string>
+  description: InputSignal<string>
+  focus: (options?: FocusOptions | undefined) => void
+  icons: InputSignal<'none' | 'leading' | 'only' | undefined>
+  layout: InputSignal<PageHeaderLayout>
+  phoneDetails: InputSignalWithTransform<boolean, unknown>
+  scrollIntoView: (options?: ScrollIntoViewOptions | undefined) => void
+  title: InputSignal<string>
+
+class KeanuPager
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuPager, "keanu-pager", never, { "page": { "alias": "page"; "required": true; "isSignal": true; }; "size": { "alias": "size"; "required": true; "isSignal": true; }; "total": { "alias": "total"; "required": true; "isSignal": true; }; "sizes": { "alias": "sizes"; "required": false; "isSignal": true; }; "label": { "alias": "label"; "required": true; "isSignal": true; }; "top": { "alias": "top"; "required": false; "isSignal": true; }; "layout": { "alias": "layout"; "required": false; "isSignal": true; }; "icons": { "alias": "icons"; "required": false; "isSignal": true; }; }, { "page": "pageChange"; "size": "sizeChange"; }, never, never, true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }]>
+  icons: InputSignal<'none' | 'leading' | 'only' | undefined>
+  label: InputSignal<string>
+  layout: InputSignal<PagerLayout>
+  page: ModelSignal<number>
+  protected arrows: Signal<'none' | 'leading' | 'only'>
+  protected choose: (page: number, fromTop: boolean) => void
+  protected confirmed: boolean
+  protected count: Signal<number>
+  protected keys: boolean
+  protected last: Signal<number>
+  protected listed: 100
+  protected number: (value: number) => string
+  protected options: Signal<Array<number>>
+  protected pages: Signal<Array<number>>
+  protected range: Signal<string>
+  protected resize: (size: number) => void
+  protected shown: Signal<boolean>
+  protected turn: (page: number) => void
+  protected type: (field: HTMLInputElement) => void
+  size: ModelSignal<number>
+  sizes: InputSignal<ReadonlyArray<number>>
+  top: InputSignal<ListTop | undefined>
+  total: InputSignal<number>
+
+class KeanuPasswordField
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuPasswordField, "keanu-password-field", never, { "showLabel": { "alias": "showLabel"; "required": true; "isSignal": true; }; "hideLabel": { "alias": "hideLabel"; "required": true; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; "visible": { "alias": "visible"; "required": false; "isSignal": true; }; }, { "visible": "visibleChange"; }, never, ["input"], true, never>
+  disabled: InputSignal<boolean>
+  hideLabel: InputSignal<string>
+  protected revealed: Signal<boolean>
+  showLabel: InputSignal<string>
+  visible: ModelSignal<boolean>
+
+class KeanuPhoneFold
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuPhoneFold, "details[keanuPhoneFold]", never, {}, {}, never, never, true, never>
+
+class KeanuPreventClickThrough
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuPreventClickThrough, "button[keanuPreventClickThrough]", never, {}, {}, never, never, true, never>
+  protected protectDismissal: (first: MouseEvent) => void
+
+class KeanuProgress
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuProgress, "keanu-progress", never, { "label": { "alias": "label"; "required": true; "isSignal": true; }; "value": { "alias": "value"; "required": false; "isSignal": true; }; "percentage": { "alias": "percentage"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
+  label: InputSignal<string>
+  percentage: InputSignalWithTransform<boolean, unknown>
+  protected shownValue: Signal<string>
+  value: InputSignal<number | null>
+
+class KeanuQuestion
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuQuestion, "keanu-question", never, { "announce": { "alias": "announce"; "required": false; "isSignal": true; }; }, { "answered": "answered"; }, never, never, true, never>
+  announce: InputSignalWithTransform<boolean, unknown>
+  answered: OutputEmitterRef<boolean>
+  protected feedback: KeanuFeedback
+  protected reply: (question: FeedbackQuestion, accepted: boolean) => void
+
+class KeanuReferencePipe
+  static ɵpipe: i0.ɵɵPipeDeclaration<KeanuReferencePipe, "keanuReference", true>
+  transform: (value: string | null | undefined, person?: KnownPerson | null | undefined) => string
+
+class KeanuScrollRow
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuScrollRow, "[keanuScrollRow]", never, {}, {}, never, never, true, never>
+  protected onFocus: (event: FocusEvent) => void
+  protected update: () => void
+
+class KeanuSegmentedControl
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuSegmentedControl, "keanu-segmented-control", never, { "label": { "alias": "label"; "required": true; "isSignal": true; }; "options": { "alias": "options"; "required": true; "isSignal": true; }; "value": { "alias": "value"; "required": false; "isSignal": true; }; "icons": { "alias": "icons"; "required": false; "isSignal": true; }; "fill": { "alias": "fill"; "required": false; "isSignal": true; }; "showLabel": { "alias": "showLabel"; "required": false; "isSignal": true; }; "name": { "alias": "name"; "required": false; "isSignal": true; }; }, { "value": "valueChange"; }, never, never, true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }]>
+  fill: InputSignalWithTransform<boolean, unknown>
+  formDescription: WritableSignal<string | null>
+  formInvalid: WritableSignal<boolean>
+  formPending: WritableSignal<boolean>
+  icons: InputSignal<'none' | 'leading' | undefined>
+  label: InputSignal<string>
+  name: InputSignal<string | undefined>
+  options: InputSignal<ReadonlyArray<SegmentedOption>>
+  protected choose: (value: string) => void
+  protected count: (value: number) => string
+  protected densityInUse: Signal<'compact' | 'standard' | 'comfortable' | undefined>
+  protected formDisabled: WritableSignal<boolean>
+  protected groupName: Signal<string>
+  protected leave: (event: FocusEvent) => void
+  protected selected: Signal<string | null | undefined>
+  protected shownIcons: Signal<'none' | 'leading'>
+  registerOnChange: (fn: (value: string) => void) => void
+  registerOnTouched: (fn: () => void) => void
+  setDisabledState: (disabled: boolean) => void
+  showLabel: InputSignalWithTransform<boolean, unknown>
+  value: ModelSignal<string | undefined>
+  writeValue: (value: string | null | undefined) => void
+
+class KeanuSheets
+  static ɵprov: i0.ɵɵInjectableDeclaration<any>
+  confirm: (options: ConfirmationOptions) => DialogRef<boolean, KeanuConfirmation>
+  open: <R = unknown, D = unknown, C = unknown>(component: ComponentType<C> | TemplateRef<C>, config?: SheetConfig<D, R, C> | undefined) => DialogRef<R, C>
+  openDialog: <R = unknown, D = unknown, C = unknown>(component: ComponentType<C> | TemplateRef<C>, data: D, config?: SheetConfig<D, R, C> | undefined) => DialogRef<R, C>
+  openSideSheet: <R = unknown, D = unknown, C = unknown>(component: ComponentType<C> | TemplateRef<C>, data: D, config?: SheetConfig<D, R, C> | undefined) => DialogRef<R, C>
+
+class KeanuSidebar
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuSidebar, "keanu-sidebar", never, { "label": { "alias": "label"; "required": true; "isSignal": true; }; "sections": { "alias": "sections"; "required": true; "isSignal": true; }; "current": { "alias": "current"; "required": false; "isSignal": true; }; "collapsed": { "alias": "collapsed"; "required": false; "isSignal": true; }; "headingLevel": { "alias": "headingLevel"; "required": false; "isSignal": true; }; }, { "collapsed": "collapsedChange"; "navigate": "navigate"; }, never, never, true, never>
+  collapsed: ModelSignal<boolean>
+  current: InputSignal<string | null | undefined>
+  headingLevel: InputSignalWithTransform<number, unknown>
+  label: InputSignal<string>
+  navigate: OutputEmitterRef<SidebarNavigation>
+  protected count: (value: number) => string
+  protected id: string
+  protected level: Signal<number>
+  protected rail: () => boolean
+  protected toggleText: string
+  sections: InputSignal<ReadonlyArray<SidebarSection>>
+
+class KeanuSkeleton
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuSkeleton, "keanu-skeleton", never, { "label": { "alias": "label"; "required": true; "isSignal": true; }; "rows": { "alias": "rows"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
+  label: InputSignal<string>
+  protected placeholders: Signal<Array<unknown>>
+  rows: InputSignalWithTransform<number, unknown>
+
+class KeanuStatusChip
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuStatusChip, "keanu-status-chip", never, { "tone": { "alias": "tone"; "required": true; "isSignal": true; }; "icons": { "alias": "icons"; "required": false; "isSignal": true; }; "icon": { "alias": "icon"; "required": false; "isSignal": true; }; }, {}, never, ["*"], true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }, { directive: typeof KeanuTooltip; inputs: {}; outputs: {}; }]>
+  icon: InputSignal<'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | undefined>
+  icons: InputSignal<'none' | 'leading' | 'only' | undefined>
+  protected shown: Signal<'none' | 'leading' | 'only'>
+  protected toneIcons: Record<StatusTone, 'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume'>
+  tone: InputSignal<StatusTone>
+
+class KeanuSupportCode
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuSupportCode, "keanu-support-code", never, { "code": { "alias": "code"; "required": true; "isSignal": true; }; }, {}, never, never, true, never>
+  code: InputSignal<string>
+  protected shortCode: Signal<string | null>
+
+class KeanuTable
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuTable<any>, "keanu-table", never, { "label": { "alias": "label"; "required": true; "isSignal": true; }; "rows": { "alias": "rows"; "required": true; "isSignal": true; }; "columns": { "alias": "columns"; "required": true; "isSignal": true; }; "rowKey": { "alias": "rowKey"; "required": true; "isSignal": true; }; "rowTitle": { "alias": "rowTitle"; "required": false; "isSignal": true; }; "sort": { "alias": "sort"; "required": false; "isSignal": true; }; "selected": { "alias": "selected"; "required": false; "isSignal": true; }; "page": { "alias": "page"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "sizes": { "alias": "sizes"; "required": false; "isSignal": true; }; "selectable": { "alias": "selectable"; "required": false; "isSignal": true; }; "state": { "alias": "state"; "required": false; "isSignal": true; }; "emptyKind": { "alias": "emptyKind"; "required": false; "isSignal": true; }; "headingLevel": { "alias": "headingLevel"; "required": false; "isSignal": true; }; "code": { "alias": "code"; "required": false; "isSignal": true; }; }, { "sort": "sortChange"; "selected": "selectedChange"; "page": "pageChange"; "size": "sizeChange"; "retry": "retry"; }, ["cells"], ["[keanuTableActions]"], true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }]>
+  Row: any
+  code: InputSignal<string | null | undefined>
+  columns: InputSignal<ReadonlyArray<TableColumn>>
+  emptyKind: InputSignal<EmptyStateKind>
+  headingLevel: InputSignalWithTransform<number, unknown>
+  label: InputSignal<string>
+  page: ModelSignal<number>
+  protected ariaSort: (column: TableColumn, sort: TableSort | null) => string | null
+  protected cardTitle: (row: Row) => string
+  protected cell: (column: TableColumn, row: Row) => string
+  protected clearText: string
+  protected densityInUse: Signal<'compact' | 'standard' | 'comfortable' | undefined>
+  protected details: Signal<Array<TableColumn>>
+  protected directionText: string
+  protected failedText: string
+  protected flip: () => void
+  protected id: string
+  protected keyOf: (row: Row) => string
+  protected loadingText: string
+  protected retryText: string
+  protected selectPageText: string
+  protected selectRowText: (row: Row) => string
+  protected selectedText: (count: number) => string
+  protected sortBy: (column: TableColumn) => void
+  protected sortByText: string
+  protected sortFromList: (event: Event) => void
+  protected sortIcon: (column: TableColumn, sort: TableSort | null) => 'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume'
+  protected sortable: Signal<Array<TableColumn>>
+  protected store: Signal<TableStore<Row>>
+  protected templateOf: (key: string) => TemplateRef<{ $implicit: unknown; }> | undefined
+  protected top: ListTop
+  protected view: WritableSignal<TableState<Row> | null>
+  retry: OutputEmitterRef<void>
+  rowKey: InputSignal<(row: Row) => string>
+  rowTitle: InputSignal<((row: Row) => string) | undefined>
+  rows: InputSignal<ReadonlyArray<Row>>
+  selectable: InputSignalWithTransform<boolean, unknown>
+  selected: ModelSignal<ReadonlyArray<string>>
+  size: ModelSignal<number>
+  sizes: InputSignal<ReadonlyArray<number>>
+  sort: ModelSignal<TableSort | null>
+  state: InputSignal<TableState>
+
+class KeanuTooltip
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuTooltip, "[keanuTooltip]", never, { "text": { "alias": "keanuTooltip"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
+  enabled: WritableSignal<boolean>
+  protected blur: () => void
+  protected dismiss: () => void
+  protected enter: (event: Event) => void
+  protected focus: () => void
+  protected leave: () => void
+  text: InputSignal<string | null | undefined>
+
+class KeanuTooltipPane
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuTooltipPane, "keanu-tooltip", never, { "words": { "alias": "words"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
+  words: InputSignal<string>
+
+interface KeanuUiOptions
+  density?: 'compact' | 'standard' | 'comfortable' | undefined
+  icons?: 'none' | 'leading' | 'only' | undefined
+  width?: 'narrow' | 'regular' | 'wide' | undefined
+
+interface KnownPerson
+  id: string
+  name: string
+
+interface KpiDelta
+  format?: KpiFormat | undefined
+  tone: KpiTone
+  value: number
+
+type KpiFormat = 'number' | 'compact' | 'percent'
+
+type KpiState = 'ready' | 'loading' | 'empty'
+
+type KpiTone = 'neutral' | 'positive' | 'critical'
+
+interface Language
+  flag: FlagCode
+  locale: string
+  nativeName: string
+
+type LanguageHref = (language: Language, path: string) => string
+
+function languageOf: (localeId: string, languages?: ReadonlyArray<Language> | undefined) => Language
+
+interface ListTop
+  focus: (options?: FocusOptions | undefined) => void
+  scrollIntoView?: ((options?: ScrollIntoViewOptions | undefined) => void) | undefined
+
+interface LoginCredentials
+  password: string
+  username: string
+
+interface LoginPageCopy
+  brand: string
+  busy: string
+  description: string
+  heading: string
+  hidePassword: string
+  password: string
+  required: string
+  reset?: string | undefined
+  showPassword: string
+  signIn: string
+  username: string
+
+interface MessageTimes
+  error: number
+  success: number
+  undo: number
+  warning: number
+
+function newSupportCode: (prefix?: string | undefined) => string
+
+type NoticeSurface = 'inline' | 'banner' | 'toast'
+
+type NoticeTone = 'error' | 'warning' | 'info' | 'success' | 'neutral'
+
+type PageHeaderLayout = 'inline' | 'stacked'
+
+type PagerLayout = 'full' | 'minimal'
+
+function provideKeanuUi: (options: KeanuUiOptions) => EnvironmentProviders
+
+interface SegmentedOption
+  count?: number | undefined
+  disabled?: boolean | undefined
+  icon?: 'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | undefined
+  label: string
+  value: string
+
+type SheetConfig = DialogConfig<D, DialogRef<R, C>, BasePortalOutlet> & { readonly density?: 'compact' | 'standard' | 'comfortable' | undefined; }
+
+interface SidebarItem
+  count?: number | undefined
+  href: string
+  icon: 'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume'
+  id: string
+  label: string
+
+interface SidebarNavigation
+  event: MouseEvent
+  item: SidebarItem
+
+interface SidebarSection
+  items: ReadonlyArray<SidebarItem>
+  label?: string | undefined
+
+type StatusTone = 'info' | 'neutral' | 'positive' | 'attention' | 'critical'
+
+interface TableColumn
+  align?: 'start' | 'end' | undefined
+  format?: 'number' | 'date' | 'text' | undefined
+  header: string
+  key: string
+  phone?: 'title' | 'detail' | 'hidden' | undefined
+  sortable?: boolean | undefined
+
+interface TableSort
+  direction: 'ascending' | 'descending'
+  key: string
+
+type TableState = 'error' | 'ready' | 'loading' | 'empty'
+
+type Width = 'narrow' | 'regular' | 'wide'
+
+const WIDTHS: readonly ['narrow', 'regular', 'wide']

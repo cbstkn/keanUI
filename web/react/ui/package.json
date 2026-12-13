@@ -1,0 +1,59 @@
+{
+  "name": "@keanui/ui-react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Brandable, mobile-first React components: the twin of @keanui/ui, with its logic from @keanui/ui-core and its styles from @keanui/ui-css",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/deps.ts && tsc -p tsconfig.build.json && node scripts/api.ts",
+    "lint": "eslint .",
+    "typecheck": "node scripts/deps.ts && tsc -p tsconfig.json",
+    "test": "node scripts/deps.ts && vitest run --coverage && tsc -p tsconfig.build.json && node --test \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "@keanui/design": "workspace:^",
+    "@keanui/ui-core": "workspace:^",
+    "@keanui/ui-css": "workspace:^"
+  },
+  "peerDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-hook-form": "^7.90.0"
+  },
+  "peerDependenciesMeta": {
+    "@testing-library/react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.14",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitest/coverage-v8": "~5.1.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "jsdom": "~31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.90.0",
+    "vitest": "~5.1.2"
+  }
+}

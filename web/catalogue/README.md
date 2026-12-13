@@ -1,0 +1,101 @@
+# keanUI
+
+![How the two localized galleries, studies and catalogue become a tested Pages artifact](docs/overview.svg)
+
+## Run the catalogue
+
+1. From the repository root, use the Node version from `.node-version` and the pnpm version pinned in `package.json`.
+2. Build the shared libraries, the two localized galleries, the framework-free HTML demo and the static catalogue.
+3. Run the tests and serve the output over HTTP. Opening the HTML directly from a file URL prevents module loading.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter ./web/guards exec playwright install chromium
+pnpm catalogue:build
+pnpm catalogue:test
+pnpm catalogue:serve
+```
+
+Open [the local catalogue](http://127.0.0.1:4173/). After changing just the static shell, examples in the code tab, desktop or skill, use `node web/catalogue/build.mjs --assemble-only` if the gallery and library builds still exist. The HTML demo is rebuilt during assembly. Rebuild fully for library or gallery changes.
+
+## Find a working example
+
+Use Ctrl+K or Command+K to search in either language, then the arrow keys and Enter to open an example. The side panel collapses on desktop and opens as a drawer on phones. Stars save component IDs in this browser when local storage is available. The list and grid have the same links. The framework, language, style, density, theme and view preferences travel with the link.
+
+Select a framework and a component. Compare two presets, preview a phone, open the live page separately or copy a link. The code tab identifies the exact binding, what the component or browser manages, and what the app supplies. Copy the controlled example or follow the integration link for a controller. The setup tab shows workspace commands and app configuration. Search for a hook or injectable by name, such as `useDataTable` or `injectAutocomplete`, and press Enter to jump directly to the matching framework. Switch frameworks to see its counterpart. A demo may include more data and actions than the snippet.
+
+| Fragment | What opens |
+|---|---|
+| `#login-page?framework=react&style=lucid` | Sign-in screen with local validation. Only use fictional credentials. |
+| `#courtesy-page?status=503` | Switch between 403, 404, 500, 503 and offline, then copy the recovery action. |
+| `#password-field` | Reveal or mask fictional input without replacing a form control. |
+| `#carousel?pageLayout=poster` | Compare poster, compact and featured slides using arrows and swipes. |
+| `#consent` | Try optional services, reject them and reopen preferences. The example uses its own in-memory choices. |
+| `#card?surface=glass&padding=none&style=lucid` | Preview a glass card with edge-to-edge content. Open Code to copy the selected settings. |
+| `#styles` | Choose one of 18 styles. The catalogue starts in Quiet. Search by name or by reference, such as iPhone, Swiss, Material 3 or Windows. |
+| `#sidebar?style=expressive&mode=compare&against=fluent` | Compare Expressive’s asymmetric curves with Fluent’s precise edges. |
+| `#sidebar?style=spatial&mode=compare&against=editorial` | Compare Spatial’s translucent layers with Editorial Luxury’s serif type and fine rules. |
+| `#assistant?style=ai-native&layout=sidecar&mode=compare&against=linear` | Compare AI-native and Linear with the same project and conversation side by side. |
+| `#sidebar?style=mac&mode=compare&against=lucid` | Compare navigation, selection and typography in Mac and Lucid on any device. |
+| `#assistant?style=mac&mode=compare&against=lucid` | Compare the same conversation and controls in Mac and Lucid. |
+| `#sidebar?style=tide&mode=compare&against=studio` | Compare the iPhone-inspired Tide style with Studio’s Swiss typography and ruled lists. |
+| `#assistant?style=tide&mode=compare&against=studio` | Compare chat controls with identical layout, language and framework on any device. |
+| `#button?mode=compare&style=quiet&against=lucid` | Two live previews with the same framework and density |
+| `#assistant?framework=react&style=lucid&layout=workbench` | A simulated conversation with sources and a decision |
+| `#assistant?layout=sidecar&style=lucid` | Chat next to the project. Approve a reminder and check the plan. |
+| `#assistant?layout=floating&framework=react` | Open or close a floating chat over the project |
+| `#sidebar?collapsed=true` | Navigate with the compact project sidebar |
+| `#page-header?stacked=true` | Filter and create projects from a stacked header |
+| `#table?framework=angular&style=print&theme=dark&lang=en` | English Angular table in dark mode |
+| `#desktop` | Vista is a standalone file browser demo with its own styling and local SVG illustrations. Favourites last until reload. |
+| `#inventory` | The 116 [design inventory](../../docs/research/2026-12/ui-2026/inventory.md) entries and 74 additional patterns |
+| `#inventory?category=Agent&availability=shared` | Assistant tasks with Angular and React implementations |
+| `#screens` | 140 static images from 22 studies. Lucid covers a subset of the Quiet studies. |
+| `#setup` | Setup, [Web Components](../elements/README.md) in HTML and downloads for [UI components](../../skills/keanu-ui/SKILL.md) and [frontend refactoring](../../skills/keanu-refactor/SKILL.md) |
+| `#setup?recipe=validation` | Reactive Forms with linked validation errors. Switch to React for React Hook Form. |
+| `#setup?recipe=lookup` | Cancellable, debounced search with a native list of suggestions |
+| `#setup?recipe=records&framework=react` | Searchable data table with synchronised selection, pagination and sorting |
+| `#setup?recipe=upload` | File selection and a caller-supplied upload handler |
+| `#setup?recipe=appearance` | Local preferences with a theme toggle and keyboard shortcut |
+| `#setup?recipe=reorder` | Reorder by pointer or keyboard |
+| `#setup?recipe=agent` | Connected assistant using an application-provided AG-UI base URL |
+
+The [shared manifest](../core/ui-core/src/manifest.ts) has 42 entries, including native markup and compositions. Each has an interactive preview and a compiled example in both frameworks. The [coverage review](../../docs/research/2026-12/ui-gaps.md) classifies 190 tasks. There are 66 shared UI tasks, 9 Angular only, 21 with shared logic or CSS, 43 design studies and 51 proposed tasks. Several tasks can use one component. The external references describe the interaction. The status shows which local code implements it.
+
+Use the CSV or JSON buttons in the inventory to download the matching rows. CSV uses a semicolon in Italian and a comma in English. JSON has the same fields, with null for missing references. Open an `example`, `integration`, `study` or `pattern` fragment relative to the catalogue root. Resolve `evidence` from the repository root. The export never contains the typed query or browser storage.
+
+### Choose a component by intent
+
+Open **Choosing and using** below the component title for a selection rule, an alternative, the active framework binding and the responsibilities of the host. Search by use case, import, native binding or HTML tag. Try “custom validator” and “elicitation” to jump to the checked integrations. Use **AI guide · JSON** there or on the setup page for a portable index of live examples. The [builder](guide.mjs) combines the shared manifest, [selection advice](site/guidance.mjs), [bindings](site/bindings.mjs) and the very same examples and recipes used by the catalogue.
+
+In `dist/guide.json` version 1, each key under `components` is a manifest ID. Both `it` and `en` contain the name, purpose, decision rule (`when`), automatic behaviour and application work. Follow `related` to an alternative and `recipe` to a complete integration when present. For example, `components.choice` points to `switch` for immediately applied preferences and to `recipes.validation` for form submission. Read `setup[framework]` once, then `adapters[framework].code` for each example. Angular and React have a relative `preview` fragment. The optional HTML subset has a `demo` URL and its own snippets. Options, status and the list of components each example contains (`holds`) come from the framework manifest. Check HTML attributes separately in the [Web Components guide](../elements/README.md). The broader inventory includes studies and proposed work and stays separate.
+
+### Build a page from shared components
+
+Open **Pages** and follow **Choosing and using** to the controls inside each page. Login uses Card, Field, Button, Icon, FieldError and Notice. Supply an `authenticate` callback that resolves on success, rejects on failure and handles navigation. Keep credentials out of storage, analytics and logs. A courtesy page displays a safe status and trusted recovery action. Set the actual HTTP response in the application server.
+
+For optional analytics and media, mount a single consent controller at application scope and supply one startup function per purpose. Each function returns its cleanup. Keep third-party scripts out of the initial page and test revocation. The catalogue's [privacy notice](site/privacy.html) describes the site itself. The consent preview is a separate example.
+
+### Connect a real app
+
+1. Start with **Integration → Setup**. Configure the provider, global styles and local packages for your framework. The optional [HTML example](../elements/demo/index.html) loads the separate custom element bundle without either framework.
+2. Pick a [recipe](site/recipes.mjs) and copy its component. For an assistant include `@keanui/agent-css/all.css` and provide an AG-UI server. Application code supplies authentication, a per-conversation ID, attachment storage when needed, and history persistence. Never expose private traces or secrets through the visible summary.
+3. For finer control, open a component’s **Code** tab and use its public events directly. Both approaches use the same local build. Recipes are compiled examples, and the previews use local data even when a recipe mentions a server.
+
+For an existing frontend, search for `keanu-refactor` to open the setup page. Use the [refactoring skill](../../skills/keanu-refactor/SKILL.md) in a local keanUI checkout. The catalogue download contains its instructions. Keep the scripts under `skills/keanu-refactor/` available. Compare the original with the proposed revision before applying changes. For an assistant, open **Choosing and using** and follow the Card and Button links to see how the same design tokens affect each part. Compare `#assistant?mode=compare&style=quiet&against=lucid` to see the whole composition.
+
+The [design skill](../../skills/keanu-design/SKILL.md) builds a review board with real gallery examples from this catalogue. Make a separate revision for each round of feedback. The [MCP guide](../core/agent-core/README.md) explains how to supply an authenticated client and an isolated app proxy.
+
+### Try a branch
+
+1. Open an assistant layout. Expand the public activity summary and inspect a source excerpt. The app supplies these fields explicitly. Keep private model traces and raw tool arguments out of them.
+2. Edit the initial request or retry a reply. Stop the simulated stream or let it finish. Move between alternatives, fork a response and continue on the new branch.
+3. Switch back to the original branch. The [shared demo controller](../angular/gallery/src/catalogue/conversation.ts) keeps messages, feedback and approvals in memory only. Reloading or replacing the preview starts a new session. Connect the host callbacks in the code tab to implement persistence and model calls in your application.
+
+## Deploy a static copy
+
+The catalogue is private by default. When you choose to deploy it, upload only `web/catalogue/dist/` to a static host. Review its example code, downloadable skills, screenshots and notices first. Keep the sources and Git history separate. There is no automatic deployment.
+
+## Maintain the library
+
+Add an entry to the shared manifest and both framework adapters, then add the isolated demos in the two gallery `src/catalogue` directories. Add the bilingual labels, group and working snippets in [components.mjs](components.mjs). Describe the behaviour, application responsibilities and exact bindings in [bindings.mjs](site/bindings.mjs). Map related studies in [inventory.mjs](site/inventory.mjs). Review availability in [availability.mjs](site/availability.mjs) and add new tasks with references and implementation evidence to [extensions.mjs](site/extensions.mjs). The [tests](test/components.test.mjs) compare the IDs to the manifest and compile Angular templates and React TSX against the built libraries. The [browser checks](test/pages.test.mjs) run the artifact below a URL prefix, with no server fallback. See the [research notes](../../docs/research/2026-12/ui-practice.md) for design and assistant references.

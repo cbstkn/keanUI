@@ -1,0 +1,870 @@
+openapi: 3.1.0
+info:
+  title: Home endpoint
+  version: 0.1.0
+  summary: What the home panel reads and does, and how a person confirms what an agent proposed.
+  description: |
+    Seven operations. A signed-in person reads the house (`/home/overview`,
+    `/home/entities/{entityId}`, `/home/activity`), asks for an action
+    (`/home/actions`) and answers the confirmations the house raised
+    (`/home/confirmations`, `/home/confirmations/{confirmationId}/decision`).
+
+    The house decides every action: it may run it, refuse it, or hold it as a
+    confirmation bound to the hash of the exact entities it resolved. A
+    confirmation is answered only here, by a person on a channel the server
+    knows: **who answers, and whether they authenticated (a step-up), come from
+    the server's session, never from a request body.** No agent tool, MCP tool
+    or argument can approve anything.
+
+    Property names are camelCase (ADR-0016). The two free-form objects, `data`
+    (service data) and `attributes`, keep Home Assistant's own snake_case keys.
+    Timestamps are RFC 3339 in UTC with `Z`. Names of entities may be written by
+    a third party: each comes with `nameTrust`, and a client shows an `untrusted`
+    name as quoted text beside its entity id, never as an instruction.
+
+    The Problem is declared here until the errors contract is the one source;
+    it has the same members. A project's codes carry the `home.` prefix.
+servers:
+  - url: /api
+    description: The API prefix is each project's choice; `/api` is the default.
+security:
+  - session: []
+paths:
+  /home/overview:
+    get:
+      operationId: getHomeOverview
+      summary: The house at a glance.
+      description: |
+        Per area the lights on, the covers open and the climate, and the list of
+        what needs attention (open doors and windows, unlocked locks, leaks,
+        smoke, an alarm). `peopleHome` is a count, and `null` unless the owner
+        exposed persons: who is home is never listed.
+      responses:
+        "200":
+          description: The overview.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HomeOverview"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "502":
+          $ref: "#/components/responses/HubFailed"
+        "503":
+          $ref: "#/components/responses/HubUnavailable"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /home/entities/{entityId}:
+    get:
+      operationId: getHomeEntity
+      summary: One entity the owner exposed.
+      description: An entity that is not exposed answers 404, as one that does not exist does.
+      parameters:
+        - name: entityId
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/EntityId"
+      responses:
+        "200":
+          description: The entity and its allow-listed attributes.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntityState"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "502":
+          $ref: "#/components/responses/HubFailed"
+        "503":
+          $ref: "#/components/responses/HubUnavailable"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /home/activity:
+    get:
+      operationId: listHomeActivity
+      summary: What was proposed, decided, confirmed and done, newest first.
+      description: |
+        A cursor page of the audit trail of this house: identifiers, hashes and
+        codes, never content. Follow `nextCursor` until it is `null`.
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: One page.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActivityPage"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /home/actions:
+    post:
+      operationId: requestHomeAction
+      summary: Ask the house to act.
+      description: |
+        The house resolves the target to entity ids, keeps what is exposed, and
+        decides. The answer says what happened: `executed` or `dry_run`;
+        `needs_confirmation`, with the confirmation to answer out of band;
+        `denied`, with its reasons; or `failed`. The request holds no
+        confirmation: a held action is answered only by the decision operation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActionRequest"
+      responses:
+        "200":
+          description: The outcome, whatever it is; a refusal is an outcome, not an error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionOutcome"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "502":
+          $ref: "#/components/responses/HubFailed"
+        "503":
+          $ref: "#/components/responses/HubUnavailable"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /home/confirmations:
+    get:
+      operationId: listHomeConfirmations
+      summary: The confirmations waiting for the signed-in person.
+      description: Only the caller's own, still open; an expired one is closed on the way and left out.
+      responses:
+        "200":
+          description: The pending confirmations, soonest to expire first.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConfirmationList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /home/confirmations/{confirmationId}:
+    get:
+      operationId: getHomeConfirmation
+      summary: One confirmation, exactly as it was raised.
+      parameters:
+        - $ref: "#/components/parameters/ConfirmationId"
+      responses:
+        "200":
+          description: The request a person reads before deciding.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConfirmationRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /home/confirmations/{confirmationId}/decision:
+    post:
+      operationId: decideHomeConfirmation
+      summary: Approve or decline a confirmation.
+      description: |
+        The approver and whether they authenticated (a step-up: biometric or
+        PIN, never by voice) are taken from the server's session and never from
+        the body, which holds the one word. Approving runs the call after the
+        house resolves and decides it again now: if the entities, the policy or
+        the risk changed since the request, nothing runs and the outcome says
+        why. A confirmation is used once, by the person it was raised for.
+      parameters:
+        - $ref: "#/components/parameters/ConfirmationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DecisionRequest"
+      responses:
+        "200":
+          description: The outcome of the decision (`executed`, `dry_run`, `denied`, `failed`, `declined` or `approved`).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActionOutcome"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/Gone"
+        "500":
+          $ref: "#/components/responses/InternalError"
+components:
+  securitySchemes:
+    session:
+      type: http
+      scheme: bearer
+      description: The signed-in person; their session says who they are and how they authenticated.
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      description: The `nextCursor` of the previous page; opaque.
+      schema:
+        $ref: "#/components/schemas/Cursor"
+    ConfirmationId:
+      name: confirmationId
+      in: path
+      required: true
+      schema:
+        $ref: "#/components/schemas/ConfirmationId"
+  responses:
+    BadRequest:
+      description: "`malformed_request`: the body or a parameter cannot be read."
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Unprocessable:
+      description: "`validation`: a value breaks a rule; `violations` says which and why, without the rejected value."
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Unauthorized:
+      description: Nobody is signed in.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Forbidden:
+      description: "`home.wrong_actor` (the confirmation is someone else's) or `home.step_up_required` (the session did not authenticate again, or came from a voice)."
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    NotFound:
+      description: "`home.entity_not_found`, `home.target_not_found` or `home.confirmation_unknown`; an entity that is not exposed is not found."
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Conflict:
+      description: "`home.confirmation_used`, `home.confirmation_not_pending`, `home.confirmation_not_approved`, `home.confirmation_invalidated`, `home.arguments_changed` or `home.policy_changed`: it was answered already, or it can no longer run."
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Gone:
+      description: "`home.confirmation_expired`: nobody answered in time."
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    HubUnavailable:
+      description: "`home.hub_unavailable` or `home.hub_timeout`: the house did not answer. Nothing was done."
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    InternalError:
+      description: "`internal`: something went wrong on our side. Nothing is quoted."
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    HubFailed:
+      description: "`home.hub_failed`, `home.hub_refused`, `home.hub_auth`, `home.hub_protocol`, `home.service_not_found` or `home.service_validation`: the house answered with something this server cannot use. Nothing is quoted."
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+  schemas:
+    EntityId:
+      type: string
+      pattern: "^[a-z0-9_]+\\.[a-z0-9_]+$"
+      maxLength: 255
+      description: Home Assistant's `domain.object_id`.
+    Slug:
+      type: string
+      pattern: "^[a-z0-9_]+$"
+      minLength: 1
+      maxLength: 64
+    Identifier:
+      type: string
+      minLength: 1
+      maxLength: 64
+    ConfirmationId:
+      type: string
+      pattern: "^[A-Za-z0-9_-]{1,64}$"
+    Cursor:
+      type: string
+      minLength: 1
+      maxLength: 2048
+      pattern: "^[A-Za-z0-9_.~-]+$"
+    Timestamp:
+      type: string
+      pattern: "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+      description: RFC 3339, UTC, whole seconds, with `Z`.
+    ArgumentsHash:
+      type: string
+      pattern: "^[0-9a-f]{64}$"
+      description: SHA-256 of the canonical JSON (RFC 8785) of the resolved call `{domain, action, entityIds, data}`.
+    Text:
+      type: string
+      maxLength: 1000
+      description: Text made visible by the server (invisible characters written as `\u{XXXX}`) and cut.
+    LongText:
+      type: string
+      maxLength: 100000
+      description: Text built by code from entity labels, with every invisible character written out.
+    RiskClass:
+      type: string
+      enum: [read, low, medium, high, admin]
+    NameTrust:
+      type: string
+      enum: [internal, untrusted]
+      description: "`internal`: the name the owner reviewed. `untrusted`: anybody's words; show it quoted beside the id."
+    Reason:
+      type: string
+      enum:
+        - suspended
+        - empty_target
+        - target_in_data
+        - deny_list
+        - unknown_domain
+        - domain_mismatch
+        - uncurated_script
+        - admin
+        - voice_high
+        - effect_budget
+        - tainted
+        - quiet_hours
+        - bulk
+        - risk_read
+        - risk_low
+        - risk_medium
+        - risk_high
+        - risk_admin
+        - target_not_found
+        - nesting_too_deep
+        - delivery_failed
+        - arguments_changed
+        - policy_changed
+        - risk_changed
+        - confirmation_unknown
+        - confirmation_expired
+        - confirmation_not_pending
+        - confirmation_not_approved
+        - confirmation_used
+        - confirmation_invalidated
+        - wrong_actor
+        - step_up_required
+        - entity_not_found
+        - service_not_found
+        - service_validation
+        - hub_auth
+        - hub_refused
+        - hub_timeout
+        - hub_unavailable
+        - hub_protocol
+        - hub_failed
+      description: A stable code. The list is closed; a new reason is a new contract version.
+    EntityRef:
+      type: object
+      additionalProperties: false
+      required: [entityId, name, nameTrust, risk]
+      properties:
+        entityId:
+          $ref: "#/components/schemas/EntityId"
+        name:
+          $ref: "#/components/schemas/Text"
+        nameTrust:
+          $ref: "#/components/schemas/NameTrust"
+        risk:
+          $ref: "#/components/schemas/RiskClass"
+    Floor:
+      type: object
+      additionalProperties: false
+      required: [floorId, name, level]
+      properties:
+        floorId:
+          type: string
+          minLength: 1
+          maxLength: 256
+        name:
+          $ref: "#/components/schemas/Text"
+        level:
+          type: [integer, "null"]
+    Count:
+      type: object
+      additionalProperties: false
+      required: ["on", total]
+      properties:
+        "on":
+          type: integer
+          minimum: 0
+        total:
+          type: integer
+          minimum: 0
+    OpenCount:
+      type: object
+      additionalProperties: false
+      required: [open, total]
+      properties:
+        open:
+          type: integer
+          minimum: 0
+        total:
+          type: integer
+          minimum: 0
+    AreaSummary:
+      type: object
+      additionalProperties: false
+      required: [areaId, name, floorId, lights, covers, temperature, humidity, co2]
+      properties:
+        areaId:
+          type: string
+          minLength: 1
+          maxLength: 256
+        name:
+          $ref: "#/components/schemas/Text"
+        floorId:
+          type: [string, "null"]
+        lights:
+          $ref: "#/components/schemas/Count"
+        covers:
+          $ref: "#/components/schemas/OpenCount"
+        temperature:
+          type: [number, "null"]
+          description: Degrees as the hub reports them; the mean of the area's sensors.
+        humidity:
+          type: [number, "null"]
+        co2:
+          type: [number, "null"]
+    AttentionItem:
+      type: object
+      additionalProperties: false
+      required: [kind, entityId, name, nameTrust, areaId, state]
+      properties:
+        kind:
+          type: string
+          enum: [alarm, smoke, leak, unlocked, open]
+        entityId:
+          $ref: "#/components/schemas/EntityId"
+        name:
+          $ref: "#/components/schemas/Text"
+        nameTrust:
+          $ref: "#/components/schemas/NameTrust"
+        areaId:
+          type: [string, "null"]
+        state:
+          $ref: "#/components/schemas/Text"
+    HomeOverview:
+      type: object
+      additionalProperties: false
+      required: [generatedAt, floors, areas, attention, peopleHome]
+      properties:
+        generatedAt:
+          $ref: "#/components/schemas/Timestamp"
+        floors:
+          type: array
+          maxItems: 20
+          items:
+            $ref: "#/components/schemas/Floor"
+        areas:
+          type: array
+          maxItems: 40
+          items:
+            $ref: "#/components/schemas/AreaSummary"
+        attention:
+          type: array
+          maxItems: 20
+          items:
+            $ref: "#/components/schemas/AttentionItem"
+        peopleHome:
+          type: [integer, "null"]
+          minimum: 0
+          description: How many persons are home; `null` unless persons are exposed. Never who.
+    EntityState:
+      type: object
+      additionalProperties: false
+      required: [entityId, domain, name, nameTrust, state, areaId, floorId, deviceClass, lastChanged, attributes, untrustedKeys]
+      properties:
+        entityId:
+          $ref: "#/components/schemas/EntityId"
+        domain:
+          $ref: "#/components/schemas/Slug"
+        name:
+          $ref: "#/components/schemas/Text"
+        nameTrust:
+          $ref: "#/components/schemas/NameTrust"
+        state:
+          $ref: "#/components/schemas/Text"
+        areaId:
+          type: [string, "null"]
+        floorId:
+          type: [string, "null"]
+        deviceClass:
+          type: [string, "null"]
+        lastChanged:
+          $ref: "#/components/schemas/Timestamp"
+        attributes:
+          type: object
+          description: The allow-listed attributes of the domain, with Home Assistant's own keys.
+        untrustedKeys:
+          type: array
+          maxItems: 16
+          items:
+            type: string
+          description: The keys of `attributes` whose value is text anybody could have written.
+    ActivityEntity:
+      type: object
+      additionalProperties: false
+      required: [entityId, name]
+      properties:
+        entityId:
+          $ref: "#/components/schemas/EntityId"
+        name:
+          type: [string, "null"]
+          maxLength: 1000
+          description: The name as the server shows it, or `null` when it is not known any more.
+    ActivityItem:
+      type: object
+      additionalProperties: false
+      required: [at, kind, actorId, service, entities, entityCount, reasons]
+      properties:
+        at:
+          $ref: "#/components/schemas/Timestamp"
+        kind:
+          type: string
+          enum: [tool_proposed, guard_decision, confirmation, tool_committed]
+        actorId:
+          type: string
+          minLength: 1
+          maxLength: 256
+        service:
+          type: [string, "null"]
+          maxLength: 130
+          description: The service, for example `cover.open_cover`.
+        entities:
+          type: array
+          maxItems: 50
+          items:
+            $ref: "#/components/schemas/ActivityEntity"
+        entityCount:
+          type: integer
+          minimum: 0
+        reasons:
+          type: array
+          maxItems: 20
+          items:
+            $ref: "#/components/schemas/Reason"
+        outcome:
+          type: string
+          enum: [allow, confirm, deny, failed]
+        risk:
+          $ref: "#/components/schemas/RiskClass"
+        argumentsHash:
+          $ref: "#/components/schemas/ArgumentsHash"
+        confirmationId:
+          $ref: "#/components/schemas/ConfirmationId"
+        confirmationState:
+          type: string
+          enum: [pending, approved, declined, expired, used, invalidated]
+        dryRun:
+          type: boolean
+        tainted:
+          type: boolean
+    ActivityPage:
+      type: object
+      additionalProperties: false
+      required: [items, nextCursor]
+      description: A page of the cursor profile (`?limit=&cursor=`), with no total.
+      properties:
+        items:
+          type: array
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/ActivityItem"
+        nextCursor:
+          type: [string, "null"]
+          minLength: 1
+          maxLength: 2048
+          pattern: "^[A-Za-z0-9_.~-]+$"
+          description: Where the next page starts, or `null` on the last page.
+    ActionTarget:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      description: What to act on. Areas, floors and labels reach the entities of the call's domain only.
+      properties:
+        entityIds:
+          type: array
+          minItems: 1
+          maxItems: 50
+          uniqueItems: true
+          items:
+            $ref: "#/components/schemas/EntityId"
+        areaIds:
+          type: array
+          minItems: 1
+          maxItems: 50
+          uniqueItems: true
+          items:
+            $ref: "#/components/schemas/Identifier"
+        floorIds:
+          type: array
+          minItems: 1
+          maxItems: 50
+          uniqueItems: true
+          items:
+            $ref: "#/components/schemas/Identifier"
+        labelIds:
+          type: array
+          minItems: 1
+          maxItems: 50
+          uniqueItems: true
+          items:
+            $ref: "#/components/schemas/Identifier"
+    ActionRequest:
+      type: object
+      additionalProperties: false
+      required: [domain, action, target]
+      properties:
+        domain:
+          $ref: "#/components/schemas/Slug"
+        action:
+          $ref: "#/components/schemas/Slug"
+        target:
+          $ref: "#/components/schemas/ActionTarget"
+        data:
+          type: object
+          description: Service data, with Home Assistant's own keys, at most 2048 characters as canonical JSON. It cannot name another target.
+    SummaryLine:
+      type: object
+      additionalProperties: false
+      required: [label, value]
+      properties:
+        label:
+          type: string
+          minLength: 1
+          maxLength: 64
+        value:
+          type: string
+          maxLength: 20000
+    Source:
+      type: object
+      additionalProperties: false
+      required: [kind, ref]
+      properties:
+        kind:
+          type: string
+          minLength: 1
+          maxLength: 64
+        ref:
+          type: string
+          minLength: 1
+          maxLength: 256
+    ConfirmationRequest:
+      type: object
+      additionalProperties: false
+      description: |
+        What a person reads before approving, built by code from the resolved
+        entities and never from model prose: the same JSON the guard's
+        confirmation request has. `argumentsHash` binds the approval to the
+        exact call; `tainted` and `sources` say whether the conversation had read
+        third-party text.
+      required: [id, tool, effect, level, summary, tainted, sources, argumentsHash, policyVersion, expiresAt]
+      properties:
+        id:
+          $ref: "#/components/schemas/ConfirmationId"
+        tool:
+          type: string
+          minLength: 1
+          maxLength: 130
+        effect:
+          type: string
+          enum: [physical, write_shared, communicate]
+        level:
+          type: string
+          enum: [confirm, step_up]
+        summary:
+          type: array
+          maxItems: 2000
+          items:
+            $ref: "#/components/schemas/SummaryLine"
+        tainted:
+          type: boolean
+        sources:
+          type: array
+          maxItems: 64
+          items:
+            $ref: "#/components/schemas/Source"
+        argumentsHash:
+          $ref: "#/components/schemas/ArgumentsHash"
+        policyVersion:
+          type: string
+          minLength: 1
+          maxLength: 64
+        expiresAt:
+          $ref: "#/components/schemas/Timestamp"
+    ConfirmationList:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/ConfirmationRequest"
+    DecisionRequest:
+      type: object
+      additionalProperties: false
+      required: [decision]
+      properties:
+        decision:
+          type: string
+          enum: [approve, decline]
+    ActionOutcome:
+      type: object
+      additionalProperties: false
+      required: [status, risk, entities, reasons]
+      properties:
+        status:
+          type: string
+          enum: [executed, dry_run, needs_confirmation, approved, denied, failed, declined]
+        risk:
+          $ref: "#/components/schemas/RiskClass"
+        entities:
+          type: array
+          maxItems: 50
+          items:
+            $ref: "#/components/schemas/EntityRef"
+        reasons:
+          type: array
+          maxItems: 20
+          items:
+            $ref: "#/components/schemas/Reason"
+        argumentsHash:
+          $ref: "#/components/schemas/ArgumentsHash"
+        confirmation:
+          $ref: "#/components/schemas/ConfirmationRequest"
+        sentence:
+          $ref: "#/components/schemas/LongText"
+        contextId:
+          type: string
+          minLength: 1
+          maxLength: 256
+          description: The home system's own identifier of the call, to find it there.
+      allOf:
+        - if:
+            required: [status]
+            properties:
+              status:
+                enum: [executed, dry_run, needs_confirmation, approved, declined]
+          then:
+            required: [argumentsHash]
+        - if:
+            required: [status]
+            properties:
+              status:
+                enum: [needs_confirmation, approved, declined]
+          then:
+            required: [confirmation]
+        - if:
+            required: [status]
+            properties:
+              status:
+                const: needs_confirmation
+          then:
+            required: [sentence]
+    Problem:
+      type: object
+      description: |
+        RFC 9457 problem details, served as `application/problem+json`; the
+        shape of the errors contract (ADR-0016), declared here until that
+        contract is the one source. `detail` never holds an exception message,
+        a name, a token or a hub's own words.
+      required: [type, title, status, code]
+      properties:
+        type:
+          type: string
+          format: uri-reference
+          minLength: 1
+          description: "`urn:keanu:problem:<code>`."
+        title:
+          type: string
+          minLength: 1
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        detail:
+          type: string
+        instance:
+          type: string
+          pattern: "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          description: Absent, or the identifier of this occurrence. Never the request path.
+        code:
+          type: string
+          maxLength: 100
+          pattern: "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        traceId:
+          type: string
+          pattern: "^[0-9a-f]{32}$"
+        violations:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProblemViolation"
+      propertyNames:
+        pattern: "^[a-z][A-Za-z0-9]*$"
+      additionalProperties: true
+    ProblemViolation:
+      type: object
+      additionalProperties: false
+      required: [code]
+      properties:
+        pointer:
+          type: string
+          pattern: "^(/([^~/]|~[01])*)*$"
+        parameter:
+          type: string
+          minLength: 1
+        code:
+          type: string
+          maxLength: 100
+          pattern: "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+        detail:
+          type: string

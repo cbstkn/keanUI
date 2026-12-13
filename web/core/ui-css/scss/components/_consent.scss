@@ -1,0 +1,45 @@
+// The host places the panel inline. Consent never blocks access to the rest of the page.
+@mixin consent() {
+  .keanu-consent {
+    display: block;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .keanu-consent:empty {
+    display: none;
+  }
+  .keanu-consent-panel,
+  .keanu-consent-choices {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-2);
+  }
+  .keanu-consent-panel {
+    max-inline-size: var(--keanu-content-narrow);
+  }
+  .keanu-consent-title {
+    margin: 0;
+    color: var(--keanu-color-text);
+    font-size: var(--keanu-font-size-large);
+    line-height: var(--keanu-line-height-tight);
+  }
+  .keanu-consent-description {
+    margin: 0;
+    color: var(--keanu-color-text-muted);
+    line-height: var(--keanu-line-height-body);
+  }
+  .keanu-consent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--keanu-space-2);
+  }
+  .keanu-consent-actions .keanu-button {
+    flex: 1 1 10rem;
+  }
+  .keanu-consent-actions .keanu-button,
+  .keanu-consent-manage {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}

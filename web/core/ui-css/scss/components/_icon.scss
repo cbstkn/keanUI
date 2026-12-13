@@ -1,0 +1,8 @@
+// keanu-icon: an icon of the design set. The drawing itself is the class keanu-icon of the design's base styles, on
+// the svg inside; this is the element around it.
+@mixin icon() {
+  .keanu-icon-host {
+    display: inline-flex;
+    flex: none;
+  }
+}

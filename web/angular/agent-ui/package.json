@@ -1,0 +1,52 @@
+{
+  "name": "@keanui/agent-ui",
+  "version": "0.0.0",
+  "description": "The agent interface for Angular: a thread of messages over the agent stream, streaming-safe markdown, a status region that speaks a few times per run, on the styles of @keanui/agent-css",
+  "type": "module",
+  "exports": {
+    "./i18n/*": "./i18n/*"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "ng build agent-ui",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.lib.json --noEmit && tsc -p tsconfig.spec.json --noEmit && tsc -p tsconfig.catalogue.json --noEmit && tsc -p tsconfig.node.json",
+    "test": "ng test agent-ui --no-watch && ng extract-i18n catalogue && node --test \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@keanui/agent-core": "workspace:^",
+    "@keanui/agent-css": "workspace:^",
+    "@keanui/agent-markdown": "workspace:^",
+    "@keanui/design": "workspace:^",
+    "tslib": "^2.9.1"
+  },
+  "peerDependencies": {
+    "@angular/cdk": ">=22.0.0 <23.0.0",
+    "@angular/common": ">=22.0.0 <23.0.0",
+    "@angular/core": ">=22.0.0 <23.0.0",
+    "@angular/localize": ">=22.0.0 <23.0.0",
+    "@keanui/ui": "workspace:^"
+  },
+  "devDependencies": {
+    "@angular/build": "~22.3.0",
+    "@angular/cdk": "^22.3.2",
+    "@angular/cli": "~22.3.0",
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "~22.3.2",
+    "@angular/compiler-cli": "~22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/localize": "^22.3.2",
+    "@angular/platform-browser": "~22.3.2",
+    "@keanui/ui": "workspace:^",
+    "angular-eslint": "22.8.0",
+    "jsdom": "~31.0.1",
+    "ng-packagr": "~22.3.0",
+    "rxjs": "~7.8.2",
+    "vitest": "~5.1.2"
+  },
+  "publishConfig": {
+    "directory": "dist",
+    "linkDirectory": true
+  },
+  "private": true
+}

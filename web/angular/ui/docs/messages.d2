@@ -1,0 +1,19 @@
+...@../../../../docs/diagrams/_keanu
+direction: down
+
+op: "An operation of the application\nsaves · fails · asks" {class: outside}
+service: "KeanuFeedback\noutcome queue · incidents by kind · questions" {class: pkg}
+host: "keanu-messages\nfloats over the page\ntwo live regions there from the start" {class: pkg}
+timer: "Its own time per message\n6 s · 10 s with undo · 8 s · 10 s\nstops on pointer, focus, paused" {class: pkg}
+place: "keanu-notice in the page\nthe place that failed" {class: pkg}
+reader: "The reader\nsees, hears, closes, answers" {class: outside}
+
+op -> service: "success() · report() · ask()"
+host -> service: reads
+host -> timer: starts
+timer -> service: dismisses
+host -> service: "markAnnounced(code)"
+place -> service: "announced(code)?"
+place -> host: "asks to be said (KeanuVoice)"
+host -> reader: "shows, says once"
+reader -> host: "Escape · close · undo · answer"

@@ -1,0 +1,733 @@
+# @keanui/ui-react
+
+const ICONS: readonly ['none', 'leading', 'only']
+
+const KEANU_LANGUAGES: ReadonlyArray<Language>
+
+const WIDTHS: readonly ['narrow', 'regular', 'wide']
+
+function applyDensity(element: HTMLElement, density: 'compact' | 'standard' | 'comfortable' | undefined): void
+
+function Assistant(props: AssistantProps): ReactNode
+
+function Button(props: ButtonProps): ReactNode
+
+function Card(props: CardProps): ReactNode
+
+function Carousel(props: CarouselProps): ReactNode
+
+function CommandsTrigger(props: CommandsTriggerProps): ReactNode
+
+function Confirmation(props: SheetProps<ConfirmationOptions, boolean>): ReactNode
+
+function Consent(props: ConsentProps): ReactElement<unknown, string | JSXElementConstructor<any>> | null
+
+function CopyFeedback(props: CopyFeedbackProps): ReactNode
+
+function Countdown(props: CountdownProps): ReactNode
+
+function CourtesyPage(props: CourtesyPageProps): ReactNode
+
+function createConsent(props: ConsentOptions): ConsentController
+
+function dateFormatter(locale: string, withTime?: boolean | undefined, timeZone?: string | undefined): DateTimeFormat
+
+function DateText(props: DateTextProps): ReactNode
+
+function DialogActions(props: DialogPartProps): ReactElement<unknown, string | JSXElementConstructor<any>>
+
+function DialogClose(props: DialogCloseProps): ReactNode
+
+function DialogContent(props: DialogPartProps): ReactElement<unknown, string | JSXElementConstructor<any>>
+
+function DialogHeader(props: DialogPartProps & { readonly children?: ReactNode; }): ReactNode
+
+function DialogTitle(props: DialogPartProps): ReactElement<unknown, string | JSXElementConstructor<any>>
+
+function displayReference(value: string | null | undefined, person?: KnownPerson | null | undefined, locale?: string | undefined, messages?: Partial<Readonly<Record<'keanu.carousel.next' | 'keanu.carousel.previous' | 'keanu.carousel.role' | 'keanu.carousel.slide' | 'keanu.assistant.cancel' | 'keanu.assistant.commands' | 'keanu.assistant.copied' | 'keanu.assistant.copy' | 'keanu.assistant.copyManual' | 'keanu.assistant.down' | 'keanu.assistant.edit' | 'keanu.assistant.editor' | 'keanu.assistant.fork' | 'keanu.assistant.hide' | 'keanu.assistant.next' | 'keanu.assistant.open' | 'keanu.assistant.previous' | 'keanu.assistant.retry' | 'keanu.assistant.save' | 'keanu.assistant.suggestions' | 'keanu.assistant.up' | 'keanu.assistant.approve' | 'keanu.assistant.assistant' | 'keanu.assistant.busy' | 'keanu.assistant.conversation' | 'keanu.assistant.done' | 'keanu.assistant.failed' | 'keanu.assistant.help' | 'keanu.assistant.message' | 'keanu.assistant.placeholder' | 'keanu.assistant.reject' | 'keanu.assistant.running' | 'keanu.assistant.send' | 'keanu.assistant.sources' | 'keanu.assistant.steps' | 'keanu.assistant.stop' | 'keanu.assistant.user' | 'keanu.confirmation.cancel' | 'keanu.copy.field' | 'keanu.countdown.now' | 'keanu.countdown.wait' | 'keanu.dialog.close' | 'keanu.empty.filtered.help' | 'keanu.empty.filtered.title' | 'keanu.empty.firstUse.help' | 'keanu.empty.firstUse.title' | 'keanu.empty.noData.help' | 'keanu.empty.noData.title' | 'keanu.empty.permission.help' | 'keanu.empty.permission.title' | 'keanu.format.missing' | 'keanu.format.unavailableName' | 'keanu.format.unnamedUser' | 'keanu.kpi.empty' | 'keanu.kpi.loading' | 'keanu.kpi.trend' | 'keanu.language.label' | 'keanu.messages.more' | 'keanu.messages.offline' | 'keanu.messages.region' | 'keanu.messages.undo' | 'keanu.notice.close' | 'keanu.pager.next' | 'keanu.pager.nextWord' | 'keanu.pager.of' | 'keanu.pager.page' | 'keanu.pager.perPage' | 'keanu.pager.position' | 'keanu.pager.previous' | 'keanu.pager.previousWord' | 'keanu.pager.range' | 'keanu.supportCode.copied' | 'keanu.supportCode.copy' | 'keanu.supportCode.field' | 'keanu.supportCode.label' | 'keanu.supportCode.manual' | 'keanu.table.selectPage' | 'keanu.table.selectRow' | 'keanu.table.selected' | 'keanu.table.clear' | 'keanu.table.sorted' | 'keanu.table.ascending' | 'keanu.table.descending' | 'keanu.table.sortBy' | 'keanu.table.direction' | 'keanu.table.loading' | 'keanu.table.failed' | 'keanu.table.retry' | 'keanu.commands.label' | 'keanu.commands.placeholder' | 'keanu.commands.empty' | 'keanu.commands.results' | 'keanu.sidebar.labels', string>>> | undefined): string
+
+function EmptyState(props: EmptyStateProps): ReactNode
+
+function FieldError(props: FieldErrorProps): ReactElement<unknown, string | JSXElementConstructor<any>>
+
+function Flag(props: { readonly code: FlagCode; }): ReactElement<unknown, string | JSXElementConstructor<any>>
+
+function Icon(props: IconProps): ReactElement<unknown, string | JSXElementConstructor<any>>
+
+function IconsAround(props: { readonly icons: 'none' | 'leading' | 'only' | undefined; readonly children?: ReactNode; }): ReactNode
+
+function isPhone(): boolean
+
+function isUuid(value: string): boolean
+
+function Kpi(props: KpiProps): ReactNode
+
+function LanguageMenu(props: LanguageMenuProps): ReactNode
+
+function languageOf(locale: string, languages?: ReadonlyArray<Language> | undefined): Language
+
+function LoginPage(props: LoginPageProps): ReactNode
+
+function Messages(props: MessagesProps): ReactNode
+
+function newSupportCode(prefix?: string | undefined): string
+
+function Notice(props: NoticeProps): ReactNode
+
+function PageHeader(props: PageHeaderProps): ReactNode
+
+function Pager(props: PagerProps): ReactNode
+
+function PasswordField(props: PasswordFieldProps): ReactNode
+
+function PhoneFold(props: PhoneFoldProps): ReactNode
+
+function PreventClickThrough(props: PreventClickThroughProps): ReactElement<unknown, string | JSXElementConstructor<any>>
+
+function Progress(props: ProgressProps): ReactNode
+
+function Question(props: QuestionProps): ReactNode
+
+function ReferenceText(props: ReferenceTextProps): ReactNode
+
+function ScrollRow(props: ScrollRowProps): ReactNode
+
+function SegmentedControl(props: SegmentedControlProps): ReactNode
+
+function Sidebar(props: SidebarProps): ReactNode
+
+function Skeleton(props: SkeletonProps): ReactElement<unknown, string | JSXElementConstructor<any>>
+
+function StatusChip(props: StatusChipProps): ReactNode
+
+function SupportCode(props: SupportCodeProps): ReactNode
+
+function Table<Row>(props: TableProps<Row>): ReactNode
+
+function Tooltip(props: TooltipProps): ReactNode
+
+function UiProvider(props: UiProviderProps): ReactNode
+
+function useAutocomplete<T>(options: AutocompleteOptions<T>): { state: AutocompleteState<T>; search(query: string): void; cancel(): void; get(): AutocompleteState<T>; subscribe(listener: () => void): () => void; }
+
+function useCommands(): Commands
+
+function useDataTable<T>(options: Omit<DataTableOptions<T>, 'locale'> & { locale?: string | undefined; }): { state: DataTableState<T>; props: { rows: ReadonlyArray<T>; columns: ReadonlyArray<TableColumn>; rowKey: (row: T) => string; sort: TableSort | null; onSortChange: (sort: TableSort | null) => void; selected: ReadonlyArray<string>; onSelectedChange: (ids: ReadonlyArray<string>) => void; page: number; onPageChange: (page: number) => void; size: number; onSizeChange: (size: number) => void; }; get(): DataTableState<T>; columns: ReadonlyArray<TableColumn>; rowKey: (row: T) => string; setQuery(query: string): void; sortBy(key: string): void; setSort(sort: TableSort | null): void; toggle(id: string): void; togglePage(): void; clear(): void; setSelected(ids: ReadonlyArray<string>): void; setPage(page: number): void; setSize(size: number): void; setRows(rows: ReadonlyArray<T>): void; subscribe(listener: () => void): () => void; }
+
+function useDragDrop<T>(items: ReadonlyArray<T>): { state: DragDropState<T>; start(index: number): void; drop(index: number): void; move(from: number, to: number): void; cancel(): void; replace(items: ReadonlyArray<T>): void; get(): DragDropState<T>; subscribe(listener: () => void): () => void; }
+
+function useFeedback(): Feedback
+
+function useFilters<T>(initial: T): { state: Readonly<T>; patch(values: Partial<T>): void; reset(): void; get(): Readonly<T>; subscribe(listener: () => void): () => void; }
+
+function useForm<T, Context, Output>(options?: Partial<{ mode: 'onBlur' | 'onChange' | 'onSubmit' | 'onTouched' | 'all'; disabled: boolean; reValidateMode: 'onBlur' | 'onChange' | 'onSubmit'; defaultValues: AsyncDefaultValues<T> | DefaultValues<T>; values: T; errors: FieldErrors<T>; resetOptions: Partial<{ keepDirtyValues: boolean; keepErrors: boolean; keepDirty: boolean; keepValues: boolean; keepDefaultValues: boolean; keepIsSubmitted: boolean; keepIsSubmitSuccessful: boolean; keepTouched: boolean; keepIsValidating: boolean; keepIsValid: boolean; keepSubmitCount: boolean; keepFieldsRef: boolean; }> | undefined; resolver: Resolver<T, Context, Output>; context: Context; shouldFocusError: boolean; shouldUnregister: boolean; shouldUseNativeValidation: boolean; progressive: boolean; criteriaMode: CriteriaMode; delayError: number; formControl?: Omit<UseFormReturn<T, Context, Output>, 'formState'> | undefined; validate: ValidateForm<T>; }> | undefined): Form<T, Context, Output>
+
+function useHotkeys(bindings: Readonly<Record<string, () => void>>): void
+
+function useLocale(): string
+
+function useOnline(): boolean
+
+function usePhone(): boolean
+
+function usePreferences<T>(key: string, initial: T, valid: (candidate: unknown) => candidate is T): { state: T; set(value: T): void; reset(): void; connect(storage: () => PreferencesStorage): () => void; get(): T; subscribe(listener: () => void): () => void; }
+
+function useSegmentedField<T, Name, Context, Output>(form: Form<T, Context, Output>, name: Name, rules?: Omit<RegisterOptions<T, Name>, 'valueAsNumber' | 'valueAsDate' | 'setValueAs' | 'disabled'> | undefined): Pick<SegmentedControlProps, 'onBlur' | 'name' | 'disabled' | 'value' | 'onValueChange' | 'inputRef' | 'busy' | 'invalid' | 'describedBy'>
+
+function useSheet(): SheetContextValue | null
+
+function useSheets(): SheetsWithConfirm
+
+function useStore<T>(store: Store<T>): T
+
+function useText(): Text
+
+function useTheme(initial?: Appearance | undefined, target?: HTMLElement | undefined): { state: Appearance; patch(options: Appearance): void; reset(): void; connect(target: AttributeTarget): () => void; get(): Appearance; subscribe(listener: () => void): () => void; }
+
+function useUpload<T>(options: UploadOptions<T>): { state: UploadState<T>; upload(file: File): Promise<void>; retry(): Promise<void>; cancel(): void; reset(): void; get(): UploadState<T>; subscribe(listener: () => void): () => void; }
+
+interface AssistantApproval
+  detail?: string | undefined
+  id: string
+  label: string
+
+interface AssistantBranch
+  position: number
+  total: number
+
+interface AssistantDecision
+  approved: boolean
+  id: string
+
+interface AssistantMessage
+  approval?: AssistantApproval | undefined
+  branch?: AssistantBranch | undefined
+  feedback?: AssistantFeedback | undefined
+  id: string
+  role: 'assistant' | 'user'
+  sources?: ReadonlyArray<AssistantSource> | undefined
+  summary?: string | undefined
+  text: string
+  tools?: ReadonlyArray<AssistantTool> | undefined
+
+interface AssistantProps extends DataAttributes
+  busy?: boolean | undefined
+  children?: ReactNode
+  hasAttachments?: boolean | undefined
+  layout?: 'inline' | 'chat' | 'workbench' | 'sidecar' | 'floating' | undefined
+  messages: ReadonlyArray<AssistantMessage>
+  onAction?: ((action: AssistantAction) => void) | undefined
+  onDecision?: ((decision: AssistantDecision) => void) | undefined
+  onSend: (text: string) => void
+  onSource?: ((source: AssistantSource) => void) | undefined
+  onStop?: (() => void) | undefined
+  renderAnswer?: ((message: AssistantMessage, cite: (sourceId: string) => void) => ReactNode) | undefined
+  sendDisabled?: boolean | undefined
+  statusText?: string | undefined
+  suggestions?: ReadonlyArray<string> | undefined
+
+interface AssistantSource
+  detail?: string | undefined
+  id: string
+  label: string
+
+interface AssistantTool
+  detail?: string | undefined
+  label: string
+  status: 'done' | 'running' | 'failed'
+
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
+  density?: '' | 'compact' | 'standard' | 'comfortable' | undefined
+  icon?: 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'error' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'info' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'lock' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'offline' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'search-off' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'sort' | 'stock' | 'stop' | 'time' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | 'warning' | undefined
+  icons?: 'none' | 'leading' | 'only' | undefined
+  ref?: Ref<HTMLElement> | undefined
+  render?: RenderProp | undefined
+
+interface CardProps extends HTMLAttributes<HTMLElement>
+  padding?: 'standard' | 'none' | undefined
+  ref?: Ref<HTMLElement> | undefined
+  render?: RenderProp | undefined
+  surface?: 'panel' | 'raised' | 'glass' | undefined
+
+interface CarouselProps extends DataAttributes
+  className?: string | undefined
+  index?: number | undefined
+  label: string
+  layout?: 'compact' | 'feature' | 'poster' | undefined
+  onIndexChange?: ((index: number) => void) | undefined
+  slides: ReadonlyArray<CarouselSlide>
+
+interface Command
+  disabled?: boolean | undefined
+  group?: string | undefined
+  hint?: string | undefined
+  icon?: string | undefined
+  id: string
+  keywords?: ReadonlyArray<string> | undefined
+  label: string
+
+interface Commands
+  open: (options: CommandsOptions) => Promise<string | null>
+
+interface CommandsOptions
+  commands: ReadonlyArray<Command>
+  label?: string | undefined
+  placeholder?: string | undefined
+
+interface CommandsTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement>
+  commands: ReadonlyArray<Command>
+  label?: string | undefined
+  onChosen?: ((id: string) => void) | undefined
+  placeholder?: string | undefined
+  ref?: Ref<HTMLElement> | undefined
+  render?: RenderProp | undefined
+
+interface ConfirmationOptions
+  cancelLabel?: string | undefined
+  confirmLabel: string
+  destructive?: boolean | undefined
+  message: string
+  title: string
+
+interface ConsentController extends Store<ConsentDecision | null>
+  acceptAll: () => void
+  allows: (purpose: ConsentPurpose) => boolean
+  gate: (purpose: ConsentPurpose, start: () => () => void) => () => void
+  purposes: ReadonlyArray<ConsentPurpose>
+  rejectAll: () => void
+  save: (granted: ReadonlyArray<ConsentPurpose>) => void
+
+interface ConsentDecision
+  granted: ReadonlyArray<ConsentPurpose>
+  version: string
+
+interface ConsentLabels
+  accept: string
+  analytics: string
+  description: string
+  manage: string
+  media: string
+  necessary: string
+  reject: string
+  save: string
+  title: string
+
+interface ConsentOptions
+  onError?: ((error: unknown) => void) | undefined
+  purposes?: ReadonlyArray<ConsentPurpose> | undefined
+  storage?: ConsentStorage | undefined
+  version: string
+
+interface ConsentProps
+  controller: ConsentController
+  labels: ConsentLabels
+
+interface ConsentStorage
+  read: () => unknown
+  write: (decision: ConsentDecision) => void
+
+interface CopyFeedbackProps extends DataAttributes
+  compact?: boolean | undefined
+  copiedMessage: string
+  fieldLabel?: string | undefined
+  label: string
+  manualMessage: string
+  resetAfter?: number | undefined
+  value: string
+
+interface CountdownProps extends DataAttributes
+  deadline: number
+  onElapsed?: (() => void) | undefined
+
+interface CourtesyPageCopy
+  action?: string | undefined
+  brand: string
+  description: string
+  heading: string
+  offline?: string | undefined
+  secondaryAction?: string | undefined
+
+interface CourtesyPageProps extends DataAttributes
+  children?: ReactNode
+  copy: CourtesyPageCopy
+  onAction?: (() => void) | undefined
+  onSecondaryAction?: (() => void) | undefined
+  status: CourtesyStatus
+
+interface DateTextProps
+  timeZone?: string | undefined
+  value: string | null | undefined
+  withTime?: boolean | undefined
+
+interface DensityProps extends HTMLAttributes<HTMLElement>
+  children?: ReactNode
+  ref?: Ref<HTMLElement> | undefined
+  render?: RenderProp | undefined
+  value?: '' | 'compact' | 'standard' | 'comfortable' | undefined
+
+interface DialogCloseProps extends ButtonHTMLAttributes<HTMLButtonElement>
+  result?: unknown
+
+interface DialogPartProps extends HTMLAttributes<HTMLElement>
+  render?: RenderProp | undefined
+
+interface EmptyStateProps extends DataAttributes
+  children?: ReactNode
+  density?: '' | 'compact' | 'standard' | 'comfortable' | undefined
+  headingLevel?: number | undefined
+  icon?: 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'error' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'info' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'lock' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'offline' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'search-off' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'sort' | 'stock' | 'stop' | 'time' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | 'warning' | undefined
+  icons?: 'none' | 'leading' | 'only' | undefined
+  kind?: EmptyStateKind | undefined
+  title?: string | undefined
+
+interface FeedbackIncident
+  code: string
+  deadline: number | null
+  kind: string
+  message: string
+  tone?: IncidentTone | undefined
+
+interface FeedbackOutcome
+  message: string
+  undo?: (() => void) | undefined
+
+interface FeedbackQuestion
+  accept: string
+  decline: string
+  message: string
+
+interface FieldErrorProps extends HTMLAttributes<HTMLElement>
+  children?: ReactNode
+  render?: RenderProp | undefined
+
+interface IconProps
+  className?: string | undefined
+  label?: string | undefined
+  name: 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'error' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'info' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'lock' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'offline' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'search-off' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'sort' | 'stock' | 'stop' | 'time' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | 'warning'
+
+interface KnownPerson
+  id: string
+  name: string
+
+interface KpiDelta
+  format?: KpiFormat | undefined
+  tone: KpiTone
+  value: number
+
+interface KpiProps extends DataAttributes
+  delta?: KpiDelta | undefined
+  format?: KpiFormat | undefined
+  label: string
+  period?: string | undefined
+  series?: ReadonlyArray<number> | undefined
+  state?: KpiState | undefined
+  value: number
+
+interface Language
+  flag: FlagCode
+  locale: string
+  nativeName: string
+
+interface LanguageMenuProps extends DataAttributes
+  flags?: boolean | undefined
+  href?: LanguageHref | undefined
+  icons?: 'none' | 'leading' | 'only' | undefined
+  labelled?: boolean | undefined
+  languages?: ReadonlyArray<Language> | undefined
+
+interface ListTop
+  focus: (options?: FocusOptions | undefined) => void
+  scrollIntoView?: ((options?: ScrollIntoViewOptions | undefined) => void) | undefined
+
+interface LoginCredentials
+  password: string
+  username: string
+
+interface LoginPageCopy
+  brand: string
+  busy: string
+  description: string
+  heading: string
+  hidePassword: string
+  password: string
+  required: string
+  reset?: string | undefined
+  showPassword: string
+  signIn: string
+  username: string
+
+interface LoginPageProps extends DataAttributes
+  busy?: boolean | undefined
+  children?: ReactNode
+  copy: LoginPageCopy
+  error?: string | undefined
+  onResetPassword?: (() => void) | undefined
+  onSignIn: (credentials: LoginCredentials) => void
+
+interface MessagesProps extends DataAttributes
+  connection?: boolean | undefined
+  density?: '' | 'compact' | 'standard' | 'comfortable' | undefined
+  paused?: boolean | undefined
+  width?: 'narrow' | 'regular' | 'wide' | undefined
+
+interface MessageTimes
+  error: number
+  success: number
+  undo: number
+  warning: number
+
+interface NoticeProps extends DataAttributes
+  announce?: boolean | undefined
+  children?: ReactNode
+  code?: string | null | undefined
+  density?: '' | 'compact' | 'standard' | 'comfortable' | undefined
+  dismissible?: boolean | undefined
+  heading?: string | undefined
+  icons?: 'none' | 'leading' | 'only' | undefined
+  message: string
+  messageId?: string | undefined
+  onDismissed?: (() => void) | undefined
+  ref?: Ref<HTMLElement> | undefined
+  surface?: NoticeSurface | undefined
+  tone?: NoticeTone | undefined
+
+interface PageHeaderHandle
+  focus: (options?: FocusOptions | undefined) => void
+  scrollIntoView: (options?: ScrollIntoViewOptions | undefined) => void
+
+interface PageHeaderProps extends DataAttributes
+  children?: ReactNode
+  context?: string | undefined
+  density?: '' | 'compact' | 'standard' | 'comfortable' | undefined
+  description?: string | undefined
+  icons?: 'none' | 'leading' | 'only' | undefined
+  layout?: PageHeaderLayout | undefined
+  phoneDetails?: boolean | undefined
+  ref?: Ref<PageHeaderHandle> | undefined
+  title: string
+
+interface PagerProps extends DataAttributes
+  density?: '' | 'compact' | 'standard' | 'comfortable' | undefined
+  icons?: 'none' | 'leading' | 'only' | undefined
+  label: string
+  layout?: PagerLayout | undefined
+  onPageChange: (page: number) => void
+  onSizeChange?: ((size: number) => void) | undefined
+  page: number
+  size: number
+  sizes?: ReadonlyArray<number> | undefined
+  top?: ListTop | null | undefined
+  total: number
+
+interface PasswordFieldProps extends DataAttributes
+  children: ReactElement<InputHTMLAttributes<HTMLInputElement>, 'input'>
+  className?: string | undefined
+  disabled?: boolean | undefined
+  hideLabel: string
+  onVisibleChange?: ((visible: boolean) => void) | undefined
+  showLabel: string
+  visible?: boolean | undefined
+
+interface PhoneFoldProps extends DetailsHTMLAttributes<HTMLDetailsElement>
+  ref?: Ref<HTMLDetailsElement> | undefined
+  render?: RenderProp | undefined
+
+interface PreventClickThroughProps extends ButtonHTMLAttributes<HTMLButtonElement>
+  render?: RenderProp | undefined
+
+interface ProgressProps extends DataAttributes
+  label: string
+  percentage?: boolean | undefined
+  value?: number | null | undefined
+
+interface QuestionProps extends DataAttributes
+  announce?: boolean | undefined
+  onAnswered?: ((accepted: boolean) => void) | undefined
+
+interface ReferenceTextProps
+  person?: KnownPerson | null | undefined
+  value: string | null | undefined
+
+interface ScrollRowProps extends HTMLAttributes<HTMLElement>
+  ref?: Ref<HTMLElement> | undefined
+  render?: RenderProp | undefined
+
+interface SegmentedControlProps extends DataAttributes
+  busy?: boolean | undefined
+  defaultValue?: string | undefined
+  density?: '' | 'compact' | 'standard' | 'comfortable' | undefined
+  describedBy?: string | undefined
+  disabled?: boolean | undefined
+  fill?: boolean | undefined
+  icons?: 'none' | 'leading' | undefined
+  inputRef?: Ref<HTMLInputElement> | undefined
+  invalid?: boolean | undefined
+  label: string
+  name?: string | undefined
+  onBlur?: (() => void) | undefined
+  onValueChange?: ((value: string) => void) | undefined
+  options: ReadonlyArray<SegmentedOption>
+  showLabel?: boolean | undefined
+  value?: string | undefined
+
+interface SegmentedOption
+  count?: number | undefined
+  disabled?: boolean | undefined
+  icon?: 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'error' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'info' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'lock' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'offline' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'search-off' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'sort' | 'stock' | 'stop' | 'time' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | 'warning' | undefined
+  label: string
+  value: string
+
+interface SheetConfig
+  ariaDescribedBy?: string | undefined
+  ariaLabel?: string | undefined
+  autoFocus?: AutoFocus | undefined
+  density?: 'compact' | 'standard' | 'comfortable' | undefined
+  disableClose?: boolean | undefined
+  height?: string | undefined
+  id?: string | undefined
+  maxHeight?: string | undefined
+  maxWidth?: string | undefined
+  role?: 'dialog' | 'alertdialog' | undefined
+  width?: 'narrow' | 'regular' | 'wide' | (string & {}) | undefined
+
+interface SheetProps
+  close: (result?: R | undefined) => void
+  data: D
+  id: string
+
+interface SheetRef
+  close: (result?: R | undefined) => void
+  closed: Promise<R | undefined>
+  id: string
+
+interface Sheets
+  open: <D, R>(component: ComponentType<SheetProps<D, R>>, data: D, config?: SheetConfig | undefined) => SheetRef<R>
+  openDialog: <D, R>(component: ComponentType<SheetProps<D, R>>, data: D, config?: SheetConfig | undefined) => SheetRef<R>
+  openSideSheet: <D, R>(component: ComponentType<SheetProps<D, R>>, data: D, config?: SheetConfig | undefined) => SheetRef<R>
+
+interface SheetsWithConfirm extends Sheets
+  confirm: (options: ConfirmationOptions) => Promise<boolean | undefined>
+
+interface SidebarItem
+  count?: number | undefined
+  href: string
+  icon: 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'error' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'info' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'lock' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'offline' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'search-off' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'sort' | 'stock' | 'stop' | 'time' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | 'warning'
+  id: string
+  label: string
+
+interface SidebarProps extends DataAttributes
+  collapsed?: boolean | undefined
+  current?: string | null | undefined
+  headingLevel?: number | undefined
+  label: string
+  onCollapsedChange?: ((collapsed: boolean) => void) | undefined
+  onNavigate?: ((item: SidebarItem, event: MouseEvent<HTMLAnchorElement, MouseEvent>) => void) | undefined
+  renderLink?: ((props: SidebarLinkProps, item: SidebarItem) => ReactElement<unknown, string | JSXElementConstructor<any>>) | undefined
+  sections: ReadonlyArray<SidebarSection>
+
+interface SidebarSection
+  items: ReadonlyArray<SidebarItem>
+  label?: string | undefined
+
+interface SkeletonProps extends DataAttributes
+  label: string
+  rows?: number | undefined
+
+interface StatusChipProps extends DataAttributes
+  children?: ReactNode
+  density?: '' | 'compact' | 'standard' | 'comfortable' | undefined
+  icon?: 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'error' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'info' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'lock' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'offline' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'search-off' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'sort' | 'stock' | 'stop' | 'time' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | 'warning' | undefined
+  icons?: 'none' | 'leading' | 'only' | undefined
+  tone: StatusTone
+
+interface SupportCodeProps extends DataAttributes
+  code: string
+
+interface TableColumn
+  align?: 'start' | 'end' | undefined
+  format?: 'number' | 'date' | 'text' | undefined
+  header: string
+  key: string
+  phone?: 'title' | 'detail' | 'hidden' | undefined
+  sortable?: boolean | undefined
+
+interface TableProps extends DataAttributes
+  actions?: ReactNode
+  cells?: Readonly<Record<string, (row: Row) => ReactNode>> | undefined
+  code?: string | null | undefined
+  columns: ReadonlyArray<TableColumn>
+  density?: '' | 'compact' | 'standard' | 'comfortable' | undefined
+  emptyKind?: EmptyStateKind | undefined
+  headingLevel?: number | undefined
+  label: string
+  onPageChange?: ((page: number) => void) | undefined
+  onRetry?: (() => void) | undefined
+  onSelectedChange?: ((selected: ReadonlyArray<string>) => void) | undefined
+  onSizeChange?: ((size: number) => void) | undefined
+  onSortChange?: ((sort: TableSort | null) => void) | undefined
+  page?: number | undefined
+  rowKey: (row: Row) => string
+  rowTitle?: ((row: Row) => string) | undefined
+  rows: ReadonlyArray<Row>
+  selectable?: boolean | undefined
+  selected?: ReadonlyArray<string> | undefined
+  size?: number | undefined
+  sizes?: ReadonlyArray<number> | undefined
+  sort?: TableSort | null | undefined
+  state?: TableState | undefined
+
+interface TableSort
+  direction: 'ascending' | 'descending'
+  key: string
+
+interface TooltipProps
+  children: ReactElement<{ ref?: Ref<HTMLElement> | undefined; }, string | JSXElementConstructor<any>>
+  text?: string | null | undefined
+
+interface UiOptions
+  density?: 'compact' | 'standard' | 'comfortable' | undefined
+  icons?: 'none' | 'leading' | 'only' | undefined
+  width?: 'narrow' | 'regular' | 'wide' | undefined
+
+interface UiProviderProps
+  children?: ReactNode
+  clock?: Clock | undefined
+  locale?: string | undefined
+  messageTimes?: Partial<MessageTimes> | undefined
+  messages?: Partial<Readonly<Record<'keanu.carousel.next' | 'keanu.carousel.previous' | 'keanu.carousel.role' | 'keanu.carousel.slide' | 'keanu.assistant.cancel' | 'keanu.assistant.commands' | 'keanu.assistant.copied' | 'keanu.assistant.copy' | 'keanu.assistant.copyManual' | 'keanu.assistant.down' | 'keanu.assistant.edit' | 'keanu.assistant.editor' | 'keanu.assistant.fork' | 'keanu.assistant.hide' | 'keanu.assistant.next' | 'keanu.assistant.open' | 'keanu.assistant.previous' | 'keanu.assistant.retry' | 'keanu.assistant.save' | 'keanu.assistant.suggestions' | 'keanu.assistant.up' | 'keanu.assistant.approve' | 'keanu.assistant.assistant' | 'keanu.assistant.busy' | 'keanu.assistant.conversation' | 'keanu.assistant.done' | 'keanu.assistant.failed' | 'keanu.assistant.help' | 'keanu.assistant.message' | 'keanu.assistant.placeholder' | 'keanu.assistant.reject' | 'keanu.assistant.running' | 'keanu.assistant.send' | 'keanu.assistant.sources' | 'keanu.assistant.steps' | 'keanu.assistant.stop' | 'keanu.assistant.user' | 'keanu.confirmation.cancel' | 'keanu.copy.field' | 'keanu.countdown.now' | 'keanu.countdown.wait' | 'keanu.dialog.close' | 'keanu.empty.filtered.help' | 'keanu.empty.filtered.title' | 'keanu.empty.firstUse.help' | 'keanu.empty.firstUse.title' | 'keanu.empty.noData.help' | 'keanu.empty.noData.title' | 'keanu.empty.permission.help' | 'keanu.empty.permission.title' | 'keanu.format.missing' | 'keanu.format.unavailableName' | 'keanu.format.unnamedUser' | 'keanu.kpi.empty' | 'keanu.kpi.loading' | 'keanu.kpi.trend' | 'keanu.language.label' | 'keanu.messages.more' | 'keanu.messages.offline' | 'keanu.messages.region' | 'keanu.messages.undo' | 'keanu.notice.close' | 'keanu.pager.next' | 'keanu.pager.nextWord' | 'keanu.pager.of' | 'keanu.pager.page' | 'keanu.pager.perPage' | 'keanu.pager.position' | 'keanu.pager.previous' | 'keanu.pager.previousWord' | 'keanu.pager.range' | 'keanu.supportCode.copied' | 'keanu.supportCode.copy' | 'keanu.supportCode.field' | 'keanu.supportCode.label' | 'keanu.supportCode.manual' | 'keanu.table.selectPage' | 'keanu.table.selectRow' | 'keanu.table.selected' | 'keanu.table.clear' | 'keanu.table.sorted' | 'keanu.table.ascending' | 'keanu.table.descending' | 'keanu.table.sortBy' | 'keanu.table.direction' | 'keanu.table.loading' | 'keanu.table.failed' | 'keanu.table.retry' | 'keanu.commands.label' | 'keanu.commands.placeholder' | 'keanu.commands.empty' | 'keanu.commands.results' | 'keanu.sidebar.labels', string>>> | undefined
+  options?: UiOptions | undefined
+  supportCodePrefix?: string | undefined
+  timeZone?: string | undefined
+
+type AssistantAction = { readonly id: string; readonly type: 'edit'; readonly text: string; } | { readonly id: string; readonly type: 'fork' | 'retry' | 'previous' | 'next'; } | { readonly id: string; readonly type: 'feedback'; readonly value: AssistantFeedback; }
+
+type AssistantFeedback = 'up' | 'down' | null
+
+type AssistantLayout = 'inline' | 'chat' | 'workbench' | 'sidecar' | 'floating'
+
+type AutoFocus = 'first-tabbable' | 'dialog' | (string & {})
+
+type CardPadding = 'standard' | 'none'
+
+type CardSurface = 'panel' | 'raised' | 'glass'
+
+type CarouselLayout = 'compact' | 'feature' | 'poster'
+
+type CarouselSlide = CarouselSlide<'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'error' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'info' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'lock' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'offline' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'search-off' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'sort' | 'stock' | 'stop' | 'time' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | 'warning'>
+
+type ConsentPurpose = 'analytics' | 'media'
+
+type CourtesyStatus = 'offline' | 403 | 404 | 500 | 503
+
+type DataAttributes = { readonly [x: `data-${string}`]: string | undefined; }
+
+type Density = 'compact' | 'standard' | 'comfortable'
+function Density(props: DensityProps): ReactNode
+
+type EmptyStateKind = 'first-use' | 'filtered-empty' | 'no-permission' | 'no-data'
+
+type FieldBinding = UseFormRegisterReturn<Name> & { readonly 'aria-busy'?: true | undefined; readonly 'aria-invalid': true | undefined; readonly 'aria-describedby': string | undefined; }
+
+type FlagCode = 'it' | 'gb'
+
+type Form = UseFormReturn<T, Context, Output> & { field<Name extends FieldPath<T>>(name: Name, rules?: RegisterOptions<T, Name> | undefined, hintId?: string | undefined): FieldBinding<Name>; error(name: FieldPath<T>): ReactElement<unknown, string | JSXElementConstructor<any>> | null; errorId(name: FieldPath<T>): string | undefined; }
+
+type Icons = 'none' | 'leading' | 'only'
+
+type IncidentTone = 'error' | 'warning'
+
+type KpiFormat = 'number' | 'compact' | 'percent'
+
+type KpiState = 'ready' | 'loading' | 'empty'
+
+type KpiTone = 'neutral' | 'positive' | 'critical'
+
+type LanguageHref = (language: Language, path: string) => string
+
+type NoticeSurface = 'inline' | 'banner' | 'toast'
+
+type NoticeTone = 'error' | 'info' | 'warning' | 'success' | 'neutral'
+
+type PageHeaderLayout = 'inline' | 'stacked'
+
+type PagerLayout = 'full' | 'minimal'
+
+type RenderProp = ReactElement<unknown, string | JSXElementConstructor<any>> | ((props: HTMLAttributes<HTMLElement>) => ReactElement<unknown, string | JSXElementConstructor<any>>)
+
+type SidebarLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { readonly ref?: RefCallback<HTMLElement> | undefined; }
+
+type StatusTone = 'info' | 'neutral' | 'positive' | 'attention' | 'critical'
+
+type TableState = 'error' | 'ready' | 'loading' | 'empty'
+
+type Text = (id: 'keanu.carousel.next' | 'keanu.carousel.previous' | 'keanu.carousel.role' | 'keanu.carousel.slide' | 'keanu.assistant.cancel' | 'keanu.assistant.commands' | 'keanu.assistant.copied' | 'keanu.assistant.copy' | 'keanu.assistant.copyManual' | 'keanu.assistant.down' | 'keanu.assistant.edit' | 'keanu.assistant.editor' | 'keanu.assistant.fork' | 'keanu.assistant.hide' | 'keanu.assistant.next' | 'keanu.assistant.open' | 'keanu.assistant.previous' | 'keanu.assistant.retry' | 'keanu.assistant.save' | 'keanu.assistant.suggestions' | 'keanu.assistant.up' | 'keanu.assistant.approve' | 'keanu.assistant.assistant' | 'keanu.assistant.busy' | 'keanu.assistant.conversation' | 'keanu.assistant.done' | 'keanu.assistant.failed' | 'keanu.assistant.help' | 'keanu.assistant.message' | 'keanu.assistant.placeholder' | 'keanu.assistant.reject' | 'keanu.assistant.running' | 'keanu.assistant.send' | 'keanu.assistant.sources' | 'keanu.assistant.steps' | 'keanu.assistant.stop' | 'keanu.assistant.user' | 'keanu.confirmation.cancel' | 'keanu.copy.field' | 'keanu.countdown.now' | 'keanu.countdown.wait' | 'keanu.dialog.close' | 'keanu.empty.filtered.help' | 'keanu.empty.filtered.title' | 'keanu.empty.firstUse.help' | 'keanu.empty.firstUse.title' | 'keanu.empty.noData.help' | 'keanu.empty.noData.title' | 'keanu.empty.permission.help' | 'keanu.empty.permission.title' | 'keanu.format.missing' | 'keanu.format.unavailableName' | 'keanu.format.unnamedUser' | 'keanu.kpi.empty' | 'keanu.kpi.loading' | 'keanu.kpi.trend' | 'keanu.language.label' | 'keanu.messages.more' | 'keanu.messages.offline' | 'keanu.messages.region' | 'keanu.messages.undo' | 'keanu.notice.close' | 'keanu.pager.next' | 'keanu.pager.nextWord' | 'keanu.pager.of' | 'keanu.pager.page' | 'keanu.pager.perPage' | 'keanu.pager.position' | 'keanu.pager.previous' | 'keanu.pager.previousWord' | 'keanu.pager.range' | 'keanu.supportCode.copied' | 'keanu.supportCode.copy' | 'keanu.supportCode.field' | 'keanu.supportCode.label' | 'keanu.supportCode.manual' | 'keanu.table.selectPage' | 'keanu.table.selectRow' | 'keanu.table.selected' | 'keanu.table.clear' | 'keanu.table.sorted' | 'keanu.table.ascending' | 'keanu.table.descending' | 'keanu.table.sortBy' | 'keanu.table.direction' | 'keanu.table.loading' | 'keanu.table.failed' | 'keanu.table.retry' | 'keanu.commands.label' | 'keanu.commands.placeholder' | 'keanu.commands.empty' | 'keanu.commands.results' | 'keanu.sidebar.labels', values?: Readonly<Record<string, string | number>> | undefined) => string
+
+type Width = 'narrow' | 'regular' | 'wide'
+
+# @keanui/ui-react/testing
+
+function clearOverlays(): void
+
+function onPhone(phone: boolean): void
+
+function renderWithUi(ui: ReactElement<unknown, string | JSXElementConstructor<any>>, options?: Omit<UiProviderProps, 'children'> | undefined): RenderResult

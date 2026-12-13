@@ -1,0 +1,67 @@
+# Shared look of every diagram in the repository: import it with "...@<path>/_keanu"
+# (docs/diagrams/README.md). A card fixes both its fill and its text colour:
+# the dark theme changes the canvas and the arrows, and a card must stay readable on both.
+# The name starts with "_" so it is not rendered itself.
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme-id: 0
+    pad: 40
+  }
+}
+classes: {
+  tech: {
+    shape: rectangle
+    width: 150
+    height: 104
+    icon.near: top-center
+    label.near: bottom-center
+    style: {
+      border-radius: 12
+      fill: "#ffffff"
+      stroke: "#d9d9d2"
+      font-size: 14
+      font-color: "#1c1c1a"
+    }
+  }
+  pkg: {
+    style: {
+      border-radius: 10
+      fill: "#eef6f1"
+      stroke: "#1f5a44"
+      font-color: "#1c1c1a"
+    }
+  }
+  group: {
+    style: {
+      border-radius: 16
+      # No fill and no fixed text colour: the title and the arrow labels inside a
+      # group take the theme's colours, readable on the light and on the dark canvas.
+      fill: transparent
+      stroke: "#c9c9c2"
+      stroke-dash: 0
+      font-size: 22
+      bold: true
+    }
+  }
+  # The one HTTP contract, and any interface that others must respect.
+  contract: {
+    style: {
+      border-radius: 10
+      fill: "#1f5a44"
+      stroke: "#1f5a44"
+      font-color: "#ffffff"
+      bold: true
+    }
+  }
+  # Something outside this repository: a project, a person, a service without an icon.
+  outside: {
+    style: {
+      border-radius: 10
+      fill: "#ffffff"
+      stroke: "#8a8a82"
+      stroke-dash: 4
+      font-color: "#1c1c1a"
+    }
+  }
+}

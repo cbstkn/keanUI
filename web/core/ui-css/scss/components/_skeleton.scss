@@ -1,0 +1,27 @@
+// keanu-skeleton: the rows of a list that loads. Part: -row.
+@mixin skeleton() {
+  .keanu-skeleton {
+    display: grid;
+    gap: var(--keanu-space-2);
+
+    .keanu-skeleton-row {
+      height: 1rem;
+      border-radius: var(--keanu-radius-chip, var(--keanu-radius-small));
+      background: var(--keanu-skeleton-fill, var(--keanu-color-surface-subtle));
+      animation: keanu-skeleton-pulse 1.7s ease-in-out infinite alternate;
+    }
+    .keanu-skeleton-row:last-child:not(:first-of-type) {
+      width: 60%;
+    }
+  }
+  @keyframes keanu-skeleton-pulse {
+    to {
+      opacity: 0.48;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .keanu-skeleton .keanu-skeleton-row {
+      animation: none;
+    }
+  }
+}

@@ -1,0 +1,80 @@
+// The review stays usable when a narrow panel moves below the project.
+.gallery-example-content > gallery-assistant,
+.gallery-assistant-demo {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.gallery-assistant-demo:is([data-placement='sidecar'], [data-placement='floating']) {
+  display: grid;
+  gap: var(--keanu-space-4);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  margin-inline: auto;
+  max-inline-size: var(--keanu-content-regular);
+}
+
+.gallery-assistant-demo .gallery-project {
+  display: grid;
+  gap: var(--keanu-space-5);
+  grid-template-columns: minmax(0, 1fr);
+  keanu-page-header {
+    margin: 0;
+  }
+}
+
+.gallery-handoff {
+  display: grid;
+  gap: var(--keanu-space-2);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  border-block-start: 1px solid var(--keanu-color-border);
+  padding-block-start: var(--keanu-space-4);
+  p {
+    margin: 0;
+    white-space: pre-line;
+  }
+}
+
+.gallery-assistant-demo[data-placement='floating'] {
+  min-block-size: calc(100dvh - 2 * var(--keanu-space-2));
+  .gallery-project,
+  .keanu-assistant {
+    grid-area: 1 / 1;
+  }
+
+  .gallery-project {
+    margin-block-end: calc(var(--keanu-target-size) + var(--keanu-space-5));
+  }
+
+  .keanu-assistant {
+    position: sticky;
+    inset-block-end: var(--keanu-space-2);
+    justify-self: end;
+    align-self: end;
+  }
+}
+
+@media (min-width: 46rem) {
+  .gallery-assistant-demo[data-placement='sidecar'] {
+    grid-template-columns: minmax(0, 1fr) min(48%, 26rem);
+  }
+
+  .gallery-assistant-demo[data-placement='floating'] {
+    .gallery-project {
+      margin-block-end: 0;
+      margin-inline-end: min(45%, 25rem);
+    }
+    .keanu-assistant {
+      inline-size: min(43%, 24rem);
+    }
+  }
+}
+
+// Inside a short catalogue frame, leave room for the toggle, two suggestion rows and the composer.
+@media (min-width: 37.5rem) {
+  .gallery-assistant-demo .keanu-assistant[data-layout='floating'] .keanu-assistant-log {
+    max-block-size: clamp(8rem, 100dvh - 21rem, min(60dvh, 38rem));
+  }
+}

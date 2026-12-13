@@ -1,0 +1,279 @@
+// keanu-agent-markdown: the answer's markdown as the elements the renderer makes from a closed tree (paragraphs,
+// headings, lists, quotes, tables, code), which carry no class of their own: they are styled by element under the
+// root. Parts: -block (one block of the text: a renderer draws a block that has closed once and leaves it alone
+// while the text after it grows), -link, -external (the mark after a link that leaves the application: an arrow the
+// stylesheet draws, and words for assistive technology), -address (the whole address, in the question a link that
+// leaves asks first), -image, -blocked (what shows
+// instead of an image that policy does not allow), -code (a block of code, a focusable region that scrolls sideways
+// inside itself), -lang (its language, as text), -table (the region around a table that scrolls inside itself),
+// -math (the TeX source, as code), -cited (a passage a source supports), -task (an item with a disabled checkbox).
+// State: data-keanu-streaming (the text is still arriving: the last line ends in a static cap, nothing moves),
+// data-keanu-active (on -cited: its source is the one selected in the source panel), data-keanu-align (on a table
+// cell: left, right or center; the tree never carries a style), data-keanu-level (on a heading: its level in the
+// markdown; its element is placed under the heading of its message, so the look follows this).
+// Nothing scrolls sideways at 320 px with the root text at twice its size: long words wrap, and what cannot wrap
+// scrolls in its own region.
+@use '../shared';
+
+@mixin agent-markdown() {
+  .keanu-agent-markdown {
+    display: block;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    line-height: var(--keanu-line-height-body);
+  }
+  .keanu-agent-markdown-block {
+    display: block;
+    min-inline-size: 0;
+  }
+  .keanu-agent-markdown-block > * {
+    margin-block: 0;
+  }
+  .keanu-agent-markdown-block + .keanu-agent-markdown-block,
+  .keanu-agent-markdown-block > * + * {
+    margin-block-start: var(--keanu-space-3);
+  }
+  // A block that drew nothing (a definition, dropped markup) takes no room.
+  .keanu-agent-markdown-block:empty {
+    display: none;
+  }
+
+  .keanu-agent-markdown :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--keanu-font-display);
+    font-size: var(--keanu-font-size-body);
+    font-weight: var(--keanu-font-weight-display);
+    line-height: var(--keanu-line-height-tight);
+  }
+  .keanu-agent-markdown [data-keanu-level='1'] {
+    font-size: var(--keanu-font-size-section);
+  }
+  .keanu-agent-markdown [data-keanu-level='2'] {
+    font-size: var(--keanu-font-size-large);
+  }
+
+  .keanu-agent-markdown :is(ul, ol) {
+    margin-block: 0;
+    padding-inline-start: var(--keanu-space-6);
+  }
+  .keanu-agent-markdown li + li {
+    margin-block-start: var(--keanu-space-1);
+  }
+  .keanu-agent-markdown li > :is(ul, ol, p) {
+    margin-block-start: var(--keanu-space-1);
+  }
+
+  .keanu-agent-markdown blockquote {
+    margin-inline: 0;
+    padding-inline-start: var(--keanu-space-3);
+    border-inline-start: 3px solid var(--keanu-color-border-control);
+    color: var(--keanu-color-text-muted);
+  }
+  .keanu-agent-markdown hr {
+    border: 0;
+    border-block-start: 1px solid var(--keanu-color-border);
+  }
+
+  // Inline code, and the code of a block (which the block's own rule colours).
+  .keanu-agent-markdown code {
+    padding: 0 var(--keanu-space-1);
+    border-radius: var(--keanu-radius-small);
+    background: var(--keanu-color-surface-subtle);
+    font-family: var(--keanu-font-mono);
+    font-size: 0.9em;
+  }
+
+  // A block of code: a region the keyboard reaches and that scrolls inside itself, never the page.
+  .keanu-agent-markdown-code {
+    @include shared.target;
+    display: block;
+    max-inline-size: 100%;
+    margin-block-end: 0;
+    padding: var(--keanu-space-3);
+    overflow-x: auto;
+    border: 1px solid var(--keanu-color-border);
+    border-radius: var(--keanu-radius-medium);
+    background: var(--keanu-color-surface-subtle);
+    font-family: var(--keanu-font-mono);
+    font-size: var(--keanu-font-size-small);
+    line-height: var(--keanu-line-height-body);
+    overflow-wrap: normal;
+    white-space: pre;
+    tab-size: 2;
+  }
+  .keanu-agent-markdown-code code {
+    padding: 0;
+    background: transparent;
+    font-size: inherit;
+  }
+  .keanu-agent-markdown-lang {
+    display: block;
+    margin-block-end: var(--keanu-space-1);
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+    font-weight: var(--keanu-font-weight-medium);
+  }
+
+  // A table: its region scrolls inside itself; its cells keep their words whole where they can.
+  .keanu-agent-markdown-table {
+    @include shared.target;
+    display: block;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+  .keanu-agent-markdown-table table {
+    border-collapse: collapse;
+    min-inline-size: 100%;
+    font-size: var(--keanu-font-size-small);
+    font-variant-numeric: tabular-nums;
+  }
+  .keanu-agent-markdown-table :is(th, td) {
+    padding: var(--keanu-space-2) var(--keanu-space-3);
+    border-block-end: 1px solid var(--keanu-color-border);
+    text-align: start;
+    overflow-wrap: normal;
+    vertical-align: top;
+  }
+  .keanu-agent-markdown-table th {
+    border-block-end-color: var(--keanu-color-border-control);
+    font-weight: var(--keanu-font-weight-strong);
+    white-space: nowrap;
+  }
+  .keanu-agent-markdown-table [data-keanu-align='left'] {
+    text-align: left;
+  }
+  .keanu-agent-markdown-table [data-keanu-align='right'] {
+    text-align: right;
+  }
+  .keanu-agent-markdown-table [data-keanu-align='center'] {
+    text-align: center;
+  }
+
+  // The TeX source, as code: inline in a line, where its one long token wraps anywhere, or a block that scrolls inside
+  // itself.
+  .keanu-agent-markdown-math {
+    padding: 0 var(--keanu-space-1);
+    border-radius: var(--keanu-radius-small);
+    background: var(--keanu-color-surface-subtle);
+    font-family: var(--keanu-font-mono);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  .keanu-agent-markdown :is(div, pre).keanu-agent-markdown-math {
+    display: block;
+    max-inline-size: 100%;
+    padding: var(--keanu-space-3);
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  // A link is the accent colour, underlined: never by colour alone. It is a button that opens the interstitial, so it
+  // is set to read as a link. Running text is exempt from the 44 px target (WCAG 2.5.8), so it keeps its line.
+  .keanu-agent-markdown-link {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--keanu-radius-small);
+    background: transparent;
+    color: var(--keanu-color-accent);
+    font: inherit;
+    text-align: start;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .keanu-agent-markdown-link:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+  // The mark of a link that leaves: a corner drawn with two edges in the colour of the link (no glyph for a reader
+  // to hear); the words inside it are for assistive technology and have no room on screen.
+  .keanu-agent-markdown-external {
+    display: inline-block;
+    inline-size: 0.4em;
+    block-size: 0.4em;
+    margin-inline-start: 0.25em;
+    border-block-start: 0.12em solid currentColor;
+    border-inline-end: 0.12em solid currentColor;
+    vertical-align: 0.35em;
+  }
+  .keanu-agent-markdown-external > span {
+    @include shared.hidden-text;
+  }
+  // The address a link really goes to, whole: it wraps anywhere, so no part of it is out of sight.
+  .keanu-agent-markdown-address {
+    display: block;
+    margin-block-start: var(--keanu-space-1);
+    padding: var(--keanu-space-2);
+    overflow-wrap: anywhere;
+    border-radius: var(--keanu-radius-small);
+    background: var(--keanu-color-surface-subtle);
+    font-family: var(--keanu-font-mono);
+    font-size: var(--keanu-font-size-small);
+  }
+
+  .keanu-agent-markdown-image {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--keanu-radius-small);
+  }
+  // An image the policy does not allow: its words, in a dashed box. The address is never given to the browser.
+  .keanu-agent-markdown-blocked {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    padding: var(--keanu-space-1) var(--keanu-space-2);
+    border: 1px dashed var(--keanu-color-border-control);
+    border-radius: var(--keanu-radius-small);
+    background: var(--keanu-color-surface-subtle);
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+  }
+  // Why it is not shown, for assistive technology.
+  .keanu-agent-markdown-blocked > span {
+    @include shared.hidden-text;
+  }
+
+  // A passage a source supports: a dotted underline; solid and tinted while its source is the selected one.
+  .keanu-agent-markdown-cited {
+    text-decoration: underline dotted;
+    text-decoration-color: var(--keanu-color-border-control);
+    text-underline-offset: 0.2em;
+  }
+  .keanu-agent-markdown-cited[data-keanu-active='true'] {
+    background: var(--keanu-color-surface-accent);
+    text-decoration-style: solid;
+  }
+
+  // A task item: a disabled box and its words, without the bullet.
+  .keanu-agent-markdown-task {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--keanu-space-2);
+    margin-inline-start: calc(-1 * var(--keanu-space-6));
+    list-style: none;
+  }
+  .keanu-agent-markdown-task input {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    margin: 0.2em 0 0;
+    accent-color: var(--keanu-color-accent);
+  }
+
+  // Still arriving: the last line ends in a static cap. No animation: the text growing is the only movement.
+  .keanu-agent-markdown[data-keanu-streaming='true'] > .keanu-agent-markdown-block:last-child > :is(p, h3, h4, h5, h6):last-child::after {
+    content: '';
+    display: inline-block;
+    inline-size: 0.5em;
+    block-size: 1em;
+    margin-inline-start: 0.15em;
+    vertical-align: text-bottom;
+    // A modern style draws the cap in the accent, a still gradient with a soft glow: it never moves or blinks.
+    border-radius: var(--keanu-caret-radius, 0);
+    background: var(--keanu-caret, currentColor);
+    box-shadow: var(--keanu-caret-glow, none);
+    opacity: var(--keanu-caret-opacity, 0.4);
+  }
+}

@@ -1,0 +1,4 @@
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r1"}}
+{"seq":2,"event":{"type":"TEXT_MESSAGE_START","messageId":"m1","role":"assistant"}}
+{"seq":3,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"The contract sta"}}
+{"seq":4,"event":{"type":"RUN_ERROR","message":"The model stopped answering.","code":"provider_unavailable"}}

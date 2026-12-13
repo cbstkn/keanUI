@@ -1,0 +1,35 @@
+// keanu-copy-feedback: a button that copies a text, and what it says after. Parts: -result, -field (the label of the
+// text to copy by hand), -input. State: the class keanu-compact for the icon-only button.
+@mixin copy-feedback() {
+  .keanu-copy-feedback {
+    display: contents;
+
+    .keanu-copy-result:empty {
+      display: none;
+    }
+    .keanu-copy-feedback-field {
+      display: grid;
+      gap: var(--keanu-space-1);
+      min-width: 0;
+      max-width: 100%;
+      color: var(--keanu-color-text-muted);
+    }
+    .keanu-copy-feedback-input {
+      min-width: 0;
+      max-width: 100%;
+      min-height: var(--keanu-target-size);
+      padding-inline: var(--keanu-space-2);
+      border: 1px solid var(--keanu-color-border-control);
+      border-radius: var(--keanu-radius-small);
+      background: var(--keanu-color-surface);
+      color: var(--keanu-color-text);
+      font: inherit;
+    }
+  }
+  // A phone zooms the page into a field under 16 px; "font: inherit" above undoes what base() gives every field.
+  @media (pointer: coarse) {
+    .keanu-copy-feedback .keanu-copy-feedback-input {
+      font-size: max(1rem, 1em);
+    }
+  }
+}

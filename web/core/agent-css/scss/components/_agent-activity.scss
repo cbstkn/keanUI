@@ -1,0 +1,44 @@
+// keanu-agent-activity: the one visible line that says what the run is doing ("Writing the answer…"). It is not a
+// live region: the thread's status region says the changes that matter, once. Parts: -label (its words).
+// State: data-keanu-status (idle: nothing to say, the line is gone; submitted, streaming, reconnecting,
+// awaiting-input, error). A static dot repeats the status next to the words; nothing blinks.
+@use '../shared';
+
+@mixin agent-activity() {
+  .keanu-agent-activity {
+    display: flex;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    min-inline-size: 0;
+    min-block-size: 1.5rem;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+  }
+  .keanu-agent-activity::before {
+    content: '';
+    flex: none;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--keanu-radius-full);
+    background: currentColor;
+  }
+  .keanu-agent-activity[data-keanu-status='idle'] {
+    display: none;
+  }
+  .keanu-agent-activity[data-keanu-status='streaming']::before,
+  .keanu-agent-activity[data-keanu-status='submitted']::before {
+    background: var(--keanu-color-accent);
+  }
+  .keanu-agent-activity[data-keanu-status='reconnecting']::before,
+  .keanu-agent-activity[data-keanu-status='awaiting-input']::before {
+    background: var(--keanu-color-warning);
+  }
+  .keanu-agent-activity[data-keanu-status='error']::before {
+    background: var(--keanu-color-danger);
+  }
+
+  .keanu-agent-activity-label {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

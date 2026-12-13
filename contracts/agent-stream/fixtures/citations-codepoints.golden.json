@@ -1,0 +1,110 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "👍 Fee: 30 € at the café. Renewal 🇮🇹 is automatic.",
+          "streaming": false,
+          "citations": [
+            {
+              "sourceId": "s1",
+              "start": 3,
+              "end": 26,
+              "locator": {
+                "kind": "text",
+                "start": 5120,
+                "end": 5143
+              },
+              "quote": "The fee is thirty euro."
+            },
+            {
+              "sourceId": "s2",
+              "start": 27,
+              "end": 53,
+              "locator": {
+                "kind": "page",
+                "page": 3,
+                "clause": "7.2"
+              },
+              "quote": "Renews automatically each year."
+            }
+          ],
+          "grounding": {
+            "status": "partial",
+            "claims": [
+              {
+                "start": 3,
+                "end": 26
+              },
+              {
+                "start": 27,
+                "end": 53
+              }
+            ],
+            "limitations": [
+              "One source is a draft."
+            ],
+            "limitationCodes": [
+              "incomplete"
+            ]
+          }
+        }
+      ],
+      "runId": "r1",
+      "end": "complete"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {
+    "s1": {
+      "id": "s1",
+      "kind": "document",
+      "title": "Price list",
+      "uri": "archive://document/42@rev7",
+      "origin": "Archive",
+      "publishedAt": "2026-03-02",
+      "documentId": "42",
+      "revisionId": "rev7"
+    },
+    "s2": {
+      "id": "s2",
+      "kind": "web",
+      "title": "Renewal terms",
+      "uri": "https://example.test/terms",
+      "snippet": "Renews automatically each year."
+    }
+  },
+  "suggestions": [
+    "Who signed it?",
+    "Show the renewal terms"
+  ],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r1",
+    "end": "complete",
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {},
+  "lastSeq": 15,
+  "warnings": [
+    {
+      "code": "unknown_source",
+      "detail": "s9",
+      "seq": 10
+    },
+    {
+      "code": "citation_out_of_range",
+      "detail": "m1",
+      "seq": 11
+    }
+  ]
+}

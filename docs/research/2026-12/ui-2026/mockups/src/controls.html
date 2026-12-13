@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controls, quiet proposal (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+</head>
+<body>
+<!-- Mockup: the control families in their states, as a real settings page and a specimen column. -->
+{{shell:people:New person}}
+    <div class="page">
+      <header class="header">
+        <div><h1>New person</h1><p>They get an invitation by email and can sign in once they accept</p></div>
+        <div class="actions"><button class="button ghost" type="button">Cancel</button><button class="button primary" type="button">Send invitation</button></div>
+      </header>
+      <div class="split">
+        <section class="panel panel-body form" aria-label="Details">
+          <div class="halves">
+            <div class="field"><span class="label">First name</span><div class="input"><span class="value">Mara</span></div></div>
+            <div class="field"><span class="label">Last name</span><div class="input focus"><span class="value">Lind</span></div></div>
+          </div>
+          <div class="field"><span class="label">Work email</span><div class="input invalid">{{icon:mail:small}}<span class="value">mara.lind@northwind</span>{{icon:error:small}}</div><span class="error-text">The address needs a domain, like northwind.example</span></div>
+          <div class="halves">
+            <div class="field"><span class="label">Role</span><div class="input"><span class="value">Site manager</span>{{icon:chevron-down:small}}</div></div>
+            <div class="field"><span class="label">Day rate <span class="muted">Optional</span></span><div class="input"><span class="affix">€</span><span class="value">420.00</span><span class="affix">per day</span></div></div>
+          </div>
+          <div class="field"><span class="label">Note for the invitation <span class="muted">Optional</span></span><div class="input area"><span class="placeholder">Shown in the email, under your name</span></div><span class="hint">Up to 300 characters</span></div>
+          <div class="field"><span class="label">Sites</span>
+            <div class="choice-list">
+              <span class="option"><span class="check on">{{tick}}</span><span><span>North yard extension</span><span class="hint">Lead: Ada Rossi</span></span></span>
+              <span class="option"><span class="check on">{{tick}}</span><span><span>Harbour front offices</span><span class="hint">Lead: Lia Bassi</span></span></span>
+              <span class="option"><span class="check"></span><span><span>Old mill conversion</span><span class="hint">Blocked until the permit is renewed</span></span></span>
+            </div>
+          </div>
+          <div class="field"><span class="label">Access</span>
+            <div class="choice-list">
+              <span class="option"><span class="radio"></span><span><span>Read only</span><span class="hint">Sees projects and files</span></span></span>
+              <span class="option"><span class="radio on"></span><span><span>Editor</span><span class="hint">Also edits budgets and logs hours</span></span></span>
+              <span class="option" style="opacity: 0.55"><span class="radio"></span><span><span>Owner</span><span class="hint">Only an owner can add another owner</span></span></span>
+            </div>
+          </div>
+        </section>
+        <div class="stack">
+          <section class="panel panel-body" aria-label="Notifications">
+            <h2 class="section-title">Notifications</h2>
+            <div class="toggle-row"><span><span>Daily summary</span><span class="hint">At 07:30, by email</span></span><span class="switch on" role="switch" aria-checked="true"></span></div>
+            <div class="toggle-row"><span><span>Overdue invoices</span><span class="hint">As they happen</span></span><span class="switch on" role="switch" aria-checked="true"></span></div>
+            <div class="toggle-row"><span><span>Weekend messages</span><span class="hint">Off until Monday 07:00</span></span><span class="switch" role="switch" aria-checked="false"></span></div>
+          </section>
+          <section class="panel panel-body sheet" aria-label="States">
+            <div class="specimen"><h2>Buttons</h2>
+              <div class="row-wrap"><button class="button primary" type="button">Save</button><button class="button" type="button">Duplicate</button><button class="button ghost" type="button">Skip</button></div>
+              <div class="row-wrap"><button class="button accent" type="button">{{icon:send:small}}Send</button><button class="button danger" type="button">Delete</button><button class="button" type="button" disabled>Disabled</button></div>
+              <div class="row-wrap"><button class="button primary busy" type="button" aria-busy="true"><span class="spinner"></span>Saving</button><button class="button square" type="button" aria-label="Edit">{{icon:edit:small}}</button><button class="button ghost square" type="button" aria-label="More">{{icon:more-horizontal:small}}</button><button class="button small" type="button">{{icon:add:small}}Small</button></div>
+            </div>
+            <div class="specimen"><h2>Status and badges</h2>
+              <div class="row-wrap"><span class="status success">Active</span><span class="status warning">Waiting</span><span class="status danger">Blocked</span><span class="status info">Scheduled</span><span class="status">Draft</span></div>
+              <div class="row-wrap"><span class="badge">Draft</span><span class="badge success">{{icon:check:small}}Paid</span><span class="badge warning">Due soon</span><span class="badge danger">Overdue</span><span class="badge info">New</span></div>
+            </div>
+            <div class="specimen"><h2>Avatars</h2>
+              <div class="row-wrap"><span class="avatar large">ML</span><span class="avatar">AR</span><span class="avatar small">TL</span><span class="avatars"><span class="avatar">AR</span><span class="avatar">LB</span><span class="avatar">GC</span><span class="avatar">+4</span></span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

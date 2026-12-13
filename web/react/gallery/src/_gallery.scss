@@ -1,0 +1,427 @@
+// The global styles of the gallery: the three brands, the base styles of
+// @keanui/design, the styles of @keanui/ui and of the agent interface (@keanui/agent-css), then the gallery's own few classes.
+// The default brand is the page's; a brand chosen in the address (?brand=harbor)
+// sets data-keanu-brand on the root, where the dialogs of the CDK find it too.
+//
+// Two stylesheets hold them: `styles.scss`, unlayered as an application includes them by default, and
+// `layered.scss` (the page loads it for `?cascade=layered`, `src/cascade.ts`), with the design's base styles in the
+// layer `keanu.base` and the styles of @keanui/ui in theirs. The cascade guard holds both to the same computed styles.
+@use '@keanui/design/scss/brands/default' as default-brand;
+@use '@keanui/design/scss/brands/harbor';
+@use '@keanui/design/scss/brands/meadow';
+@use '@keanui/design/scss/brands/styles' as style-presets;
+@use '@keanui/design/scss' as design;
+@use '@keanui/ui-css/scss' as ui;
+@use '@keanui/agent-css/scss' as agent;
+
+@mixin styles($layered) {
+  @include default-brand.tokens();
+  @include harbor.tokens($selector: ":root[data-keanu-brand='harbor']");
+  @include meadow.tokens($selector: ":root[data-keanu-brand='meadow']");
+  @include style-presets.tokens();
+  // Each screen is a page of its own: where the browser animates navigations, the page cross-fades and the current
+  // screen's pill slides (a modern style names it; reduced motion turns it off).
+  @include ui.page-transitions();
+  @if $layered {
+    @layer keanu.base {
+      @include design.base();
+    }
+    @include ui.styles($layered: true);
+    @include agent.styles($layer: 'keanu.components');
+  } @else {
+    @include design.base();
+    @include ui.styles();
+    @include agent.styles();
+  }
+
+  // The frame: on a desktop it fills the viewport and only the screen scrolls.
+  @include ui.app-shell {
+    .gallery-shell {
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      height: 100vh;
+      height: 100dvh;
+    }
+    .gallery-shell > main {
+      overflow: auto;
+      // A control the keyboard brings into view stops clear of the edge, its focus ring whole.
+      scroll-padding-block: var(--keanu-space-4);
+    }
+  }
+
+  // The screens of the gallery, a row of tabs that scrolls sideways on a phone; on the surface of the frame, frosted
+  // with the top bar in a modern style, where the current tab is a pill that slides between pages.
+  .gallery-screens {
+    @include ui.scroll-row($background: var(--keanu-color-surface));
+    @include ui.tabs($slide: true);
+    gap: var(--keanu-space-1);
+    padding-inline-start: var(--keanu-space-2);
+    border-block-end: 1px solid var(--keanu-edge, var(--keanu-color-border));
+    background: var(--keanu-color-surface);
+    @include ui.glass();
+  }
+
+  // A screen takes the whole width it is given up to the wide width of page content; its sections the regular one.
+  main > * {
+    @include ui.page-content(wide);
+    display: block;
+  }
+  .gallery-section {
+    @include ui.page-content(regular);
+    margin-block: var(--keanu-space-8);
+  }
+  .gallery-section > h2 {
+    margin: 0 0 var(--keanu-space-3);
+    font-family: var(--keanu-font-display);
+    font-size: var(--keanu-font-size-section);
+    font-weight: var(--keanu-font-weight-display);
+    line-height: var(--keanu-line-height-tight);
+  }
+  .gallery-note {
+    margin: 0 0 var(--keanu-space-3);
+    color: var(--keanu-color-text-muted);
+  }
+  .gallery-result:empty {
+    display: none;
+  }
+  .gallery-row,
+  .gallery-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--keanu-space-2);
+  }
+  .gallery-choices {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gallery-choices a {
+    text-decoration: none;
+  }
+  .gallery-stack {
+    display: grid;
+    gap: var(--keanu-space-3);
+  }
+  .gallery-index {
+    display: grid;
+    gap: var(--keanu-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gallery-index li {
+    display: grid;
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--keanu-space-3);
+  }
+  .gallery-index a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--keanu-target-size);
+    font-weight: var(--keanu-font-weight-strong);
+  }
+  .gallery-index span {
+    color: var(--keanu-color-text-muted);
+  }
+  @media (max-width: 599.98px) {
+    .gallery-index li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding-block-end: var(--keanu-space-2);
+    }
+  }
+  // In a modern style the screens are a grid of raised cards, the first one twice as wide where there is room; the
+  // whole card takes the pointer, its link keeps the focus ring.
+  :root[data-keanu-style] .gallery-index {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--keanu-space-3);
+  }
+  :root[data-keanu-style] .gallery-index li {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--keanu-space-1);
+    padding: var(--keanu-space-3) var(--keanu-space-5) var(--keanu-space-5);
+    border: 1px solid var(--keanu-edge, var(--keanu-color-border));
+    border-radius: var(--keanu-card-radius, var(--keanu-radius-large));
+    background: var(--keanu-color-surface);
+    box-shadow: var(--keanu-shadow-card, none);
+    transition:
+      box-shadow var(--keanu-duration-medium) var(--keanu-easing-standard),
+      translate var(--keanu-duration-medium) var(--keanu-easing-standard);
+  }
+  :root[data-keanu-style] .gallery-index a {
+    color: var(--keanu-color-text);
+    font-family: var(--keanu-font-display);
+    font-size: var(--keanu-font-size-large);
+    text-decoration: none;
+  }
+  :root[data-keanu-style] .gallery-index a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  @media (hover: hover) {
+    :root[data-keanu-style] .gallery-index li:hover {
+      box-shadow: var(--keanu-shadow-card-hover, none);
+      translate: var(--keanu-hover-lift, none);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root[data-keanu-style] .gallery-index li:hover {
+      translate: none;
+    }
+  }
+  @media (min-width: 900px) {
+    :root[data-keanu-style] .gallery-index li:first-child {
+      grid-column: span 2;
+    }
+  }
+
+  // A group of fields, drawn by the field styles of @keanui/ui (keanu-field, keanu-input, keanu-select, keanu-textarea).
+  .gallery-fields {
+    display: grid;
+    gap: var(--keanu-space-3);
+  }
+  // Filters side by side where there is room, each as wide as a short list needs.
+  .gallery-filters {
+    @include ui.page-content(narrow);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    align-items: end;
+  }
+  // A form of one or two fields: the narrow width of page content, as a form to fill in takes.
+  .gallery-form {
+    @include ui.page-content(narrow);
+  }
+  .gallery-check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    min-height: var(--keanu-target-size);
+  }
+  .gallery-check input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--keanu-color-accent);
+  }
+
+  .gallery-fold > summary,
+  .gallery-disclosure > summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--keanu-target-size);
+    cursor: pointer;
+    font-weight: var(--keanu-font-weight-strong);
+  }
+  .gallery-fold {
+    @include ui.phone-fold();
+  }
+
+  .gallery-tabs {
+    @include ui.scroll-row();
+    @include ui.tabs();
+    @include ui.page-content(narrow);
+    gap: var(--keanu-space-1);
+    border-block-end: 1px solid var(--keanu-color-border);
+  }
+
+  .gallery-terms {
+    @include ui.term-list();
+    @include ui.page-content(narrow);
+  }
+
+  // A list of records: the status keeps a column of its own at the end of every row, as
+  // wide as the widest status (a track every row shares), so it grows with the text.
+  .gallery-rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: var(--keanu-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid var(--keanu-color-border);
+  }
+  .gallery-rows:has(.gallery-row-reference) {
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+  }
+  .gallery-rows > li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    row-gap: var(--keanu-space-1);
+    padding-block: var(--keanu-space-2);
+    border-block-end: 1px solid var(--keanu-color-border);
+  }
+  .gallery-rows keanu-status-chip {
+    justify-self: start;
+  }
+  .gallery-row-name {
+    overflow-wrap: anywhere;
+  }
+  .gallery-row-reference {
+    color: var(--keanu-color-text-muted);
+    font-family: var(--keanu-font-mono);
+    font-size: var(--keanu-font-size-small);
+  }
+  @media (max-width: 599.98px) {
+    .gallery-rows:has(.gallery-row-reference) {
+      grid-template-columns: minmax(0, 1fr) max-content;
+    }
+    .gallery-row-reference {
+      grid-row: 2;
+    }
+  }
+
+  // Orders: whose they are (a segmented choice) and a filter for each state, then rows tinted by their state in a
+  // style that tints them, each with its amount.
+  .gallery-orders-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--keanu-space-3);
+    margin-block-end: var(--keanu-space-3);
+  }
+  .gallery-orders .gallery-row-reference {
+    display: block;
+  }
+  .gallery-amount {
+    justify-self: end;
+    padding: 0 var(--keanu-space-2);
+    border: 1px solid var(--keanu-color-border);
+    border-radius: var(--keanu-radius-full);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--keanu-font-weight-medium);
+    white-space: nowrap;
+  }
+  @media (max-width: 599.98px) {
+    // Keep the name and reference beside the two lines of status and amount.
+    .gallery-orders .gallery-row-name {
+      grid-row: span 2;
+    }
+    // The lists screen stacks all the examples. Short options can share a line
+    // without shrinking their tap targets, and still wrap at larger text sizes.
+    gallery-lists .gallery-section {
+      margin-block: var(--keanu-space-4);
+    }
+    gallery-lists .gallery-section > h2 {
+      margin-block-end: var(--keanu-space-2);
+    }
+    gallery-lists .gallery-stack {
+      gap: var(--keanu-space-2);
+    }
+    gallery-lists fieldset.keanu-choices {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--keanu-space-4);
+    }
+    .gallery-orders .gallery-amount {
+      grid-column: 2;
+    }
+  }
+
+  .gallery-pagers .gallery-section > h2:focus-visible,
+  .gallery-section > h2[tabindex]:focus-visible {
+    outline-offset: 4px;
+  }
+
+  .gallery-copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--keanu-space-2) var(--keanu-space-3);
+    margin: 0;
+  }
+  .gallery-copy > span:first-child {
+    font-family: var(--keanu-font-mono);
+  }
+
+  .gallery-icons {
+    display: grid;
+    // Three columns on a phone, so the whole set fits its budget of phone screens; never wider than the screen: at
+    // twice the root text size 7rem is wider than a third of a 320 px phone.
+    grid-template-columns: repeat(auto-fill, minmax(min(7rem, 100%), 1fr));
+    gap: var(--keanu-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gallery-icons li {
+    display: flex;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    min-width: 0;
+    font-family: var(--keanu-font-mono);
+    font-size: var(--keanu-font-size-small);
+    overflow-wrap: anywhere;
+  }
+
+  // The playground: the options beside the preview and its code from 900 px up; one column below, the options in a
+  // bottom sheet on a phone.
+  .gallery-playground {
+    display: grid;
+    gap: var(--keanu-space-6);
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .gallery-playground {
+      grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+    }
+  }
+  .gallery-playground-main {
+    display: grid;
+    gap: var(--keanu-space-6);
+    min-width: 0;
+  }
+  .gallery-playground h2 {
+    margin: 0 0 var(--keanu-space-3);
+    font-family: var(--keanu-font-display);
+    font-size: var(--keanu-font-size-large);
+    font-weight: var(--keanu-font-weight-display);
+    line-height: var(--keanu-line-height-tight);
+  }
+  .gallery-controls {
+    display: grid;
+    // Wide enough for the longest option ("Previous and next" at a comfortable density): a narrower column
+    // truncated it in the phone's options sheet.
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--keanu-space-3);
+  }
+  .gallery-playground-controls .gallery-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gallery-control-wide {
+    grid-column: 1 / -1;
+  }
+  .gallery-playground-preview > gallery-preview {
+    display: grid;
+    gap: var(--keanu-space-3);
+    align-content: start;
+    justify-items: start;
+    min-height: 8rem;
+    padding: var(--keanu-space-4);
+    border: 1px solid var(--keanu-color-border);
+    border-radius: var(--keanu-radius-medium);
+  }
+  // What spans the preview: a header, a notice, an empty state, a pager.
+  .gallery-playground-preview > gallery-preview > :is(keanu-page-header, keanu-notice, keanu-empty-state, keanu-pager) {
+    justify-self: stretch;
+  }
+  .gallery-playground-preview keanu-page-header {
+    margin-block-end: 0;
+  }
+  .gallery-playground-code pre {
+    margin: 0 0 var(--keanu-space-2);
+    padding: var(--keanu-space-3) var(--keanu-space-4);
+    border-radius: var(--keanu-radius-medium);
+    background: var(--keanu-color-surface-subtle);
+    font-family: var(--keanu-font-mono);
+    font-size: var(--keanu-font-size-small);
+    // The code wraps rather than scroll sideways: a phone reads it whole, and nothing widens the page.
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    // The catalogues are JSON beside the sources, imported by them: both are emitted under dist/.
+    "rootDir": ".",
+    "outDir": "dist",
+    "declaration": true,
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    // Sources import each other as .ts, so Node runs them unbuilt in the tests; the build rewrites those imports.
+    "rewriteRelativeImportExtensions": true,
+    // No DOM: the manifest and the catalogues are read on a server and in a test without one.
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["src", "i18n/*.json"]
+}

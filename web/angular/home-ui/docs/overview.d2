@@ -1,0 +1,17 @@
+...@../../../../docs/diagrams/_keanu
+direction: right
+
+app: "Angular application" {class: outside}
+backend: "Home backend\nOverview, activity, actions, decisions" {class: contract}
+package: "Home UI" {
+  class: group
+  panel: "Panel\nNow, rooms, energy, activity" {class: pkg}
+  dialog: "Confirmation\nRisk badge, countdown, Cancel focus" {class: pkg}
+  manifest: "Component manifest\nParts, states, tokens, messages" {class: pkg}
+  panel -> dialog: server request
+}
+ui: "@keanui/ui\nButtons, dialog, status chip, fields" {class: outside}
+package.panel -> ui: buttons and fields
+package.dialog -> ui: "KeanuSheets dialog, buttons, risk chip"
+app -> package.panel: "Data source and assistant slot"
+app -> backend: "Signed-in session"

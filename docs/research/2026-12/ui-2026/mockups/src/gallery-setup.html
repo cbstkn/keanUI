@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue site, setup (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<!-- Mockup: the catalogue site, one component page in setup mode: the package or a copy. Synthetic content. -->
+<div class="site">
+  {{site:button}}
+  <main class="doc">
+    <div class="doc-head">
+      <div class="crumb"><span>Actions</span>{{icon:chevron-right:small}}<span>Button</span></div>
+      <div class="doc-title">
+        <div><h1>Button</h1><p>Starts an action. One primary button per view; the label says what happens.</p></div>
+        <div class="facts"><span class="badge success">Angular and React</span><span class="badge">Parity checked</span><span class="badge">WCAG 2.2 AA</span></div>
+      </div>
+    </div>
+    <div class="modes">
+      <div class="segmented" role="group" aria-label="Mode"><button type="button" aria-pressed="false">Preview</button><button type="button" aria-pressed="false">Developer</button><button type="button" aria-pressed="true">Setup</button></div>
+      <button class="button" type="button" aria-label="Full screen">{{icon:open-in-new:small}}<span class="wide-only">Full screen</span></button>
+    </div>
+    <div class="ways">
+      <section class="panel way recommended" aria-label="Package">
+        <div class="way-head"><div><h2>Install the package</h2><p>The component stays ours: you get its fixes with every update.</p></div><span class="badge info">Recommended</span></div>
+        <div class="segmented" role="group" aria-label="Framework"><button type="button" aria-pressed="true">Angular</button><button type="button" aria-pressed="false">React</button></div>
+        <div class="step"><span class="step-label"><span class="n">1</span>Add the packages</span><div class="command-line"><span class="prompt-sign">$</span><span class="grow">pnpm add @keanui/ui @keanui/design</span><button class="button ghost small square" type="button" aria-label="Copy">{{icon:copy:small}}</button></div></div>
+        <div class="step"><span class="step-label"><span class="n">2</span>Load the tokens and the styles once</span><pre class="mini-source"><span class="at">@import</span> <span class="st">'@keanui/design/css/default.css'</span>;
+<span class="at">@import</span> <span class="st">'@keanui/design/css/base.css'</span>;
+<span class="at">@import</span> <span class="st">'@keanui/ui/css/ui.css'</span>;</pre></div>
+        <div class="step"><span class="step-label"><span class="n">3</span>Set the defaults of the app</span><pre class="mini-source">providers: [<span class="tk">provideKeanuUi</span>({ density: <span class="st">'standard'</span> })]</pre></div>
+      </section>
+      <section class="panel way" aria-label="Copy in">
+        <div class="way-head"><div><h2>Copy it into your project</h2><p>The code becomes yours to change. It no longer receives updates.</p></div></div>
+        <div class="segmented" role="group" aria-label="How"><button type="button" aria-pressed="true">Command</button><button type="button" aria-pressed="false">Agent skill</button></div>
+        <div class="step"><span class="step-label"><span class="n">1</span>Copy the button and what it needs</span><div class="command-line"><span class="prompt-sign">$</span><span class="grow">keanu add button</span><button class="button ghost small square" type="button" aria-label="Copy">{{icon:copy:small}}</button></div></div>
+        <div class="step"><span class="step-label"><span class="n">2</span>It writes these files and records their source</span><pre class="mini-source">src/ui/button/button.ts
+src/ui/button/button.css
+src/ui/tokens.css          <span class="cm">only if missing</span>
+keanu.json                  <span class="cm">version 0.4.0, checksum</span></pre></div>
+        <div class="step"><span class="step-label"><span class="n">3</span>Or ask your coding agent</span><div class="command-line"><span class="prompt-sign">›</span><span class="grow">Add the keanu button to the invite form</span></div><span class="hint">The keanu skill for Claude Code and Codex runs the same command and wires the import.</span></div>
+      </section>
+    </div>
+    <section class="panel table-wrap" aria-label="Trade-off">
+      <div class="panel-head"><h2>Which one</h2></div>
+      <table class="table compare">
+        <thead><tr><th></th><th>Package</th><th>Copied code</th></tr></thead>
+        <tbody>
+          <tr><td>Updates</td><td><span class="yes">{{icon:check-circle}}With every release</span></td><td><span class="no">{{icon:warning}}Only if you copy again</span></td></tr>
+          <tr><td>Security fixes</td><td><span class="yes">{{icon:check-circle}}Delivered by pnpm update</span></td><td><span class="no">{{icon:warning}}Yours to apply</span></td></tr>
+          <tr><td>Change the markup</td><td><span class="no">{{icon:warning}}Through inputs and tokens</span></td><td><span class="yes">{{icon:check-circle}}Any line</span></td></tr>
+          <tr><td>Parity and accessibility checks</td><td><span class="yes">{{icon:check-circle}}Run by us</span></td><td><span class="no">{{icon:warning}}Run by you</span></td></tr>
+          <tr><td>Brands and styles</td><td><span class="yes">{{icon:check-circle}}Same tokens</span></td><td><span class="yes">{{icon:check-circle}}Same tokens</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+</body>
+</html>

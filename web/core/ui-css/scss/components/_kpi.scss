@@ -1,0 +1,99 @@
+// keanu-kpi: a figure with its change and its trend. Parts: -label, -value, -delta (data-tone: positive, critical,
+// neutral), -change, -period, -sparkline, -summary (visually hidden), -empty. State: data-keanu-state (ready, loading,
+// empty); a keanu-skeleton holds the place while it loads. Every colour is a role of the brand, so each style of the
+// set draws the tile its own way; the drawing never moves.
+@mixin kpi() {
+  .keanu-kpi {
+    --keanu-kpi-ink: var(--keanu-color-text-muted);
+    // Positioned, so the hidden summary never stretches the page.
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--keanu-space-1);
+    min-width: 0;
+    padding: var(--keanu-space-4);
+    border: 1px solid var(--keanu-color-border);
+    border-radius: var(--keanu-radius-medium);
+    background-color: var(--keanu-color-surface);
+    color: var(--keanu-color-text);
+  }
+  .keanu-kpi-label {
+    margin: 0;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+    font-weight: var(--keanu-font-weight-strong);
+    line-height: var(--keanu-line-height-tight);
+  }
+  // A figure is never cut: at twice the text it wraps where it must.
+  .keanu-kpi-value {
+    margin: 0;
+    font-size: var(--keanu-font-size-title);
+    font-weight: var(--keanu-font-weight-display);
+    line-height: var(--keanu-line-height-tight);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .keanu-kpi-delta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--keanu-space-1);
+    margin: 0;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+    line-height: var(--keanu-line-height-body);
+  }
+  .keanu-kpi-delta .keanu-icon {
+    color: var(--keanu-kpi-ink);
+  }
+  .keanu-kpi-change {
+    color: var(--keanu-kpi-ink);
+    font-weight: var(--keanu-font-weight-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  .keanu-kpi-period {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .keanu-kpi-delta[data-tone=positive] {
+    --keanu-kpi-ink: var(--keanu-color-success);
+  }
+  .keanu-kpi-delta[data-tone=critical] {
+    --keanu-kpi-ink: var(--keanu-color-danger);
+  }
+  .keanu-kpi-delta[data-tone=neutral] {
+    --keanu-kpi-ink: var(--keanu-color-text-muted);
+  }
+  // Scaled to the tile's width at its own proportions, so the dot on the last value stays round.
+  .keanu-kpi-sparkline {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    margin-block-start: var(--keanu-space-2);
+    overflow: visible;
+    color: var(--keanu-color-accent);
+  }
+  .keanu-kpi-sparkline path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .keanu-kpi-sparkline circle {
+    fill: currentColor;
+  }
+  .keanu-kpi-empty {
+    margin: 0;
+    color: var(--keanu-color-text-muted);
+  }
+  .keanu-kpi[data-keanu-state=loading] > .keanu-skeleton {
+    padding-block-start: var(--keanu-space-1);
+  }
+  @media (forced-colors: active) {
+    .keanu-kpi-sparkline {
+      color: CanvasText;
+    }
+  }
+}

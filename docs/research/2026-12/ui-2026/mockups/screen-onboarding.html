@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding, quiet proposal (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="screens.css">
+<link rel="stylesheet" href="lucid.css">
+</head>
+<body>
+<!-- Mockup: step 2 of a 3-step onboarding; one question, role cards as large radios, Back and Continue, a skip link. -->
+<div class="onb">
+  <header class="onb-top">
+    <span class="product"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 13V3h2.2l5.6 6.6V3H13v10h-2.2L5.2 6.4V13z"/></svg></span>Northwind</span>
+    <a class="button ghost small" href="#">Skip for now</a>
+  </header>
+  <main class="onb-main">
+    <ol class="steps" aria-label="Setup progress">
+      <li class="done"><span><span class="mono">1</span><span class="label-text">Workspace</span></span></li>
+      <li aria-current="step"><span><span class="mono">2</span><span class="label-text">Your role</span></span></li>
+      <li><span><span class="mono">3</span><span class="label-text">Invite people</span></span></li>
+    </ol>
+    <p class="steps-caption phone-only">Step 2 of 3, your role</p>
+    <div class="onb-head">
+      <h1>What do you do at Northwind?</h1>
+      <p>We open the screens you need first and hide the rest. You can change this later in Settings</p>
+    </div>
+    <div class="roles" role="radiogroup" aria-label="Role">
+      <div class="role" role="radio" aria-checked="true" tabindex="0"><span class="row-icon"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M529.5-510.5Q550-531 550-560t-20.5-49.5Q509-630 480-630t-49.5 20.5Q410-589 410-560t20.5 49.5Q451-490 480-490t49.5-20.5ZM480-159q133-121 196.5-219.5T740-552q0-118-75.5-193T480-820q-109 0-184.5 75T220-552q0 75 65 173.5T480-159Zm0 79Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z"/></svg></span><strong>Site manager</strong><span class="radio on"></span><span class="hint">Daily logs, crews and deliveries on site</span></div>
+      <div class="role is-hover" role="radio" aria-checked="false" tabindex="-1"><span class="row-icon"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M319-250h322v-60H319v60Zm0-170h322v-60H319v60ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"/></svg></span><strong>Project lead</strong><span class="radio"></span><span class="hint">Plans, budgets and the client's view</span></div>
+      <div class="role is-focus" role="radio" aria-checked="false" tabindex="-1"><span class="row-icon"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M222-80q-43.75 0-74.37-30.63Q117-141.25 117-185v-125h127v-570l59.8 60 59.8-60 59.8 60 59.8-60 59.8 60 60-60 60 60 60-60 60 60 60-60v695q0 43.75-30.62 74.37Q781.75-80 738-80H222Zm516-60q20 0 32.5-12.5T783-185v-595H304v470h389v125q0 20 12.5 32.5T738-140ZM357-622v-60h240v60H357Zm0 134v-60h240v60H357Zm333-134q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9Zm0 129q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9ZM221-140h412v-110H177v65q0 20 12.65 32.5T221-140Zm-44 0v-110 110Z"/></svg></span><strong>Finance</strong><span class="radio"></span><span class="hint">Invoices, approvals and the monthly close</span></div>
+      <div class="role" role="radio" aria-checked="false" tabindex="-1"><span class="row-icon"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M38-160v-94q0-35 18-63.5t50-42.5q73-32 131.5-46T358-420q62 0 120 14t131 46q32 14 50.5 42.5T678-254v94H38Zm700 0v-94q0-63-32-103.5T622-423q69 8 130 23.5t99 35.5q33 19 52 47t19 63v94H738ZM250-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42Zm426 0q-42 42-108 42-11 0-24.5-1.5T519-488q24-25 36.5-61.5T568-631q0-45-12.5-79.5T519-774q11-3 24.5-5t24.5-2q66 0 108 42t42 108q0 66-42 108ZM98-220h520v-34q0-16-9.5-31T585-306q-72-32-121-43t-106-11q-57 0-106.5 11T130-306q-14 6-23 21t-9 31v34Zm324.5-346.5Q448-592 448-631t-25.5-64.5Q397-721 358-721t-64.5 25.5Q268-670 268-631t25.5 64.5Q319-541 358-541t64.5-25.5ZM358-220Zm0-411Z"/></svg></span><strong>Office and people</strong><span class="radio"></span><span class="hint">Contracts, timesheets and onboarding</span></div>
+      <div class="role" role="radio" aria-checked="false" tabindex="-1"><span class="row-icon"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M180-80q-24.75 0-42.37-17.63Q120-115.25 120-140v-483q-17-6-28.5-21.39T80-680v-140q0-24.75 17.63-42.38Q115.25-880 140-880h680q24.75 0 42.38 17.62Q880-844.75 880-820v140q0 20.22-11.5 35.61T840-623v483q0 24.75-17.62 42.37Q804.75-80 780-80H180Zm0-540v480h600v-480H180Zm-40-60h680v-140H140v140Zm220 260h240v-60H360v60Zm120 40Z"/></svg></span><strong>Procurement</strong><span class="radio"></span><span class="hint">Suppliers, orders and stock in the yard</span></div>
+      <div class="role disabled" role="radio" aria-checked="false" aria-disabled="true" tabindex="-1"><span class="row-icon"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h70v-96q0-78.85 55.61-134.42Q401.21-920 480.11-920q78.89 0 134.39 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Zm0-60h520v-434H220v434Zm314.5-162.03Q557-324.06 557-355q0-30-22.67-54.5t-54.5-24.5q-31.83 0-54.33 24.5t-22.5 55q0 30.5 22.67 52.5t54.5 22q31.83 0 54.33-22.03ZM350-634h260v-96q0-54.17-37.88-92.08-37.88-37.92-92-37.92T388-822.08q-38 37.91-38 92.08v96ZM220-140v-434 434Z"/></svg></span><strong>Owner</strong><span class="radio"></span><span class="hint">Given by an owner, not chosen here</span></div>
+    </div>
+    <footer class="onb-foot">
+      <span class="onb-aside"><span class="avatar small">AR</span>Signed in as Ada Rossi</span>
+      <div class="actions">
+        <button class="button" type="button"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="m274-450 248 248-42 42-320-320 320-320 42 42-248 248h526v60H274Z"/></svg>Back</button>
+        <button class="button primary" type="button">Continue<svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg></button>
+      </div>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

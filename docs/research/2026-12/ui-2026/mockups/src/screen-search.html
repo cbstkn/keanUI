@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search, quiet proposal (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<!-- Mockup: search results grouped by kind, the match in bold, meta in mono, filters on the right; a no results variant. -->
+{{shell:overview:Search}}
+    <div class="page">
+      <div class="srch-field" role="search">{{icon:search}}<span class="typed">harbour<span class="caret"></span></span><span class="keys"><span class="key">Esc</span></span><button class="button ghost small square" type="button" aria-label="Clear">{{icon:close:small}}</button></div>
+      <nav class="tabs" role="tablist" aria-label="Result kinds">
+        <a href="#" role="tab" aria-selected="true">All<span class="count">24</span></a>
+        <a href="#" role="tab">Projects<span class="count">3</span></a>
+        <a href="#" role="tab">Invoices<span class="count">12</span></a>
+        <a href="#" role="tab">People<span class="count">2</span></a>
+        <a href="#" role="tab">Files<span class="count">7</span></a>
+      </nav>
+      <div class="srch-phone-bar"><span class="muted">24 results</span><button class="button small" type="button">{{icon:filter:small}}Filters<span class="badge">2</span></button></div>
+      <div class="srch-layout">
+        <div class="srch-results">
+          <div class="srch-summary wide-only"><span>24 results in 0.08 s, active and on hold, for Harbour Council</span><span class="keys"><span class="key">↑</span><span class="key">↓</span> to move, <span class="key">↵</span> to open</span></div>
+
+          <section class="srch-group" aria-labelledby="r-projects">
+            <div class="srch-group-head"><h2 id="r-projects">Projects<span class="mono">3</span></h2></div>
+            <div class="group-rows">
+              <a class="hit" href="#" aria-selected="true"><span class="row-icon">{{icon:document:small}}</span><span class="grow"><span class="title"><mark>Harbour</mark> front offices</span><span class="meta"><span>PRJ-0142</span><span>Harbour Council</span><span>Lead L. Bassi</span></span></span><span class="end"><span class="status success">Active</span></span></a>
+              <a class="hit" href="#"><span class="row-icon">{{icon:document:small}}</span><span class="grow"><span class="title"><mark>Harbour</mark> walk lighting</span><span class="meta"><span>PRJ-0157</span><span>Harbour Council</span><span>Lead T. Lind</span></span></span><span class="end"><span class="status warning">On hold</span></span></a>
+              <a class="hit" href="#"><span class="row-icon">{{icon:document:small}}</span><span class="grow"><span class="title">Old mill conversion, <mark>harbour</mark> side</span><span class="meta"><span>PRJ-0098</span><span>Greenfield Mills</span><span>Lead G. Conti</span></span></span><span class="end"><span class="status success">Active</span></span></a>
+            </div>
+          </section>
+
+          <section class="srch-group" aria-labelledby="r-invoices">
+            <div class="srch-group-head"><h2 id="r-invoices">Invoices<span class="mono">12</span></h2><a href="#">Show all 12</a></div>
+            <div class="group-rows">
+              <a class="hit" href="#"><span class="row-icon">{{icon:receipt:small}}</span><span class="grow"><span class="title">Stage 3 works, <mark>Harbour</mark> front offices</span><span class="meta"><span>INV-2026-0318</span><span>due 18 Dec</span></span></span><span class="end"><span class="badge warning">Due soon</span><span>{{money:18420.00}}</span></span></a>
+              <a class="hit" href="#"><span class="row-icon">{{icon:receipt:small}}</span><span class="grow"><span class="title">Scaffolding hire, <mark>Harbour</mark> walk</span><span class="meta"><span>INV-2026-0291</span><span>paid 2 Dec</span></span></span><span class="end"><span class="badge success">Paid</span><span>{{money:3150.00}}</span></span></a>
+              <a class="hit" href="#"><span class="row-icon">{{icon:receipt:small}}</span><span class="grow"><span class="title">Design fees, <mark>Harbour</mark> front offices</span><span class="meta"><span>INV-2026-0244</span><span>9 days late</span></span></span><span class="end"><span class="badge danger">Overdue</span><span>{{money:7900.00}}</span></span></a>
+            </div>
+          </section>
+
+          <section class="srch-group" aria-labelledby="r-people">
+            <div class="srch-group-head"><h2 id="r-people">People<span class="mono">2</span></h2></div>
+            <div class="group-rows">
+              <a class="hit" href="#"><span class="avatar">LB</span><span class="grow"><span class="title">Lia Bassi</span><span class="meta"><span>Project lead</span><span>on <mark>Harbour</mark> front offices</span></span></span><span class="end"><span class="mono">ext 214</span></span></a>
+              <a class="hit" href="#"><span class="avatar">RM</span><span class="grow"><span class="title">Rhea Moss, <mark>Harbour</mark> Council</span><span class="meta"><span>Client contact</span><span>rhea.moss@harbour.example</span></span></span><span class="end"><span class="mono">client</span></span></a>
+            </div>
+          </section>
+
+          <section class="srch-group" aria-labelledby="r-files">
+            <div class="srch-group-head"><h2 id="r-files">Files<span class="mono">7</span></h2><a href="#">Show all 7</a></div>
+            <div class="group-rows">
+              <a class="hit" href="#"><span class="row-icon">{{icon:document:small}}</span><span class="grow"><span class="title"><mark>harbour</mark>-front-plan-rev-c.pdf</span><span class="meta"><span>2.4 MB</span><span>Mara Lind</span><span>edited 3 Dec</span></span></span><span class="end">{{icon:download:small}}</span></a>
+              <a class="hit" href="#"><span class="row-icon">{{icon:image:small}}</span><span class="grow"><span class="title">Site photos, <mark>harbour</mark> wall, week 49</span><span class="meta"><span>36 images</span><span>Teo Lind</span><span>8 Dec</span></span></span><span class="end">{{icon:open-in-new:small}}</span></a>
+            </div>
+          </section>
+        </div>
+
+        <aside class="panel srch-filters" aria-label="Filters">
+          <div class="panel-head"><h2>Filters</h2><button class="button ghost small" type="button">Clear</button></div>
+          <div class="filter"><h3>Status</h3>
+            <span class="option"><span><span class="check on">{{tick}}</span>Active</span><span class="mono">15</span></span>
+            <span class="option"><span><span class="check on">{{tick}}</span>On hold</span><span class="mono">6</span></span>
+            <span class="option"><span><span class="check"></span>Closed</span><span class="mono">31</span></span>
+          </div>
+          <div class="filter"><h3>Client</h3>
+            <span class="option"><span><span class="radio on"></span>Harbour Council</span><span class="mono">21</span></span>
+            <span class="option"><span><span class="radio"></span>Greenfield Mills</span><span class="mono">3</span></span>
+            <span class="option"><span><span class="radio"></span>West School Trust</span><span class="mono">0</span></span>
+          </div>
+          <div class="filter"><h3>Updated</h3>
+            <div class="segmented" role="group" aria-label="Updated"><button type="button" aria-pressed="false">Any</button><button type="button" aria-pressed="true">30 days</button><button type="button" aria-pressed="false">Year</button></div>
+          </div>
+          <div class="filter"><h3>Owner</h3>
+            <div class="input"><span class="placeholder">Anyone</span>{{icon:chevron-down:small}}</div>
+          </div>
+        </aside>
+      </div>
+
+      <h2 class="variant-label">No results <span class="mono">variant</span></h2>
+      <section class="panel srch-empty" aria-label="No results">
+        <div class="state-card">
+          <span class="glyph">{{icon:search-off}}</span>
+          <h3>Nothing for <q>harbor yard 2025</q></h3>
+          <p>No project, invoice, person or file matches, with the filters Active and Harbour Council</p>
+          <div class="actions"><button class="button small" type="button">Clear filters</button><button class="button ghost small" type="button">Search all time</button></div>
+        </div>
+        <div class="suggest">
+          <h4>Try</h4>
+          <a href="#">{{icon:search:small}}<span>Search for <strong>harbour yard</strong> instead</span></a>
+          <a href="#">{{icon:tune:small}}<span>Fewer words, like <strong>harbour</strong></span></a>
+          <a href="#">{{icon:calendar:small}}<span>Include closed projects and <strong>2025</strong></span></a>
+          <a href="#">{{icon:assistant:small}}<span>Ask the assistant</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</body>
+</html>

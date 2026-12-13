@@ -1,0 +1,361 @@
+@use 'layout';
+
+// The surfaces of an application's frame and lists. A modern style of @keanui/design draws them frosted or raised
+// through its tokens; every fallback is the classic value, so a classic brand keeps its flat surfaces.
+
+// A frosted surface: the translucent surface colour over a blur of what lies behind. It stays opaque where the
+// browser cannot blur, and for a reader who asks for less transparency.
+@mixin glass(
+  $surface: var(--keanu-surface-glass, var(--keanu-color-surface)),
+  $blur: var(--keanu-blur-glass, none)
+) {
+  @supports (backdrop-filter: blur(1px)) {
+    @media (prefers-reduced-transparency: no-preference) {
+      background-color: $surface;
+      backdrop-filter: $blur;
+    }
+  }
+}
+
+@mixin surfaces() {
+  // Optional native disclosure around Sidebar. The wide view always exposes the same links.
+  .keanu-workspace-menu > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    min-block-size: var(--keanu-target-size);
+    padding-inline: var(--keanu-space-4);
+    cursor: pointer;
+    background-color: var(--keanu-color-surface);
+    border-radius: var(--keanu-radius-control, var(--keanu-radius-medium));
+    font-weight: var(--keanu-font-weight-strong);
+    color: var(--keanu-color-text);
+    box-shadow: var(--keanu-shadow-raised, inset 0 0 0 1px var(--keanu-color-border));
+    list-style: none;
+    overflow-wrap: anywhere;
+    @include glass();
+  }
+  .keanu-workspace-menu {
+    min-inline-size: 0;
+    @include layout.phone-fold;
+  }
+  .keanu-workspace-menu > summary::-webkit-details-marker {
+    display: none;
+  }
+  .keanu-workspace-menu > summary keanu-icon {
+    color: var(--keanu-color-accent);
+  }
+  .keanu-workspace-menu > summary keanu-icon:last-child {
+    margin-inline-start: auto;
+  }
+  .keanu-workspace-menu:open > summary keanu-icon:last-child {
+    transform: rotate(180deg);
+  }
+  .keanu-workspace-menu > summary:focus-visible {
+    outline: 2px solid var(--keanu-color-focus);
+    outline-offset: -2px;
+  }
+  @media (max-width: 599.98px) {
+    .keanu-workspace-menu > summary {
+      margin-inline: var(--keanu-workspace-inset, 0);
+      margin-block-start: var(--keanu-workspace-inset, 0);
+    }
+    .keanu-workspace-menu:open > summary {
+      margin-block-end: var(--keanu-space-2);
+    }
+  }
+  @media (min-width: 600px) {
+    .keanu-workspace-menu {
+      align-self: stretch;
+    }
+    .keanu-workspace-menu::details-content,
+    .keanu-workspace-menu .keanu-sidebar {
+      block-size: 100%;
+    }
+  }
+
+  // Sidebar and page use one frame when the style joins the panes. Keep the focus ring inside the frame.
+  .keanu-workspace {
+    box-sizing: border-box;
+    display: grid;
+    inline-size: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-workspace-gap, var(--keanu-space-4));
+    align-items: start;
+    border-radius: var(--keanu-workspace-radius, 0);
+    box-shadow: var(--keanu-workspace-shadow, none);
+    border: var(--keanu-workspace-edge, 0 solid transparent);
+    overflow: var(--keanu-workspace-overflow, visible);
+  }
+  .keanu-workspace > .keanu-sidebar,
+  .keanu-workspace > keanu-sidebar > .keanu-sidebar,
+  .keanu-workspace > .keanu-workspace-menu .keanu-sidebar {
+    border-radius: var(--keanu-workspace-rail-radius, var(--keanu-card-radius, var(--keanu-radius-large)));
+    box-shadow: var(--keanu-workspace-rail-shadow, var(--keanu-shadow-panel, inset 0 0 0 1px var(--keanu-color-border)));
+    background-color: var(--keanu-workspace-rail, var(--keanu-sidebar-solid, transparent));
+    @include glass(
+      var(--keanu-workspace-glass, var(--keanu-sidebar-glass, var(--keanu-sidebar-solid, transparent))),
+      var(--keanu-sidebar-blur, none)
+    );
+  }
+  .keanu-workspace-body {
+    min-inline-size: 0;
+    container-type: inline-size;
+    align-self: stretch;
+    background-color: var(--keanu-workspace-pane, transparent);
+    padding: var(--keanu-workspace-inset, 0);
+  }
+  .keanu-workspace-body > .keanu-page-header {
+    border-block-end: var(--keanu-toolbar-edge, 0 solid transparent);
+    padding-block-end: var(--keanu-toolbar-inset, 0);
+  }
+  @media (min-width: 600px) {
+    // Both adapters use a display: contents host. Plain HTML can use a nav directly.
+    .keanu-workspace:has(> .keanu-workspace-menu, > .keanu-sidebar, > keanu-sidebar > .keanu-sidebar) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .keanu-workspace > .keanu-sidebar,
+    .keanu-workspace > keanu-sidebar > .keanu-sidebar,
+    .keanu-workspace > .keanu-workspace-menu .keanu-sidebar {
+      align-self: stretch;
+      border-inline-end: var(--keanu-workspace-edge, 0 solid transparent);
+    }
+  }
+
+  // The top bar of an application (`<header class="keanu-shell-header">`).
+  .keanu-shell-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--keanu-space-2);
+    padding: var(--keanu-space-1) var(--keanu-space-4);
+    border-block-end: 1px solid var(--keanu-edge, var(--keanu-color-border));
+    background: var(--keanu-color-surface);
+    box-shadow: var(--keanu-shadow-panel, none);
+    @include glass();
+  }
+
+  // A list of rows on a card (`<ul class="keanu-list-panel">`): raised, its rows inset, a row tinted under the pointer.
+  .keanu-list-panel {
+    background-color: var(--keanu-surface-panel, transparent);
+    border-radius: var(--keanu-card-radius, var(--keanu-radius-large));
+    box-shadow: var(--keanu-shadow-panel, none);
+  }
+  .keanu-list-panel > li {
+    min-block-size: var(--keanu-list-row-height, var(--keanu-target-size));
+    padding-inline: var(--keanu-list-inset, 0);
+    transition: background-color var(--keanu-duration-short) var(--keanu-easing-standard);
+  }
+  @media (hover: hover) {
+    .keanu-list-panel > li:hover {
+      background-color: var(--keanu-row-hover, transparent);
+    }
+  }
+  .keanu-list-panel > li:first-child {
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+  .keanu-list-panel > li:last-child {
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+
+  // A row tinted by the tone of its status chip, in a style that asks for it (`--keanu-row-tint`): pale green for what
+  // is in order, pale red for a problem. The chip still says it in words; the guard measures the text on each tint.
+  .keanu-list-panel > li:has(.keanu-status-chip[data-tone='positive']) {
+    background-color: color-mix(in srgb, var(--keanu-color-success-surface) var(--keanu-row-tint, 0%), var(--keanu-row-base, transparent));
+  }
+  .keanu-list-panel > li:has(.keanu-status-chip[data-tone='attention']) {
+    background-color: color-mix(in srgb, var(--keanu-color-warning-surface) var(--keanu-row-tint, 0%), var(--keanu-row-base, transparent));
+  }
+  .keanu-list-panel > li:has(.keanu-status-chip[data-tone='critical']) {
+    background-color: color-mix(in srgb, var(--keanu-color-danger-surface) var(--keanu-row-tint, 0%), var(--keanu-row-base, transparent));
+  }
+  .keanu-list-panel > li:has(.keanu-status-chip[data-tone='info']) {
+    background-color: color-mix(in srgb, var(--keanu-color-info-surface) var(--keanu-row-tint, 0%), var(--keanu-row-base, transparent));
+  }
+  .keanu-list-panel > li + li {
+    border-block-start: var(--keanu-row-divider, 0 solid transparent);
+  }
+
+  // A list can carry an image, a reference and a status without owning their presentation.
+  .keanu-records {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background-color: var(--keanu-record-surface, var(--keanu-color-surface));
+    border: var(--keanu-record-frame, 1px solid var(--keanu-edge, var(--keanu-color-border)));
+    border-block-start: var(--keanu-record-rule, var(--keanu-record-frame, 1px solid var(--keanu-edge, var(--keanu-color-border))));
+    box-shadow: var(--keanu-record-shadow, var(--keanu-shadow-panel, none));
+    border-radius: var(--keanu-record-curve, var(--keanu-card-radius, var(--keanu-radius-large)));
+    @include glass(
+      var(--keanu-record-glass, var(--keanu-record-surface, var(--keanu-color-surface))),
+      var(--keanu-record-blur, none)
+    );
+    counter-reset: record;
+    container-type: inline-size;
+  }
+  .keanu-records > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--keanu-space-2);
+    align-items: center;
+    padding-block: var(--keanu-record-pad, var(--keanu-space-3));
+    --keanu-row-base: var(--keanu-record-fill, transparent);
+    background-color: var(--keanu-row-base);
+    border-radius: var(--keanu-record-gap, 0);
+    padding-inline: var(--keanu-record-inset, var(--keanu-space-3));
+    counter-increment: record;
+  }
+  .keanu-records > li + li {
+    margin-block-start: var(--keanu-record-gap, 0);
+    border-block-start: var(--keanu-record-divider, 1px solid var(--keanu-color-border));
+  }
+  .keanu-records > li > div {
+    min-inline-size: 0;
+    flex: 1 1 4.5rem;
+    overflow-wrap: anywhere;
+  }
+  .keanu-records > li > div strong {
+    font-family: var(--keanu-record-font, inherit);
+    font-weight: var(--keanu-record-weight, bolder);
+    font-size: var(--keanu-record-name, inherit);
+    letter-spacing: var(--keanu-record-tracking, normal);
+  }
+  .keanu-records small,
+  .keanu-records > li::before {
+    font-family: var(--keanu-record-reference, inherit);
+    display: block;
+    font-size: var(--keanu-font-size-small);
+    font-variant-numeric: tabular-nums;
+    color: var(--keanu-color-text-muted);
+  }
+  .keanu-record-cover {
+    object-fit: cover;
+    aspect-ratio: var(--keanu-record-ratio, 1);
+    inline-size: min(18%, var(--keanu-record-size, 2.5rem));
+    border-radius: var(--keanu-record-radius, var(--keanu-radius-medium));
+  }
+  .keanu-records > li > keanu-icon {
+    display: grid;
+    place-content: center;
+    inline-size: var(--keanu-space-8);
+    block-size: var(--keanu-space-8);
+    background-color: var(--keanu-color-surface-accent);
+    color: var(--keanu-color-accent);
+    border-radius: var(--keanu-radius-medium);
+  }
+  @container (min-width: 32rem) {
+    .keanu-records > li {
+      gap: var(--keanu-space-4);
+      padding-inline: var(--keanu-record-inset, var(--keanu-space-5));
+    }
+    .keanu-records > li::before {
+      content: var(--keanu-record-index, none) / "";
+    }
+    .keanu-records > li > div {
+      flex: 0 1 54%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--keanu-space-3);
+    }
+    .keanu-records > li > .keanu-status-chip {
+      margin-inline-start: auto;
+    }
+  }
+
+  // A filter or a choice (`keanu-chip`, with `keanu-button` for its box): a pill in a modern style; the selected one
+  // (`aria-current`, `aria-pressed`, `aria-checked` or `aria-selected`) is filled with the accent tint, ringed and,
+  // in a modern style, checked, so the choice never rests on colour alone.
+  .keanu-chip {
+    gap: var(--keanu-space-1);
+    border-radius: var(--keanu-radius-chip, var(--keanu-radius-small));
+    text-decoration: none;
+  }
+  .keanu-chip:is([aria-current='true'], [aria-current='page'], [aria-pressed='true'], [aria-checked='true'], [aria-selected='true']) {
+    border-color: var(--keanu-color-accent);
+    background: var(--keanu-color-surface-accent);
+    box-shadow: inset 0 0 0 1px var(--keanu-color-accent);
+    color: var(--keanu-chip-selected-color, var(--keanu-color-text));
+  }
+  // The check: two borders of a turned box, in the colour of the words (no glyph to read out, no colour written).
+  .keanu-chip:is([aria-current='true'], [aria-current='page'], [aria-pressed='true'], [aria-checked='true'], [aria-selected='true'])::before {
+    content: var(--keanu-chip-dot, none);
+    flex: none;
+    inline-size: 0.3em;
+    block-size: 0.6em;
+    margin-block-start: -0.2em;
+    margin-inline-end: 0.15em;
+    border: solid currentColor;
+    border-width: 0 0.14em 0.14em 0;
+    rotate: 45deg;
+  }
+  // How many a filter holds, after its words (`keanu-chip-count`): a small pill, in the tone of the chip where it has
+  // one (`data-tone`: positive, attention, critical, info), so a problem stands out before it is read.
+  .keanu-chip-count {
+    min-inline-size: 1.5em;
+    padding: 0 0.45em;
+    border-radius: var(--keanu-radius-full);
+    background: var(--keanu-color-surface-subtle);
+    color: var(--keanu-color-text);
+    font-size: var(--keanu-font-size-small);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .keanu-chip[data-tone='positive'] .keanu-chip-count {
+    background: var(--keanu-color-success-surface);
+    color: var(--keanu-color-success);
+  }
+  .keanu-chip[data-tone='attention'] .keanu-chip-count {
+    background: var(--keanu-color-warning-surface);
+    color: var(--keanu-color-warning);
+  }
+  .keanu-chip[data-tone='critical'] .keanu-chip-count {
+    background: var(--keanu-color-danger-surface);
+    color: var(--keanu-color-danger);
+  }
+  .keanu-chip[data-tone='info'] .keanu-chip-count {
+    background: var(--keanu-color-info-surface);
+    color: var(--keanu-color-info);
+  }
+
+  // A group of choices of which one is selected (`keanu-segmented` around its chips). Classic and the styles without a
+  // track draw them as chips; a style with one (`--keanu-segmented-track`) sets them on a track, the selected one a
+  // raised thumb, as a phone's segmented control.
+  .keanu-segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    gap: var(--keanu-segmented-gap, var(--keanu-space-2));
+    margin: 0;
+    padding: var(--keanu-segmented-pad, 0);
+    border-radius: var(--keanu-radius-chip, var(--keanu-radius-small));
+    background: var(--keanu-segmented-track, transparent);
+    list-style: none;
+  }
+  .keanu-segmented .keanu-chip {
+    border-color: var(--keanu-segmented-item, var(--keanu-button-secondary-border, var(--keanu-color-border-control)));
+    background: var(--keanu-segmented-item, var(--keanu-button-secondary-background, var(--keanu-color-surface)));
+    box-shadow: var(--keanu-segmented-item-shadow, var(--keanu-shadow-raised, none));
+  }
+  .keanu-segmented .keanu-chip:is([aria-current='true'], [aria-current='page'], [aria-pressed='true'], [aria-checked='true'], [aria-selected='true']) {
+    border-color: var(--keanu-segmented-thumb-edge, var(--keanu-color-accent));
+    background: var(--keanu-segmented-thumb, var(--keanu-color-surface-accent));
+    box-shadow: var(--keanu-segmented-thumb-shadow, inset 0 0 0 1px var(--keanu-color-accent));
+    color: var(--keanu-segmented-thumb-ink, var(--keanu-chip-selected-color, var(--keanu-color-text)));
+  }
+  .keanu-segmented .keanu-chip:is([aria-current='true'], [aria-current='page'], [aria-pressed='true'], [aria-checked='true'], [aria-selected='true'])::before {
+    display: var(--keanu-segmented-check, inline-block);
+  }
+
+  // The remove button of an input chip: a round 44 px target whose ring stays inside the chip's own height.
+  .keanu-chip-remove {
+    margin-block: calc(-1 * var(--keanu-space-2));
+    margin-inline: calc(-1 * var(--keanu-space-2)) calc(-1 * var(--keanu-control-padding-inline) + var(--keanu-space-1));
+    border-radius: var(--keanu-radius-full);
+  }
+}

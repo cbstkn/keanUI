@@ -1,0 +1,46 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "reasoning",
+          "id": "rm1",
+          "text": "The contract has a notice clause. Quote it.",
+          "streaming": false,
+          "startedAt": 1765000001000,
+          "endedAt": 1765000003500,
+          "encryptedValue": "b3BhcXVlLWJ5dGVz"
+        },
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "Thirty days.",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "createdAt": 1765000001000,
+      "end": "complete"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r1",
+    "end": "complete",
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {},
+  "lastSeq": 14,
+  "warnings": []
+}

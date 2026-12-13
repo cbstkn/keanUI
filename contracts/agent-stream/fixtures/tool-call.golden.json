@@ -1,0 +1,57 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "Let me check the archive.",
+          "streaming": false,
+          "citations": []
+        },
+        {
+          "type": "tool",
+          "id": "tc1",
+          "name": "search_archive",
+          "argsText": "{\"query\":\"notice period\",\"limit\":3}",
+          "state": "done",
+          "args": {
+            "query": "notice period",
+            "limit": 3
+          },
+          "result": "{\"hits\":2}",
+          "resultMessageId": "tm1",
+          "parentMessageId": "m1"
+        },
+        {
+          "type": "text",
+          "id": "m2",
+          "text": "Two documents mention it.",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "complete"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r1",
+    "end": "complete",
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {},
+  "lastSeq": 14,
+  "warnings": []
+}

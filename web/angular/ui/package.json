@@ -1,0 +1,59 @@
+{
+  "name": "@keanui/ui",
+  "version": "0.0.0",
+  "description": "Brandable, mobile-first Angular components: page header, sheets, confirmation, floating messages and notices, empty states, skeleton, pager, status chip, formats and language menu",
+  "type": "module",
+  "exports": {
+    "./scss": {
+      "sass": "./scss/_index.scss",
+      "default": "./scss/_index.scss"
+    },
+    "./css/*": "./css/*",
+    "./i18n/*": "./i18n/*"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "ng build ui && node scripts/css.ts && node scripts/api.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.lib.json --noEmit && tsc -p tsconfig.spec.json --noEmit && tsc -p tsconfig.catalogue.json --noEmit && tsc -p tsconfig.node.json",
+    "test": "ng test ui --no-watch && ng extract-i18n catalogue && node --test \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@keanui/design": "workspace:^",
+    "@keanui/ui-core": "workspace:^",
+    "@keanui/ui-css": "workspace:^",
+    "tslib": "^2.9.1"
+  },
+  "peerDependencies": {
+    "@angular/cdk": ">=22.0.0 <23.0.0",
+    "@angular/common": ">=22.0.0 <23.0.0",
+    "@angular/core": ">=22.0.0 <23.0.0",
+    "@angular/forms": ">=22.0.0 <23.0.0",
+    "@angular/localize": ">=22.0.0 <23.0.0"
+  },
+  "devDependencies": {
+    "@angular/build": "~22.3.0",
+    "@angular/cdk": "^22.3.2",
+    "@angular/cli": "~22.3.0",
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "~22.3.2",
+    "@angular/compiler-cli": "~22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/forms": "^22.3.2",
+    "@angular/localize": "^22.3.2",
+    "@angular/platform-browser": "~22.3.2",
+    "angular-eslint": "22.8.0",
+    "jsdom": "~31.0.1",
+    "ng-packagr": "~22.3.0",
+    "rxjs": "~7.8.2",
+    "sass": "1.108.2",
+    "vitest": "~5.1.2"
+  },
+  "publishConfig": {
+    "directory": "dist",
+    "linkDirectory": true
+  },
+  "private": true
+}

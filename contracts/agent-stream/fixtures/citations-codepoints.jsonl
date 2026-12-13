@@ -1,0 +1,15 @@
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r1"}}
+{"seq":2,"event":{"type":"CUSTOM","name":"keanu.source","value":{"id":"s1","kind":"document","title":"Price list","uri":"archive://document/42@rev7","origin":"Archive","publishedAt":"2026-03-02","documentId":"42","revisionId":"rev7"}}}
+{"seq":3,"event":{"type":"CUSTOM","name":"keanu.source","value":{"id":"s2","kind":"web","title":"Renewal terms","uri":"https://example.test/terms","snippet":"Renews automatically each year."}}}
+{"seq":4,"event":{"type":"TEXT_MESSAGE_START","messageId":"m1","role":"assistant"}}
+{"seq":5,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"👍 Fee: 30 € at the cafe"}}
+{"seq":6,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"́. Renewal 🇮"}}
+{"seq":7,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"🇹 is automatic."}}
+{"seq":8,"event":{"type":"CUSTOM","name":"keanu.citation","value":{"messageId":"m1","sourceId":"s1","start":2,"end":25,"unit":"codepoint","locator":{"kind":"text","start":5120,"end":5143},"quote":"The fee is thirty euro."}}}
+{"seq":9,"event":{"type":"CUSTOM","name":"keanu.citation","value":{"messageId":"m1","sourceId":"s2","start":26,"end":50,"unit":"codepoint","locator":{"kind":"page","page":3,"clause":"7.2"},"quote":"Renews automatically each year."}}}
+{"seq":10,"event":{"type":"CUSTOM","name":"keanu.citation","value":{"messageId":"m1","sourceId":"s9","start":0,"end":1,"unit":"codepoint"}}}
+{"seq":11,"event":{"type":"CUSTOM","name":"keanu.citation","value":{"messageId":"m1","sourceId":"s1","start":40,"end":80,"unit":"codepoint"}}}
+{"seq":12,"event":{"type":"TEXT_MESSAGE_END","messageId":"m1"}}
+{"seq":13,"event":{"type":"CUSTOM","name":"keanu.grounding","value":{"messageId":"m1","status":"partial","claims":[{"start":2,"end":25},{"start":26,"end":50}],"limitations":["One source is a draft."],"limitationCodes":["incomplete"]}}}
+{"seq":14,"event":{"type":"CUSTOM","name":"keanu.suggestions","value":{"items":["Who signed it?","Show the renewal terms"]}}}
+{"seq":15,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r1"}}

@@ -1,0 +1,79 @@
+// keanu-status-chip: the status of a record. Parts: -icon, -label (the classes keanu-status-icon, keanu-status-label).
+// State: data-tone (neutral, positive, attention, critical, info), data-icons (none, leading, only),
+// data-keanu-density.
+@mixin status-chip() {
+  .keanu-status-chip {
+    --keanu-status-ink: var(--keanu-color-text-muted);
+    --keanu-status-surface: var(--keanu-color-surface-subtle);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    min-height: var(--keanu-chip-height, 1.75rem);
+    padding: 0 var(--keanu-space-3);
+    border-radius: var(--keanu-radius-chip, var(--keanu-radius-full));
+    // A modern style: a hairline of the tone around its tint (Ink drops the tint: a dot, a ring and the word).
+    background: var(--keanu-chip-fill, var(--keanu-status-surface));
+    box-shadow: var(--keanu-chip-ring, none);
+    color: var(--keanu-status-ink);
+    font-size: var(--keanu-font-size-small);
+    font-weight: var(--keanu-font-weight-strong);
+    line-height: var(--keanu-line-height-tight);
+    white-space: nowrap;
+  }
+  // A modern style leads the word with a dot of the tone, where the chip has no icon: the word still says it all.
+  .keanu-status-chip:not([data-icons='leading'], [data-icons='only'])::before {
+    content: var(--keanu-chip-dot, none);
+    flex: none;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--keanu-radius-full);
+    background: currentColor;
+  }
+  .keanu-status-chip:not([data-icons='leading'], [data-icons='only']) {
+    padding-inline-start: var(--keanu-chip-dot-inset, var(--keanu-space-3));
+  }
+  .keanu-status-chip[data-icons='leading'] {
+    gap: var(--keanu-space-1);
+    padding-inline-start: var(--keanu-space-2);
+  }
+  .keanu-status-chip[data-icons='only'] {
+    justify-content: center;
+    min-width: 1.75rem;
+    padding: 0;
+  }
+  .keanu-status-chip[data-keanu-density='compact'] {
+    min-height: 1.5rem;
+    padding-inline: var(--keanu-space-2);
+  }
+  .keanu-status-chip[data-keanu-density='comfortable'] {
+    min-height: 2rem;
+    padding-inline: var(--keanu-space-4);
+  }
+  .keanu-status-chip[data-keanu-density='compact'][data-icons='only'] {
+    min-width: 1.5rem;
+    padding: 0;
+  }
+  .keanu-status-chip[data-keanu-density='comfortable'][data-icons='only'] {
+    min-width: 2rem;
+    padding: 0;
+  }
+  .keanu-status-chip .keanu-status-icon {
+    font-size: 0.875em;
+  }
+  .keanu-status-chip[data-tone='positive'] {
+    --keanu-status-ink: var(--keanu-color-success);
+    --keanu-status-surface: var(--keanu-color-success-surface);
+  }
+  .keanu-status-chip[data-tone='attention'] {
+    --keanu-status-ink: var(--keanu-color-warning);
+    --keanu-status-surface: var(--keanu-color-warning-surface);
+  }
+  .keanu-status-chip[data-tone='critical'] {
+    --keanu-status-ink: var(--keanu-color-danger);
+    --keanu-status-surface: var(--keanu-color-danger-surface);
+  }
+  .keanu-status-chip[data-tone='info'] {
+    --keanu-status-ink: var(--keanu-color-info);
+    --keanu-status-surface: var(--keanu-color-info-surface);
+  }
+}

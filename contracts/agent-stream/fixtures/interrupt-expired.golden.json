@@ -1,0 +1,48 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "tool",
+          "id": "tc1",
+          "name": "pay_invoice",
+          "argsText": "{\"invoice\":\"INV-7\"}",
+          "state": "denied",
+          "args": {
+            "invoice": "INV-7"
+          },
+          "result": "expired",
+          "resultMessageId": "tm1"
+        },
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "The approval expired, so nothing was paid.",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "complete"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r2",
+    "end": "complete",
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {},
+  "lastSeq": 6,
+  "warnings": []
+}

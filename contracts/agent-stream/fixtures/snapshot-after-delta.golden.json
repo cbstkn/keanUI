@@ -1,0 +1,69 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "activity",
+          "id": "a1",
+          "activityType": "retrieval",
+          "content": {
+            "phase": "reading",
+            "sources": 4
+          }
+        },
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "Done.",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "complete"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r1",
+    "end": "complete",
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {
+    "plan": {
+      "steps": [
+        {
+          "title": "Search",
+          "done": true
+        },
+        {
+          "title": "Answer",
+          "done": false
+        }
+      ]
+    }
+  },
+  "lastSeq": 13,
+  "warnings": [
+    {
+      "code": "patch_failed",
+      "detail": "STATE_DELTA/1",
+      "seq": 5
+    },
+    {
+      "code": "unknown_activity",
+      "detail": "a9",
+      "seq": 8
+    }
+  ]
+}

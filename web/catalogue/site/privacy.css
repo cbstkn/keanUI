@@ -1,0 +1,12 @@
+:root { color-scheme: light dark; font: 100%/1.65 Inter, system-ui, sans-serif }
+body { margin: 0 }
+main { max-width: 43rem; margin-inline: auto; padding: 1rem clamp(1rem, 5vw, 3rem) 4rem; overflow-wrap: anywhere }
+nav { display: flex; flex-wrap: wrap; gap: .75rem }
+nav a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: .25rem }
+nav a:first-child { margin-inline-end: auto }
+article { padding-block-start: 2rem }
+article + article { border-top: 1px solid currentColor; margin-top: 3rem }
+h1, h2 { font-family: Geist, system-ui, sans-serif; line-height: 1.15; letter-spacing: -.025em }
+h1 { font-size: clamp(2rem, 5vw, 3rem) }
+h2 { font-size: 1.25rem; margin-top: 2rem }
+code { font-family: "Geist Mono", monospace; font-size: .9em }

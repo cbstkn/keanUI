@@ -1,0 +1,52 @@
+// keanu-progress: how far an operation has gone. Parts: -field (the label around the bar), -label, -value, -bar.
+@mixin progress() {
+  .keanu-progress,
+  .keanu-progress .keanu-progress-field {
+    display: grid;
+    gap: var(--keanu-space-2);
+  }
+  .keanu-progress {
+    .keanu-progress-label {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0 var(--keanu-space-3);
+    }
+    .keanu-progress-value {
+      color: var(--keanu-color-text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    // One bar in every engine: the native look differs from one to the next and ignores the brand.
+    .keanu-progress-bar {
+      appearance: none;
+      display: block;
+      width: 100%;
+      height: 0.5rem;
+      overflow: hidden;
+      border: 0;
+      border-radius: var(--keanu-radius-full);
+      background-color: var(--keanu-color-surface-subtle);
+      color: var(--keanu-color-accent);
+      accent-color: var(--keanu-color-accent);
+    }
+    .keanu-progress-bar::-webkit-progress-bar {
+      border-radius: var(--keanu-radius-full);
+      background-color: var(--keanu-color-surface-subtle);
+    }
+    .keanu-progress-bar::-webkit-progress-value {
+      border-radius: var(--keanu-radius-full);
+      background-color: var(--keanu-color-accent);
+      transition: inline-size var(--keanu-duration-medium) var(--keanu-easing-standard);
+    }
+    .keanu-progress-bar::-moz-progress-bar {
+      border-radius: var(--keanu-radius-full);
+      background-color: var(--keanu-color-accent);
+    }
+  }
+  // Windows High Contrast and forced colours: the system's colours, the bar still seen.
+  @media (forced-colors: active) {
+    .keanu-progress .keanu-progress-bar {
+      border: 1px solid CanvasText;
+    }
+  }
+}

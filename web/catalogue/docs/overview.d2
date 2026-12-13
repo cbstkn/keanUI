@@ -1,0 +1,26 @@
+...@../../../docs/diagrams/_keanu
+direction: right
+
+gallery: "Angular and React\nlocalized galleries" {class: pkg}
+elements: "Web Components\nHTML demo and bundle" {class: pkg}
+guide: "guide.json\nselection, composition and code" {class: contract}
+examples: "Binding guides\nand checked integrations" {class: contract}
+studies: "Design 2026\nstudies and inventory" {class: contract}
+coverage: "Task inventory\nstatus and references" {class: contract}
+site: "Catalogue\ncomponent and style search\npaired styles · sidecar preview" {class: pkg}
+skills: "UI and refactoring skills" {class: contract}
+build: "pnpm catalogue:build\nweb/catalogue/dist" {class: pkg}
+check: "pnpm catalogue:test\nTypeScript, templates, browser" {class: contract}
+pages: "GitHub Pages\nmanual workflow on main" {class: pkg}
+
+gallery -> build: live previews
+elements -> build: elements/
+examples -> site: search
+examples -> guide: examples and recipes
+guide -> build: offline index
+studies -> build: images
+coverage -> site: filter
+skills -> build: downloads
+site -> build: static files
+build -> check
+check -> pages: tested artifact

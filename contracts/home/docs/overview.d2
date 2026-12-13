@@ -1,0 +1,34 @@
+...@../../../docs/diagrams/_keanu
+direction: right
+
+backend: "A backend\nthe home endpoint" {class: outside}
+panel: "The home panel\nand other clients" {class: outside}
+home: "keanu-home\nthe wire module" {class: pkg}
+person: "A person\non their own device" {class: outside}
+
+package: "contracts/home/" {
+  class: group
+  reads: "Reads\noverview · entity · activity" {class: contract}
+  actions: "Actions\nrequest and outcome" {class: contract}
+  confirm: "Confirmations\nrequest and decision" {class: contract}
+  problem: "Problem\nerrors, ADR-0016" {class: contract}
+  examples: "Examples\nvalid and invalid values" {class: pkg}
+  test: "Test\nvalidates every example" {class: pkg}
+  examples -> reads: match
+  examples -> actions: match
+  examples -> confirm: match
+  examples -> problem: match
+  test -> examples: reads
+}
+
+backend -> package.reads: implements
+backend -> package.actions: implements
+backend -> package.confirm: implements
+backend -> package.problem: returns
+panel -> package.problem: handles
+home -> package.actions: builds the bodies
+home -> package.confirm: builds the bodies
+home -> package.examples: tested against
+panel -> package.reads: calls by
+panel -> package.actions: calls by
+person -> package.confirm: decides by

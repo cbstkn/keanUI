@@ -1,0 +1,60 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "tool",
+          "id": "tc1",
+          "name": "delete_note",
+          "argsText": "{\"id\":\"n1\"}",
+          "state": "done",
+          "args": {
+            "id": "n1"
+          },
+          "result": "deleted",
+          "resultMessageId": "tm1"
+        },
+        {
+          "type": "tool",
+          "id": "tc2",
+          "name": "delete_note",
+          "argsText": "{\"id\":\"n2\"}",
+          "state": "denied",
+          "args": {
+            "id": "n2"
+          },
+          "result": "not run",
+          "resultMessageId": "tm2"
+        },
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "Deleted n1, kept n2, and moved the rest to Archive.",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "complete"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r2",
+    "end": "complete",
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {},
+  "lastSeq": 7,
+  "warnings": []
+}

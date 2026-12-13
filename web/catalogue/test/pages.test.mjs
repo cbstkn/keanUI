@@ -1,0 +1,522 @@
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+import { after, before, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+
+const require = createRequire(new URL('../../guards/package.json', import.meta.url));
+const { chromium } = require('playwright');
+const dist = fileURLToPath(new URL('../dist/', import.meta.url));
+const errors = [];
+let server, browser, page, url;
+
+before(async () => {
+  // A real directory prefix with no SPA fallback models a project site on Pages.
+  readFileSync(dist + 'index.html');
+  server = spawn('python3', ['-u', '-m', 'http.server', '0', '--bind', '127.0.0.1'], {
+    cwd: dist + '..', stdio: ['ignore', 'pipe', 'ignore'],
+  });
+  const [line] = await once(server.stdout, 'data');
+  url = 'http://127.0.0.1:' + /port (\d+)/.exec(line.toString())[1] + '/dist/';
+  browser = await chromium.launch();
+  page = await browser.newPage();
+  page.setDefaultTimeout(7500);
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('response', response => {
+    if (!response.ok() && response.status() >= 400) errors.push(response.url());
+  });
+});
+
+after(async () => {
+  await browser?.close();
+  server?.kill();
+  assert.deepEqual(errors, []);
+});
+
+test('static project site serves both live adapters and every style under a subpath', async () => {
+  for (const framework of ['angular', 'react']) {
+    await page.goto(url + '#button?framework=' + framework + '&style=lucid&lang=en');
+    const preview = page.frameLocator('#preview');
+    await preview.locator('main button').first().waitFor();
+    assert.equal(await preview.locator('html').getAttribute('data-keanu-style'), 'lucid');
+    assert.equal(await preview.locator('html').getAttribute('lang'), 'en');
+    assert.equal(await page.locator('#style option').count(), 18);
+    await page.locator('#style').selectOption('orchard');
+    await preview.locator('html[data-keanu-style=orchard] main button').first().waitFor();
+    await page.locator('[data-mode=code]').click();
+    assert.match(await page.locator('pre').first().innerText(), /@keanui\/ui/);
+    await page.reload();
+    await page.locator('pre').first().waitFor();
+  }
+});
+
+test('search, navigation, malformed URLs and 320 px reflow', async () => {
+  await page.goto(url + '#%3Cscript%3E?style=unknown&lang=it');
+  await page.locator('#search').fill('kpi');
+  await page.locator('[data-id=kpi]').first().click();
+  await page.frameLocator('#preview').locator('.keanu-kpi-value').first().waitFor();
+  await page.setViewportSize({ width: 320, height: 720 });
+  for (const view of ['overview', 'styles', 'screens', 'setup', 'assistant', 'desktop', 'inventory']) {
+    await page.goto(url + '#' + view);
+    await page.locator('main[data-view="' + view + '"]').waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, view);
+  }
+  assert.equal(await page.locator('[data-inventory]').count(), 116);
+});
+
+test('assistant deep links, setup and keyboard navigation reflect the selected preview', async () => {
+  await page.setViewportSize({width: 1260,height: 800});
+  for (const framework of ['angular','react']) {
+    await page.goto(url + '#assistant?framework=' + framework + '&style=lucid&theme=dark&brand=meadow&density=compact&layout=inline');
+    await page.frameLocator('#preview').locator('[data-layout=inline]').first().waitFor();
+    await page.locator('[data-mode=code]').focus();
+    await page.keyboard.press('Enter');
+    await page.locator('pre').waitFor();
+    assert.match(await page.locator('pre').innerText(),/layout="inline"/);
+    assert.equal(await page.locator('[data-mode=code]').evaluate(el => document.activeElement === el),true);
+    await page.locator('[data-mode=setup]').click();
+    await page.getByText('data-keanu-brand="meadow"', {exact:false}).first().waitFor();
+    assert.match(await page.locator('pre').innerText(),/data-keanu-theme="dark"/);
+    assert.match(await page.locator('pre').innerText(),/compact/);
+    await page.goBack();
+    await page.locator('[data-mode=code][aria-current]').waitFor();
+  }
+});
+
+test('closing the drawer and leaving full screen restore interactive content', async () => {
+  await page.setViewportSize({width: 360,height: 740});
+  await page.goto(url + '#button');
+  await page.keyboard.press('Control+k');
+  await page.locator('#search').waitFor();
+  await page.setViewportSize({width: 1250,height: 800});
+  await page.locator('main:not([inert])').waitFor();
+  await page.locator('#screen').click();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#rail').getAttribute('inert'),null);
+});
+
+test('all inventory rows have a destination, including agent and home patterns', async () => {
+  await page.goto(url + '#inventory?lang=en');
+  assert.equal(await page.locator('[data-inventory]:not(:has(a))').count(),0);
+  for (const [pattern, selector] of [
+    ['suggestions','keanu-agent-suggestions button'],
+    ['reasoning','keanu-agent-reasoning summary'],
+    ['link-dialog','keanu-agent-markdown button'],
+    ['home-confirmation','[role=dialog], [role=alertdialog]'],
+  ]) {
+    await page.goto(url + '#inventory?lang=en');
+    await page.locator('[data-pattern="' + pattern + '"]').first().click();
+    const frame = page.frameLocator('#preview');
+    await frame.locator(selector).first().waitFor();
+    if (pattern === 'link-dialog') {
+      await frame.locator(selector).click();
+      await frame.locator('.keanu-agent-markdown-address').waitFor();
+    } else if (pattern === 'suggestions') {
+      await frame.locator(selector).first().click();
+      await frame.locator('output').waitFor();
+    }
+  }
+});
+
+test('compare live styles side by side without changing the selected adapter', async () => {
+  await page.goto(url+'#button?style=quiet&framework=react&mode=compare');
+  await page.frameLocator('#preview').locator('html[data-keanu-style=quiet] main button').first().waitFor();
+  await page.frameLocator('#comparison').locator('html[data-keanu-style=lucid] main button').first().waitFor();
+  await page.locator('#against').selectOption('print');
+  await page.frameLocator('#comparison').locator('html[data-keanu-style=print] main button').first().waitFor();
+  assert.match(await page.locator('#comparison').getAttribute('src'),/examples\/react/);
+});
+
+test('all preset specimens fill the same space regardless of their name', async () => {
+  await page.setViewportSize({width:1320, height:880});
+  await page.goto(url + '#styles');
+  await page.locator('.preset').first().waitFor();
+  const widths = await page.locator('.preset').evaluateAll(nodes=>nodes.map(node=>node.clientWidth));
+  assert.equal(widths.length,18);
+  assert.ok(Math.max(...widths)-Math.min(...widths) <= 1);
+});
+
+test('Mac is a reusable style beside Lucid, independently of framework, theme and screen studies', async () => {
+  await page.setViewportSize({width:320, height:760});
+  await page.goto(url + '#styles');
+  await page.locator('.preset').first().waitFor();
+  assert.deepEqual((await page.locator('.styles h2').allTextContents()).slice(0,3), ['Quiet','Lucid','Mac']);
+  await page.locator('.styles .mac').click();
+  await page.frameLocator('#preview').locator('html[data-keanu-style=mac] main').waitFor();
+  assert.equal(await page.locator('#style').inputValue(), 'mac');
+  for (const [component, framework] of [['sidebar','angular'],['assistant','react']]) {
+    await page.goto(url + '#styles?framework=' + framework + '&lang=en&theme=dark');
+    await page.locator('.style-comparisons a[href*="style=mac"][href^="#' + component + '?"]').click();
+    for (const [frame, style] of [['preview','mac'],['comparison','lucid']]) {
+      await page.frameLocator('#' + frame).locator('html[data-keanu-style=' + style + '][data-keanu-theme=dark] main').waitFor();
+      assert.ok((await page.locator('#' + frame).getAttribute('src')).includes('examples/' + framework + '/en/'));
+    }
+  }
+  await page.goto(url + '#screens?style=mac&variant=mac');
+  await page.locator('.studies img').first().waitFor();
+  assert.equal(await page.locator('[data-variant=quiet]').getAttribute('aria-current'),'true');
+  assert.equal(await page.locator('[data-variant=mac]').count(),0);
+});
+
+test('Tide and Studio compare the same live examples on a phone', async () => {
+  await page.setViewportSize({width:320, height:760});
+  for (const [component, framework, lang] of [['sidebar','react','it'],['assistant','angular','en']]) {
+    await page.goto(url + '#styles?framework=' + framework + '&lang=' + lang + '&theme=dark');
+    await page.locator('.preset').first().waitFor();
+    assert.deepEqual((await page.locator('.styles h2').allTextContents()).slice(3,5), ['Tide','Studio']);
+    assert.match(await page.locator('.tile:has(.preset.tide) p').innerText(),/iPhone/);
+    const action = page.locator('.style-comparisons [data-pair=tide] a[href^="#' + component + '?"]');
+    assert.ok((await action.boundingBox()).height >= 44);
+    await action.click();
+    for (const [frame, style] of [['preview','tide'],['comparison','studio']]) {
+      await page.frameLocator('#' + frame).locator('html[data-keanu-style=' + style + '][data-keanu-theme=dark] main').waitFor();
+      assert.ok((await page.locator('#' + frame).getAttribute('src')).includes('examples/' + framework + '/' + lang + '/'));
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  }
+});
+
+test('style search opens real previews by design reference on any device', async () => {
+  await page.setViewportSize({width:1330,height:840});
+  for (const [term, style] of [['iPhone','tide'],['Swiss','studio'],['Tide','tide'],['svizzero','studio']]) {
+    await page.goto(url + '#overview?framework=react&lang=en');
+    await page.locator('#search').fill(term);
+    assert.ok(await page.locator('#results a[href*="style=' + style + '"]').count());
+    await page.locator('#search').press('Enter');
+    await page.frameLocator('#preview').locator('html[data-keanu-style=' + style + '] main').waitFor();
+    assert.equal(await page.locator('#style').inputValue(), style);
+  }
+});
+
+test('six directions compare matching live examples and preserve the AI-native sidecar setup', async () => {
+  await page.setViewportSize({width:320, height:760});
+  await page.goto(url + '#styles?framework=react&lang=it&theme=dark');
+  await page.locator('.preset').first().waitFor();
+  assert.deepEqual((await page.locator('.styles h2').allTextContents()).slice(5,11),
+    ['Expressive','Fluent','Linear','Spatial','Editorial Luxury','AI-native']);
+  for (const style of ['expressive','fluent','linear','spatial','editorial','ai-native']) {
+    const tile = page.locator('.tile:has(.preset.' + style + ')');
+    const compare = tile.locator('a[href*="mode=compare"]');
+    assert.ok((await compare.boundingBox()).height >= 44);
+    assert.ok((await compare.getAttribute('href')).includes('style=' + style));
+    assert.ok((await tile.locator('p').innerText()).length > 32);
+  }
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await page.locator('.tile:has(.preset.ai-native) a[href*="mode=compare"]').click();
+  assert.equal(await page.locator('#style').inputValue(), 'ai-native');
+  assert.equal(await page.locator('#layout').inputValue(), 'sidecar');
+  for (const [frame,style] of [['preview','ai-native'],['comparison','linear']]) {
+    await page.frameLocator('#' + frame).locator('html[data-keanu-style="' + style + '"] .keanu-assistant').waitFor();
+    assert.match(await page.locator('#' + frame).getAttribute('src'), /layout=sidecar/);
+  }
+  await page.locator('[data-mode=setup]').click();
+  assert.match(await page.locator('pre').first().innerText(), /data-keanu-style="ai-native"/);
+});
+
+test('style references work in search across English and Italian', async () => {
+  await page.setViewportSize({width:1340, height:840});
+  await page.goto(url + '#overview?lang=en');
+  for (const [term,style] of [['Material 3 Expressive','expressive'],['Windows','fluent'],['Linear','linear'],
+    ['spaziale','spatial'],['Editorial Luxury','editorial'],['AI native','ai-native']]) {
+    await page.locator('#search').fill(term);
+    assert.equal(await page.locator('#results a[href*="style=' + style + '"]').count(), 1, term);
+  }
+});
+
+test('desktop rail groups, shortcut and saved examples survive navigation', async () => {
+  await page.setViewportSize({width:1330,height:840});
+  await page.goto(url + '#overview?lang=en');
+  const menu = page.locator('#menu');
+  assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+  await menu.click();
+  assert.equal(await page.locator('#rail').isVisible(), false);
+  await page.keyboard.press('Control+k');
+  assert.equal(await page.locator('#search').evaluate(input=>document.activeElement===input),true);
+  await page.locator('#search').fill('kpi');
+  await page.keyboard.press('Enter');
+  await page.locator('main[data-view=kpi]').waitFor();
+  await page.locator('[data-save=kpi]').click();
+  assert.deepEqual(await page.evaluate(() => JSON.parse(window.localStorage.getItem('catalogue.saved'))), ['kpi']);
+  await page.reload();
+  await page.locator('#rail [data-id=saved]').click();
+  await page.locator('main[data-view=saved] [data-id=kpi]').waitFor();
+  await page.locator('[data-save=kpi]').click();
+  assert.equal(await page.locator('main [data-id=kpi]').count(),0);
+  assert.equal(await page.evaluate(() => window.localStorage.getItem('catalogue.saved')), null);
+  await page.locator('#rail [data-id=overview]').click();
+  await page.locator('[data-display=list]').click();
+  await page.locator('.catalogue-list').waitFor();
+  await page.locator('#results details').first().locator('summary').click();
+  assert.equal(await page.locator('#results details').first().evaluate(details=>details.open),false);
+});
+
+test('inventory groups and evidence are searchable alongside the 2026 studies',async()=>{
+  await page.goto(url+'#inventory?lang=en');
+  assert.ok(await page.locator('[data-extension]').count()>0);
+  assert.equal(await page.locator('[data-inventory]').count(),116);
+  await page.locator('#availability').selectOption('planned');
+  assert.equal(await page.locator('[data-coverage=shared]:visible').count(),0);
+  await page.locator('#availability').selectOption('all');
+  await page.locator('#filter').fill('fork');
+  assert.ok(await page.locator('[data-extension]:visible').count()>0);
+  assert.equal(await page.locator('[data-inventory]:visible').count(),0);
+});
+
+test('assistant layouts and application navigation examples can be shared',async()=>{
+  await page.goto(url+'#assistant?layout=sidecar');
+  assert.equal(await page.locator('#layout option').count(),5);
+  assert.equal(await page.locator('#layout').inputValue(),'sidecar');
+  await page.locator('#layout').selectOption('floating');
+  await page.frameLocator('#preview').locator('.keanu-assistant-toggle').waitFor();
+  await page.goto(url+'#sidebar?collapsed=true');
+  assert.ok(await page.locator('#collapsed').isChecked());
+  assert.match(await page.locator('#preview').getAttribute('src'),/collapsed=true/);
+  await page.goto(url+'#page-header?stacked=true');
+  assert.ok(await page.locator('#stacked').isChecked());
+  assert.match(await page.locator('#preview').getAttribute('src'),/stacked=true/);
+});
+
+test('compact header and each favourite expose independent accessible names', async () => {
+  await page.setViewportSize({width:320,height:780});
+  await page.goto(url+'#overview?lang=en');
+  await page.getByRole('link',{name:'keanUI'}).waitFor();
+  assert.equal(await page.locator('#bar').getByRole('link',{name:'React'}).count(),1);
+  const star = page.locator('[data-save=sidebar]');
+  assert.match(await star.getAttribute('aria-label'), /Sidebar/i);
+  await star.click();
+  assert.match(await star.getAttribute('aria-label'), /Sidebar/i);
+  await star.click();
+});
+
+test('filter state survives language and renderer changes before opening a specific demo',async()=>{
+  await page.setViewportSize({width:1320,height:840});
+  await page.goto(url+'#inventory');
+  await page.locator('#category').selectOption('Agent');
+  await page.locator('#availability').selectOption('shared');
+  await page.locator('#filter').fill('sidecar');
+  await page.locator('#language').click();
+  await page.locator('#bar [data-framework=react]').click();
+  await page.reload();
+  assert.equal(await page.locator('#matches').innerText(),'1');
+  assert.equal(await page.locator('#filter').inputValue(),'sidecar');
+  assert.equal(await page.locator('#availability').inputValue(),'shared');
+  assert.equal(await page.locator('#category').inputValue(),'Agent');
+  await page.locator('[data-extension=assistant-sidecar] a[href^="#assistant"]').click();
+  await page.frameLocator('#preview').locator('html[lang=en] main').first().waitFor();
+  assert.match(await page.locator('#preview').getAttribute('src'),/examples\/react\/en\/.*layout=sidecar/);
+});
+
+test('phone preview keeps the current tab and language label accessible', async () => {
+  await page.setViewportSize({width:320,height:760});
+  for (const lang of ['it','en']) {
+    await page.goto(url+'#button?lang='+lang);
+    const language = page.locator('#language');
+    assert.ok((await language.getAttribute('aria-label')).includes(await language.innerText()));
+    const frame = page.locator('#preview');
+    assert.ok((await frame.boundingBox()).y < 520);
+    await page.locator('[data-mode=setup]').click();
+    const tab = page.locator('[data-mode=setup][aria-current]');
+    const box = await tab.boundingBox();
+    assert.ok(box.x>=0 && box.x+box.width<=320);
+  }
+});
+
+test('filtered downloads contain the visible inventory and no visitor data',async()=>{
+  await page.goto(url+'#inventory?category=Agent&availability=shared&find=sidecar');
+  assert.match(await page.locator('#availability option[value=shared]').innerText(),/\(1\)$/);
+  assert.match(await page.locator('#matches').innerText(),/^1$/);
+  const csv = page.locator('[data-export=csv]');
+  assert.equal(await csv.count(),1);
+  async function download(format) {
+    const started = page.waitForEvent('download');
+    await page.locator('[data-export='+format+']').click();
+    const file = await started;
+    assert.equal(file.suggestedFilename(),'keanui.'+format);
+    return readFileSync(await file.path(),'utf8');
+  }
+  const single = JSON.parse(await download('json'));
+  assert.equal(single.length,1);
+  assert.equal(single[0].example,'#assistant?layout=sidecar');
+  assert.match(single[0].evidence,/assistant.ts/);
+  assert.equal(single[0].keywords,undefined);
+  await page.locator('#filter').fill('');
+  const lines = (await download('csv')).trim().split(/\r?\n/);
+  assert.equal(lines.length,1+Number(await page.locator('#matches').innerText()));
+  assert.ok(lines.every(row=>row.startsWith('"')));
+  await page.locator('#filter').fill('zzzzzzzzzzzz');
+  assert.ok(await csv.isDisabled());
+});
+
+test('integration explains ownership and preserves the selected recipe across adapters and languages', async () => {
+  await page.setViewportSize({width:320,height:780});
+  await page.goto(url + '#dialog?mode=code');
+  await page.locator('.ownership').waitFor();
+  assert.match(await page.locator('.ownership').innerText(), /KeanuSheets/);
+  await page.locator('#bar [data-framework=react]').click();
+  await page.locator('.ownership').filter({hasText:'useSheets'}).waitFor();
+  assert.match(await page.locator('.ownership').innerText(), /useSheets/);
+  await page.goto(url + '#assistant?mode=code&framework=react&style=lucid');
+  await page.locator('[data-connect=agent]').click();
+  await page.locator('[data-recipe=agent][aria-current]').waitFor();
+  assert.match(await page.locator('pre').innerText(), /useAssistant/);
+  await page.locator('#bar [data-framework=angular]').click();
+  await page.locator('#language').click();
+  assert.match(await page.locator('pre').innerText(), /provideAssistant/);
+  for (const recipe of ['validation','lookup','agent','mcp','install','records','upload','appearance','reorder']) {
+    await page.locator('[data-recipe='+recipe+']').click();
+    await page.locator('[data-recipe='+recipe+'][aria-current]').waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, recipe);
+  }
+  const link = page.locator('a[data-elements]');
+  assert.match(await link.getAttribute('href'), /elements\/\?lang=en.*style=lucid/);
+  const response = await page.request.get(new URL(await link.getAttribute('href'), url).href);
+  assert.equal(response.status(), 200);
+  assert.match(await response.text(), /<!doctype html>/i);
+});
+
+test('quick search resolves a named hook in the correct adapter and keeps a portable link', async () => {
+  await page.setViewportSize({width:1250,height:800});
+  await page.goto(url + '#overview?lang=en');
+  await page.locator('#search').fill('useDataTable');
+  await page.locator('#search').press('Enter');
+  await page.locator('main[data-view=setup] [data-recipe=records][aria-current]').waitFor();
+  assert.match(await page.locator('pre').innerText(), /useDataTable/);
+  await page.reload();
+  await page.locator('#bar [data-framework=angular]').click();
+  assert.match(await page.locator('pre').innerText(), /injectDataTable/);
+  await page.goto(url + '#inventory?lang=en&find=validation');
+  await page.locator('[data-inventory][data-coverage=shared] a[href*="recipe=validation"]:visible').first().click();
+  assert.match(await page.locator('pre').innerText(), /ReactiveFormsModule/);
+});
+
+test('guide selection advice is bilingual, linked and downloadable under a prefix', async () => {
+  await page.setViewportSize({width:320,height:780});
+  await page.goto(url+'#choice?lang=en&framework=react&style=lucid');
+  await page.locator('[data-guide] summary').click();
+  assert.match(await page.locator('[data-guide]').innerText(),/submit/i);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
+  await page.locator('[data-related=switch]').click();
+  assert.match(page.url(), /#switch\?.*framework=react.*style=lucid/);
+  await page.locator('#language').click();
+  await page.locator('[data-guide] summary').click();
+  const started = page.waitForEvent('download');
+  await page.locator('[data-guide] [download]').click();
+  const download = await started;
+  const guide = JSON.parse(readFileSync(await download.path(), 'utf8'));
+  assert.ok((await page.locator('[data-guide]').innerText()).includes(guide.components.switch.it.when));
+  await page.setViewportSize({width:1250,height:840});
+  await page.locator('#search').fill('keanu-web-segments');
+  await page.locator('#search').press('Enter');
+  await page.locator('main[data-view=segmented-control]').waitFor();
+});
+
+test('all HTML guide fragments upgrade with the optional bundle alone', async () => {
+  const guide = JSON.parse(readFileSync(dist+'guide.json','utf8'));
+  const fragments = Object.values(guide.components).map(entry=>entry.adapters.html).filter(Boolean);
+  const target = url+'elements/guide.html';
+  // Give the examples the same relative URLs that a copied integration has beside both assets.
+  await page.route(target, route=>route.fulfill({
+    contentType:'text/html',
+    body:'<!doctype html><html lang="en">'+guide.setup.html+'<body>'+fragments.map(item=>item.code).join('\n')+'</body></html>',
+  }));
+  try {
+    await page.goto(target);
+    for (const {binding} of fragments) {
+      assert.ok(await page.locator(binding).first().evaluate(element=>element.matches(':defined')),binding);
+    }
+    await page.locator('keanu-web-table').getByText('Atlas').first().waitFor({state:'attached'});
+    assert.equal(await page.locator('keanu-web-field input').getAttribute('type'),'email');
+  } finally {
+    await page.unroute(target);
+  }
+});
+
+test('exact component names take priority over mentions in alternative guidance', async () => {
+  await page.setViewportSize({width:1250,height:840});
+  await page.goto(url+'#overview?lang=en');
+  for (const [term,id] of [['switch','switch'],[JSON.parse(readFileSync(dist+'guide.json','utf8')).components.table.it.name,'table'],['keanu-web-button','button']]) {
+    await page.locator('#search').fill(term);
+    assert.equal(await page.locator('#results a').first().getAttribute('data-id'), id);
+  }
+});
+
+test('search discovers integrations by protocol or validation task in either language', async () => {
+  await page.setViewportSize({width:1250,height:800});
+  await page.goto(url + '#overview?lang=en&framework=react');
+  for (const [term,recipe] of [['elicitation','mcp'],['MCP Apps','mcp'],['custom validator','validation'],['validatore','validation']]) {
+    await page.locator('#search').fill(term);
+    assert.equal(await page.locator('#results a[href*="recipe='+recipe+'"]').count(), 1, term);
+  }
+  await page.locator('#search').fill('elicitation');
+  await page.locator('#search').press('Enter');
+  await page.locator('main[data-view=setup] [data-recipe=mcp][aria-current]').waitFor();
+  assert.match(await page.locator('pre').innerText(), /useAssistant/);
+});
+
+test('Card search, live appearance and copied code agree in each adapter', async () => {
+  await page.setViewportSize({width: 1260,height: 800});
+  for (const framework of ['angular','react']) {
+    await page.goto(url + '#overview?framework=' + framework + '&style=lucid');
+    const card = JSON.parse(readFileSync(dist+'guide.json','utf8')).components.card;
+    await page.locator('#search').fill(framework === 'angular' ? 'keanuCard' : card.it.name);
+    await page.locator('#search').press('Enter');
+    await page.frameLocator('#preview').locator('.keanu-card[data-surface=panel][data-padding=standard]').first().waitFor();
+    await page.locator('#surface').selectOption('raised');
+    await page.frameLocator('#preview').locator('.keanu-card[data-surface=raised][data-padding=standard]').first().waitFor();
+    await page.locator('#padding').selectOption('none');
+    await page.frameLocator('#preview').locator('.keanu-card[data-surface=raised][data-padding=none]').first().waitFor();
+    await page.locator('[data-mode=code]').click();
+    await page.locator('pre').waitFor();
+    assert.match(await page.locator('pre').first().innerText(), /surface="raised" padding="none"/);
+  }
+});
+
+test('setup offers the frontend refactoring skill separately from component guidance', async () => {
+  await page.goto(url + '#overview?lang=en');
+  await page.locator('#search').fill('keanu-refactor');
+  await page.locator('#search').press('Enter');
+  const skill = page.locator('a[download][href="skills/keanu-refactor/SKILL.md"]');
+  await skill.waitFor();
+  assert.match(await page.locator('.recipe-lead').innerText(), /local repository checkout/);
+  const instructions = await page.request.get(await skill.evaluate(el => el.href));
+  assert.equal(await instructions.text(),
+    readFileSync(new URL('../../../skills/keanu-refactor/SKILL.md', import.meta.url), 'utf8'));
+});
+
+test('new page and component examples open from quick search with shareable variants', async () => {
+  await page.setViewportSize({width:1250,height:840});
+  for (const framework of ['angular', 'react']) {
+    await page.goto(url + '#overview?lang=en&framework=' + framework);
+    for (const [term,id] of [['login','login-page'], ['password field','password-field'], ['cookies','consent'], ['offline','courtesy-page'], ['carousel','carousel']]) {
+      await page.locator('#search').fill(term);
+      await page.locator('#search').press('Enter');
+      await page.locator('main[data-view="' + id + '"]').waitFor();
+      await page.frameLocator('#preview').locator('.keanu-' + id).first().waitFor();
+      if (id === 'password-field') {
+        const field = page.frameLocator('#preview').locator('.keanu-password-field');
+        const input = field.locator('input');
+        assert.equal(await input.getAttribute('type'), 'password');
+        await input.fill('fictional');
+        await field.getByRole('button', { name: 'Show password' }).click();
+        assert.equal(await input.getAttribute('type'), 'text');
+        await field.getByRole('button', { name: 'Hide password' }).click();
+        assert.equal(await input.getAttribute('type'), 'password');
+        assert.equal(await input.inputValue(), 'fictional');
+      }
+      if (id === 'courtesy-page' || id === 'carousel') {
+        const [key,value] = id === 'courtesy-page' ? ['status','503'] : ['pageLayout','compact'];
+        if (id === 'carousel') {
+          await page.locator('select[data-option="pageLayout"]').selectOption('poster');
+          await page.frameLocator('#preview').locator('.keanu-carousel[data-layout="poster"]').waitFor();
+        }
+        await page.locator('select[data-option="' + key + '"]').selectOption(value);
+        await page.locator('#preview[src*="' + key + '=' + value + '"]').waitFor();
+        await page.locator('[data-mode=code]').click();
+        await page.locator('pre').waitFor();
+        assert.ok((await page.locator('pre').innerText()).includes(value));
+      }
+    }
+  }
+});

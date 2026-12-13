@@ -1,0 +1,26 @@
+{
+  "schema": "ActionOutcome",
+  "reason": "A status is one of the seven words of the house; done is not one.",
+  "expectedError": "is not one of",
+  "value": {
+    "status": "done",
+    "risk": "low",
+    "entities": [
+      {
+        "entityId": "light.kitchen_ceiling",
+        "name": "Kitchen ceiling light",
+        "nameTrust": "internal",
+        "risk": "low"
+      },
+      {
+        "entityId": "light.kitchen_counter",
+        "name": "Kitchen counter light",
+        "nameTrust": "internal",
+        "risk": "low"
+      }
+    ],
+    "reasons": [],
+    "argumentsHash": "0f41c82e5761e4c043e6ae4130165a6be32e81ffd6116ad706cb25c8ec4c5261",
+    "contextId": "fake-000001"
+  }
+}

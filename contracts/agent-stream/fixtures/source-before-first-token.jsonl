@@ -1,0 +1,10 @@
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r1"}}
+{"seq":2,"event":{"type":"ACTIVITY_SNAPSHOT","messageId":"act1","activityType":"retrieval","content":{"phase":"searching"}}}
+{"seq":3,"event":{"type":"CUSTOM","name":"keanu.source","value":{"id":"s1","kind":"document","title":"Supply contract","uri":"archive://document/7@rev2","origin":"Archive"}}}
+{"seq":4,"event":{"type":"CUSTOM","name":"keanu.source","value":{"id":"s2","kind":"record","title":"Order 1184","uri":"orders://1184"}}}
+{"seq":5,"event":{"type":"ACTIVITY_SNAPSHOT","messageId":"act1","activityType":"retrieval","content":{"phase":"done","sources":2}}}
+{"seq":6,"event":{"type":"TEXT_MESSAGE_START","messageId":"m1","role":"assistant"}}
+{"seq":7,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"According to the supply contract, delivery takes five days."}}
+{"seq":8,"event":{"type":"CUSTOM","name":"keanu.citation","value":{"messageId":"m1","sourceId":"s1","start":17,"end":32,"unit":"codepoint","locator":{"kind":"table","sheet":"Terms","rowId":"r12","column":2}}}}
+{"seq":9,"event":{"type":"TEXT_MESSAGE_END","messageId":"m1"}}
+{"seq":10,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r1"}}

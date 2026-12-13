@@ -1,0 +1,16 @@
+...@../../../../docs/diagrams/_keanu
+direction: down
+
+op: "An operation\nof the application" {class: tech}
+store: "createFeedback()\nFeedbackState" {class: pkg}
+adapter: "The adapter\nKeanuFeedback · useFeedback" {class: pkg}
+order: "messageOrder · foldedMessages\ntimedMessages" {class: pkg}
+timers: "messageTimers(clock)" {class: pkg}
+page: "keanu-messages\nthe page" {class: outside}
+
+op -> store: "1 success · report · ask"
+store -> adapter: "2 a new state, listeners told"
+adapter -> order: "3 what shows, in order"
+order -> timers: "4 each with its time"
+timers -> store: "5 dismiss when it is up"
+page -> timers: "pointer or focus on a message: stopped"

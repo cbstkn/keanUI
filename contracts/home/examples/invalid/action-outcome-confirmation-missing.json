@@ -1,0 +1,22 @@
+{
+  "schema": "ActionOutcome",
+  "reason": "A needs_confirmation outcome carries the confirmation a person answers.",
+  "expectedError": "'confirmation' is a required property",
+  "value": {
+    "status": "needs_confirmation",
+    "risk": "high",
+    "entities": [
+      {
+        "entityId": "cover.garage_door",
+        "name": "Garage door",
+        "nameTrust": "internal",
+        "risk": "high"
+      }
+    ],
+    "reasons": [
+      "risk_high"
+    ],
+    "argumentsHash": "79bfb08a9313014e875b3106fa76a654e96349e0c2e63a160805f7f7554c3fdf",
+    "sentence": "Open \"Garage door\" (cover.garage_door)?"
+  }
+}

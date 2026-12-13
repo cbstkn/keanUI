@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog and messages, quiet proposal (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+</head>
+<body>
+<!-- Mockup: a dialog (a bottom sheet on a phone), floating messages and in-page notices. -->
+{{shell:budgets:Budgets}}
+    <div class="page">
+      <header class="header"><div><h1>Budgets</h1><p>Year to date, every project</p></div><div class="actions"><button class="button primary" type="button">{{icon:add:small}}New budget</button></div></header>
+      <div class="stack">
+        <div class="notice info">{{icon:info}}<span class="body"><strong>Budgets close on 31 December</strong><span>Changes after that date go into next year's budget</span></span><button class="button ghost small" type="button">Dismiss</button></div>
+        <div class="notice warning">{{icon:warning}}<span class="body"><strong>Two projects are over budget</strong><span>Old mill conversion by €18,400 and Riverside depot by €2,150</span></span><button class="button small" type="button">Review</button></div>
+        <div class="notice success">{{icon:check-circle}}<span class="body"><strong>November is reconciled</strong><span>412 lines matched against the ledger</span></span></div>
+        <div class="notice danger">{{icon:error}}<span class="body"><strong>The bank feed stopped on 9 December</strong><span>Reconnect it to bring in the last two days. <span class="support">Support code GA-3C7E19A0</span></span></span><button class="button small" type="button">Reconnect</button></div>
+      </div>
+      <div class="grid-4">
+        <section class="panel kpi"><span class="label">Budgeted</span><span class="value">€2.84<span class="unit">M</span></span><span class="trend">12 projects</span></section>
+        <section class="panel kpi"><span class="label">Spent</span><span class="value">€2.12<span class="unit">M</span></span><span class="trend">75% of budget</span></section>
+        <section class="panel kpi"><span class="label">Committed</span><span class="value">€486<span class="unit">k</span></span><span class="trend">Orders not yet paid</span></section>
+        <section class="panel kpi"><span class="label">Left</span><span class="value">€234<span class="unit">k</span></span><span class="trend"><span class="delta down">↓ 2 over budget</span></span></section>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="scrim"></div>
+<section class="dialog" role="dialog" aria-modal="true" aria-labelledby="close-title">
+  <span class="grabber"></span>
+  <div class="dialog-head"><h2 id="close-title">Close the November budget?</h2><button class="button ghost small square" type="button" aria-label="Close">{{icon:close:small}}</button></div>
+  <div class="dialog-body">
+    <p>Closing locks the lines and sends the summary to the accountant. You can reopen it until the year ends.</p>
+    <dl class="summary"><dt>Spent</dt><dd>{{money:184220.18}}</dd><dt>Lines</dt><dd>412 matched, 0 open</dd><dt>Sent to</dt><dd>Lia Bassi, accounts</dd></dl>
+    <span class="option"><span class="check on">{{tick}}</span><span><span>Attach the receipts as one PDF</span></span></span>
+  </div>
+  <div class="dialog-foot"><button class="button" type="button">Not now</button><button class="button primary" type="button">Close November</button></div>
+</section>
+<div class="toasts" role="status">
+  <div class="toast">{{icon:check-circle}}<span class="grow">Invoice INV-2291 sent to Harbour Council</span><a class="link" href="#">Undo</a></div>
+  <div class="toast">{{icon:offline}}<span class="grow">You are offline. Changes will sync when you reconnect</span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data display and charts, quiet proposal (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="display.css">
+<link rel="stylesheet" href="lucid.css">
+</head>
+<body>
+<!-- Mockup: the parts that show data, from an accordion to charts, each in its states. Synthetic data; every chart is inline SVG. -->
+<div class="shell">
+  <nav class="side" aria-label="Sections">
+    <div class="brand-row"><span class="product"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 13V3h2.2l5.6 6.6V3H13v10h-2.2L5.2 6.4V13z"/></svg></span>Northwind</span><button class="button ghost small square" type="button" aria-label="Notifications"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M160-200v-60h80v-304q0-84 49.5-150.5T420-798v-22q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v22q81 17 130.5 83.5T720-564v304h80v60H160Zm320-302Zm0 422q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM300-260h360v-304q0-75-52.5-127.5T480-744q-75 0-127.5 52.5T300-564v304Z"/></svg></button></div>
+    <div class="command"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z"/></svg><span>Search or jump to</span><span class="keys"><span class="key">⌘</span><span class="key">K</span></span></div>
+    <div class="nav"><span class="nav-label">Workspace</span>
+      <a href="#" aria-current="page"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M220-180h150v-250h220v250h150v-390L480-765 220-570v390Zm-60 60v-480l320-240 320 240v480H530v-250H430v250H160Zm320-353Z"/></svg>Overview</a>
+      <a href="#"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M319-250h322v-60H319v60Zm0-170h322v-60H319v60ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"/></svg>Projects<span class="count">23</span></a>
+      <a href="#"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M222-80q-43.75 0-74.37-30.63Q117-141.25 117-185v-125h127v-570l59.8 60 59.8-60 59.8 60 59.8-60 59.8 60 60-60 60 60 60-60 60 60 60-60v695q0 43.75-30.62 74.37Q781.75-80 738-80H222Zm516-60q20 0 32.5-12.5T783-185v-595H304v470h389v125q0 20 12.5 32.5T738-140ZM357-622v-60h240v60H357Zm0 134v-60h240v60H357Zm333-134q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9Zm0 129q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9ZM221-140h412v-110H177v65q0 20 12.65 32.5T221-140Zm-44 0v-110 110Z"/></svg>Budgets</a>
+      <a href="#"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M38-160v-94q0-35 18-63.5t50-42.5q73-32 131.5-46T358-420q62 0 120 14t131 46q32 14 50.5 42.5T678-254v94H38Zm700 0v-94q0-63-32-103.5T622-423q69 8 130 23.5t99 35.5q33 19 52 47t19 63v94H738ZM250-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42Zm426 0q-42 42-108 42-11 0-24.5-1.5T519-488q24-25 36.5-61.5T568-631q0-45-12.5-79.5T519-774q11-3 24.5-5t24.5-2q66 0 108 42t42 108q0 66-42 108ZM98-220h520v-34q0-16-9.5-31T585-306q-72-32-121-43t-106-11q-57 0-106.5 11T130-306q-14 6-23 21t-9 31v34Zm324.5-346.5Q448-592 448-631t-25.5-64.5Q397-721 358-721t-64.5 25.5Q268-670 268-631t25.5 64.5Q319-541 358-541t64.5-25.5ZM358-220Zm0-411Z"/></svg>People<span class="count">41</span></a>
+    </div>
+    <div class="nav"><span class="nav-label">Personal</span>
+      <a href="#"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M352-756Q364-799 378-756C432-562 494-498 682-442Q724-428 682-414C493-358 432-294 378-100Q364-57 352-100C298-294 236-358 48-414Q6-428 48-442C236-498 298-562 352-756ZM720-904Q730-936 740-904Q770-783 892-752Q924-742 892-732Q770-701 740-580Q730-548 720-580Q690-701 568-732Q536-742 568-752Q690-783 720-904Z"/></svg>Assistant</a>
+      <a href="#"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M579-381q41-41 41-99t-41-99q-41-41-99-41t-99 41q-41 41-41 99t41 99q41 41 99 41t99-41Zm-240.5 42.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-450H40v-60h160v60Zm720 0H760v-60h160v60ZM450-760v-160h60v160h-60Zm0 720v-160h60v160h-60ZM262-658l-100-97 43-44 96 100-39 41Zm494 496-98-100 41-41 99 98-42 43Zm-99-537 98-99 44 42-99 98-43-41ZM162-205l99-98 42 42-98 99-43-43Zm318-275Z"/></svg>Home</a>
+      <a href="#"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-136H634q-26 40-67.5 61.5T480-233q-45 0-86.5-21.5T326-316H180v136Zm374-136.5q33-23.5 56-59.5h170v-404H180v404h170q23 36 56.25 59.5 33.24 23.5 74 23.5Q521-293 554-316.5ZM180-180h600-600Z"/></svg>Inbox<span class="count">4</span></a>
+    </div>
+    <div class="side-foot"><span class="avatar">AR</span><span class="who"><span>Ada Rossi</span><span>Site manager</span></span></div>
+  </nav>
+  <div class="main">
+    <header class="topbar"><span class="product"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 13V3h2.2l5.6 6.6V3H13v10h-2.2L5.2 6.4V13z"/></svg></span>Northwind</span><button class="button ghost square" type="button" aria-label="Search"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z"/></svg></button><button class="button ghost square" type="button" aria-label="Menu"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M120-240v-60h720v60H120Zm0-210v-60h720v60H120Zm0-210v-60h720v60H120Z"/></svg></button></header>
+    <div class="bar"><span class="crumbs"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M220-180h150v-250h220v250h150v-390L480-765 220-570v390Zm-60 60v-480l320-240 320 240v480H530v-250H430v250H160Zm320-353Z"/></svg><strong>Data display and charts</strong></span><span class="spacer"></span><button class="button ghost small" type="button"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M511-258q11-11 11-27t-11-27q-11-11-27-11t-27 11q-11 11-11 27t11 27q11 11 27 11t27-11Zm-62-135h59q0-26 6.5-47.5T555-490q31-26 44-51t13-55q0-53-34.5-85T486-713q-49 0-86.5 24.5T345-621l53 20q11-28 33-43.5t52-15.5q34 0 55 18.5t21 47.5q0 22-13 41.5T508-512q-30 26-44.5 51.5T449-393Zm31 313q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/></svg>Help</button><span class="avatars"><span class="avatar small">AR</span><span class="avatar small">TL</span><span class="avatar small">LB</span></span></div>
+    <div class="page">
+      <header class="header"><div><h1>Data display and charts</h1><p>How lists, cards, progress and charts show what is going on, quietly and in the same voice</p></div></header>
+      <div class="states">
+
+        <section class="state"><h2>Accordion <span class="mono">open, hover, focus</span></h2>
+          <div class="panel accordion">
+            <div class="accordion-item">
+              <button class="accordion-head" type="button" aria-expanded="true"><span class="grow"><span class="title">Site access and parking</span><span class="meta">Updated 2 days ago by Teo Lind</span></span><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z"/></svg></button>
+              <div class="accordion-body">
+                <p>Enter from Quay Road; the north gate opens before the first shift. Vans unload in bay C, cars park at the station</p>
+                <dl class="summary"><dt>Gate</dt><dd>North, Quay Road</dd><dt>Open</dt><dd class="mono-figure">06:30 to 19:00</dd><dt>Contact</dt><dd>Teo Lind</dd></dl>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-head is-hover" type="button" aria-expanded="false"><span class="grow"><span class="title">Safety and induction</span><span class="meta">4 documents</span></span><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z"/></svg></button>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-head is-focus" type="button" aria-expanded="false"><span class="grow"><span class="title">Deliveries and crane slots</span><span class="meta">Next slot tomorrow, 07:00</span></span><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z"/></svg></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Collapsible <span class="mono">3 shown, 4 more behind a button</span></h2>
+          <div class="panel collapsible">
+            <div class="panel-head"><h2>Documents <span class="count-text">7</span></h2><button class="button ghost small" type="button"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-313v-371L330-564l-43-43 193-193 193 193-43 43-120-120v371h-60ZM220-160q-24 0-42-18t-18-42v-143h60v143h520v-143h60v143q0 24-18 42t-42 18H220Z"/></svg>Upload</button></div>
+            <div class="file-rows">
+              <div class="file-row"><span class="tile"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M319-250h322v-60H319v60Zm0-170h322v-60H319v60ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"/></svg></span><span class="grow"><span>north-yard-level-3.pdf</span><span class="meta">Drawings, Gio Conti</span></span><span class="mono muted">2.4 MB</span><span class="mono muted wide-only">9 Dec</span></div>
+              <div class="file-row"><span class="tile"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M319-250h322v-60H319v60Zm0-170h322v-60H319v60ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"/></svg></span><span class="grow"><span>structural-calcs-v4.pdf</span><span class="meta">Engineering, Lia Bassi</span></span><span class="mono muted">1.1 MB</span><span class="mono muted wide-only">8 Dec</span></div>
+              <div class="file-row"><span class="tile"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm56-97h489L578-473 446-302l-93-127-117 152Zm-56 97v-600 600Z"/></svg></span><span class="grow"><span>site-photos-week-49.zip</span><span class="meta">Photos, Teo Lind</span></span><span class="mono muted">48 MB</span><span class="mono muted wide-only">6 Dec</span></div>
+            </div>
+            <button class="show-more" type="button" aria-expanded="false">Show 4 more<svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z"/></svg></button>
+          </div>
+        </section>
+
+        <section class="state"><h2>Media card <span class="mono">rest, hover</span></h2>
+          <div class="media-cards">
+            <article class="panel media-card">
+              <div class="picture"><svg class="picture-svg" viewBox="0 0 320 180" aria-hidden="true">
+  <rect width="320" height="180" fill="var(--picture-sky)"/>
+  <path d="M0 144V116h26v-10h20v38zM48 144v-22h22v22zM282 144v-30h18v-8h20v38z" fill="var(--picture-far)"/>
+  <rect y="144" width="320" height="36" fill="var(--picture-ground)"/>
+  <rect x="96" y="140" width="132" height="4" fill="var(--picture-concrete)"/><rect x="96" y="118" width="132" height="4" fill="var(--picture-concrete)"/><rect x="96" y="96" width="132" height="4" fill="var(--picture-concrete)"/><rect x="96" y="74" width="92" height="4" fill="var(--picture-concrete)"/><rect x="98" y="122" width="3" height="18" fill="var(--picture-concrete)"/><rect x="128" y="122" width="3" height="18" fill="var(--picture-concrete)"/><rect x="158" y="122" width="3" height="18" fill="var(--picture-concrete)"/><rect x="188" y="122" width="3" height="18" fill="var(--picture-concrete)"/><rect x="225" y="122" width="3" height="18" fill="var(--picture-concrete)"/><rect x="98" y="100" width="3" height="18" fill="var(--picture-concrete)"/><rect x="128" y="100" width="3" height="18" fill="var(--picture-concrete)"/><rect x="158" y="100" width="3" height="18" fill="var(--picture-concrete)"/><rect x="188" y="100" width="3" height="18" fill="var(--picture-concrete)"/><rect x="225" y="100" width="3" height="18" fill="var(--picture-concrete)"/><rect x="98" y="78" width="3" height="18" fill="var(--picture-concrete)"/><rect x="128" y="78" width="3" height="18" fill="var(--picture-concrete)"/><rect x="158" y="78" width="3" height="18" fill="var(--picture-concrete)"/><rect x="101" y="122" width="27" height="18" fill="var(--picture-panel)"/><rect x="131" y="122" width="27" height="18" fill="var(--picture-panel)"/><rect x="161" y="122" width="27" height="18" fill="var(--picture-panel)"/><rect x="101" y="100" width="27" height="18" fill="var(--picture-panel)"/><rect x="131" y="100" width="27" height="18" fill="var(--picture-panel)"/>
+  <g stroke="var(--picture-frame)" stroke-width="1" fill="none"><path d="M232 70V140" /><path d="M244 70V140" /><path d="M228 78H248" /><path d="M228 96H248" /><path d="M228 118H248" /><path d="M228 140H248" /><path d="M228 140l20-22M228 118l20-22M228 96l20-18"/></g>
+  <g stroke="var(--picture-crane)" stroke-width="1.6" fill="none">
+    <path d="M268 144V30M276 144V30"/>
+    <path d="M268 144l8-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8-12"/>
+    <path d="M118 30h192M118 24l150-4M276 20l34 4"/>
+    <path d="M190 30v44" stroke-width="1"/>
+  </g>
+  <rect x="262" y="12" width="20" height="10" rx="1" fill="var(--picture-crane)"/>
+  <rect x="294" y="30" width="14" height="10" fill="var(--picture-frame)"/>
+  <rect x="172" y="74" width="36" height="4" fill="var(--picture-frame)"/>
+  <rect x="20" y="148" width="40" height="16" fill="var(--picture-concrete)"/><rect x="62" y="152" width="26" height="12" fill="var(--picture-panel)"/>
+  <path d="M0 170h320" stroke="var(--picture-frame)" stroke-width="1" stroke-dasharray="2 4" opacity="0.6"/>
+</svg><span class="badge on-picture"><span class="status success">On site</span></span></div>
+              <div class="content">
+                <h3>North yard extension</h3>
+                <p class="meta">Harbour Council, Phase 2 of 4</p>
+              </div>
+              <div class="foot"><span class="avatars"><span class="avatar small">AR</span><span class="avatar small">LB</span><span class="avatar small">+3</span></span><button class="button small" type="button">Open</button></div>
+            </article>
+            <article class="panel media-card is-hover">
+              <div class="picture"><svg class="picture-svg" viewBox="0 0 320 180" aria-hidden="true">
+  <rect width="320" height="180" fill="var(--picture-sky)"/>
+  <path d="M0 150V120h22v-14h18v44zM262 150v-34h20v-12h16v46zM296 150v-22h24v22z" fill="var(--picture-far)"/>
+  <rect x="150" y="30" width="84" height="120" fill="var(--picture-glass)"/>
+  <path d="M150 30h84l-20 120h-64z" fill="var(--picture-sky)" opacity="0.18"/>
+  <g stroke="var(--picture-frame)" stroke-width="1" fill="none"><path d="M162 30V150" /><path d="M174 30V150" /><path d="M186 30V150" /><path d="M198 30V150" /><path d="M210 30V150" /><path d="M222 30V150" /><path d="M150 42H234" /><path d="M150 54H234" /><path d="M150 66H234" /><path d="M150 78H234" /><path d="M150 90H234" /><path d="M150 102H234" /><path d="M150 114H234" /><path d="M150 126H234" /><path d="M150 138H234" /></g>
+  <rect x="150" y="26" width="84" height="4" fill="var(--picture-frame)"/>
+  <rect x="78" y="82" width="60" height="68" fill="var(--picture-concrete)"/>
+  <g stroke="var(--picture-frame)" stroke-width="1" fill="none" opacity="0.7"><path d="M90 82V150" /><path d="M102 82V150" /><path d="M114 82V150" /><path d="M126 82V150" /><path d="M78 94H138" /><path d="M78 106H138" /><path d="M78 118H138" /><path d="M78 130H138" /><path d="M78 142H138" /></g>
+  <rect y="150" width="320" height="30" fill="var(--picture-water)"/>
+  <path d="M150 154h84M156 160h70M164 166h52M84 156h48" stroke="var(--picture-glass)" stroke-width="1.5" opacity="0.6"/>
+  <path d="M0 150h320" stroke="var(--picture-frame)" stroke-width="1.5"/>
+</svg><span class="badge on-picture"><span class="status info">Handover</span></span></div>
+              <div class="content">
+                <h3>Harbour front offices</h3>
+                <p class="meta">Harbour Council, Phase 4 of 4</p>
+              </div>
+              <div class="foot"><span class="avatars"><span class="avatar small">TL</span><span class="avatar small">GC</span></span><button class="button small" type="button">Open</button></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="state"><h2>Selectable cards <span class="mono">hover, selected, disabled</span></h2>
+          <div class="choice-cards" role="radiogroup" aria-label="Plan">
+            <label class="choice-card is-hover"><span class="choice-top"><span class="name">Starter</span><span class="radio"></span></span><span class="price">€0<span class="per">per month</span></span><span class="text">Up to 3 projects and 5 people</span></label>
+            <label class="choice-card selected"><span class="choice-top"><span class="name">Team</span><span class="radio on"></span></span><span class="price">€12<span class="per">per person a month</span></span><span class="text">Unlimited projects, budgets and the assistant</span></label>
+            <label class="choice-card disabled" aria-disabled="true"><span class="choice-top"><span class="name">Company</span><span class="radio"></span></span><span class="price">Custom</span><span class="text">Single sign-on and audit log, from 20 people</span></label>
+          </div>
+          <p class="hint">Billed monthly. Change the plan at any time from Settings</p>
+        </section>
+
+        <section class="state"><h2>List card <span class="mono">rows open a page: rest, hover, focus</span></h2>
+          <div class="panel list-card">
+            <a class="list-row" href="#"><span class="tile"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M319-250h322v-60H319v60Zm0-170h322v-60H319v60ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"/></svg></span><span class="grow"><span class="title">North yard extension</span><span class="meta">Harbour Council, 18 open tasks</span></span><span class="mono muted wide-only">Due 14 Mar</span><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg></a>
+            <a class="list-row is-hover" href="#"><span class="tile"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M319-250h322v-60H319v60Zm0-170h322v-60H319v60ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"/></svg></span><span class="grow"><span class="title">Old mill conversion</span><span class="meta">Greenfield Mills, 31 open tasks</span></span><span class="mono muted wide-only">Due 2 Jun</span><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg></a>
+            <a class="list-row is-focus" href="#"><span class="tile"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M319-250h322v-60H319v60Zm0-170h322v-60H319v60ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"/></svg></span><span class="grow"><span class="title">West School gym</span><span class="meta">West School Trust, 4 open tasks</span></span><span class="mono muted wide-only">Due 20 Jan</span><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg></a>
+          </div>
+        </section>
+
+        <section class="state"><h2>Toolbar and separators <span class="mono">vertical and labelled</span></h2>
+          <div class="panel tool-strip" role="toolbar" aria-label="View">
+            <div class="segmented"><button type="button" aria-pressed="true">List</button><button type="button" aria-pressed="false">Board</button></div>
+            <span class="separator-vertical" role="separator" aria-orientation="vertical"></span>
+            <button class="button ghost small" type="button"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M400-240v-60h160v60H400ZM240-450v-60h480v60H240ZM120-660v-60h720v60H120Z"/></svg>Filter</button>
+            <button class="button ghost small wide-only" type="button"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M120-240v-60h240v60H120Zm0-210v-60h480v60H120Zm0-210v-60h720v60H120Z"/></svg>Sort</button>
+            <span class="separator-vertical" role="separator" aria-orientation="vertical"></span>
+            <button class="button ghost small square" type="button" aria-label="Download"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-313 287-506l43-43 120 120v-371h60v371l120-120 43 43-193 193ZM220-160q-24 0-42-18t-18-42v-143h60v143h520v-143h60v143q0 24-18 42t-42 18H220Z"/></svg></button>
+            <button class="button ghost small square" type="button" aria-label="More"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M207.86-432Q188-432 174-446.14t-14-34Q160-500 174.14-514t34-14Q228-528 242-513.86t14 34Q256-460 241.86-446t-34 14Zm272 0Q460-432 446-446.14t-14-34Q432-500 446.14-514t34-14Q500-528 514-513.86t14 34Q528-460 513.86-446t-34 14Zm272 0Q732-432 718-446.14t-14-34Q704-500 718.14-514t34-14Q772-528 786-513.86t14 34Q800-460 785.86-446t-34 14Z"/></svg></button>
+          </div>
+          <div class="panel separator-demo">
+            <div class="mini-row"><span>Pour slab, level 3</span><span class="status success">Done</span></div>
+            <div class="separator-label" role="separator"><span>Earlier this week</span></div>
+            <div class="mini-row"><span>Order rebar for level 4</span><span class="status warning">Waiting</span></div>
+            <hr class="separator">
+            <div class="mini-row"><span>Book crane for 16 Dec</span><span class="status">Draft</span></div>
+          </div>
+        </section>
+
+        <section class="state wide"><h2>Carousel <span class="mono">3 cards and the next peeking, position as text and a thin bar</span></h2>
+          <div class="carousel" aria-roledescription="carousel" aria-label="Projects in progress">
+            <div class="carousel-head">
+              <h3>Projects in progress</h3>
+              <span class="spacer"></span>
+              <span class="position mono"><span class="wide-only">2–4 of 6</span><span class="phone-only">2 of 6</span></span>
+              <span class="position-bar" aria-hidden="true"><b></b></span>
+              <button class="button small square" type="button" aria-label="Previous"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M561-240 320-481l241-241 43 43-198 198 198 198-43 43Z"/></svg></button>
+              <button class="button small square" type="button" aria-label="Next"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg></button>
+            </div>
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <article class="panel slide"><div class="slide-top"><span class="status success">On track</span><span class="mono muted">NW-21</span></div><h3>North yard extension</h3><p class="meta">Harbour Council</p><div class="slide-meter"><span class="meter-bar"><b style="width: 62%"></b></span><span class="mono">62%</span></div><div class="slide-foot"><span class="avatars"><span class="avatar small">AR</span><span class="avatar small">LB</span></span><span class="mono muted">Due 14 Mar</span></div></article>
+                <article class="panel slide"><div class="slide-top"><span class="status warning">At risk</span><span class="mono muted">NW-17</span></div><h3>Old mill conversion</h3><p class="meta">Greenfield Mills</p><div class="slide-meter"><span class="meter-bar"><b style="width: 38%"></b></span><span class="mono">38%</span></div><div class="slide-foot"><span class="avatars"><span class="avatar small">GC</span><span class="avatar small">ML</span><span class="avatar small">TL</span></span><span class="mono muted">Due 2 Jun</span></div></article>
+                <article class="panel slide"><div class="slide-top"><span class="status success">On track</span><span class="mono muted">NW-24</span></div><h3>West School gym</h3><p class="meta">West School Trust</p><div class="slide-meter"><span class="meter-bar"><b style="width: 81%"></b></span><span class="mono">81%</span></div><div class="slide-foot"><span class="avatars"><span class="avatar small">LB</span></span><span class="mono muted">Due 20 Jan</span></div></article>
+                <article class="panel slide" aria-hidden="true"><div class="slide-top"><span class="status info">Starting</span><span class="mono muted">NW-26</span></div><h3>Quay Road depot</h3><p class="meta">Harbour Council</p><div class="slide-meter"><span class="meter-bar"><b style="width: 6%"></b></span><span class="mono">6%</span></div><div class="slide-foot"><span class="avatars"><span class="avatar small">AR</span></span><span class="mono muted">Due 9 Sep</span></div></article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Activity <span class="mono">grouped by day, a comment, times in mono</span></h2>
+          <div class="panel timeline">
+            <div class="day"><span>Today</span><span class="mono">11 Dec</span></div>
+            <div class="event"><span class="avatar">LB</span><div class="event-text"><p><strong>Lia Bassi</strong> moved <a href="#">Pour slab, level 3</a> to <span class="status success">Done</span></p></div><time class="mono">09:42</time></div>
+            <div class="event"><span class="avatar">TL</span><div class="event-text"><p><strong>Teo Lind</strong> commented on <a href="#">Scaffold inspection</a></p><blockquote class="comment">The inspector signed off the east side. The west side needs two more ties at level 4 before Friday</blockquote></div><time class="mono">09:15</time></div>
+            <div class="event last"><span class="marker"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-313v-371L330-564l-43-43 193-193 193 193-43 43-120-120v371h-60ZM220-160q-24 0-42-18t-18-42v-143h60v143h520v-143h60v143q0 24-18 42t-42 18H220Z"/></svg></span><div class="event-text"><p><strong>Gio Conti</strong> uploaded 3 drawings to <a href="#">Old mill conversion</a></p><div class="files"><span class="file-chip"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M319-250h322v-60H319v60Zm0-170h322v-60H319v60ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"/></svg>mill-level-2.pdf</span><span class="file-chip"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M319-250h322v-60H319v60Zm0-170h322v-60H319v60ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"/></svg>mill-roof.pdf</span><span class="file-chip muted">+1</span></div></div><time class="mono">08:30</time></div>
+            <div class="day"><span>Yesterday</span><span class="mono">10 Dec</span></div>
+            <div class="event"><span class="marker"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M222-80q-43.75 0-74.37-30.63Q117-141.25 117-185v-125h127v-570l59.8 60 59.8-60 59.8 60 59.8-60 59.8 60 60-60 60 60 60-60 60 60 60-60v695q0 43.75-30.62 74.37Q781.75-80 738-80H222Zm516-60q20 0 32.5-12.5T783-185v-595H304v470h389v125q0 20 12.5 32.5T738-140ZM357-622v-60h240v60H357Zm0 134v-60h240v60H357Zm333-134q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9Zm0 129q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9ZM221-140h412v-110H177v65q0 20 12.65 32.5T221-140Zm-44 0v-110 110Z"/></svg></span><div class="event-text"><p>Invoice <a href="#">INV-2026-118</a> sent to <strong>Harbour Council</strong>, <span class="amount">€48,250<span class="fraction">.00</span></span></p></div><time class="mono">17:05</time></div>
+            <div class="event last"><span class="avatar">ML</span><div class="event-text"><p><strong>Mara Lind</strong> assigned <strong>Ada Rossi</strong> to <a href="#">Roof membrane</a></p></div><time class="mono">14:22</time></div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Scroll area <span class="mono">fixed height, thin bar, fading edges</span></h2>
+          <div class="panel">
+            <div class="panel-head"><h2>Deliveries this week <span class="count-text">18</span></h2><span class="muted">Scrolled to Tuesday</span></div>
+            <div class="scroll-area is-scrolled" tabindex="0" aria-label="Deliveries this week">
+              <div class="scroll-content">
+                <div class="delivery"><span class="grow"><span>Ready-mix concrete, 24 m³</span><span class="meta">North yard extension</span></span><time class="mono">Mon 07:00</time></div>
+                <div class="delivery"><span class="grow"><span>Rebar, 6 t</span><span class="meta">North yard extension</span></span><time class="mono">Mon 10:30</time></div>
+                <div class="delivery"><span class="grow"><span>Glazing units, level 2</span><span class="meta">Harbour front offices</span></span><time class="mono">Tue 08:00</time></div>
+                <div class="delivery"><span class="grow"><span>Roof membrane, 40 rolls</span><span class="meta">Old mill conversion</span></span><time class="mono">Tue 11:15</time></div>
+                <div class="delivery"><span class="grow"><span>Scaffold boards</span><span class="meta">Old mill conversion</span></span><time class="mono">Tue 14:00</time></div>
+                <div class="delivery"><span class="grow"><span>Timber joists, 120</span><span class="meta">West School gym</span></span><time class="mono">Wed 07:30</time></div>
+                <div class="delivery"><span class="grow"><span>Plasterboard, 300 sheets</span><span class="meta">Harbour front offices</span></span><time class="mono">Wed 09:00</time></div>
+                <div class="delivery"><span class="grow"><span>Site cabins, 2</span><span class="meta">Quay Road depot</span></span><time class="mono">Thu 06:45</time></div>
+              </div>
+              <span class="scroll-thumb" aria-hidden="true"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Page alert <span class="mono">a system message across the top of a panel</span></h2>
+          <div class="panel with-banner">
+            <div class="banner" role="status"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M453-280h60v-240h-60v240Zm50.5-323.2q9.5-9.2 9.5-22.8 0-14.45-9.48-24.22-9.48-9.78-23.5-9.78t-23.52 9.78Q447-640.45 447-626q0 13.6 9.48 22.8 9.48 9.2 23.5 9.2t23.52-9.2ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/></svg><p class="grow"><strong>Maintenance on Sunday 14 December, 06:00 to 07:00</strong><span>Sync pauses for that hour; nothing is lost</span></p><button class="button ghost small" type="button">Details</button><button class="button ghost small square" type="button" aria-label="Dismiss"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"/></svg></button></div>
+            <div class="panel-head"><h2>Sync</h2><span class="status success">Up to date</span></div>
+            <div class="panel-body sync-rows">
+              <div class="mini-row"><span>Timesheets</span><span class="mono muted">2 min ago</span></div>
+              <div class="mini-row"><span>Invoices</span><span class="mono muted">6 min ago</span></div>
+              <div class="mini-row"><span>Drawings</span><span class="mono muted">14 min ago</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Destructive alert <span class="mono">inside a panel, with actions</span></h2>
+          <div class="panel">
+            <div class="panel-head"><h2>Delete project</h2></div>
+            <div class="panel-body">
+              <div class="alert danger" role="alert">
+                <div class="alert-head"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m40-120 440-760 440 760H40Zm104-60h672L480-760 144-180Zm361.5-65.68q8.5-8.67 8.5-21.5 0-12.82-8.68-21.32-8.67-8.5-21.5-8.5-12.82 0-21.32 8.68-8.5 8.67-8.5 21.5 0 12.82 8.68 21.32 8.67 8.5 21.5 8.5 12.82 0 21.32-8.68ZM454-348h60v-224h-60v224Zm26-122Z"/></svg><div><h3>Delete Old mill conversion?</h3><p>This removes the project for everyone and cannot be undone</p></div></div>
+                <ul class="alert-list"><li><span>Tasks</span><span class="mono">214</span></li><li><span>Documents</span><span class="mono">38</span></li><li><span>Budget lines</span><span class="mono">61</span></li></ul>
+                <div class="alert-actions"><button class="button" type="button">Cancel</button><button class="button danger" type="button"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M261-120q-24.75 0-42.37-17.63Q201-155.25 201-180v-570h-41v-60h188v-30h264v30h188v60h-41v570q0 24-18 42t-42 18H261Zm438-630H261v570h438v-570ZM367-266h60v-399h-60v399Zm166 0h60v-399h-60v399ZM261-750v570-570Z"/></svg>Delete project</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Progress bars <span class="mono">determinate, indeterminate (drawn still), done</span></h2>
+          <div class="panel panel-body meters">
+            <div class="meter"><div class="meter-line"><span>Uploading drawings</span><span class="mono">64%</span></div><span class="meter-bar" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Uploading drawings"><b style="width: 64%"></b></span><span class="hint">7 of 11 files, about 1 minute left</span></div>
+            <div class="meter"><div class="meter-line"><span>Budget used</span><span class="mono">€41,200<span class="fraction">.00</span> <span class="muted">of €60,000<span class="fraction">.00</span></span></span></div><span class="meter-bar" role="progressbar" aria-valuenow="69" aria-valuemin="0" aria-valuemax="100" aria-label="Budget used"><b class="neutral" style="width: 69%"></b></span></div>
+            <div class="meter"><div class="meter-line"><span>Preparing the export</span><span class="mono muted">Working</span></div><span class="meter-bar indeterminate" role="progressbar" aria-label="Preparing the export"><b></b></span></div>
+            <div class="meter"><div class="meter-line"><span>Timesheets checked</span><span class="mono done"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg>Done</span></div><span class="meter-bar thin" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Timesheets checked"><b class="complete" style="width: 100%"></b></span></div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Progress rings <span class="mono">25%, 70%, done; inline</span></h2>
+          <div class="panel panel-body rings">
+            <div class="ring-row">
+              <figure class="ring-meter"><span class="ring-graphic"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--keanu-color-border-strong)" stroke-width="3"/><circle cx="18" cy="18" r="15.9155" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="25 100" transform="rotate(-90 18 18)"/></svg><span class="ring-value">25%</span></span><figcaption>Foundations</figcaption></figure>
+              <figure class="ring-meter"><span class="ring-graphic"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--keanu-color-border-strong)" stroke-width="3"/><circle cx="18" cy="18" r="15.9155" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 100" transform="rotate(-90 18 18)"/></svg><span class="ring-value">70%</span></span><figcaption>Structure</figcaption></figure>
+              <figure class="ring-meter done"><span class="ring-graphic"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--keanu-color-border-strong)" stroke-width="3"/><circle cx="18" cy="18" r="15.9155" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="100 100" transform="rotate(-90 18 18)"/></svg><span class="ring-value"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg></span></span><figcaption>Groundworks</figcaption></figure>
+            </div>
+            <div class="inline-rings">
+              <span class="inline-ring"><span class="ring-small"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--keanu-color-border-strong)" stroke-width="3"/><circle cx="18" cy="18" r="15.9155" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="38 100" transform="rotate(-90 18 18)"/></svg></span>3 of 8 synced</span>
+              <span class="inline-ring"><span class="ring-small"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--keanu-color-border-strong)" stroke-width="3"/><circle cx="18" cy="18" r="15.9155" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="100 100" transform="rotate(-90 18 18)"/></svg></span>All invoices sent</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Upload progress <span class="mono">several steps, one running</span></h2>
+          <div class="panel upload">
+            <div class="panel-head"><h2>Importing drawings</h2><span class="mono muted">Step 2 of 4</span></div>
+            <div class="panel-body">
+              <span class="meter-bar" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="Import"><b style="width: 40%"></b></span>
+              <ol class="steps">
+                <li class="step done"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="m421-298 283-283-46-45-237 237-120-120-45 45 165 166Zm59 218q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/></svg><span>Uploaded 11 files</span><span class="mono">38 MB</span></li>
+                <li class="step current"><span class="ring-small"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--keanu-color-border-strong)" stroke-width="3"/><circle cx="18" cy="18" r="15.9155" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="40 100" transform="rotate(-90 18 18)"/></svg></span><span>Reading title blocks</span><span class="mono">4 of 11</span></li>
+                <li class="step"><span class="dot"></span><span>Matching to tasks</span><span class="mono">–</span></li>
+                <li class="step"><span class="dot"></span><span>Ready to review</span><span class="mono">–</span></li>
+              </ol>
+            </div>
+            <div class="panel-foot"><button class="button ghost small" type="button">Cancel import</button><button class="button small" type="button">Run in background</button></div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Keyboard shortcuts <span class="mono">action left, keys right, separators</span></h2>
+          <div class="panel shortcuts">
+            <p class="group-label">Navigate</p>
+            <div class="shortcut"><span>Search or jump to</span><span class="keys"><kbd class="key">⌘</kbd><kbd class="key">K</kbd></span></div>
+            <div class="shortcut"><span>Go to projects</span><span class="keys"><kbd class="key">G</kbd><span class="then">then</span><kbd class="key">P</kbd></span></div>
+            <div class="shortcut"><span>Go to inbox</span><span class="keys"><kbd class="key">G</kbd><span class="then">then</span><kbd class="key">I</kbd></span></div>
+            <hr class="separator">
+            <p class="group-label">Tasks</p>
+            <div class="shortcut"><span>New task</span><span class="keys"><kbd class="key">C</kbd></span></div>
+            <div class="shortcut"><span>Assign to me</span><span class="keys"><kbd class="key">I</kbd></span></div>
+            <div class="shortcut"><span>Mark as done</span><span class="keys"><kbd class="key">⌘</kbd><kbd class="key">↵</kbd></span></div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Avatar group and sizes <span class="mono">overlap, a count, 24, 28 and 40 px</span></h2>
+          <div class="panel panel-body avatar-sheet">
+            <span class="row-label">Group</span>
+            <div class="row-wrap"><span class="avatars"><span class="avatar">AR</span><span class="avatar">LB</span><span class="avatar">GC</span><span class="avatar">TL</span><span class="avatar more">+4</span></span><span class="secondary">8 people</span></div>
+            <span class="row-label">Sizes</span>
+            <div class="row-wrap"><span class="avatar small">ML</span><span class="avatar">ML</span><span class="avatar large">ML</span></div>
+            <span class="row-label">Small group</span>
+            <div class="row-wrap"><span class="avatars"><span class="avatar small">AR</span><span class="avatar small">LB</span><span class="avatar small">GC</span><span class="avatar small more">+4</span></span><span class="secondary">Watching this task</span></div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Presence and picture <span class="mono">online, away, offline; a drawn portrait</span></h2>
+          <div class="panel panel-body avatar-sheet">
+            <span class="row-label">Presence</span>
+            <div class="row-wrap presence-row"><span class="presence online"><span class="avatar">AR</span></span><span class="secondary">Online</span><span class="presence away"><span class="avatar">TL</span></span><span class="secondary">Away</span><span class="presence offline"><span class="avatar">GC</span></span><span class="secondary">Offline</span></div>
+            <span class="row-label">Picture</span>
+            <div class="row-wrap"><span class="person"><span class="presence online large"><span class="avatar large picture"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="var(--picture-glass)"/><circle cx="20" cy="16" r="7" fill="var(--picture-concrete)"/><path d="M5 42c1-11 8-16 15-16s14 5 15 16z" fill="var(--picture-frame)"/></svg></span></span><span class="who"><span>Mara Lind</span><span class="muted">Site manager, Online</span></span></span></div>
+          </div>
+        </section>
+
+        <section class="state wide wide-only"><h2>Resizable panels <span class="mono">handle being dragged; a phone stacks them</span></h2>
+          <div class="panel resizable">
+            <div class="pane list-pane">
+              <div class="pane-head"><span>Tasks</span><span class="mono muted">31</span></div>
+              <div class="task-row"><span class="status warning"></span><span class="grow">Order rebar for level 4</span><span class="mono muted">NW-212</span></div>
+              <div class="task-row selected"><span class="status info"></span><span class="grow">Pour slab, level 3</span><span class="mono muted">NW-214</span></div>
+              <div class="task-row"><span class="status"></span><span class="grow">Book crane for 16 Dec</span><span class="mono muted">NW-216</span></div>
+              <div class="task-row"><span class="status success"></span><span class="grow">Scaffold inspection</span><span class="mono muted">NW-209</span></div>
+              <div class="task-row"><span class="status"></span><span class="grow">Roof membrane</span><span class="mono muted">NW-221</span></div>
+            </div>
+            <div class="handle is-dragging" role="separator" aria-orientation="vertical" aria-valuenow="34" aria-label="Resize the list"><span class="grip"></span><span class="handle-size mono">320 px</span></div>
+            <div class="pane detail-pane">
+              <p class="mono muted">NW-214, North yard extension</p>
+              <h3>Pour slab, level 3</h3>
+              <div class="row-wrap"><span class="status info">Scheduled</span><span class="badge">Concrete</span><span class="person"><span class="avatar small">LB</span><span class="secondary">Lia Bassi</span></span></div>
+              <p class="secondary">Pump booked for 07:00. Check the rebar cover on the east bay before the pour and log the cube samples</p>
+              <dl class="summary"><dt>Volume</dt><dd>24 m³</dd><dt>Date</dt><dd>Thursday 18 December</dd><dt>Crew</dt><dd>6 people</dd></dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="state phone-only"><h2>Split view on a phone <span class="mono">stacked: the list, then the detail</span></h2>
+          <div class="panel list-card">
+            <a class="list-row" href="#"><span class="grow"><span class="title">Order rebar for level 4</span><span class="meta">NW-212, Waiting</span></span><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg></a>
+            <a class="list-row selected" href="#"><span class="grow"><span class="title">Pour slab, level 3</span><span class="meta">NW-214, Scheduled</span></span><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg></a>
+          </div>
+          <div class="panel phone-detail">
+            <div class="phone-detail-head"><button class="button ghost square" type="button" aria-label="Back to tasks"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="m274-450 248 248-42 42-320-320 320-320 42 42-248 248h526v60H274Z"/></svg></button><span>Tasks</span></div>
+            <div class="pane detail-pane">
+              <h3>Pour slab, level 3</h3>
+              <div class="row-wrap"><span class="status info">Scheduled</span><span class="badge">Concrete</span></div>
+              <dl class="summary"><dt>Volume</dt><dd>24 m³</dd><dt>Date</dt><dd>Thu 18 Dec</dd><dt>Crew</dt><dd>6 people</dd></dl>
+            </div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Line chart <span class="mono">two series, hover drawn</span></h2>
+          <div class="panel">
+            <div class="panel-head chart-head"><div><h2>Invoiced by month</h2><p class="muted">2026 against 2025</p></div><div class="legend"><span><i class="swatch"></i>This year</span><span><i class="swatch reference"></i>Last year</span></div></div>
+            <div class="chart"><svg class="wide-only" viewBox="0 0 512 232" role="img" aria-label="Invoiced by month, 2026 against 2025: €231k in December against €176k; in September €194k against €161k">
+  <defs><linearGradient id="line-fade-wide-only" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--keanu-color-accent)" stop-opacity="0.14"/><stop offset="1" stop-color="var(--keanu-color-accent)" stop-opacity="0"/></linearGradient></defs>
+  <line x1="44" x2="500" y1="204" y2="204" stroke="var(--keanu-color-border)"/><text x="34" y="208" text-anchor="end">€100k</text><line x1="44" x2="500" y1="140" y2="140" stroke="var(--keanu-color-border)"/><text x="34" y="144" text-anchor="end">€150k</text><line x1="44" x2="500" y1="76" y2="76" stroke="var(--keanu-color-border)"/><text x="34" y="80" text-anchor="end">€200k</text><line x1="44" x2="500" y1="12" y2="12" stroke="var(--keanu-color-border)"/><text x="34" y="16" text-anchor="end">€250k</text><text x="44" y="224" text-anchor="middle">Jan</text><text x="85.5" y="224" text-anchor="middle">Feb</text><text x="126.9" y="224" text-anchor="middle">Mar</text><text x="168.4" y="224" text-anchor="middle">Apr</text><text x="209.8" y="224" text-anchor="middle">May</text><text x="251.3" y="224" text-anchor="middle">Jun</text><text x="292.7" y="224" text-anchor="middle">Jul</text><text x="334.2" y="224" text-anchor="middle">Aug</text><text x="375.6" y="224" text-anchor="middle">Sep</text><text x="417.1" y="224" text-anchor="middle">Oct</text><text x="458.5" y="224" text-anchor="middle">Nov</text><text x="500" y="224" text-anchor="middle">Dec</text>
+  <path d="M44 168.2 C50.9 167.1 71.6 164.1 85.5 161.8 C99.3 159.4 113.1 155.8 126.9 154.1 C140.7 152.4 154.5 153.9 168.4 151.5 C182.2 149.2 196 141.3 209.8 140 C223.6 138.7 237.5 144.3 251.3 143.8 C265.1 143.4 278.9 139.8 292.7 137.4 C306.5 135.1 320.4 131.7 334.2 129.8 C348 127.8 361.8 128.5 375.6 125.9 C389.5 123.4 403.3 115.9 417.1 114.4 C430.9 112.9 444.7 118.2 458.5 117 C472.4 115.7 493.1 108.4 500 106.7" fill="none" stroke="var(--keanu-chart-2)" stroke-width="1.5"/>
+  <path d="M44 150.2 C50.9 148.3 71.6 140 85.5 138.7 C99.3 137.4 113.1 145.8 126.9 142.6 C140.7 139.4 154.5 124.4 168.4 119.5 C182.2 114.6 196 112.5 209.8 113.1 C223.6 113.8 237.5 125.7 251.3 123.4 C265.1 121 278.9 101.8 292.7 99 C306.5 96.3 320.4 109.3 334.2 106.7 C348 104.2 361.8 90.5 375.6 83.7 C389.5 76.9 403.3 70 417.1 65.8 C430.9 61.5 444.7 63 458.5 58.1 C472.4 53.2 493.1 39.9 500 36.3 L500 204 L44 204 Z" fill="url(#line-fade-wide-only)"/>
+  <path d="M44 150.2 C50.9 148.3 71.6 140 85.5 138.7 C99.3 137.4 113.1 145.8 126.9 142.6 C140.7 139.4 154.5 124.4 168.4 119.5 C182.2 114.6 196 112.5 209.8 113.1 C223.6 113.8 237.5 125.7 251.3 123.4 C265.1 121 278.9 101.8 292.7 99 C306.5 96.3 320.4 109.3 334.2 106.7 C348 104.2 361.8 90.5 375.6 83.7 C389.5 76.9 403.3 70 417.1 65.8 C430.9 61.5 444.7 63 458.5 58.1 C472.4 53.2 493.1 39.9 500 36.3" fill="none" stroke="var(--keanu-color-accent)" stroke-width="2" stroke-linecap="round"/>
+  <g class="tip">
+    <line x1="375.6" x2="375.6" y1="12" y2="204" stroke="var(--keanu-color-border-strong)"/>
+    <circle cx="375.6" cy="125.9" r="3.5" fill="var(--keanu-color-surface)" stroke="var(--keanu-chart-2)" stroke-width="2"/>
+    <circle cx="375.6" cy="83.7" r="4.5" fill="var(--keanu-color-accent)" stroke="var(--keanu-color-surface)" stroke-width="2"/>
+    <rect x="197.6" y="18" width="164" height="76" rx="10"/>
+    <text x="209.6" y="40" class="strong">September</text>
+    <rect class="key-line" x="209.6" y="57" width="10" height="3" rx="1.5" fill="var(--keanu-color-accent)"/>
+    <text x="225.6" y="62">This year</text><text class="value" x="349.6" y="62" text-anchor="end">€194k</text>
+    <rect class="key-line reference" x="209.6" y="77" width="10" height="3" rx="1.5" fill="var(--keanu-chart-2)"/>
+    <text x="225.6" y="82">Last year</text><text class="value" x="349.6" y="82" text-anchor="end">€161k</text>
+  </g>
+</svg><svg class="phone-only" viewBox="0 0 334 208" role="img" aria-label="Invoiced by month, 2026 against 2025: €231k in December against €176k; in September €194k against €161k">
+  <defs><linearGradient id="line-fade-phone-only" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--keanu-color-accent)" stop-opacity="0.14"/><stop offset="1" stop-color="var(--keanu-color-accent)" stop-opacity="0"/></linearGradient></defs>
+  <line x1="44" x2="322" y1="180" y2="180" stroke="var(--keanu-color-border)"/><text x="34" y="184" text-anchor="end">€100k</text><line x1="44" x2="322" y1="124" y2="124" stroke="var(--keanu-color-border)"/><text x="34" y="128" text-anchor="end">€150k</text><line x1="44" x2="322" y1="68" y2="68" stroke="var(--keanu-color-border)"/><text x="34" y="72" text-anchor="end">€200k</text><line x1="44" x2="322" y1="12" y2="12" stroke="var(--keanu-color-border)"/><text x="34" y="16" text-anchor="end">€250k</text><text x="44" y="200" text-anchor="middle">Jan</text><text x="119.8" y="200" text-anchor="middle">Apr</text><text x="195.6" y="200" text-anchor="middle">Jul</text><text x="271.5" y="200" text-anchor="middle">Oct</text><text x="322" y="200" text-anchor="middle">Dec</text>
+  <path d="M44 148.6 C48.2 147.7 60.8 145.1 69.3 143 C77.7 141 86.1 137.8 94.5 136.3 C103 134.8 111.4 136.1 119.8 134.1 C128.2 132 136.7 125.1 145.1 124 C153.5 122.9 161.9 127.7 170.4 127.4 C178.8 127 187.2 123.8 195.6 121.8 C204.1 119.7 212.5 116.7 220.9 115 C229.3 113.4 237.8 113.9 246.2 111.7 C254.6 109.4 263 102.9 271.5 101.6 C279.9 100.3 288.3 105 296.7 103.8 C305.2 102.7 317.8 96.4 322 94.9" fill="none" stroke="var(--keanu-chart-2)" stroke-width="1.5"/>
+  <path d="M44 133 C48.2 131.3 60.8 124 69.3 122.9 C77.7 121.8 86.1 129 94.5 126.2 C103 123.4 111.4 110.4 119.8 106.1 C128.2 101.8 136.7 99.9 145.1 100.5 C153.5 101 161.9 111.5 170.4 109.4 C178.8 107.4 187.2 90.6 195.6 88.2 C204.1 85.7 212.5 97.1 220.9 94.9 C229.3 92.6 237.8 80.7 246.2 74.7 C254.6 68.7 263 62.8 271.5 59 C279.9 55.3 288.3 56.6 296.7 52.3 C305.2 48 317.8 36.5 322 33.3 L322 180 L44 180 Z" fill="url(#line-fade-phone-only)"/>
+  <path d="M44 133 C48.2 131.3 60.8 124 69.3 122.9 C77.7 121.8 86.1 129 94.5 126.2 C103 123.4 111.4 110.4 119.8 106.1 C128.2 101.8 136.7 99.9 145.1 100.5 C153.5 101 161.9 111.5 170.4 109.4 C178.8 107.4 187.2 90.6 195.6 88.2 C204.1 85.7 212.5 97.1 220.9 94.9 C229.3 92.6 237.8 80.7 246.2 74.7 C254.6 68.7 263 62.8 271.5 59 C279.9 55.3 288.3 56.6 296.7 52.3 C305.2 48 317.8 36.5 322 33.3" fill="none" stroke="var(--keanu-color-accent)" stroke-width="2" stroke-linecap="round"/>
+  <g class="tip">
+    <line x1="246.2" x2="246.2" y1="12" y2="180" stroke="var(--keanu-color-border-strong)"/>
+    <circle cx="246.2" cy="111.7" r="3.5" fill="var(--keanu-color-surface)" stroke="var(--keanu-chart-2)" stroke-width="2"/>
+    <circle cx="246.2" cy="74.7" r="4.5" fill="var(--keanu-color-accent)" stroke="var(--keanu-color-surface)" stroke-width="2"/>
+    <rect x="68.2" y="18" width="164" height="76" rx="10"/>
+    <text x="80.2" y="40" class="strong">September</text>
+    <rect class="key-line" x="80.2" y="57" width="10" height="3" rx="1.5" fill="var(--keanu-color-accent)"/>
+    <text x="96.2" y="62">This year</text><text class="value" x="220.2" y="62" text-anchor="end">€194k</text>
+    <rect class="key-line reference" x="80.2" y="77" width="10" height="3" rx="1.5" fill="var(--keanu-chart-2)"/>
+    <text x="96.2" y="82">Last year</text><text class="value" x="220.2" y="82" text-anchor="end">€161k</text>
+  </g>
+</svg></div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Bar chart <span class="mono">from zero, this month in the accent</span></h2>
+          <div class="panel">
+            <div class="panel-head chart-head"><div><h2>Hours logged by month</h2><p class="muted">2026, December to date</p></div><div class="legend"><span><i class="swatch block"></i>This month</span><span><i class="swatch block reference"></i>Earlier</span></div></div>
+            <div class="chart"><svg class="wide-only" viewBox="0 0 512 220" role="img" aria-label="Hours logged by month in 2026, from 2,200 in August to 3,800 in October; December so far 3,200">
+  <line x1="36" x2="504" y1="194" y2="194" stroke="var(--keanu-color-border-strong)"/><text x="28" y="198" text-anchor="end">0</text><line x1="36" x2="504" y1="150.5" y2="150.5" stroke="var(--keanu-color-border)"/><text x="28" y="154.5" text-anchor="end">1k</text><line x1="36" x2="504" y1="107" y2="107" stroke="var(--keanu-color-border)"/><text x="28" y="111" text-anchor="end">2k</text><line x1="36" x2="504" y1="63.5" y2="63.5" stroke="var(--keanu-color-border)"/><text x="28" y="67.5" text-anchor="end">3k</text><line x1="36" x2="504" y1="20" y2="20" stroke="var(--keanu-color-border)"/><text x="28" y="24" text-anchor="end">4k</text><path d="M44.5 194 V83.9 q0 -3 3 -3 h16 q3 0 3 3 V194 Z" fill="var(--keanu-chart-2)"/><path d="M83.5 194 V75.2 q0 -3 3 -3 h16 q3 0 3 3 V194 Z" fill="var(--keanu-chart-2)"/><path d="M122.5 194 V62.1 q0 -3 3 -3 h16 q3 0 3 3 V194 Z" fill="var(--keanu-chart-2)"/><path d="M161.5 194 V66.5 q0 -3 3 -3 h16 q3 0 3 3 V194 Z" fill="var(--keanu-chart-2)"/><path d="M200.5 194 V49.1 q0 -3 3 -3 h16 q3 0 3 3 V194 Z" fill="var(--keanu-chart-2)"/><path d="M239.5 194 V40.4 q0 -3 3 -3 h16 q3 0 3 3 V194 Z" fill="var(--keanu-chart-2)"/><path d="M278.5 194 V70.8 q0 -3 3 -3 h16 q3 0 3 3 V194 Z" fill="var(--keanu-chart-2)"/><path d="M317.5 194 V101.3 q0 -3 3 -3 h16 q3 0 3 3 V194 Z" fill="var(--keanu-chart-2)"/><path d="M356.5 194 V44.8 q0 -3 3 -3 h16 q3 0 3 3 V194 Z" fill="var(--keanu-chart-2)"/><path d="M395.5 194 V31.7 q0 -3 3 -3 h16 q3 0 3 3 V194 Z" fill="var(--keanu-chart-2)"/><path d="M434.5 194 V36 q0 -3 3 -3 h16 q3 0 3 3 V194 Z" fill="var(--keanu-chart-2)"/><path d="M473.5 194 V57.8 q0 -3 3 -3 h16 q3 0 3 3 V194 Z" fill="var(--keanu-color-accent)"/><text class="value-label" x="484.5" y="47.8" text-anchor="middle">3.2k</text><text x="55.5" y="212" text-anchor="middle">Jan</text><text x="94.5" y="212" text-anchor="middle">Feb</text><text x="133.5" y="212" text-anchor="middle">Mar</text><text x="172.5" y="212" text-anchor="middle">Apr</text><text x="211.5" y="212" text-anchor="middle">May</text><text x="250.5" y="212" text-anchor="middle">Jun</text><text x="289.5" y="212" text-anchor="middle">Jul</text><text x="328.5" y="212" text-anchor="middle">Aug</text><text x="367.5" y="212" text-anchor="middle">Sep</text><text x="406.5" y="212" text-anchor="middle">Oct</text><text x="445.5" y="212" text-anchor="middle">Nov</text><text x="484.5" y="212" text-anchor="middle" class="current">Dec</text>
+</svg><svg class="phone-only" viewBox="0 0 334 196" role="img" aria-label="Hours logged by month in 2026, from 2,200 in August to 3,800 in October; December so far 3,200">
+  <line x1="36" x2="326" y1="170" y2="170" stroke="var(--keanu-color-border-strong)"/><text x="28" y="174" text-anchor="end">0</text><line x1="36" x2="326" y1="132.5" y2="132.5" stroke="var(--keanu-color-border)"/><text x="28" y="136.5" text-anchor="end">1k</text><line x1="36" x2="326" y1="95" y2="95" stroke="var(--keanu-color-border)"/><text x="28" y="99" text-anchor="end">2k</text><line x1="36" x2="326" y1="57.5" y2="57.5" stroke="var(--keanu-color-border)"/><text x="28" y="61.5" text-anchor="end">3k</text><line x1="36" x2="326" y1="20" y2="20" stroke="var(--keanu-color-border)"/><text x="28" y="24" text-anchor="end">4k</text><path d="M41.1 170 V75.5 q0 -3 3 -3 h8 q3 0 3 3 V170 Z" fill="var(--keanu-chart-2)"/><path d="M65.2 170 V68 q0 -3 3 -3 h8 q3 0 3 3 V170 Z" fill="var(--keanu-chart-2)"/><path d="M89.4 170 V56.8 q0 -3 3 -3 h8 q3 0 3 3 V170 Z" fill="var(--keanu-chart-2)"/><path d="M113.6 170 V60.5 q0 -3 3 -3 h8 q3 0 3 3 V170 Z" fill="var(--keanu-chart-2)"/><path d="M137.7 170 V45.5 q0 -3 3 -3 h8 q3 0 3 3 V170 Z" fill="var(--keanu-chart-2)"/><path d="M161.9 170 V38 q0 -3 3 -3 h8 q3 0 3 3 V170 Z" fill="var(--keanu-chart-2)"/><path d="M186.1 170 V64.2 q0 -3 3 -3 h8 q3 0 3 3 V170 Z" fill="var(--keanu-chart-2)"/><path d="M210.2 170 V90.5 q0 -3 3 -3 h8 q3 0 3 3 V170 Z" fill="var(--keanu-chart-2)"/><path d="M234.4 170 V41.8 q0 -3 3 -3 h8 q3 0 3 3 V170 Z" fill="var(--keanu-chart-2)"/><path d="M258.6 170 V30.5 q0 -3 3 -3 h8 q3 0 3 3 V170 Z" fill="var(--keanu-chart-2)"/><path d="M282.7 170 V34.2 q0 -3 3 -3 h8 q3 0 3 3 V170 Z" fill="var(--keanu-chart-2)"/><path d="M306.9 170 V53 q0 -3 3 -3 h8 q3 0 3 3 V170 Z" fill="var(--keanu-color-accent)"/><text class="value-label" x="313.9" y="43" text-anchor="middle">3.2k</text><text x="48.1" y="188" text-anchor="middle">J</text><text x="72.2" y="188" text-anchor="middle">F</text><text x="96.4" y="188" text-anchor="middle">M</text><text x="120.6" y="188" text-anchor="middle">A</text><text x="144.8" y="188" text-anchor="middle">M</text><text x="168.9" y="188" text-anchor="middle">J</text><text x="193.1" y="188" text-anchor="middle">J</text><text x="217.2" y="188" text-anchor="middle">A</text><text x="241.4" y="188" text-anchor="middle">S</text><text x="265.6" y="188" text-anchor="middle">O</text><text x="289.8" y="188" text-anchor="middle">N</text><text x="313.9" y="188" text-anchor="middle" class="current">D</text>
+</svg></div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Stacked area <span class="mono">3 series, low fills, smooth</span></h2>
+          <div class="panel">
+            <div class="panel-head chart-head"><div><h2>Site costs per week</h2><p class="muted">All projects, weeks 37 to 48</p></div><div class="legend"><span><i class="swatch block"></i>Labour</span><span><i class="swatch block reference"></i>Materials</span><span><i class="swatch block third"></i>Plant</span></div></div>
+            <div class="chart"><svg class="wide-only" viewBox="0 0 512 220" role="img" aria-label="Site costs per week, stacked, weeks 37 to 48: labour from €18k to €28k, materials from €12k to €22k, plant hire from €6k to €10k">
+  <line x1="36" x2="500" y1="192" y2="192" stroke="var(--keanu-color-border-strong)"/><text x="28" y="196" text-anchor="end">0</text><line x1="36" x2="500" y1="135.8" y2="135.8" stroke="var(--keanu-color-border)"/><text x="28" y="139.8" text-anchor="end">€20k</text><line x1="36" x2="500" y1="79.5" y2="79.5" stroke="var(--keanu-color-border)"/><text x="28" y="83.5" text-anchor="end">€40k</text><line x1="36" x2="500" y1="23.2" y2="23.2" stroke="var(--keanu-color-border)"/><text x="28" y="27.2" text-anchor="end">€60k</text><text x="36" y="212" text-anchor="middle">W37</text><text x="78.2" y="212" text-anchor="middle">W38</text><text x="120.4" y="212" text-anchor="middle">W39</text><text x="162.5" y="212" text-anchor="middle">W40</text><text x="204.7" y="212" text-anchor="middle">W41</text><text x="246.9" y="212" text-anchor="middle">W42</text><text x="289.1" y="212" text-anchor="middle">W43</text><text x="331.3" y="212" text-anchor="middle">W44</text><text x="373.5" y="212" text-anchor="middle">W45</text><text x="415.6" y="212" text-anchor="middle">W46</text><text x="457.8" y="212" text-anchor="middle">W47</text><text x="500" y="212" text-anchor="middle">W48</text>
+  <path d="M36 90.8 C43 89.3 64.1 84.7 78.2 82.3 C92.2 80 106.3 78.6 120.4 76.7 C134.4 74.8 148.5 73.4 162.5 71.1 C176.6 68.7 190.7 65 204.7 62.6 C218.8 60.3 232.8 58.9 246.9 57 C261 55.1 275 52.3 289.1 51.4 C303.2 50.4 317.2 53.2 331.3 51.4 C345.3 49.5 359.4 42.9 373.5 40.1 C387.5 37.3 401.6 35.4 415.6 34.5 C429.7 33.6 443.8 36.4 457.8 34.5 C471.9 32.6 493 25.1 500 23.2 L500 51.4 C493 52.8 471.9 57.9 457.8 59.8 C443.8 61.7 429.7 61.7 415.6 62.6 C401.6 63.6 387.5 63.6 373.5 65.4 C359.4 67.3 345.3 72 331.3 73.9 C317.2 75.8 303.2 75.8 289.1 76.7 C275 77.6 261 78.6 246.9 79.5 C232.8 80.4 218.8 80 204.7 82.3 C190.7 84.7 176.6 91.2 162.5 93.6 C148.5 95.9 134.4 95.4 120.4 96.4 C106.3 97.3 92.2 97.3 78.2 99.2 C64.1 101.1 43 106.2 36 107.6 Z" fill="var(--keanu-chart-3)" fill-opacity="0.5"/>
+  <path d="M36 107.6 C43 106.2 64.1 101.1 78.2 99.2 C92.2 97.3 106.3 97.3 120.4 96.4 C134.4 95.4 148.5 95.9 162.5 93.6 C176.6 91.2 190.7 84.7 204.7 82.3 C218.8 80 232.8 80.4 246.9 79.5 C261 78.6 275 77.6 289.1 76.7 C303.2 75.8 317.2 75.8 331.3 73.9 C345.3 72 359.4 67.3 373.5 65.4 C387.5 63.6 401.6 63.6 415.6 62.6 C429.7 61.7 443.8 61.7 457.8 59.8 C471.9 57.9 493 52.8 500 51.4 L500 113.2 C493 113.7 471.9 114.7 457.8 116.1 C443.8 117.5 429.7 121.2 415.6 121.7 C401.6 122.2 387.5 118.9 373.5 118.9 C359.4 118.9 345.3 120.3 331.3 121.7 C317.2 123.1 303.2 126.8 289.1 127.3 C275 127.8 261 124 246.9 124.5 C232.8 125 218.8 128.2 204.7 130.1 C190.7 132 176.6 135.3 162.5 135.8 C148.5 136.2 134.4 132.5 120.4 132.9 C106.3 133.4 92.2 137.2 78.2 138.6 C64.1 140 43 140.9 36 141.4 Z" fill="var(--keanu-chart-2)" fill-opacity="0.4"/>
+  <path d="M36 141.4 C43 140.9 64.1 140 78.2 138.6 C92.2 137.2 106.3 133.4 120.4 132.9 C134.4 132.5 148.5 136.2 162.5 135.8 C176.6 135.3 190.7 132 204.7 130.1 C218.8 128.2 232.8 125 246.9 124.5 C261 124 275 127.8 289.1 127.3 C303.2 126.8 317.2 123.1 331.3 121.7 C345.3 120.3 359.4 118.9 373.5 118.9 C387.5 118.9 401.6 122.2 415.6 121.7 C429.7 121.2 443.8 117.5 457.8 116.1 C471.9 114.7 493 113.7 500 113.2 L500 192 L36 192 Z" fill="var(--keanu-color-accent)" fill-opacity="0.16"/>
+  <path d="M36 90.8 C43 89.3 64.1 84.7 78.2 82.3 C92.2 80 106.3 78.6 120.4 76.7 C134.4 74.8 148.5 73.4 162.5 71.1 C176.6 68.7 190.7 65 204.7 62.6 C218.8 60.3 232.8 58.9 246.9 57 C261 55.1 275 52.3 289.1 51.4 C303.2 50.4 317.2 53.2 331.3 51.4 C345.3 49.5 359.4 42.9 373.5 40.1 C387.5 37.3 401.6 35.4 415.6 34.5 C429.7 33.6 443.8 36.4 457.8 34.5 C471.9 32.6 493 25.1 500 23.2" fill="none" stroke="var(--keanu-chart-2)" stroke-width="1.25" stroke-opacity="0.8"/>
+  <path d="M36 107.6 C43 106.2 64.1 101.1 78.2 99.2 C92.2 97.3 106.3 97.3 120.4 96.4 C134.4 95.4 148.5 95.9 162.5 93.6 C176.6 91.2 190.7 84.7 204.7 82.3 C218.8 80 232.8 80.4 246.9 79.5 C261 78.6 275 77.6 289.1 76.7 C303.2 75.8 317.2 75.8 331.3 73.9 C345.3 72 359.4 67.3 373.5 65.4 C387.5 63.6 401.6 63.6 415.6 62.6 C429.7 61.7 443.8 61.7 457.8 59.8 C471.9 57.9 493 52.8 500 51.4" fill="none" stroke="var(--keanu-chart-2)" stroke-width="1.5"/>
+  <path d="M36 141.4 C43 140.9 64.1 140 78.2 138.6 C92.2 137.2 106.3 133.4 120.4 132.9 C134.4 132.5 148.5 136.2 162.5 135.8 C176.6 135.3 190.7 132 204.7 130.1 C218.8 128.2 232.8 125 246.9 124.5 C261 124 275 127.8 289.1 127.3 C303.2 126.8 317.2 123.1 331.3 121.7 C345.3 120.3 359.4 118.9 373.5 118.9 C387.5 118.9 401.6 122.2 415.6 121.7 C429.7 121.2 443.8 117.5 457.8 116.1 C471.9 114.7 493 113.7 500 113.2" fill="none" stroke="var(--keanu-color-accent)" stroke-width="2" stroke-linecap="round"/>
+</svg><svg class="phone-only" viewBox="0 0 334 196" role="img" aria-label="Site costs per week, stacked, weeks 37 to 48: labour from €18k to €28k, materials from €12k to €22k, plant hire from €6k to €10k">
+  <line x1="36" x2="322" y1="168" y2="168" stroke="var(--keanu-color-border-strong)"/><text x="28" y="172" text-anchor="end">0</text><line x1="36" x2="322" y1="119.2" y2="119.2" stroke="var(--keanu-color-border)"/><text x="28" y="123.2" text-anchor="end">€20k</text><line x1="36" x2="322" y1="70.5" y2="70.5" stroke="var(--keanu-color-border)"/><text x="28" y="74.5" text-anchor="end">€40k</text><line x1="36" x2="322" y1="21.8" y2="21.8" stroke="var(--keanu-color-border)"/><text x="28" y="25.8" text-anchor="end">€60k</text><text x="36" y="188" text-anchor="middle">W37</text><text x="114" y="188" text-anchor="middle">W40</text><text x="192" y="188" text-anchor="middle">W43</text><text x="270" y="188" text-anchor="middle">W46</text><text x="322" y="188" text-anchor="middle">W48</text>
+  <path d="M36 80.2 C40.3 79 53.3 75 62 72.9 C70.7 70.9 79.3 69.7 88 68.1 C96.7 66.4 105.3 65.2 114 63.2 C122.7 61.2 131.3 57.9 140 55.9 C148.7 53.8 157.3 52.6 166 51 C174.7 49.4 183.3 46.9 192 46.1 C200.7 45.3 209.3 47.8 218 46.1 C226.7 44.5 235.3 38.8 244 36.4 C252.7 33.9 261.3 32.3 270 31.5 C278.7 30.7 287.3 33.1 296 31.5 C304.7 29.9 317.7 23.4 322 21.8 L322 46.1 C317.7 47.3 304.7 51.8 296 53.4 C287.3 55.1 278.7 55.1 270 55.9 C261.3 56.7 252.7 56.7 244 58.3 C235.3 59.9 226.7 64 218 65.6 C209.3 67.2 200.7 67.2 192 68.1 C183.3 68.9 174.7 69.7 166 70.5 C157.3 71.3 148.7 70.9 140 72.9 C131.3 75 122.7 80.7 114 82.7 C105.3 84.7 96.7 84.3 88 85.1 C79.3 85.9 70.7 85.9 62 87.6 C53.3 89.2 40.3 93.7 36 94.9 Z" fill="var(--keanu-chart-3)" fill-opacity="0.5"/>
+  <path d="M36 94.9 C40.3 93.7 53.3 89.2 62 87.6 C70.7 85.9 79.3 85.9 88 85.1 C96.7 84.3 105.3 84.7 114 82.7 C122.7 80.7 131.3 75 140 72.9 C148.7 70.9 157.3 71.3 166 70.5 C174.7 69.7 183.3 68.9 192 68.1 C200.7 67.2 209.3 67.2 218 65.6 C226.7 64 235.3 59.9 244 58.3 C252.7 56.7 261.3 56.7 270 55.9 C278.7 55.1 287.3 55.1 296 53.4 C304.7 51.8 317.7 47.3 322 46.1 L322 99.8 C317.7 100.2 304.7 101 296 102.2 C287.3 103.4 278.7 106.7 270 107.1 C261.3 107.5 252.7 104.6 244 104.6 C235.3 104.6 226.7 105.8 218 107.1 C209.3 108.3 200.7 111.5 192 111.9 C183.3 112.3 174.7 109.1 166 109.5 C157.3 109.9 148.7 112.8 140 114.4 C131.3 116 122.7 118.8 114 119.2 C105.3 119.7 96.7 116.4 88 116.8 C79.3 117.2 70.7 120.5 62 121.7 C53.3 122.9 40.3 123.7 36 124.1 Z" fill="var(--keanu-chart-2)" fill-opacity="0.4"/>
+  <path d="M36 124.1 C40.3 123.7 53.3 122.9 62 121.7 C70.7 120.5 79.3 117.2 88 116.8 C96.7 116.4 105.3 119.7 114 119.2 C122.7 118.8 131.3 116 140 114.4 C148.7 112.8 157.3 109.9 166 109.5 C174.7 109.1 183.3 112.3 192 111.9 C200.7 111.5 209.3 108.3 218 107.1 C226.7 105.8 235.3 104.6 244 104.6 C252.7 104.6 261.3 107.5 270 107.1 C278.7 106.7 287.3 103.4 296 102.2 C304.7 101 317.7 100.2 322 99.8 L322 168 L36 168 Z" fill="var(--keanu-color-accent)" fill-opacity="0.16"/>
+  <path d="M36 80.2 C40.3 79 53.3 75 62 72.9 C70.7 70.9 79.3 69.7 88 68.1 C96.7 66.4 105.3 65.2 114 63.2 C122.7 61.2 131.3 57.9 140 55.9 C148.7 53.8 157.3 52.6 166 51 C174.7 49.4 183.3 46.9 192 46.1 C200.7 45.3 209.3 47.8 218 46.1 C226.7 44.5 235.3 38.8 244 36.4 C252.7 33.9 261.3 32.3 270 31.5 C278.7 30.7 287.3 33.1 296 31.5 C304.7 29.9 317.7 23.4 322 21.8" fill="none" stroke="var(--keanu-chart-2)" stroke-width="1.25" stroke-opacity="0.8"/>
+  <path d="M36 94.9 C40.3 93.7 53.3 89.2 62 87.6 C70.7 85.9 79.3 85.9 88 85.1 C96.7 84.3 105.3 84.7 114 82.7 C122.7 80.7 131.3 75 140 72.9 C148.7 70.9 157.3 71.3 166 70.5 C174.7 69.7 183.3 68.9 192 68.1 C200.7 67.2 209.3 67.2 218 65.6 C226.7 64 235.3 59.9 244 58.3 C252.7 56.7 261.3 56.7 270 55.9 C278.7 55.1 287.3 55.1 296 53.4 C304.7 51.8 317.7 47.3 322 46.1" fill="none" stroke="var(--keanu-chart-2)" stroke-width="1.5"/>
+  <path d="M36 124.1 C40.3 123.7 53.3 122.9 62 121.7 C70.7 120.5 79.3 117.2 88 116.8 C96.7 116.4 105.3 119.7 114 119.2 C122.7 118.8 131.3 116 140 114.4 C148.7 112.8 157.3 109.9 166 109.5 C174.7 109.1 183.3 112.3 192 111.9 C200.7 111.5 209.3 108.3 218 107.1 C226.7 105.8 235.3 104.6 244 104.6 C252.7 104.6 261.3 107.5 270 107.1 C278.7 106.7 287.3 103.4 296 102.2 C304.7 101 317.7 100.2 322 99.8" fill="none" stroke="var(--keanu-color-accent)" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Share of a whole <span class="mono">one stacked bar and a legend list</span></h2>
+          <div class="panel">
+            <div class="panel-head chart-head"><div><h2>Invoiced by client</h2><p class="muted">2026 to date</p></div><span class="share-total">€2,184,220<span class="fraction">.00</span></span></div>
+            <div class="panel-body share">
+              <div class="share-bar" role="img" aria-label="Invoiced by client in 2026: Harbour Council 42%, Greenfield Mills 27%, West School Trust 19%, others 12%"><b class="s1" style="flex: 42"></b><b class="s2" style="flex: 27"></b><b class="s3" style="flex: 19"></b><b class="s4" style="flex: 12"></b></div>
+              <ul class="share-list">
+                <li><i class="swatch block"></i><span class="grow">Harbour Council</span><span class="figure-cell">€917,372<span class="fraction">.00</span></span><span class="mono pct">42%</span></li>
+                <li><i class="swatch block reference"></i><span class="grow">Greenfield Mills</span><span class="figure-cell">€589,739<span class="fraction">.00</span></span><span class="mono pct">27%</span></li>
+                <li><i class="swatch block third"></i><span class="grow">West School Trust</span><span class="figure-cell">€415,002<span class="fraction">.00</span></span><span class="mono pct">19%</span></li>
+                <li><i class="swatch block fourth"></i><span class="grow">Others, 6 clients</span><span class="figure-cell">€262,107<span class="fraction">.00</span></span><span class="mono pct">12%</span></li>
+              </ul>
+              <p class="chart-note">Shares are drawn as one bar; the research rejects donut and pie charts</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="state wide"><h2>Sparklines in a table <span class="mono">name, trend, last value, change</span></h2>
+          <div class="panel table-wrap spark-table">
+            <table>
+              <thead><tr><th>Project</th><th class="trend-cell"><span class="wide-only">Cost, last 12 weeks</span><span class="phone-only">Trend</span></th><th class="figure">This week</th><th class="figure">Change</th></tr></thead>
+              <tbody>
+                <tr><td><span class="name-cell"><span>North yard extension</span><span>Harbour Council</span></span></td><td class="trend-cell"><svg class="sparkline" viewBox="0 0 96 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 22 C3.4 21.5 7.6 19.2 10.4 19 C13.2 18.8 15.9 21 18.7 20.5 C21.5 20 24.3 17 27.1 16 C29.9 15 32.7 15.2 35.5 14.5 C38.2 13.8 41 11.8 43.8 11.5 C46.6 11.2 49.4 13.2 52.2 13 C55 12.8 57.8 10.8 60.5 10 C63.3 9.2 66.1 8.5 68.9 8.5 C71.7 8.5 74.5 10.2 77.3 10 C80.1 9.8 82.8 8 85.6 7 C88.4 6 92.6 4.5 94 4" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="M94 4h0" stroke="currentColor" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></td><td class="figure">€43,120<span class="fraction">.00</span></td><td class="figure"><span class="delta up">+4.2%</span></td></tr>
+                <tr><td><span class="name-cell"><span>Harbour front offices</span><span>Harbour Council</span></span></td><td class="trend-cell"><svg class="sparkline" viewBox="0 0 96 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5 C3.4 7.8 7.6 3.2 10.4 4 C13.2 4.8 15.9 12.2 18.7 13 C21.5 13.8 24.3 7.8 27.1 8.5 C29.9 9.2 32.7 16.8 35.5 17.5 C38.2 18.2 41 13 43.8 13 C46.6 13 49.4 16 52.2 17.5 C55 19 57.8 22 60.5 22 C63.3 22 66.1 17.5 68.9 17.5 C71.7 17.5 74.5 22 77.3 22 C80.1 22 82.8 17.5 85.6 17.5 C88.4 17.5 92.6 21.2 94 22" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="M94 22h0" stroke="currentColor" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></td><td class="figure">€27,480<span class="fraction">.00</span></td><td class="figure"><span class="delta down">−1.8%</span></td></tr>
+                <tr><td><span class="name-cell"><span>Old mill conversion</span><span>Greenfield Mills</span></span></td><td class="trend-cell"><svg class="sparkline" viewBox="0 0 96 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 22 C3.4 21.7 7.6 20.3 10.4 20 C13.2 19.7 15.9 20.3 18.7 20 C21.5 19.7 24.3 18.7 27.1 18 C29.9 17.3 32.7 16.3 35.5 16 C38.2 15.7 41 16.3 43.8 16 C46.6 15.7 49.4 14.7 52.2 14 C55 13.3 57.8 12.3 60.5 12 C63.3 11.7 66.1 12.3 68.9 12 C71.7 11.7 74.5 10.7 77.3 10 C80.1 9.3 82.8 9 85.6 8 C88.4 7 92.6 4.7 94 4" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="M94 4h0" stroke="currentColor" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></td><td class="figure">€21,060<span class="fraction">.00</span></td><td class="figure"><span class="delta up">+12.6%</span></td></tr>
+                <tr><td><span class="name-cell"><span>West School gym</span><span>West School Trust</span></span></td><td class="trend-cell"><svg class="sparkline" viewBox="0 0 96 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 22 C3.4 22 7.6 22.7 10.4 22 C13.2 21.3 15.9 18.3 18.7 17.5 C21.5 16.8 24.3 18.3 27.1 17.5 C29.9 16.8 32.7 13.8 35.5 13 C38.2 12.3 41 13.8 43.8 13 C46.6 12.3 49.4 9.2 52.2 8.5 C55 7.7 57.8 8.5 60.5 8.5 C63.3 8.5 66.1 9.2 68.9 8.5 C71.7 7.7 74.5 4.7 77.3 4 C80.1 3.3 82.8 4 85.6 4 C88.4 4 92.6 4 94 4" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="M94 4h0" stroke="currentColor" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></td><td class="figure">€9,410<span class="fraction">.00</span></td><td class="figure"><span class="delta flat">+0.4%</span></td></tr>
+                <tr><td><span class="name-cell"><span>Greenfield warehouse</span><span>Greenfield Mills</span></span></td><td class="trend-cell"><svg class="sparkline" viewBox="0 0 96 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4 C3.4 4.6 7.6 7 10.4 7.6 C13.2 8.2 15.9 7 18.7 7.6 C21.5 8.2 24.3 10.6 27.1 11.2 C29.9 11.8 32.7 10.6 35.5 11.2 C38.2 11.8 41 14.8 43.8 14.8 C46.6 14.8 49.4 11.2 52.2 11.2 C55 11.2 57.8 13.6 60.5 14.8 C63.3 16 66.1 18.4 68.9 18.4 C71.7 18.4 74.5 14.8 77.3 14.8 C80.1 14.8 82.8 17.2 85.6 18.4 C88.4 19.6 92.6 21.4 94 22" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="M94 22h0" stroke="currentColor" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></td><td class="figure">€14,230<span class="fraction">.00</span></td><td class="figure"><span class="delta down">−6.1%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="state wide"><h2>Stat row <span class="mono">4 figures in one panel, hairlines between</span></h2>
+          <div class="panel stat-row">
+            <div class="stat"><span class="stat-label">Active projects</span><span class="stat-value">23</span><span class="stat-trend"><span class="delta up">+2</span>since November</span></div>
+            <div class="stat"><span class="stat-label">Hours this week</span><span class="stat-value">1,284<span class="unit">h</span></span><span class="stat-trend"><span class="delta up">+6.1%</span>vs last week</span></div>
+            <div class="stat"><span class="stat-label">Invoiced in December</span><span class="stat-value">€231k</span><span class="stat-trend"><span class="delta up">+8.0%</span>vs November</span></div>
+            <div class="stat"><span class="stat-label">Overdue invoices</span><span class="stat-value">5</span><span class="stat-trend"><span class="delta good">−3</span>since November</span></div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Big metric <span class="mono">one figure and its comparison</span></h2>
+          <div class="panel metric">
+            <span class="stat-label">Invoiced this year</span>
+            <span class="metric-value">€2,184,220<span class="fraction">.00</span></span>
+            <span class="stat-trend"><span class="delta up">+18.2%</span><span>against €1,847,900<span class="fraction">.00</span> by this date in 2025</span></span>
+            <div class="compare">
+              <span class="compare-label">2026</span><span class="compare-track"><b style="width: 100%"></b></span><span class="mono">€2.18M</span>
+              <span class="compare-label">2025</span><span class="compare-track"><b class="reference" style="width: 84.6%"></b></span><span class="mono">€1.85M</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Progress to goal <span class="mono">a figure, a bar and the expected pace</span></h2>
+          <div class="panel metric">
+            <span class="stat-label">Hours logged in December</span>
+            <span class="metric-value small-figure">3,240 <span class="of">of 4,000 h</span></span>
+            <div class="goal" role="progressbar" aria-valuenow="81" aria-valuemin="0" aria-valuemax="100" aria-label="81% of the monthly goal; 74% expected by today">
+              <span class="goal-track"><b style="width: 81%"></b><i class="pace" style="left: 74%"></i></span>
+              <span class="goal-scale"><span class="mono">0</span><span class="mono pace-label" style="left: 74%">Expected today 2,960</span><span class="mono">4,000</span></span>
+            </div>
+            <span class="stat-trend"><span class="status success">Ahead of pace</span><span>81% of the goal, 6 working days left</span></span>
+          </div>
+        </section>
+
+        <section class="state wide"><h2>Chart states <span class="mono">no data yet, loading, failed</span></h2>
+          <div class="grid-3">
+            <div class="panel">
+              <div class="panel-head"><h2>Invoiced by month</h2></div>
+              <div class="chart-state empty">
+                <span class="ghost-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <div class="chart-state-text"><div class="state-box"><span class="glyph"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M222-80q-43.75 0-74.37-30.63Q117-141.25 117-185v-125h127v-570l59.8 60 59.8-60 59.8 60 59.8-60 59.8 60 60-60 60 60 60-60 60 60 60-60v695q0 43.75-30.62 74.37Q781.75-80 738-80H222Zm516-60q20 0 32.5-12.5T783-185v-595H304v470h389v125q0 20 12.5 32.5T738-140ZM357-622v-60h240v60H357Zm0 134v-60h240v60H357Zm333-134q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9Zm0 129q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9ZM221-140h412v-110H177v65q0 20 12.65 32.5T221-140Zm-44 0v-110 110Z"/></svg></span><h3>No invoices yet</h3><p>The chart fills in after the first invoice</p><button class="button small" type="button"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-450H200v-60h250v-250h60v250h250v60H510v250h-60v-250Z"/></svg>New invoice</button></div></div>
+              </div>
+            </div>
+            <div class="panel" aria-busy="true">
+              <div class="panel-head"><h2>Hours logged by month</h2><span class="bone legend-bone"></span></div>
+              <div class="chart-state loading" aria-label="Loading the chart">
+                <div class="bone-bars"><i style="height: 46%"></i><i style="height: 58%"></i><i style="height: 52%"></i><i style="height: 70%"></i><i style="height: 64%"></i><i style="height: 78%"></i><i style="height: 60%"></i><i style="height: 42%"></i><i style="height: 72%"></i><i style="height: 84%"></i><i style="height: 80%"></i><i style="height: 66%"></i></div>
+                <div class="bone-axis"><span class="bone"></span><span class="bone"></span><span class="bone"></span><span class="bone"></span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Site costs per week</h2></div>
+              <div class="chart-state failed">
+                <span class="ghost-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <div class="chart-state-text" role="alert"><div class="state-box"><span class="glyph danger"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M503.5-289.48q9.5-9.48 9.5-23.5t-9.48-23.52q-9.48-9.5-23.5-9.5t-23.52 9.48q-9.5 9.48-9.5 23.5t9.48 23.52q9.48 9.5 23.5 9.5t23.52-9.48ZM453-433h60v-253h-60v253Zm27.27 353q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/></svg></span><h3>Could not load the costs</h3><p class="mono muted">Timed out after 30 s</p><button class="button small" type="button"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-160q-133 0-226.5-93.5T160-480q0-133 93.5-226.5T480-800q85 0 149 34.5T740-671v-129h60v254H546v-60h168q-38-60-97-97t-137-37q-109 0-184.5 75.5T220-480q0 109 75.5 184.5T480-220q83 0 152-47.5T728-393h62q-29 105-115 169t-195 64Z"/></svg>Retry</button></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

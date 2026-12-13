@@ -1,0 +1,96 @@
+---
+name: keanu-ui
+description: Use when designing, building or reviewing HTML, Angular or React screens with @keanui/design, @keanui/ui or @keanui/ui-react, especially catalogue examples, visual variants, responsive layouts and assistant conversations.
+---
+
+# Build with the shared UI
+
+Use the same content and interaction in both frameworks. Change the look through tokens.
+
+For a complete frontend migration, use `$keanu-refactor` from `skills/keanu-refactor/SKILL.md` in a local keanUI checkout. Inventory routes and behaviour, compare the current UI with a working preview, record the accepted revision and migrate in verifiable steps. Keep the skill's companion scripts available.
+
+## Start from a working example
+
+From a checkout, point the agent at `skills/keanu-ui/SKILL.md`. For discovery in Codex, save this file as `.agents/skills/keanu-ui/SKILL.md` in the consuming project and invoke `$keanu-ui`. This file needs no scripts. UI packages are separate.
+
+Read `AGENTS.md` and package READMEs. Run `pnpm install --frozen-lockfile` at the keanUI root. Check `web/catalogue/components.mjs` for setup, `web/catalogue/site/extensions.mjs` for patterns and evidence. For a subset, filter the catalogue inventory and download JSON. Use `status`, verify the repository path in `evidence` when present and open the `example` fragment in the catalogue. Treat mockups and planned entries as references. Core logic or CSS alone supplies no component. Check `MANIFEST` in `web/core/ui-core/src/manifest.ts` or `@keanui/ui-core/manifest` against installed exports.
+
+| Framework | Entry point | Application defaults | Button |
+|---|---|---|---|
+| Angular | `@keanui/ui` | `provideKeanuUi({})` in providers | Import `KeanuButton`, use `button[keanuButton]` |
+| React | `@keanui/ui-react` | Wrap the tree in `UiProvider` | Import `Button` |
+
+## Select by intent
+
+Use the catalogue download **AI guide · JSON** or `web/catalogue/dist/guide.json` after `pnpm catalogue:build`. In version 1, search `components` by ID, group, binding or the user's task in `it` or `en`. Read `purpose`, `when` and the alternative under `related`. A submitted checkbox maps to `choice`, an immediate toggle to `switch`. For visual choices, pass those IDs to the optional `keanu-design` companion.
+
+Read only the selected entry and setup for the current framework. Try the following from the checkout.
+
+```sh
+node -e 'const g=require("./web/catalogue/dist/guide.json"), c=g.components.field; console.log(c.en, c.adapters.react.code, g.recipes[c.recipe].react)'
+```
+
+Check `automatic` and `host` before wiring callbacks. Copy `adapters[framework].code` with its imports and use `setup[framework]` once. Open `preview` relative to the catalogue. For HTML require an explicit `adapters.html` entry, use its tag with both assets and check native attributes in the HTML guide. For validated fields inspect `recipes.validation` for required, minimum length, custom and async rules. Check server validation too.
+
+## Start with the smallest API
+
+Use the native control or ready component for simple content. For interactions read `web/controllers.md` and the checked examples in `web/catalogue/site/recipes.mjs`. Mount a controller at the feature owner. Keep its configuration stable, change data through its methods and let the framework unsubscribe on teardown.
+
+- React uses hooks such as `useDataTable`, `useFilters`, `useAutocomplete`, `useUpload`, `usePreferences`, `useTheme`, `useHotkeys` and `useDragDrop`. For Angular replace the prefix with `inject` and call in an injection context. Read reactive state as a signal in Angular. Supply application data, validation, accessible labels and callbacks. Pass abort signals to network operations.
+- For forms use React Hook Form through `useForm` and `useSegmentedField`, or Angular Reactive Forms and `[keanuField]`. Check blur, submit, reset, disabled state, error association and server validation.
+- For HTML copy `elements.css` and `elements.mjs` from the optional Web Components build. Check `web/elements/README.md` for available tags and events. Use native form controls in the light DOM. The connected assistant needs its own adapter.
+
+## Choose a visual direction
+
+At 320 px, show the selected object, status and next action. Group with space, align quantities by unit and put errors beside fields. Add context alongside desktop work. Use synthetic examples, English and Italian text, English URLs.
+
+Load brand tokens, `@keanui/design/scss/brands/styles` with its `tokens()` mixin, base and component styles once, following the framework gallery’s `src/_gallery.scss`. In Angular load `@angular/cdk/overlay-prebuilt.css` before the application styles. Set attributes on `html` so overlays inherit them.
+
+```html
+<html lang="en" data-keanu-brand="harbor" data-keanu-style="lucid" data-keanu-theme="dark">
+```
+
+Omit style for `classic` and theme for device preference. Check `STYLES` in `@keanui/design`. Compare the same task in `lucid` (soft grouped controls), `mac` (frosted sidebar, compact toolbar, blue selection and raised segments), `tide` (iPhone apps, grouped glass surfaces and floating teal controls), `studio` (Swiss type, ink rules and burnt orange), `quiet` (graphite), `print` (sharp edges), `orchard` (serif), `haze` (frosted), `ink` (compact), `form` (warm) or `paper` (numbered tabs). Keep density independent. For a Mac application look, set `data-keanu-style="mac"`. Use `data-keanu-style="tide"` for an iPhone app look on any device. Keep the requested style when the viewport changes. Use the same components in Angular, React and the supported Web Components. The system font follows the device.
+
+Use `expressive` for playful Material 3 Expressive shapes or `fluent` for precise Windows-style panels. Choose `linear` for compact project tools, `spatial` for floating translucent layers or `editorial` for Editorial Luxury’s serif headings and fine rules. For a document with a conversation alongside it, combine `data-keanu-style="ai-native"` with the assistant’s `sidecar` layout. Changing the style alone preserves the layout.
+
+## Pages, media and privacy
+
+Open `#overview?group=pages` for full screens. Inspect `holds` in the downloadable guide and reuse the listed components in extensions. Keep the same tokens, language and density across the whole page. For each new page, map the heading, fields, actions and feedback to existing components first. Compare actual rendered children in both adapters to the manifest. A replacement for a shared control needs a documented missing capability. Add reusable behaviour at the control level and test it separately.
+
+Keep the primary task first. Project an optional child in Angular or pass children in React. Test the page with and without that child. A print collection may use a poster carousel beside sign-in. A 500 response can offer SupportCode if the backend supplies a safe reference. Avoid generic illustrations that serve no user task.
+
+- `#login-page` uses `KeanuLoginPage` or `LoginPage`. Send the transient sign-in event to the host's authentication handler. Keep credentials out of logs, URLs, telemetry and storage. Use a generic failure message. Supply recovery only with a real callback. Use fictional credentials in previews.
+- `#courtesy-page?status=404` uses `KeanuCourtesyPage` or `CourtesyPage`. Match the server's 403, 404, 500 or 503, or handle `offline` locally. Keep diagnostic traces private and provide a safe action such as returning home.
+- `#password-field` wraps a native input in `KeanuPasswordField` or `PasswordField`. Supply localized show and hide labels. Keep native autocomplete, validation and refs on the input.
+- `#carousel?pageLayout=compact` presents several items individually. Check arrow keys, Home, End and swipes. Use local images and meaningful alt text. For one item use Card.
+- `#consent` shows `createConsent` with `KeanuConsent` or `Consent`. First inventory actual services. Configure only optional purposes in use. Start each optional integration inside its own `gate` and return cleanup for revocation. Dispose gates on teardown. Check that refusing, withdrawing and revisiting work, and that no optional requests precede permission. Supply a truthful notice and an appropriate storage policy with the application owner.
+
+## Assistant
+
+Start from the assistant's built-in Card and Button composition. Compare the same conversation at `#assistant?mode=compare&style=quiet&against=lucid`. Set style and theme on the document so the composer, actions and supporting panels share the application's design tokens. Keep the assistant's own controls when changing the look.
+
+For related content outside the assistant, import `KeanuCard` and `KeanuButton` in Angular or `Card` and `Button` in React. Use `<div keanuCard surface="raised">` or `<Card surface="raised">` around a heading, details and a real button. Use `panel` for the default surface or `glass` for translucency. Choose `padding="none"` when the content supplies its own spacing. See `components.card` in the guide.
+
+For a connected chat, configure a stable thread and AG-UI base URL. React imports `useAssistant` and `Assistant` from `@keanui/agent-ui-react` under `UiProvider`. Angular imports `provideAssistant` and `KeanuAgentAssistant` from `@keanui/agent-ui`.
+
+```tsx
+const assistant = useAssistant({ endpoint: '/api', threadId, branching: true });
+return <Assistant controller={assistant} />;
+```
+
+In Angular set `providers: [provideAssistant({ endpoint: '/api', threadId: 'demo', branching: true })]` and render `<keanu-agent-assistant />`. Use a real application thread ID per conversation. Load both UI and agent styles. The HTTP transport consumes ordered AG-UI events over SSE and resumes by sequence as defined in `contracts/agent-stream`. Supply a custom transport for other protocols. Keep model credentials on the server. Provide an upload adapter for attachments and protected storage through `onHistory` and `initial`. After restoring a live thread call `attach()`. Test a dropped connection, explicit stop and a failed run separately.
+
+For host-controlled presentation use `KeanuAssistant` or `Assistant` from the base UI packages. Choose `inline` for one task, `chat` for dialogue, `workbench` for evidence, `sidecar` alongside a record or `floating` for occasional help. Wire send, stop, source and decision events. Handle edits, branches and feedback with Angular `(action)` or React `onAction`. The host owns history and transport. Check `@keanui/agent-ui` and `@keanui/agent-ui-react` exports separately.
+
+Only supply publishable activity in `summary` and tool labels, such as “Checked two records”. Exclude private reasoning, raw traces, secrets and opaque payloads from display, accessible names and clipboard text.
+
+For AG-UI, use `@keanui/agent-core` and its `/view` helpers. Show approvals only from an open interrupt with verified arguments. Never trust model text as authorization. Preserve scroll position and focus. Announce run transitions once.
+
+For a visual choice before implementation, use the optional `keanu-design` skill and a real catalogue build. Show two to four options and collect feedback on the current revision. Never infer approval from a click.
+
+For MCP Apps and elicitation use `recipes.mcp` and the optional `@keanui/agent-core/mcp` entry. One host belongs to one thread and an authenticated server. Pass the server's request params and abort signal to `mcp.elicit`. Keep credentials out of forms. Only explicitly trusted HTTPS origins can be offered for URL mode. Render verified `ui://` resources through a separate sandbox proxy using `mcp.openApp`. Elicitation cannot approve a tool call. See `web/core/agent-core/README.md`.
+
+## Verify
+
+For missing behaviour, test first and extend the manifest, shared logic and CSS, both adapters and galleries. Avoid app-local substitutes. Exercise loading, empty, error and success states by keyboard and touch, in light and dark. Check WCAG 2.2 AA, reduced motion, visible focus, 44 px targets and no page overflow. Run `./check gallery reactgallery parity` from the keanUI root. Report skips and uncovered states.

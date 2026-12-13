@@ -1,0 +1,146 @@
+// The card owns the edge, radius and elevation. The slide never overlays text on a photograph.
+@mixin carousel() {
+  .keanu-carousel {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    color: var(--keanu-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .keanu-carousel > .keanu-card {
+    overflow: clip;
+  }
+
+  .keanu-carousel-slide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .keanu-carousel-image {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    min-inline-size: 0;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    background: linear-gradient(135deg, var(--keanu-color-surface-accent), var(--keanu-color-surface-subtle));
+    color: var(--keanu-color-accent);
+    font-size: var(--keanu-font-size-title);
+  }
+
+  .keanu-carousel-content {
+    display: grid;
+    align-content: center;
+    gap: var(--keanu-space-1);
+    padding: var(--keanu-space-4);
+  }
+
+  .keanu-carousel-title {
+    font-size: var(--keanu-font-size-section);
+    font-weight: var(--keanu-font-weight-display);
+    line-height: var(--keanu-line-height-tight);
+  }
+
+  .keanu-carousel-description {
+    margin: 0;
+    font-size: var(--keanu-font-size-small);
+    color: var(--keanu-color-text-muted);
+    line-height: var(--keanu-line-height-body);
+  }
+
+  .keanu-carousel[data-layout='compact'] .keanu-carousel-slide {
+    display: flex;
+    align-items: center;
+    gap: var(--keanu-space-3);
+    padding: var(--keanu-space-3);
+  }
+
+  .keanu-carousel[data-layout='compact'] .keanu-carousel-image {
+    flex: none;
+    inline-size: min(30%, 6rem);
+    aspect-ratio: 1;
+    border-radius: var(--keanu-radius-medium);
+  }
+
+  .keanu-carousel[data-layout='compact'] .keanu-carousel-content {
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  .keanu-carousel-controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    border-block-start: 1px solid var(--keanu-edge, var(--keanu-color-border));
+    padding: var(--keanu-space-2);
+  }
+
+  .keanu-carousel-controls .keanu-button[aria-disabled='true'] {
+    color: var(--keanu-color-text-muted);
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  .keanu-carousel-controls:dir(rtl) .keanu-icon {
+    transform: scaleX(-1);
+  }
+
+  .keanu-carousel-position {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--keanu-space-1);
+    font-size: var(--keanu-font-size-small);
+    font-weight: var(--keanu-font-weight-strong);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .keanu-carousel-progress {
+    inline-size: min(100%, 6rem);
+    block-size: var(--keanu-space-1);
+    border: 0;
+    border-radius: var(--keanu-radius-full);
+    overflow: hidden;
+    accent-color: var(--keanu-color-accent);
+  }
+
+  // Controls share the caption baseline. Keep the image and text on separate surfaces.
+  .keanu-carousel[data-layout='poster'] {
+    container: poster / inline-size;
+
+    .keanu-carousel-image {
+      aspect-ratio: 1.12;
+      block-size: clamp(16rem, 94cqi, 35rem);
+    }
+    .keanu-carousel-content {
+      padding: var(--keanu-space-4);
+    }
+    @container poster (min-width: 20rem) {
+      .keanu-carousel-content {
+        min-block-size: calc(var(--keanu-target-size) + var(--keanu-space-8));
+        padding-inline-end: calc(2 * var(--keanu-target-size) + var(--keanu-space-8));
+      }
+      .keanu-card:has(.keanu-carousel-controls) {
+        position: relative;
+      }
+      .keanu-carousel-controls {
+        position: absolute;
+        inset-inline-end: var(--keanu-space-2);
+        inset-block-end: var(--keanu-space-2);
+        border-block-start: 0;
+        grid-template-columns: auto auto;
+      }
+      .keanu-carousel-position {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+      }
+    }
+  }
+}

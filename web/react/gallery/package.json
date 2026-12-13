@@ -1,0 +1,36 @@
+{
+  "name": "keanu-react-gallery",
+  "private": true,
+  "description": "Every component of @keanui/ui-react in every state, on a phone and a desktop, light and dark, with the brands of @keanui/design, under the same guards as the Angular gallery; never published, so it has no version",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "node scripts/deps.mjs && tsc -p tsconfig.json",
+    "test": "node scripts/test.mjs",
+    "texts": "node scripts/texts.mjs",
+    "start": "node scripts/deps.mjs && node scripts/build.mjs dist && node serve.mjs"
+  },
+  "dependencies": {
+    "@keanui/agent-core": "workspace:*",
+    "@keanui/agent-css": "workspace:*",
+    "@keanui/design": "workspace:*",
+    "@keanui/ui-core": "workspace:*",
+    "@keanui/ui-css": "workspace:*",
+    "@keanui/ui-react": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.17",
+    "@keanui/ui-guards": "workspace:*",
+    "@rolldown/plugin-babel": "0.3.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "playwright": "1.63.0",
+    "sass": "1.108.2",
+    "vite": "8.3.8"
+  }
+}

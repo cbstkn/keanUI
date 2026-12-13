@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true,
+    "sourceMap": true,
+    // Sources import each other as .ts, so Node runs them unbuilt in the tests;
+    // the build rewrites those imports to the .js files it emits.
+    "rewriteRelativeImportExtensions": true
+  },
+  "include": ["src"]
+}

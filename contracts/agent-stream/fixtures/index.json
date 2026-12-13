@@ -1,0 +1,221 @@
+{
+  "fixtures": [
+    {
+      "name": "plain-text",
+      "title": "A question and a plain answer",
+      "covers": [
+        "RUN_STARTED with the input echoed",
+        "TEXT_MESSAGE_START, CONTENT, END",
+        "RUN_FINISHED with usage"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "markdown-split",
+      "title": "Markdown whose table, code fence and emphasis are cut by chunk boundaries",
+      "covers": [
+        "deltas that end inside a table row, a fence marker and an emphasis marker"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "reasoning-then-text",
+      "title": "Reasoning in a span with an encrypted value, then a step and the answer",
+      "covers": [
+        "REASONING_START and END",
+        "REASONING_MESSAGE_START, CONTENT, END with timestamps",
+        "REASONING_ENCRYPTED_VALUE",
+        "STEP_STARTED and FINISHED"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "tool-call",
+      "title": "A tool call whose arguments stream in three pieces, then its result and the answer",
+      "covers": [
+        "TOOL_CALL_START with parentMessageId",
+        "TOOL_CALL_ARGS",
+        "TOOL_CALL_END",
+        "TOOL_CALL_RESULT"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "parallel-tool-calls",
+      "title": "Two tool calls open at once; one fails",
+      "covers": [
+        "interleaved TOOL_CALL events",
+        "a result marked failed in metadata"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "approval-single",
+      "title": "A run stops to ask for an approval; the next run carries the answer and finishes the call",
+      "covers": [
+        "RUN_FINISHED with the interrupt outcome",
+        "a confirmation request in the interrupt's metadata",
+        "a second run whose echoed input approves the interrupt, naming its confirmation"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "approval-edited",
+      "title": "Edited arguments go back as a proposal: the call as shown is refused, and the edit is a new call with its own confirmation",
+      "covers": [
+        "a resume payload with proposedArgs and approved false",
+        "a denied result for the call as it was proposed",
+        "a new call with the edited arguments and a new interrupt with a new confirmation",
+        "a third run that approves the new confirmation"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "interrupts-three-one-cancelled",
+      "title": "Three interrupts answered in one resume: one approved, one abandoned, one a question",
+      "covers": [
+        "several interrupts in one outcome",
+        "a confirmation on each interrupt that names a tool call",
+        "a resume entry with the cancelled status",
+        "an interrupt without a tool call",
+        "a result marked denied in metadata"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "interrupt-expired",
+      "title": "An approval nobody gave in time: the interrupt is abandoned and the call is not run",
+      "covers": [
+        "an interrupt with expiresAt in the past, and its confirmation",
+        "the abandoning resume"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "error-mid-text",
+      "title": "The run fails while a message is streaming",
+      "covers": [
+        "RUN_ERROR with a message open"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "truncated",
+      "title": "The connection ends with no terminal event",
+      "covers": [
+        "a stream that stops mid-message"
+      ],
+      "ends": "truncated"
+    },
+    {
+      "name": "cancelled",
+      "title": "The run is stopped on request: what it opened is closed, then the cancelled outcome",
+      "covers": [
+        "RUN_FINISHED with the cancelled outcome",
+        "a tool call that never got a result"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "unknown-event",
+      "title": "Material from a newer protocol: an event type, a property and an outcome this version does not know",
+      "covers": [
+        "an unknown event type is dropped with a warning",
+        "an unknown property is stripped with a warning",
+        "an unknown outcome ends the run as failed (unknown_outcome): it never reads as success"
+      ],
+      "ends": "closed",
+      "invalidLines": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "name": "malformed-known-field",
+      "title": "A field the protocol describes carries the wrong type: the run fails and nothing after it is applied",
+      "covers": [
+        "a delta that is a number"
+      ],
+      "ends": "rejected",
+      "invalidLines": [
+        4
+      ]
+    },
+    {
+      "name": "duplicate-replay",
+      "title": "A reconnection serves the first five frames again before the rest",
+      "covers": [
+        "frames whose sequence number was already applied"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "citations-codepoints",
+      "title": "Citations counted in code points over text with an emoji, a flag and a combining accent",
+      "covers": [
+        "keanu.source",
+        "keanu.citation with text and page locators",
+        "keanu.grounding with claim ranges",
+        "keanu.suggestions",
+        "deltas cut between a letter and its combining mark and between the two halves of a flag",
+        "a citation of an unknown source and one past the end of the text are dropped with warnings"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "snapshot-after-delta",
+      "title": "Shared state and an activity: snapshots replace, deltas patch, a patch that fails is skipped whole",
+      "covers": [
+        "STATE_SNAPSHOT",
+        "STATE_DELTA",
+        "a test operation that fails: the patch is not applied and a warning is kept",
+        "ACTIVITY_SNAPSHOT and ACTIVITY_DELTA",
+        "a delta for an activity nobody created",
+        "a snapshot that resynchronises"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "source-before-first-token",
+      "title": "Sources arrive while retrieval is still shown, before the first word of the answer",
+      "covers": [
+        "keanu.source before any text",
+        "an activity replaced by a second snapshot",
+        "a citation while the message is open"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "chunk-forms",
+      "title": "The compact spelling: chunks open, continue and are closed by what follows them",
+      "covers": [
+        "REASONING_MESSAGE_CHUNK",
+        "TEXT_MESSAGE_CHUNK",
+        "TOOL_CALL_CHUNK",
+        "a continuation chunk without an id",
+        "a chunk stream closed by the next event in its lane and by RUN_FINISHED"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "messages-snapshot",
+      "title": "The producer restates the conversation: known messages are replaced in place, new ones appended, absent ones dropped",
+      "covers": [
+        "MESSAGES_SNAPSHOT",
+        "an activity survives a snapshot that carries none"
+      ],
+      "ends": "closed"
+    },
+    {
+      "name": "subagent",
+      "title": "A tool call hands work to a subagent, whose chunks are attributed to it",
+      "covers": [
+        "SUBAGENT_STARTED with parentToolCallId",
+        "chunks tagged with subagentRunId",
+        "SUBAGENT_FINISHED closes the subagent's chunk stream"
+      ],
+      "ends": "closed"
+    }
+  ]
+}

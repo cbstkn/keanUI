@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="refactor-revision" content="@@revision@@">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@scriptHash@@'; style-src 'sha256-@@cssHash@@'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>UI</title>
+  <style>@@css@@</style>
+</head>
+<body>
+  <header>
+    <div class="wrap banner">
+      <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+        <rect x="1" y="2" width="21" height="25" rx="6" fill="#bcb0ff"/>
+        <rect x="9" y="6" width="22" height="24" rx="6" fill="#593bdf"/>
+        <path stroke="white" stroke-width="2" d="M15 14h10m-10 5h6" stroke-linecap="round"/>
+      </svg>
+      <strong data-word="review"></strong>
+      <span class="hash"></span>
+      <button id="language" data-word="language"></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <div id="project" class="eyebrow"></div>
+        <h1 id="screen-title"></h1>
+        <div class="context"><bdi id="route"></bdi><span id="state"></span></div>
+      </div>
+      <div class="chooser">
+        <label for="screen" class="eyebrow" id="counter"></label>
+        <select id="screen"></select>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="segments">
+        <button id="desktop" data-word="desktop"></button>
+        <button id="phone" data-word="phone"></button>
+      </div>
+      <span id="dimensions"></span>
+      <div class="segments">
+        <button id="pair" data-word="pair"></button>
+        <button id="overlay" data-word="overlay"></button>
+      </div>
+    </div>
+    <div id="scrub" hidden>
+      <label data-word="scrub" for="slider"></label>
+      <input type="range" min="0" max="100" value="50" id="slider">
+      <output for="slider"></output>
+    </div>
+    <section class="captures">
+      <div class="cap">
+        <h2 data-word="before"></h2>
+        <button id="zoom-before" data-word="zoom"></button>
+      </div>
+      <div class="cap next">
+        <h2 data-word="after"></h2>
+        <button id="zoom-after" data-word="zoom"></button>
+      </div>
+      <div class="shot" id="base"><img id="before" alt=""></div>
+      <div class="shot" id="proposed"><img id="after" alt=""></div>
+    </section>
+    <section class="review">
+      <div>
+        <h2 data-word="why"></h2>
+        <p id="why"></p>
+        <ul id="changes"></ul>
+      </div>
+      <div>
+        <label for="notes" data-word="notes"></label>
+        <textarea id="notes" rows="3" maxlength="4000" autocomplete="off"></textarea>
+        <p class="hint" data-word="privacy"></p>
+        <button id="export" data-word="save" disabled></button>
+        <p role="status" id="status"></p>
+      </div>
+    </section>
+    <details>
+      <summary data-word="identity"></summary>
+      <span data-word="revision"></span><code id="revision"></code>
+      <span data-word="digest"></span><code id="digest"></code>
+    </details>
+  </main>
+  <dialog aria-labelledby="modal-title">
+    <div class="cap">
+      <h2 id="modal-title"></h2>
+      <button id="close" data-word="close"></button>
+    </div>
+    <img alt="">
+  </dialog>
+  <script type="application/json" id="spec">@@data@@</script>
+  <script>@@script@@</script>
+</body>
+</html>

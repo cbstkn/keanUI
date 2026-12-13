@@ -1,0 +1,39 @@
+{
+  "name": "keanu-ui-gallery",
+  "private": true,
+  "description": "Every component of @keanui/ui in every state, on a phone and a desktop, light and dark, with the brands of @keanui/design, and the layout and accessibility guards that hold them; never published, so it has no version",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "test": "ng build gallery --output-path dist-test && node --test --test-concurrency=2 \"test/**/*.test.mjs\"",
+    "start": "ng build gallery && node serve.mjs"
+  },
+  "dependencies": {
+    "@angular/cdk": "^22.3.2",
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "~22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/localize": "^22.3.2",
+    "@angular/platform-browser": "~22.3.2",
+    "@keanui/agent-core": "workspace:*",
+    "@keanui/agent-css": "workspace:*",
+    "@keanui/agent-markdown": "workspace:*",
+    "@keanui/agent-ui": "workspace:*",
+    "@keanui/design": "workspace:*",
+    "@keanui/home-ui": "workspace:*",
+    "@keanui/ui": "workspace:*",
+    "@keanui/ui-core": "workspace:*",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.9.1"
+  },
+  "devDependencies": {
+    "@angular/build": "~22.3.0",
+    "@angular/cli": "~22.3.0",
+    "@angular/compiler-cli": "~22.3.2",
+    "@keanui/ui-guards": "workspace:*",
+    "angular-eslint": "22.8.0",
+    "playwright": "1.63.0",
+    "sass": "1.108.2"
+  }
+}

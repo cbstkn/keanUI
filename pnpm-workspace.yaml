@@ -1,0 +1,18 @@
+packages:
+  - design
+  - web/core/*
+  - web/angular/*
+  - web/react/*
+  - web/guards
+
+minimumReleaseAge: 4320
+# Install scripts of dependencies never run unless listed as true here. esbuild's
+# script only checks its own binary, which the example build does not need.
+# @parcel/watcher serves only Sass's --watch mode and ships prebuilt binaries.
+# lmdb and msgpackr-extract serve the Angular builder's disk cache, which falls
+# back to plain files without them, and ship prebuilt binaries too.
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false

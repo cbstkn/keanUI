@@ -1,0 +1,41 @@
+{
+  "name": "@keanui/design",
+  "version": "0.0.0",
+  "description": "Design tokens, light and dark themes, brand parameters, a contrast guard and an icon set",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./scss": {
+      "sass": "./dist/scss/_index.scss",
+      "default": "./dist/scss/_index.scss"
+    },
+    "./scss/brands/*": "./dist/scss/brands/_*.scss",
+    "./css/*": "./dist/css/*",
+    "./json/*": "./dist/json/*",
+    "./native/*": "./dist/native/*",
+    "./icons/*": "./dist/icons/*"
+  },
+  "bin": {
+    "keanu-design": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/build.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "sass": "1.108.2"
+  },
+  "private": true
+}

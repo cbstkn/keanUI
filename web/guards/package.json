@@ -1,0 +1,27 @@
+{
+  "name": "@keanui/ui-guards",
+  "private": true,
+  "description": "The guards of a component gallery, parameterised by its address and its screens: accessibility, contrast, keyboard, layout and reflow, messages, sheets, interaction states, the sampled engines, and the recordings and comparisons that hold a gallery to an earlier run; private, so it is never published",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./in-page": "./src/in-page.mjs"
+  },
+  "bin": {
+    "keanu-ui-guards": "./bin/keanu-ui-guards.mjs"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "parity": "node scripts/parity.mjs"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.63.0",
+    "pngjs": "7.0.0"
+  },
+  "devDependencies": {
+    "@keanui/ui-core": "workspace:*"
+  }
+}

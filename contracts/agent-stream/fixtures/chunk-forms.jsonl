@@ -1,0 +1,10 @@
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r1"}}
+{"seq":2,"event":{"type":"REASONING_MESSAGE_CHUNK","messageId":"rm1","delta":"Check the "}}
+{"seq":3,"event":{"type":"REASONING_MESSAGE_CHUNK","delta":"calendar."}}
+{"seq":4,"event":{"type":"TEXT_MESSAGE_CHUNK","messageId":"m1","role":"assistant","delta":"Looking"}}
+{"seq":5,"event":{"type":"TEXT_MESSAGE_CHUNK","delta":" now."}}
+{"seq":6,"event":{"type":"TOOL_CALL_CHUNK","toolCallId":"tc1","toolCallName":"calendar","parentMessageId":"m1","delta":"{\"day\":"}}
+{"seq":7,"event":{"type":"TOOL_CALL_CHUNK","delta":"\"monday\"}"}}
+{"seq":8,"event":{"type":"TOOL_CALL_RESULT","messageId":"tm1","toolCallId":"tc1","content":"free"}}
+{"seq":9,"event":{"type":"TEXT_MESSAGE_CHUNK","messageId":"m2","delta":"You are free."}}
+{"seq":10,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r1"}}

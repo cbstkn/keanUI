@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview, quiet proposal (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+</head>
+<body>
+<!-- Mockup: a dashboard in the app shell. Compared with unslop refs/unslop-dashboard-after.webp. Synthetic data. -->
+{{shell:overview:Overview}}
+    <div class="page">
+      <header class="header">
+        <div>
+          <h1>December <span class="soft">2026</span></h1>
+          <p>Six sites active, two waiting for a delivery</p>
+        </div>
+        <div class="actions">
+          <div class="segmented wide-only" role="group" aria-label="Period">
+            <button type="button" aria-pressed="false">Week</button>
+            <button type="button" aria-pressed="true">Month</button>
+            <button type="button" aria-pressed="false">Year</button>
+          </div>
+          <button class="button" type="button">{{icon:download:small}}Export</button>
+          <button class="button primary" type="button">{{icon:add:small}}New project</button>
+        </div>
+      </header>
+
+      <div class="grid-4">
+        <section class="panel kpi"><span class="label">Invoiced this month</span><span class="value">{{money:231480.40}}</span><span class="trend"><span class="delta up">↑ 8.2%</span>vs November</span><div class="spark">{{spark:revenue}}</div></section>
+        <section class="panel kpi"><span class="label">Hours on site</span><span class="value">3,412<span class="unit">h</span></span><span class="trend"><span class="delta up">↑ 4.1%</span>vs November</span><div class="spark">{{spark:hours}}</div></section>
+        <section class="panel kpi"><span class="label">Gross margin</span><span class="value">22.4<span class="unit">%</span></span><span class="trend"><span class="delta down">↓ 0.6 pt</span>vs November</span><div class="spark">{{spark:margin}}</div></section>
+        <section class="panel kpi"><span class="label">Overdue invoices</span><span class="value">5</span><span class="trend"><span class="delta up">3 fewer</span>vs November</span><div class="spark">{{spark:overdue}}</div></section>
+      </div>
+
+      <div class="split">
+        <section class="panel" aria-labelledby="revenue">
+          <div class="panel-head">
+            <div><h2 id="revenue">Revenue</h2></div>
+            <div class="legend"><span><i class="swatch"></i>2026</span><span><i class="swatch reference"></i>2025</span></div>
+          </div>
+          <div class="panel-body" style="padding-bottom: 4px">
+            <p class="kpi" style="padding: 0"><span class="value">€2.29<span class="unit">M</span></span><span class="trend"><span class="delta up">↑ 31.4%</span>vs 2025, year to date</span></p>
+          </div>
+          <div class="chart">{{chart:revenue}}</div>
+        </section>
+        <section class="panel" aria-labelledby="crews">
+          <div class="panel-head"><h2 id="crews">Hours by site</h2><span class="muted">This month</span></div>
+          <div class="ranked">
+            <div class="item"><div class="line"><span>North yard extension</span><span class="mono secondary">812 h</span></div><div class="track"><div class="fill" style="width: 100%"></div></div></div>
+            <div class="item"><div class="line"><span>Harbour front offices</span><span class="mono secondary">694 h</span></div><div class="track"><div class="fill" style="width: 85%"></div></div></div>
+            <div class="item"><div class="line"><span>Old mill conversion</span><span class="mono secondary">541 h</span></div><div class="track"><div class="fill" style="width: 67%"></div></div></div>
+            <div class="item"><div class="line"><span>West school roof</span><span class="mono secondary">488 h</span></div><div class="track"><div class="fill" style="width: 60%"></div></div></div>
+            <div class="item"><div class="line"><span>Riverside depot</span><span class="mono secondary">402 h</span></div><div class="track"><div class="fill" style="width: 49%"></div></div></div>
+            <div class="item"><div class="line"><span>South quay lighting</span><span class="mono secondary">275 h</span></div><div class="track"><div class="fill" style="width: 34%"></div></div></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel table-wrap" aria-labelledby="invoices">
+        <div class="panel-head" style="padding-bottom: 14px"><h2 id="invoices">Latest invoices</h2><a class="button ghost small" href="#">View all{{icon:chevron-right:small}}</a></div>
+        <table>
+          <thead><tr><th>Client</th><th class="wide-only">Project</th><th class="wide-only">Due</th><th class="wide-only">Status</th><th class="figure">Amount</th></tr></thead>
+          <tbody>
+            <tr><td><span class="person"><span class="avatar">HC</span><span class="name-cell"><span>Harbour Council</span><span>INV-2291</span></span></span></td><td class="wide-only secondary">Harbour front offices</td><td class="wide-only secondary">18 Dec</td><td class="wide-only"><span class="status success">Paid</span></td><td class="figure">{{money:48210.00}}</td></tr>
+            <tr><td><span class="person"><span class="avatar">GM</span><span class="name-cell"><span>Greenfield Mills</span><span>INV-2290</span></span></span></td><td class="wide-only secondary">Old mill conversion</td><td class="wide-only secondary">15 Dec</td><td class="wide-only"><span class="status warning">Due in 4 days</span></td><td class="figure">{{money:31975.50}}</td></tr>
+            <tr><td><span class="person"><span class="avatar">WS</span><span class="name-cell"><span>West School Trust</span><span>INV-2288</span></span></span></td><td class="wide-only secondary">West school roof</td><td class="wide-only secondary">2 Dec</td><td class="wide-only"><span class="status danger">Overdue 9 days</span></td><td class="figure">{{money:12480.00}}</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+</div>
+</body>
+</html>

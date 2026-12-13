@@ -1,0 +1,30 @@
+...@../../../../docs/diagrams/_keanu
+
+flow: {
+  shape: sequence_diagram
+  person: Person
+  panel: Panel
+  source: "Application data source"
+  server: "Home backend"
+  dialog: "Confirmation dialog"
+  panel -> source: "Read overview and activity"
+  source -> server: "Read with the application session"
+  server -> panel: "Overview and activity via source"
+  person -> panel: "Use a room control"
+  panel -> source: "Propose action"
+  source -> server: "Submit action"
+  server -> panel: "Return confirmation request via source"
+  panel -> dialog: "Open the server request"
+  dialog -> person: "Show modal and focus Cancel"
+  person -> dialog: "Confirm or Cancel"
+  dialog -> source: "Reauthenticate when required"
+  dialog -> panel: "Emit a live, ready decision"
+  panel -> source: "Submit live request ID and decision"
+  source -> server: "Reauthorize and apply decision"
+  recovery: "If the decision response is lost" {
+    panel -> source: "Read pending confirmations"
+    source -> server: "List the caller's pending requests"
+    server -> panel: "Return the pending list via source"
+    panel -> person: "Keep a live pending request or report an unverified outcome"
+  }
+}

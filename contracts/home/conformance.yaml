@@ -1,0 +1,15 @@
+# The home profile of the conformance runner: what a home backend names so the
+# HOME checks can drive it. The identity and step-up headers are fixture headers
+# of a test deployment; production takes both from the server's session.
+contracts:
+  home: '0.1'
+auth: { kind: bearer, token-env: CONFORMANCE_TOKEN }
+probes:
+  home:
+    path: /home
+    identity-header: X-Fixture-User
+    step-up-header: X-Fixture-Step-Up
+    entity: light.kitchen
+    hidden-entity: lock.front_door
+    low-risk: { domain: light, action: turn_on, target: { entityIds: [light.kitchen] } }
+    high-risk: { domain: cover, action: open_cover, target: { entityIds: [cover.garage_door] } }

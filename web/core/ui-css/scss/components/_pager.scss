@@ -1,0 +1,164 @@
+// keanu-pager: the pages of a list. Parts: -nav, -range, -size, -field (the two lists and the typed page), -turn,
+// -jump, -of, -word. State: data-layout (full, minimal), data-icons (none, leading, only), data-keanu-density. It lays
+// itself out for the room it is given, not for the screen: a narrow column gets the phone's two rows.
+@mixin pager() {
+  .keanu-pager {
+    display: block;
+    container-type: inline-size;
+
+    .keanu-pager-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--keanu-space-2) var(--keanu-space-4);
+      margin-block-start: var(--keanu-space-4);
+      color: var(--keanu-color-text-muted);
+      font-size: var(--keanu-font-size-small);
+      font-variant-numeric: tabular-nums;
+    }
+    // The range leads; the size and the page controls follow at the end of the row.
+    .keanu-pager-range {
+      margin: 0 auto 0 0;
+    }
+    // Each may be narrower than its words and numbers where the row has no room: the page field gives way first.
+    .keanu-pager-label,
+    .keanu-pager-jump,
+    .keanu-pager-turn {
+      display: flex;
+      align-items: center;
+      gap: var(--keanu-space-2);
+      min-width: 0;
+      white-space: nowrap;
+    }
+    // The name of a list may wrap, only where the row has no room left for it (at twice the text size on a phone).
+    .keanu-pager-label > .keanu-pager-name {
+      white-space: normal;
+    }
+    .keanu-pager-field {
+      min-height: var(--keanu-target-size);
+      padding: 0 var(--keanu-space-2);
+      border: 1px solid var(--keanu-color-border-control);
+      border-radius: var(--keanu-radius-field, var(--keanu-radius-small));
+      background: var(--keanu-field-background, var(--keanu-color-surface));
+      color: var(--keanu-color-text);
+      font: inherit;
+      font-weight: var(--keanu-font-weight-strong);
+    }
+    // The typed page: 5.5rem where there is room, narrower where the row has none (a phone with the root text at
+    // twice its size), never narrower than three digits and its arrows.
+    input.keanu-pager-field {
+      width: auto;
+      flex: 0 1 5.5rem;
+      min-width: 3.5ch;
+    }
+    // A modern style raises the page buttons like its other secondary buttons.
+    .keanu-icon-button,
+    .keanu-button {
+      border: 1px solid var(--keanu-button-secondary-border, var(--keanu-color-border-control));
+      box-shadow: var(--keanu-shadow-raised, none);
+    }
+    .keanu-icon-button {
+      background-color: var(--keanu-button-secondary-background, transparent);
+    }
+    .keanu-icon-button:disabled,
+    .keanu-button:disabled {
+      box-shadow: none;
+    }
+    // Words with or without the arrow: a button sized by its words, the arrow on the side it points to.
+    .keanu-button {
+      padding-inline: var(--keanu-space-3);
+      font-size: inherit;
+    }
+  }
+  // Minimal: the range and the two buttons, side by side wherever they fit.
+  .keanu-pager[data-layout='minimal'] .keanu-pager-turn {
+    flex: 0 1 auto;
+  }
+  // Words take more room than arrows: where the row has none left (a phone, large text), the controls wrap.
+  .keanu-pager:not([data-icons='only']) .keanu-pager-turn {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .keanu-pager[data-keanu-density='compact'] .keanu-pager-nav {
+    gap: var(--keanu-space-1) var(--keanu-space-2);
+    margin-block-start: var(--keanu-space-2);
+  }
+  .keanu-pager[data-keanu-density='comfortable'] .keanu-pager-nav {
+    gap: var(--keanu-space-3) var(--keanu-space-6);
+    margin-block-start: var(--keanu-space-6);
+  }
+  @container (max-width: 38rem) {
+    // Two rows: the range and the size, then the page controls edge to edge, with "next" under the right thumb.
+    .keanu-pager .keanu-pager-turn {
+      flex: 1 1 100%;
+      justify-content: space-between;
+    }
+    // With words the page field takes a row of its own, above the two buttons, which keep the ends of theirs.
+    .keanu-pager[data-layout='full']:not([data-icons='only']) .keanu-pager-jump {
+      order: -1;
+      flex: 1 1 100%;
+    }
+  }
+  @media (max-width: 599.98px) {
+    // A phone: quiet controls, so the pager does not outweigh the rows above it. The arrows and the two lists keep
+    // their 44 px targets and lose their boxes. The text stays at 1rem: under that the browser zooms the page when a
+    // field takes the focus.
+    .keanu-pager {
+      .keanu-pager-nav {
+        row-gap: 0;
+      }
+      .keanu-icon-button,
+      .keanu-button {
+        border-color: transparent;
+        background-color: transparent;
+      }
+      .keanu-pager-field {
+        font-size: max(1rem, 1em);
+      }
+      // A list without its box still shows it is one: the bottom edge of a control, like a field to fill in.
+      select.keanu-pager-field {
+        min-width: var(--keanu-target-size);
+        padding: 0;
+        border-color: transparent;
+        border-block-end-color: var(--keanu-color-border-control);
+        border-radius: 0;
+        background-color: transparent;
+      }
+    }
+  }
+  // A phone zooms the page into a field under 16 px: on a touch screen they take at least the root size.
+  @media (pointer: coarse) {
+    .keanu-pager .keanu-pager-field {
+      font-size: max(1rem, 1em);
+    }
+  }
+  // The lists are pressed as the buttons are (theirs come with the buttons); hover only under a pointer that rests.
+  @media (hover: hover) {
+    .keanu-pager select.keanu-pager-field:hover {
+      background-color: var(--keanu-color-surface-subtle);
+    }
+  }
+  .keanu-pager select.keanu-pager-field:active {
+    background-color: color-mix(in srgb, var(--keanu-color-text) 14%, var(--keanu-color-surface));
+  }
+  // Paper holds the page on screen: there is nothing to turn.
+  @media print {
+    .keanu-pager {
+      display: none;
+    }
+  }
+  @container (max-width: 19.5rem) {
+    // The narrowest phones: the word "Page" stays the name of the field but leaves the row to the numbers.
+    .keanu-pager .keanu-pager-jump .keanu-pager-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .keanu-pager input.keanu-pager-field {
+      flex-basis: 4.5rem;
+    }
+  }
+}

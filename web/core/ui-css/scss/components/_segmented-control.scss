@@ -1,0 +1,105 @@
+// keanu-segmented-control: one choice of a few, as segments of one track. A fieldset (role=radiogroup) of native
+// radios, each in a label that is its segment and a 44 px target; the radio stays in the page for the keyboard and
+// assistive technology, under the segment that draws it. Parts: -legend (visually hidden unless showLabel), -option,
+// -input, -label, -count. A segment reads the state of its radio (`:checked`, `:disabled`), so no attribute mirrors
+// it; data-icons, data-fill, data-show-label and data-keanu-density on the root.
+//
+// The chosen segment is lifted on the surface with an edge of 3:1 (--keanu-color-border-control), so it never
+// depends on the shadow or the tint alone.
+@mixin segmented-control() {
+  // Positioned, so that its hidden legend is placed inside it and never stretches the page.
+  .keanu-segmented-control {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 2px;
+    border: 1px solid var(--keanu-color-border-control);
+    border-radius: var(--keanu-radius-medium);
+    background-color: var(--keanu-color-surface-subtle);
+  }
+  .keanu-segmented-control[data-fill] {
+    display: flex;
+  }
+  // A shown legend (showLabel) is the first line inside the track, as a caption: a float takes it out of the
+  // fieldset's border. Hidden, it keeps the visually hidden rule of @keanui/design alone.
+  .keanu-segmented-control[data-show-label] .keanu-segmented-control-legend {
+    float: inline-start;
+    inline-size: 100%;
+    padding: var(--keanu-space-1) var(--keanu-space-2) 0;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+    font-weight: var(--keanu-font-weight-medium);
+  }
+
+  .keanu-segmented-control-option {
+    position: relative;
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--keanu-space-1);
+    box-sizing: border-box;
+    min-width: var(--keanu-target-size);
+    min-height: var(--keanu-target-size);
+    padding: 0 var(--keanu-space-3);
+    border: 1px solid transparent;
+    border-radius: var(--keanu-radius-small);
+    color: var(--keanu-color-text);
+    font-weight: var(--keanu-font-weight-medium);
+    line-height: var(--keanu-line-height-tight);
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .keanu-segmented-control[data-fill] .keanu-segmented-control-option {
+    flex: 1 1 0;
+  }
+  .keanu-segmented-control[data-keanu-density='compact'] .keanu-segmented-control-option {
+    padding-inline: var(--keanu-space-2);
+  }
+  .keanu-segmented-control[data-keanu-density='comfortable'] .keanu-segmented-control-option {
+    padding-inline: var(--keanu-space-4);
+  }
+  .keanu-segmented-control-option:has(> .keanu-segmented-control-input:checked) {
+    border-color: var(--keanu-color-border-control);
+    background-color: var(--keanu-color-surface);
+    box-shadow: var(--keanu-segment-shadow, var(--keanu-shadow-1));
+  }
+  .keanu-segmented-control-option:has(> .keanu-segmented-control-input:disabled) {
+    color: var(--keanu-color-text-muted);
+    cursor: not-allowed;
+  }
+
+  // The radio covers its segment, unseen: a press anywhere on the segment is a press on it.
+  .keanu-segmented-control-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .keanu-segmented-control-option:has(.keanu-segmented-control-input:focus-visible) {
+    outline: 2px solid var(--keanu-color-focus);
+    outline-offset: 2px;
+  }
+
+  .keanu-segmented-control-count {
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  // With forced colours the browser drops the surface and the shadow: the chosen segment keeps a system edge.
+  @media (forced-colors: active) {
+    .keanu-segmented-control-option:has(> .keanu-segmented-control-input:checked) {
+      border-color: Highlight;
+    }
+  }
+}

@@ -1,0 +1,15 @@
+...@../../docs/diagrams/_keanu
+shape: sequence_diagram
+
+project: Project
+command: keanu-design build
+guard: Contrast guard
+page: Page in the browser
+
+project -> command: brand.json --out src/brand
+command -> command: defineBrand: applies style defaults then brand overrides,\nreports every mistake at once (exit 2)
+command -> guard: both themes, every pair
+guard -> command: failures: nothing is written (exit 1)
+command -> project: tokens.css · _tokens.scss\ntokens.json · tokens.native.json
+project -> page: tokens, then base(), then components
+page -> page: light-dark() follows the device,\nor data-keanu-theme where the user chose

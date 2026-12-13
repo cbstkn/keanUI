@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Design</title>
+  <link rel="icon" href="catalogue/mark.svg">
+  <link rel="stylesheet" href="catalogue/fonts.css">
+  <link rel="stylesheet" href="catalogue/site.css">
+  <link rel="stylesheet" href="board.css">
+  <script type="module" src="board.mjs"></script>
+</head>
+<body>
+  <header>
+    <a id="library" href="catalogue/" target="_blank" rel="noopener"><img src="catalogue/mark.svg" alt="" width="31" height="31">keanUI</a>
+    <span id="revision"></span>
+    <button id="language"></button>
+  </header>
+  <main>
+    <section class="brief">
+      <div>
+        <h1></h1>
+        <p id="intro"></p>
+      </div>
+      <div class="settings">
+        <select id="framework"></select>
+        <select id="theme"></select>
+        <select id="size"></select>
+      </div>
+    </section>
+    <div id="options"></div>
+    <form>
+      <label id="prompt" for="notes"></label>
+      <textarea id="notes" rows="2" maxlength="2000"></textarea>
+      <button type="submit" id="save" disabled></button>
+      <p role="status" id="status"></p>
+    </form>
+  </main>
+</body>
+</html>

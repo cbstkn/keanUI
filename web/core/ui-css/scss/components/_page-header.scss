@@ -1,0 +1,167 @@
+// keanu-page-header: the title of a screen and its actions. Parts: -row, -heading, -context, -title, -actions,
+// -description. State: data-layout (inline, stacked), data-phone-details, data-keanu-density.
+@mixin page-header() {
+  .keanu-page-header {
+    display: block;
+    margin-block-end: var(--keanu-space-6);
+
+    // The title and the actions share a line while the title keeps 8em (about fifteen of its letters, at its own
+    // size); with less room the actions go to the line under it, at its end, and the title keeps the whole line.
+    .keanu-page-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--keanu-space-2) var(--keanu-space-4);
+    }
+    .keanu-page-header-heading {
+      flex: 1 1 8em;
+      min-width: 0;
+      font-size: var(--keanu-font-size-title);
+    }
+    // The look of the page in a modern style: a tinted pill above the title.
+    .keanu-page-header-context {
+      width: fit-content;
+      max-inline-size: 100%;
+      box-sizing: border-box;
+      overflow-wrap: break-word;
+      margin: 0;
+      padding: var(--keanu-eyebrow-padding, 0);
+      text-transform: var(--keanu-context-case, none);
+      letter-spacing: var(--keanu-context-tracking, normal);
+      border-radius: var(--keanu-radius-full);
+      background: var(--keanu-eyebrow-background, transparent);
+      color: var(--keanu-color-text-muted);
+      font-size: var(--keanu-font-size-small);
+      font-weight: var(--keanu-eyebrow-weight, var(--keanu-font-weight-medium));
+      line-height: var(--keanu-line-height-body);
+    }
+    // A small mark ties the context to the brand, even in a style without a pill.
+    .keanu-page-header-context::before {
+      content: '';
+      display: inline-block;
+      width: var(--keanu-space-2);
+      height: var(--keanu-space-2);
+      margin-inline-end: var(--keanu-space-2);
+      vertical-align: 0.06em;
+      border-radius: var(--keanu-radius-full);
+      background: var(--keanu-color-accent);
+    }
+    .keanu-page-header-title:first-child {
+      margin-block-start: 0;
+    }
+    // A word longer than the line breaks only where it must; the others stay whole.
+    .keanu-page-header-title {
+      margin: var(--keanu-space-2) 0 0;
+      font-family: var(--keanu-font-display);
+      font-size: 1em;
+      font-weight: var(--keanu-font-weight-display);
+      letter-spacing: var(--keanu-tracking-display, normal);
+      line-height: var(--keanu-line-height-tight);
+      overflow-wrap: break-word;
+      text-wrap: balance;
+      max-inline-size: 100%;
+      // A modern style: a gradient from the text colour to the accent through the letters (the contrast guard of
+      // @keanui/design measures every colour of it on the canvas), or an accent glow behind them.
+      background-image: var(--keanu-title-fill, none);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: var(--keanu-title-ink, currentColor);
+      text-shadow: var(--keanu-title-glow, none);
+    }
+    // Forced colours paint the text in the system colour: the gradient goes.
+    @media (forced-colors: active) {
+      .keanu-page-header-title {
+        background-image: none;
+        -webkit-text-fill-color: currentColor;
+      }
+    }
+    .keanu-page-header-actions {
+      display: flex;
+      flex: 0 1 auto;
+      flex-wrap: wrap;
+      justify-content: end;
+      align-items: center;
+      max-inline-size: 100%;
+      gap: var(--keanu-space-2);
+      min-width: 0;
+      margin-inline-start: auto;
+    }
+    .keanu-page-header-actions:empty {
+      display: none;
+    }
+    .keanu-page-header-description {
+      flex: 1 1 100%;
+      min-inline-size: 0;
+      max-inline-size: 68ch;
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+      line-height: var(--keanu-line-height-body);
+      margin: 0;
+      color: var(--keanu-color-text-muted);
+    }
+  }
+  // Stacked: the title, its description, then the actions on a line of their own, from the start.
+  .keanu-page-header[data-layout='stacked'] .keanu-page-header-actions {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: start;
+    margin-block-start: var(--keanu-space-1);
+  }
+  .keanu-page-header[data-keanu-density='compact'] {
+    margin-block-end: var(--keanu-space-4);
+  }
+  .keanu-page-header[data-keanu-density='compact'] .keanu-page-header-title {
+    margin-block-start: var(--keanu-space-1);
+  }
+  .keanu-page-header[data-keanu-density='comfortable'] {
+    margin-block-end: var(--keanu-space-8);
+  }
+  .keanu-page-header[data-keanu-density='comfortable'] .keanu-page-header-description {
+    margin-block-start: var(--keanu-space-1);
+  }
+  @media (max-width: 599.98px) {
+    // One line on a phone, the title and the action of the page, so the content starts in the first view.
+    .keanu-page-header {
+      margin-block-end: var(--keanu-space-3);
+
+      .keanu-page-header-row {
+        align-items: center;
+        min-height: var(--keanu-target-size);
+      }
+      .keanu-page-header-heading {
+        font-size: var(--keanu-font-size-display-phone, var(--keanu-font-size-section));
+      }
+      .keanu-page-header-title {
+        margin: 0;
+      }
+    }
+    .keanu-page-header[data-phone-details] .keanu-page-header-title:not(:first-child) {
+      margin-block-start: var(--keanu-space-1);
+    }
+    .keanu-page-header[data-phone-details] .keanu-page-header-actions {
+      order: 1;
+      justify-content: start;
+      margin-inline-start: 0;
+    }
+    .keanu-page-header[data-layout='stacked'] .keanu-page-header-actions {
+      margin-block-start: 0;
+    }
+    .keanu-page-header[data-keanu-density='compact'] {
+      margin-block-end: var(--keanu-space-2);
+    }
+    .keanu-page-header[data-keanu-density='comfortable'] {
+      margin-block-end: var(--keanu-space-4);
+    }
+    // The context and the description go to a screen reader, unless the page keeps them shown (phoneDetails).
+    .keanu-page-header:not([data-phone-details]) .keanu-page-header-context,
+    .keanu-page-header:not([data-phone-details]) .keanu-page-header-description {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}

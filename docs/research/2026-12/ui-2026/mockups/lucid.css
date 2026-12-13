@@ -1,0 +1,184 @@
+/*
+ * Mockup only, not library code. "Lucid": a second style next to quiet, with the feel of a phone and desktop
+ * operating system's own apps (large titles, inset grouped lists, translucent bars, soft continuous radii, a sliding
+ * segmented control, a capsule switch, sheets with a grabber, calm spring-like motion). Original drawing only: no
+ * platform logos, icons, screenshots or symbol fonts. Selected by `data-style="lucid"` on the root, as ADR-0037
+ * scopes a style; quiet stays the default. Same token names (--keanu-*), other values.
+ *
+ * Font: `-apple-system` and `system-ui` first, so a device's own interface font appears where it has one; the
+ * platform font is never bundled (its licence does not allow it). Elsewhere Inter (SIL OFL, fonts/OFL-inter.txt).
+ * Translucency always has an opaque fallback: without backdrop-filter, and under prefers-reduced-transparency.
+ */
+@font-face { font-family: 'Inter'; src: url('fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; src: url('fonts/inter-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF; }
+
+:root[data-style='lucid'] {
+  --keanu-font-sans: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+  --keanu-font-mono: ui-monospace, 'Geist Mono', Menlo, monospace;
+  --keanu-color-background: #f2f3f7;
+  --keanu-color-sidebar: #e9eaf0;
+  --keanu-color-surface: #ffffff;
+  --keanu-color-surface-subtle: #ececf1;
+  --keanu-color-surface-raised: #ffffff;
+  --keanu-color-surface-accent: #e5effd;
+  --keanu-color-text: #111114;
+  --keanu-color-text-secondary: #55555d;
+  --keanu-color-text-muted: #6c6c75;
+  --keanu-color-border: #3c3c4324;
+  --keanu-color-border-strong: #3c3c4338;
+  --keanu-color-border-control: #8e8e96;
+  --keanu-color-accent: #0a63d6;
+  --keanu-color-accent-soft: #0a63d624;
+  --keanu-color-on-accent: #ffffff;
+  --keanu-color-focus: #0a63d6;
+  --keanu-color-success: #1a7f37;
+  --keanu-color-danger: #d1242f;
+  --keanu-color-scrim: #00000038;
+  --keanu-chart-2: #a3a9b8;
+  --keanu-chart-3: #d2d6df;
+  --keanu-font-size-body: 0.9375rem;
+  --keanu-font-size-title: 2.125rem;
+  --keanu-radius-small: 8px;
+  --keanu-radius-medium: 12px;
+  --keanu-radius-large: 18px;
+  --keanu-shadow-1: 0 1px 2px #0000000a;
+  --keanu-shadow-2: 0 2px 6px #0000000d, 0 12px 32px #00000012;
+  --keanu-shadow-3: 0 4px 12px #00000014, 0 28px 64px #00000029;
+  --keanu-highlight: inset 0 0 0 0.5px #ffffff;
+  --keanu-easing: cubic-bezier(0.32, 0.72, 0, 1);
+  --keanu-duration-short: 200ms;
+  --keanu-duration-medium: 350ms;
+  --keanu-button-surface: #ffffff;
+  --keanu-bar: #f8f8fbcc;
+  --keanu-bar-solid: #f8f8fb;
+  --keanu-fill: #7676801f;
+}
+:root[data-style='lucid'][data-theme='dark'] {
+  --keanu-color-background: #09090b;
+  --keanu-color-sidebar: #141417;
+  --keanu-color-surface: #1b1b1f;
+  --keanu-color-surface-subtle: #26262b;
+  --keanu-color-surface-raised: #26262b;
+  --keanu-color-surface-accent: #13243f;
+  --keanu-color-text: #f5f5f7;
+  --keanu-color-text-secondary: #a9a9b3;
+  --keanu-color-text-muted: #8e8e98;
+  --keanu-color-border: #ffffff1a;
+  --keanu-color-border-strong: #ffffff29;
+  --keanu-color-border-control: #6f6f78;
+  --keanu-color-accent: #3d8bff;
+  --keanu-color-accent-soft: #3d8bff2e;
+  --keanu-color-on-accent: #04122b;
+  --keanu-color-focus: #3d8bff;
+  --keanu-color-success: #34c46a;
+  --keanu-color-danger: #ff6159;
+  --keanu-color-scrim: #00000080;
+  --keanu-chart-2: #5a5f6c;
+  --keanu-chart-3: #34373f;
+  --keanu-shadow-1: none;
+  --keanu-shadow-2: 0 0 0 0.5px #ffffff14;
+  --keanu-shadow-3: 0 0 0 0.5px #ffffff1f, 0 28px 64px #000000a0;
+  --keanu-highlight: inset 0 0.5px 0 #ffffff1a;
+  --keanu-button-surface: #2c2c31;
+  --keanu-bar: #141417c7;
+  --keanu-bar-solid: #141417;
+  --keanu-fill: #7676803d;
+}
+
+/* Large titles (the page title is the biggest thing; weight stays at 600, ADR-0043 decision 2). */
+:root[data-style='lucid'] .header h1 { font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+:root[data-style='lucid'] .header p { color: var(--keanu-color-text-muted); }
+:root[data-style='lucid'] h2, :root[data-style='lucid'] .panel-head h2 { font-weight: 600; }
+:root[data-style='lucid'] .kpi .value { font-weight: 600; letter-spacing: -0.025em; }
+
+/* Translucent bars and sidebar, with an opaque fallback. */
+:root[data-style='lucid'] .shell { background: linear-gradient(to right, var(--keanu-bar-solid) 256px, var(--keanu-color-border) 256px 256.5px, transparent 256.5px); }
+:root[data-style='lucid'] .side { background: var(--keanu-bar); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border-inline-end-width: 0.5px; }
+:root[data-style='lucid'] .bar { position: sticky; top: 0; z-index: 2; background: var(--keanu-bar); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border-bottom-width: 0.5px; }
+:root[data-style='lucid'] .topbar { background: var(--keanu-bar); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border-bottom-width: 0.5px; }
+@supports not (backdrop-filter: blur(1px)) {
+  :root[data-style='lucid'] .side, :root[data-style='lucid'] .bar, :root[data-style='lucid'] .topbar { background: var(--keanu-bar-solid); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-style='lucid'] .side, :root[data-style='lucid'] .bar, :root[data-style='lucid'] .topbar { background: var(--keanu-bar-solid); backdrop-filter: none; }
+}
+:root[data-style='lucid'] .mark { border-radius: 8px; background: var(--keanu-color-accent); color: var(--keanu-color-on-accent); }
+:root[data-style='lucid'] .command { border: 0; background: var(--keanu-fill); box-shadow: none; border-radius: 10px; }
+:root[data-style='lucid'] .nav-label { font-weight: 600; font-size: 0.6875rem; }
+:root[data-style='lucid'] .nav a { height: 32px; border-radius: 8px; }
+:root[data-style='lucid'] .nav a[aria-current='page'] { background: var(--keanu-fill); box-shadow: none; }
+:root[data-style='lucid'] .nav a[aria-current='page'] .icon { color: var(--keanu-color-accent); }
+
+/* Surfaces: cards without borders on a grouped background, soft radius. */
+:root[data-style='lucid'] .panel { border: 0; border-radius: var(--keanu-radius-large); box-shadow: var(--keanu-shadow-1), 0 0 0 0.5px var(--keanu-color-border); }
+:root[data-style='lucid'][data-theme='dark'] .panel { box-shadow: none; }
+:root[data-style='lucid'] th { background: transparent; font-weight: 500; }
+:root[data-style='lucid'] td { border-bottom-width: 0.5px; }
+:root[data-style='lucid'] tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--keanu-color-surface-subtle) 45%, transparent); }
+:root[data-style='lucid'] tbody tr[aria-selected='true'] td { background: var(--keanu-color-surface-accent); }
+
+/* Buttons: filled tinted secondary, solid accent primary, capsule for the most prominent actions. */
+:root[data-style='lucid'] .button { border: 0; background: var(--keanu-fill); box-shadow: none; border-radius: 10px; font-weight: 500; }
+:root[data-style='lucid'] .button .icon { color: inherit; }
+:root[data-style='lucid'] .button.primary, :root[data-style='lucid'] .button.accent { background: var(--keanu-color-accent); color: var(--keanu-color-on-accent); border-radius: 999px; padding: 0 18px; }
+:root[data-style='lucid'] .button.busy { color: transparent; }
+:root[data-style='lucid'] .button.busy .spinner { color: var(--keanu-color-on-accent); }
+:root[data-style='lucid'] .button[disabled] { background: var(--keanu-fill); color: var(--keanu-color-text-muted); opacity: 0.6; }
+:root[data-style='lucid'] .button.ghost { background: transparent; color: var(--keanu-color-accent); }
+:root[data-style='lucid'] .button.ghost:hover { background: var(--keanu-fill); }
+:root[data-style='lucid'] .button.danger { background: var(--keanu-color-danger); color: #ffffff; }
+:root[data-style='lucid'] .button:active { transform: scale(0.97); opacity: 0.85; }
+
+/* Fields: filled, no stroke at rest; the focus ring stays a solid outline. */
+:root[data-style='lucid'] .input { border: 0; background: var(--keanu-fill); box-shadow: none; border-radius: 10px; }
+:root[data-style='lucid'] .input.focus { outline-color: var(--keanu-color-focus); background: var(--keanu-color-surface); box-shadow: 0 0 0 0.5px var(--keanu-color-border-strong); }
+:root[data-style='lucid'] .input.invalid { box-shadow: inset 0 0 0 1.5px var(--keanu-color-danger); }
+:root[data-style='lucid'] .check { border-radius: 50%; width: 20px; height: 20px; }
+
+/* Segmented control: a sliding thumb on a filled track. */
+:root[data-style='lucid'] .segmented { border: 0; background: var(--keanu-fill); padding: 2px; border-radius: 9px; }
+:root[data-style='lucid'] .segmented button { height: 28px; border-radius: 7px; font-weight: 500; color: var(--keanu-color-text); }
+:root[data-style='lucid'] .segmented button[aria-pressed='true'] { background: var(--keanu-color-surface); box-shadow: 0 3px 8px #0000001f, 0 0 0 0.5px #0000000a; }
+:root[data-style='lucid'][data-theme='dark'] .segmented button[aria-pressed='true'] { background: #5c5c63; box-shadow: none; }
+
+/* Capsule switch, on in the success colour. */
+:root[data-style='lucid'] .switch { width: 51px; height: 31px; border-radius: 16px; background: var(--keanu-fill); }
+:root[data-style='lucid'] .switch::before { width: 27px; height: 27px; top: 2px; left: 2px; box-shadow: 0 3px 8px #00000026, 0 1px 1px #00000029; }
+:root[data-style='lucid'] .switch.on { background: var(--keanu-color-success); }
+:root[data-style='lucid'] .switch.on::before { transform: translateX(20px); background: #ffffff; }
+
+/* Tabs as a centred segmented style on top of lists. */
+:root[data-style='lucid'] .tabs { border-bottom-width: 0.5px; }
+:root[data-style='lucid'] .tabs a[aria-selected='true']::after { background: var(--keanu-color-accent); }
+
+/* Status and badges: tinted capsules. */
+:root[data-style='lucid'] .badge { border-radius: 999px; box-shadow: none; background: var(--keanu-fill); }
+:root[data-style='lucid'] .avatar { box-shadow: none; background: var(--keanu-fill); }
+
+/* Overlays: sheets and dialogs with large radii and a grabber on a phone. */
+:root[data-style='lucid'] .dialog, :root[data-style='lucid'] .palette { border: 0; border-radius: 20px; }
+:root[data-style='lucid'] .dialog-foot { border-radius: 0 0 20px 20px; border-top-width: 0.5px; }
+:root[data-style='lucid'] .notice { border: 0; border-radius: 14px; }
+:root[data-style='lucid'] .toast { border-radius: 16px; }
+
+/* The composer: a capsule field, filled send button. */
+:root[data-style='lucid'] .prompt { border: 0; box-shadow: var(--keanu-shadow-2), 0 0 0 0.5px var(--keanu-color-border-strong); }
+:root[data-style='lucid'] .round.send.ready, :root[data-style='lucid'] .round.send { background: var(--keanu-color-accent); color: var(--keanu-color-on-accent); }
+:root[data-style='lucid'] .round.send[disabled] { background: var(--keanu-fill); color: var(--keanu-color-text-muted); box-shadow: none; }
+:root[data-style='lucid'] .turn { background: var(--keanu-color-accent); color: var(--keanu-color-on-accent); box-shadow: none; border-radius: 18px 18px 6px 18px; }
+:root[data-style='lucid'] .tools, :root[data-style='lucid'] .source, :root[data-style='lucid'] .confirm { border: 0; box-shadow: 0 0 0 0.5px var(--keanu-color-border); border-radius: 14px; }
+
+/* Inset grouped lists (the settings screen's markup contract: .group, .group-title, .group-rows, .row-item). */
+:root[data-style='lucid'] .group-title { font-size: 0.8125rem; font-weight: 400; color: var(--keanu-color-text-muted); padding-inline-start: 16px; }
+:root[data-style='lucid'] .group-rows { border: 0; border-radius: 12px; background: var(--keanu-color-surface); box-shadow: none; overflow: hidden; }
+:root[data-style='lucid'] .row-item { min-height: 44px; border-bottom: 0; position: relative; }
+:root[data-style='lucid'] .row-item + .row-item::before { content: ''; position: absolute; top: 0; left: 56px; right: 0; border-top: 0.5px solid var(--keanu-color-border-strong); }
+:root[data-style='lucid'] .row-icon { border-radius: 7px; background: var(--keanu-color-accent); color: var(--keanu-color-on-accent); box-shadow: none; }
+:root[data-style='lucid'] .group-note { padding-inline-start: 16px; }
+
+@media (max-width: 640px) {
+  :root[data-style='lucid'] { --keanu-font-size-title: 2.125rem; }
+  :root[data-style='lucid'] .header h1 { font-size: 2.125rem; }
+  :root[data-style='lucid'] .page { gap: 16px; }
+  :root[data-style='lucid'] .dialog { border-radius: 14px 14px 0 0; }
+}

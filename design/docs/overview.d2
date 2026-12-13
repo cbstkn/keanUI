@@ -1,0 +1,28 @@
+...@../../docs/diagrams/_keanu
+direction: right
+
+file: "Brand file\nbrand.json\ncolours · type · logo\nradius · density" {class: outside}
+
+design: design/ {
+  class: group
+  brand: "Brands\n18 visual styles · directions.ts\ndefineBrand()\ndefault · harbor · meadow" {class: pkg}
+  base: "Base tokens\nspace · type scale · elevation\nmotion · densities · 44 px targets" {class: pkg}
+  guard: "Contrast guard\nWCAG AA · every brand\nlight and dark" {class: contract}
+  emit: "Token forms\nCSS --keanu-* · Sass partial\nJSON · native export\nkeanu-design build" {class: pkg}
+  sass: "Sass entry point\nbase() · token()" {class: pkg}
+  icons: "Icon set\ninline SVG · files · sprite" {class: pkg}
+  brand -> base: extends
+  emit -> brand: reads
+  emit -> guard: must pass
+}
+
+angular: "@keanui/ui\nweb/angular/" {class: tech; icon: ../../docs/diagrams/icons/angular.svg}
+react: "@keanui/ui-react\nweb/react/" {class: tech; icon: ../../docs/diagrams/icons/react.svg}
+native: "Native shells\nmobile/ (later)" {class: tech; icon: ../../docs/diagrams/icons/capacitor.svg}
+
+design.brand -> file: reads
+angular -> design.emit: loads the CSS or Sass of
+angular -> design.sass: includes
+angular -> design.icons: draws
+react -> design.emit: loads the CSS of
+native -> design.emit: will read the native export of

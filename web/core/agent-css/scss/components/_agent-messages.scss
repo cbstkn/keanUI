@@ -1,0 +1,61 @@
+// keanu-agent-messages: the list of messages, which is the scroll region when it overflows (it takes the keyboard
+// focus then, so a keyboard reader can scroll it). Parts: -list, -earlier (shows the page of earlier messages),
+// -latest (jumps to the end of the answer), -empty (what shows while there is nothing yet: the empty state and the
+// suggestions). State: data-keanu-following (true while the list follows the end; false once the reader scrolled away,
+// which is when "jump to latest" shows).
+@use '../shared';
+
+@mixin agent-messages() {
+  .keanu-agent-messages {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    // Room for the focus ring inside the region, which would be cut at its edge.
+    padding: var(--keanu-space-2);
+  }
+  .keanu-agent-messages:focus-visible {
+    outline-offset: calc(-1 * var(--keanu-space-1));
+  }
+
+  .keanu-agent-messages-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-5);
+    min-inline-size: 0;
+  }
+
+  .keanu-agent-messages-earlier {
+    @include shared.target;
+    display: flex;
+    margin-inline: auto;
+    margin-block-end: var(--keanu-space-4);
+  }
+
+  // Hidden while the list follows the end; shown over the bottom of the region once the reader scrolled away.
+  .keanu-agent-messages-latest {
+    @include shared.target;
+    display: none;
+    position: sticky;
+    inset-block-end: var(--keanu-space-2);
+    margin-inline: auto;
+    margin-block-start: var(--keanu-space-2);
+  }
+  .keanu-agent-messages[data-keanu-following='false'] .keanu-agent-messages-latest {
+    display: flex;
+    inline-size: fit-content;
+  }
+  .keanu-agent-messages-latest[hidden] {
+    display: none;
+  }
+
+  .keanu-agent-messages-empty {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-4);
+    padding-block: var(--keanu-space-4);
+    text-align: center;
+  }
+}

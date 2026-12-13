@@ -1,0 +1,35 @@
+// A host may supply its own monochrome mark as a CSS shape. Plain text brands reserve no space for it.
+@mixin brand() {
+  display: flex;
+  align-items: center;
+  gap: var(--keanu-space-2);
+  font-size: var(--keanu-font-size-large);
+  font-weight: var(--keanu-font-weight-strong);
+  letter-spacing: var(--keanu-tracking-display, normal);
+
+  &::before {
+    content: var(--keanu-brand-mark-content, none);
+    inline-size: 1.6em;
+    aspect-ratio: 1;
+    flex: none;
+    background: currentColor;
+    clip-path: var(--keanu-brand-mark-shape, none);
+  }
+}
+
+// When another surface sits beside the task, let that surface carry the elevation.
+@mixin supporting-content($kind) {
+  .keanu-#{$kind}-page .keanu-#{$kind}-page-panel:has(+ .keanu-#{$kind}-page-art > *) {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+
+    .keanu-#{$kind}-page-content {
+      @content;
+    }
+  }
+
+  .keanu-#{$kind}-page-art:not(:has(> *)) {
+    display: none;
+  }
+}

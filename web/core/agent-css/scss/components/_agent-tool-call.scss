@@ -1,0 +1,114 @@
+// keanu-agent-tool-call: what the assistant asked a tool to do, as a card that opens (a <details>). Parts: -summary
+// (the closed line: icon, the tool's label, its raw name, the state chip of @keanui/ui), -label (our name for the
+// tool, from the registry), -name (the tool's own name, as code), -arguments and -result (the JSON the call sent and
+// got, as text in <pre>, untrusted: wrapped, never clipped), -error (what failed), -more ("Show all", the
+// four-thousand-character limit lifted). State: data-keanu-state (preparing, awaiting-approval, running, done,
+// failed, denied, cancelled), the native `open`; options data-icons (none, leading, only: the icon replaces the
+// label, which stays for assistive technology), data-keanu-density. -subagent says, in a quiet line, that a helper
+// agent made the call.
+@use '../shared';
+
+@mixin agent-tool-call() {
+  .keanu-agent-tool-call {
+    --keanu-agent-pad: var(--keanu-space-3);
+    border-inline-start: 3px solid var(--keanu-color-border-control);
+  }
+  .keanu-agent-tool-call[data-keanu-density='compact'] {
+    --keanu-agent-pad: var(--keanu-space-2);
+  }
+  .keanu-agent-tool-call[data-keanu-density='comfortable'] {
+    --keanu-agent-pad: var(--keanu-space-4);
+  }
+  // The edge repeats the state the chip says in words.
+  .keanu-agent-tool-call[data-keanu-state='running'],
+  .keanu-agent-tool-call[data-keanu-state='preparing'] {
+    border-inline-start-color: var(--keanu-color-accent);
+  }
+  .keanu-agent-tool-call[data-keanu-state='awaiting-approval'] {
+    border-inline-start-color: var(--keanu-color-warning);
+  }
+  .keanu-agent-tool-call[data-keanu-state='failed'],
+  .keanu-agent-tool-call[data-keanu-state='denied'] {
+    border-inline-start-color: var(--keanu-color-danger);
+  }
+  .keanu-agent-tool-call[data-keanu-state='done'] {
+    border-inline-start-color: var(--keanu-color-success);
+  }
+
+  .keanu-agent-tool-call-summary {
+    @include shared.target;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--keanu-space-1) var(--keanu-space-2);
+    padding: 0 var(--keanu-agent-pad);
+    list-style: none;
+    cursor: pointer;
+  }
+  // The status keeps one line where it fits, and wraps in a narrow header with large text rather than push it wider.
+  .keanu-agent-tool-call-summary .keanu-status-chip {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .keanu-agent-tool-call-summary::-webkit-details-marker {
+    display: none;
+  }
+  @include shared.disclosure-marker('.keanu-agent-tool-call-summary', '.keanu-agent-tool-call');
+
+  .keanu-agent-tool-call[data-icons='none'] .keanu-agent-tool-call-summary .keanu-icon {
+    display: none;
+  }
+  .keanu-agent-tool-call[data-icons='only'] .keanu-agent-tool-call-label {
+    @include shared.hidden-text;
+  }
+
+  .keanu-agent-tool-call-label {
+    min-inline-size: 0;
+    font-weight: var(--keanu-font-weight-strong);
+    overflow-wrap: anywhere;
+  }
+  .keanu-agent-tool-call-name {
+    min-inline-size: 0;
+    color: var(--keanu-color-text-muted);
+    font-family: var(--keanu-font-mono);
+    font-size: var(--keanu-font-size-small);
+    overflow-wrap: anywhere;
+  }
+
+  .keanu-agent-tool-call-subagent {
+    max-inline-size: calc(100% - 2 * var(--keanu-agent-pad));
+    overflow-wrap: anywhere;
+    margin: 0 var(--keanu-agent-pad) var(--keanu-space-2);
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+  }
+
+  .keanu-agent-tool-call-arguments,
+  .keanu-agent-tool-call-result {
+    @include shared.quiet-text;
+    overflow-x: auto;
+    margin: 0 var(--keanu-agent-pad) var(--keanu-agent-pad);
+    padding: var(--keanu-space-2) var(--keanu-space-3);
+    border-radius: var(--keanu-radius-small);
+    background: var(--keanu-color-surface-subtle);
+  }
+  .keanu-agent-tool-call-error {
+    margin: 0 var(--keanu-agent-pad) var(--keanu-agent-pad);
+    padding: var(--keanu-space-2) var(--keanu-space-3);
+    border-inline-start: 3px solid var(--keanu-color-danger);
+    border-radius: var(--keanu-radius-small);
+    background: var(--keanu-color-danger-surface);
+    color: var(--keanu-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .keanu-agent-tool-call-more {
+    @include shared.target;
+    max-inline-size: calc(100% - 2 * var(--keanu-agent-pad));
+    overflow-wrap: anywhere;
+    margin: 0 var(--keanu-agent-pad) var(--keanu-space-2);
+    font-size: var(--keanu-font-size-small);
+  }
+}

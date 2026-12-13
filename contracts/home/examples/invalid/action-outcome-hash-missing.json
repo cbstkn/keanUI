@@ -1,0 +1,25 @@
+{
+  "schema": "ActionOutcome",
+  "reason": "An executed outcome says which resolved call it ran: its argumentsHash.",
+  "expectedError": "'argumentsHash' is a required property",
+  "value": {
+    "status": "executed",
+    "risk": "low",
+    "entities": [
+      {
+        "entityId": "light.kitchen_ceiling",
+        "name": "Kitchen ceiling light",
+        "nameTrust": "internal",
+        "risk": "low"
+      },
+      {
+        "entityId": "light.kitchen_counter",
+        "name": "Kitchen counter light",
+        "nameTrust": "internal",
+        "risk": "low"
+      }
+    ],
+    "reasons": [],
+    "contextId": "fake-000001"
+  }
+}

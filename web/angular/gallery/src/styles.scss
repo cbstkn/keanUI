@@ -1,0 +1,4 @@
+// The gallery's global styles, unlayered as an application includes them by default (`_gallery.scss`).
+@use 'gallery';
+
+@include gallery.styles($layered: false);

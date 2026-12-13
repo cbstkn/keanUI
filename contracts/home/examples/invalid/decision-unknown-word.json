@@ -1,0 +1,8 @@
+{
+  "schema": "DecisionRequest",
+  "reason": "A decision is approve or decline.",
+  "expectedError": "is not one of",
+  "value": {
+    "decision": "yes"
+  }
+}

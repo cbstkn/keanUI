@@ -1,0 +1,42 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "Partial ans",
+          "streaming": true,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "truncated"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "error",
+    "active": true,
+    "runId": "r1",
+    "end": "truncated",
+    "interrupts": [],
+    "open": [
+      "text:m1"
+    ],
+    "chunks": {},
+    "error": {
+      "code": "truncated",
+      "message": "The stream ended before the run did."
+    }
+  },
+  "agentState": {},
+  "lastSeq": 3,
+  "warnings": []
+}

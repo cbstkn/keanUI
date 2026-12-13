@@ -1,0 +1,62 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "reasoning",
+          "id": "rm1",
+          "text": "Check the calendar.",
+          "streaming": false
+        },
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "Looking now.",
+          "streaming": false,
+          "citations": []
+        },
+        {
+          "type": "tool",
+          "id": "tc1",
+          "name": "calendar",
+          "argsText": "{\"day\":\"monday\"}",
+          "state": "done",
+          "args": {
+            "day": "monday"
+          },
+          "result": "free",
+          "resultMessageId": "tm1",
+          "parentMessageId": "m1"
+        },
+        {
+          "type": "text",
+          "id": "m2",
+          "text": "You are free.",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "complete"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r1",
+    "end": "complete",
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {},
+  "lastSeq": 10,
+  "warnings": []
+}

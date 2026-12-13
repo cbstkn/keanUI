@@ -1,0 +1,36 @@
+{
+  "name": "@keanui/agent-core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Framework-free client of the agent stream: SSE parser, AG-UI decoder, a pure reducer to a thread of typed parts, transports, resume and cancel",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/index.d.ts",
+      "default": "./dist/mcp/index.js"
+    },
+    "./view": {
+      "types": "./dist/view/index.d.ts",
+      "default": "./dist/view/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/size.ts",
+    "lint": "eslint src test scripts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node -e \"require('node:fs').mkdirSync('dist-test', { recursive: true })\" && node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-reporter=dot --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=dist-test/lcov.info \"test/**/*.test.ts\" && node scripts/coverage.ts dist-test/lcov.info"
+  },
+  "devDependencies": {
+    "@keanui/agent-css": "workspace:^",
+    "esbuild": "0.28.2",
+    "fast-check": "4.11.0"
+  }
+}

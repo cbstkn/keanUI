@@ -1,0 +1,17 @@
+{
+  "entityId": "climate.living",
+  "domain": "climate",
+  "name": "Living room thermostat",
+  "nameTrust": "internal",
+  "state": "heat",
+  "areaId": "living_room",
+  "floorId": "ground",
+  "deviceClass": null,
+  "lastChanged": "2026-12-09T07:00:00Z",
+  "attributes": {
+    "temperature": 20.5,
+    "current_temperature": 19.8,
+    "hvac_modes": ["off", "heat", "cool", "auto"]
+  },
+  "untrustedKeys": []
+}

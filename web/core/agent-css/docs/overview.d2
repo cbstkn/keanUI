@@ -1,0 +1,13 @@
+...@../../../../docs/diagrams/_keanu
+
+direction: right
+adapter: Framework adapter {class: outside}
+manifest: Component manifest and catalogues {class: contract}
+css: Sass mixins and CSS bundles {class: pkg}
+design: Design token roles {class: contract}
+ui: Shared cards, buttons and fields {class: pkg}
+adapter -> ui: uses base UI styles
+adapter -> manifest: reads parts and messages
+adapter -> css: loads component styles
+css -> design: reads token roles
+adapter -> adapter: keeps MCP prompts outside app frames

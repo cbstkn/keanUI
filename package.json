@@ -1,0 +1,25 @@
+{
+  "name": "keanui",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "scripts": {
+    "catalogue:build": "node web/catalogue/build.mjs",
+    "catalogue:test": "node --test web/catalogue/test/*.test.mjs web/catalogue/desktop/desktop.test.mjs web/elements/test/*.test.mjs skills/keanu-design/companion.test.mjs skills/keanu-refactor/refactor.test.mjs skills/keanu-refactor/preview/preview.test.mjs",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "build": "pnpm -r --if-present build",
+    "catalogue:serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.10.0",
+    "eslint": "^10.15.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.73.0"
+  }
+}

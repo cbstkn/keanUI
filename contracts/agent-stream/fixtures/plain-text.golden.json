@@ -1,0 +1,59 @@
+{
+  "id": "t1",
+  "messages": {
+    "u1": {
+      "id": "u1",
+      "role": "user",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "text",
+          "id": "u1",
+          "text": "What is the notice period?",
+          "streaming": false,
+          "citations": []
+        }
+      ]
+    },
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": "u1",
+      "parts": [
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "The notice period is thirty days.",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "complete"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r1",
+    "end": "complete",
+    "interrupts": [],
+    "open": [],
+    "chunks": {},
+    "usage": [
+      {
+        "provider": "scripted",
+        "model": "scripted-1",
+        "inputTokens": 12,
+        "outputTokens": 7,
+        "totalTokens": 19
+      }
+    ]
+  },
+  "agentState": {},
+  "lastSeq": 6,
+  "warnings": []
+}

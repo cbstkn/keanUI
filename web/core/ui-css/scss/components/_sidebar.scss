@@ -1,0 +1,176 @@
+// keanu-sidebar: the navigation of an application. Parts: -toggle (an icon button of the set, pressed while the
+// labels show), -sections > -section (with its -heading and -list), -item (a link: its icon, -label and -count). The
+// current item is aria-current=page. State: data-collapsed folds it to a rail of icons from 600 px up; on a phone it
+// is the whole width with its labels and no toggle, whatever data-collapsed says.
+@use '../layout';
+@use '../surfaces';
+
+@mixin sidebar() {
+  // Positioned, so that the words a rail hides for readers are placed inside it and never stretch the page.
+  .keanu-sidebar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--keanu-space-2);
+    box-sizing: border-box;
+    inline-size: 16rem;
+    max-inline-size: 100%;
+    padding: var(--keanu-space-2);
+    border-radius: var(--keanu-card-radius, var(--keanu-radius-large));
+    box-shadow: var(--keanu-shadow-panel, inset 0 0 0 1px var(--keanu-color-border));
+    background-color: var(--keanu-sidebar-solid, transparent);
+    @include surfaces.glass(
+      var(--keanu-sidebar-glass, var(--keanu-sidebar-solid, transparent)),
+      var(--keanu-sidebar-blur, none)
+    );
+  }
+  .keanu-sidebar-toggle {
+    align-self: flex-end;
+  }
+  .keanu-sidebar-sections {
+    display: grid;
+    gap: var(--keanu-space-2);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .keanu-sidebar-section + .keanu-sidebar-section {
+    border-block-start: 1px solid var(--keanu-edge, var(--keanu-color-border));
+    padding-block-start: var(--keanu-space-2);
+  }
+  .keanu-sidebar-heading {
+    margin: 0;
+    padding: 0 var(--keanu-space-2) var(--keanu-space-1);
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+    font-weight: var(--keanu-font-weight-strong);
+    overflow-wrap: anywhere;
+  }
+  .keanu-sidebar-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .keanu-sidebar-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    box-sizing: border-box;
+    min-height: var(--keanu-target-size);
+    padding: 0 var(--keanu-space-2);
+    border-radius: var(--keanu-tab-radius, var(--keanu-radius-medium));
+    transition: background-color var(--keanu-duration-short) var(--keanu-easing-standard);
+    color: var(--keanu-color-text);
+    text-decoration: none;
+  }
+  .keanu-sidebar-item .keanu-icon {
+    flex-shrink: 0;
+    color: var(--keanu-sidebar-icon, var(--keanu-color-text-muted));
+  }
+  .keanu-sidebar-item[aria-current=page] .keanu-icon {
+    color: var(--keanu-sidebar-current-ink, var(--keanu-color-accent));
+  }
+  // The current link: a tint and an edge or ring, so it never depends on the colour alone.
+  .keanu-sidebar-item[aria-current=page] {
+    background-color: var(--keanu-sidebar-current-fill, var(--keanu-color-surface-accent));
+    color: var(--keanu-sidebar-current-ink, var(--keanu-color-text));
+    box-shadow: var(--keanu-sidebar-selection, inset 3px 0 0 var(--keanu-color-accent));
+    font-weight: var(--keanu-font-weight-strong);
+  }
+  @media (forced-colors: active) {
+    .keanu-sidebar-item[aria-current=page] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .keanu-sidebar-item {
+      transition: none;
+    }
+  }
+  // Drawn inside the link, so that a column that clips its content keeps the ring whole.
+  .keanu-sidebar-item:focus-visible {
+    outline: 2px solid var(--keanu-color-focus);
+    outline-offset: -2px;
+  }
+  .keanu-sidebar-item[aria-current=page]:focus-visible {
+    outline-color: var(--keanu-sidebar-current-ink, var(--keanu-color-focus));
+  }
+  @media (hover: hover) {
+    .keanu-sidebar-item:hover:not([aria-current=page]) {
+      background-color: var(--keanu-color-surface-subtle);
+    }
+  }
+  .keanu-sidebar-label {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .keanu-sidebar-count {
+    margin-inline-start: auto;
+    font-weight: var(--keanu-font-weight-strong);
+    box-sizing: border-box;
+    min-inline-size: var(--keanu-space-6);
+    text-align: center;
+    padding: 0 var(--keanu-space-2);
+    border-radius: var(--keanu-radius-full);
+    background-color: var(--keanu-color-surface-subtle);
+    color: var(--keanu-color-text);
+    font-size: var(--keanu-font-size-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Folded, where there is room for a column beside the page: a rail as wide as a target. The words stay for readers.
+  @media (min-width: 600px) {
+    // When the first group has a heading, the toggle shares its row.
+    .keanu-sidebar:not([data-collapsed]):has(.keanu-sidebar-section:first-child > .keanu-sidebar-heading) .keanu-sidebar-toggle {
+      position: absolute;
+      inset-inline-end: var(--keanu-space-2);
+      inset-block-start: var(--keanu-space-2);
+      z-index: 1;
+    }
+    .keanu-sidebar:not([data-collapsed]) .keanu-sidebar-section:first-child > .keanu-sidebar-heading {
+      display: flex;
+      align-items: center;
+      min-block-size: var(--keanu-target-size);
+      padding-inline-end: calc(var(--keanu-target-size) + var(--keanu-space-2));
+    }
+    .keanu-sidebar[data-collapsed] {
+      inline-size: calc(var(--keanu-target-size) + 2 * var(--keanu-space-2));
+    }
+    .keanu-sidebar[data-collapsed] .keanu-sidebar-toggle {
+      align-self: center;
+    }
+    .keanu-sidebar[data-collapsed] .keanu-sidebar-item {
+      justify-content: center;
+      padding: 0;
+    }
+    .keanu-sidebar[data-collapsed] .keanu-sidebar-label,
+    .keanu-sidebar[data-collapsed] .keanu-sidebar-heading {
+      @include layout.visually-hidden;
+    }
+    // The count sits on the icon's corner, a badge; its number stays in the link's name.
+    .keanu-sidebar[data-collapsed] .keanu-sidebar-count {
+      position: absolute;
+      min-inline-size: 0;
+      inset-block-start: 0;
+      inset-inline-end: 2px;
+      padding: 0 var(--keanu-space-1);
+      font-size: var(--keanu-font-size-small);
+      line-height: var(--keanu-line-height-tight);
+    }
+  }
+
+  // A phone: the whole width with its words, always; nothing to fold.
+  @media (max-width: 599.98px) {
+    .keanu-sidebar {
+      inline-size: 100%;
+    }
+    .keanu-sidebar-toggle {
+      display: none;
+    }
+  }
+}

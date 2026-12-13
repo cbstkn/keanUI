@@ -1,0 +1,12 @@
+...@../../../../docs/diagrams/_keanu
+
+direction: right
+stream: Markdown stream {class: pkg}
+blocks: Block scanner and tail repair {class: pkg}
+parser: micromark and mdast {class: outside}
+policy: Render policy {class: contract}
+tree: Closed tree with citations {class: contract}
+stream -> blocks: splits updates
+blocks -> parser: parses changed blocks
+parser -> policy: filters tree nodes
+policy -> tree: yields safe nodes

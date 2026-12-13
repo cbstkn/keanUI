@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2=".8" y2="1">
+      <stop stop-color="#edeafe"/><stop offset=".46" stop-color="#c1bafd"/><stop offset="1" stop-color="#8364e3"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".62" cy=".2" r=".65">
+      <stop stop-color="#fff5ec"/><stop offset=".26" stop-color="#ffd6bd"/><stop offset=".55" stop-color="#f6afcf"/><stop offset="1" stop-color="#fbbaec" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="peach" x2="1" y2=".2">
+      <stop stop-color="#ddc4ff"/><stop offset=".6" stop-color="#ffbac5"/><stop offset=".95" stop-color="#ffefe2"/>
+    </linearGradient>
+    <linearGradient id="first" x2=".26" y2=".75">
+      <stop stop-color="#eae9ff"/><stop offset=".35" stop-color="#c9b9ff"/><stop offset=".8" stop-color="#865ee4"/><stop offset="1" stop-color="#5a37bd"/>
+    </linearGradient>
+    <linearGradient id="wave" x2=".95" y2=".67">
+      <stop stop-color="#f7e5ff"/><stop offset=".41" stop-color="#928cfb"/><stop offset=".77" stop-color="#6950e7"/><stop offset="1" stop-color="#292171"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".92" y2=".42">
+      <stop stop-color="#5846cf"/><stop offset=".28" stop-color="#8475ff"/><stop offset=".65" stop-color="#a8bdff"/><stop offset="1" stop-color="#eacbff"/>
+    </linearGradient>
+    <linearGradient id="deep" x2=".6" y2="1">
+      <stop stop-color="#6464df"/><stop offset=".6" stop-color="#5743c4"/><stop offset="1" stop-color="#251b6f"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="340" fill="url(#sky)"/>
+  <rect width="900" height="340" fill="url(#sun)"/>
+  <path fill="url(#peach)" d="M0 302C470 381 600 69 900 -44V340H0Z"/>
+  <path fill="url(#first)" d="M0 274C278 -60 583 526 900 4V340H0Z"/>
+  <path fill="url(#wave)" d="M0 304C319 361 366 12 644 222S911 330 920 320V360H0Z"/>
+  <path fill="url(#light)" d="M70 354C362 303 537 362 718 209C806 135 837 63 906 41V350Z"/>
+  <path fill="url(#deep)" d="M247 341C533 275 670 443 808 202C830 162 871 98 911 88V350Z"/>
+  <path fill="url(#wave)" d="M641 343C780 310 814 213 901 179V343Z"/>
+</svg>

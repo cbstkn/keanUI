@@ -1,0 +1,38 @@
+{
+  "name": "@keanui/agent-css",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The styles of the agent interface for every framework, on the roles of @keanui/design, with the contract both twins read: the component manifest and the text catalogues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./scss": {
+      "sass": "./scss/_index.scss",
+      "default": "./scss/_index.scss"
+    },
+    "./all.css": "./dist/all.css",
+    "./layered.css": "./dist/layered.css",
+    "./components/*": "./dist/components/*",
+    "./i18n/*": "./i18n/*"
+  },
+  "files": [
+    "dist",
+    "scss",
+    "i18n"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/build.ts",
+    "lint": "eslint src test scripts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "sass": "1.108.2"
+  }
+}

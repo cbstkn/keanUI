@@ -1,0 +1,14 @@
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r1"}}
+{"seq":2,"event":{"type":"TEXT_MESSAGE_START","messageId":"m1","role":"assistant"}}
+{"seq":3,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"Let me check the archive."}}
+{"seq":4,"event":{"type":"TEXT_MESSAGE_END","messageId":"m1"}}
+{"seq":5,"event":{"type":"TOOL_CALL_START","toolCallId":"tc1","toolCallName":"search_archive","parentMessageId":"m1"}}
+{"seq":6,"event":{"type":"TOOL_CALL_ARGS","toolCallId":"tc1","delta":"{\"query\":"}}
+{"seq":7,"event":{"type":"TOOL_CALL_ARGS","toolCallId":"tc1","delta":"\"notice period\""}}
+{"seq":8,"event":{"type":"TOOL_CALL_ARGS","toolCallId":"tc1","delta":",\"limit\":3}"}}
+{"seq":9,"event":{"type":"TOOL_CALL_END","toolCallId":"tc1"}}
+{"seq":10,"event":{"type":"TOOL_CALL_RESULT","messageId":"tm1","toolCallId":"tc1","content":"{\"hits\":2}"}}
+{"seq":11,"event":{"type":"TEXT_MESSAGE_START","messageId":"m2","role":"assistant"}}
+{"seq":12,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m2","delta":"Two documents mention it."}}
+{"seq":13,"event":{"type":"TEXT_MESSAGE_END","messageId":"m2"}}
+{"seq":14,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r1"}}

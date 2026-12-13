@@ -1,0 +1,166 @@
+// keanu-table: rows of records. On a wide column a real table (-scroll > -grid) with a sort button (-sort) in each
+// sortable header (-header) and a checkbox column (-select); on a narrow column the same rows as cards (-cards >
+// -card, with -card-title and -card-details) and a sort list (-sorting). Both are drawn; a container query on the
+// table's own width shows one, so it holds in a side sheet as on a phone. A bar (-selection, with -count and -clear)
+// shows while rows are chosen. State: data-align (end, for figures) on headers and cells, data-format on cells.
+//
+// A chosen row or card reads its checkbox (`:has(:checked)`), so no attribute mirrors it.
+@mixin table() {
+  // Positioned, so that its visually hidden caption is placed inside it and never stretches the page.
+  .keanu-table {
+    position: relative;
+    container-type: inline-size;
+    display: grid;
+    gap: var(--keanu-space-3);
+    min-width: 0;
+  }
+
+  .keanu-table-selection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    padding: var(--keanu-space-2) var(--keanu-space-3);
+    border-radius: var(--keanu-radius-medium);
+    background-color: var(--keanu-color-surface-accent);
+  }
+  .keanu-table-count {
+    margin-inline-end: auto;
+    font-weight: var(--keanu-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Sideways scroll stays inside this region, which takes the focus so a keyboard can scroll it too.
+  .keanu-table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--keanu-color-border);
+    border-radius: var(--keanu-radius-medium);
+    background-color: var(--keanu-color-surface);
+  }
+  .keanu-table-scroll:focus-visible {
+    outline: 2px solid var(--keanu-color-focus);
+    outline-offset: 2px;
+  }
+  .keanu-table-grid {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .keanu-table-header {
+    position: sticky;
+    top: 0;
+    padding: 0 var(--keanu-space-3);
+    border-bottom: 1px solid var(--keanu-color-border);
+    background-color: var(--keanu-color-surface-subtle);
+    font-weight: var(--keanu-font-weight-medium);
+    text-align: start;
+    white-space: nowrap;
+  }
+  .keanu-table-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--keanu-space-1);
+    min-height: var(--keanu-target-size);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  // Drawn inside the button: the scroll region would cut a ring drawn outside a header at its edge.
+  .keanu-table-sort:focus-visible {
+    outline: 2px solid var(--keanu-color-focus);
+    outline-offset: -2px;
+  }
+  .keanu-table-select {
+    width: var(--keanu-target-size);
+    padding: 0 var(--keanu-space-2);
+    text-align: center;
+  }
+  .keanu-table-row:has(> .keanu-table-select :checked) {
+    background-color: var(--keanu-color-surface-accent);
+  }
+  .keanu-table-cell {
+    padding: var(--keanu-control-padding-block) var(--keanu-space-3);
+    vertical-align: middle;
+  }
+  .keanu-table-cell,
+  .keanu-table-row .keanu-table-select {
+    border-top: 1px solid var(--keanu-color-border);
+  }
+  .keanu-table-row:first-child .keanu-table-cell,
+  .keanu-table-row:first-child .keanu-table-select {
+    border-top: 0;
+  }
+  .keanu-table-header[data-align=end],
+  .keanu-table-cell[data-align=end] {
+    text-align: end;
+  }
+  .keanu-table-cell[data-format=number] {
+    font-variant-numeric: tabular-nums;
+  }
+  .keanu-table-cell[data-format=date] {
+    white-space: nowrap;
+  }
+
+  // The narrow column: a sort list and the cards; hidden on a wide one.
+  .keanu-table-sorting {
+    display: none;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--keanu-space-2);
+  }
+  .keanu-table-cards {
+    display: none;
+    gap: var(--keanu-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .keanu-table-card {
+    display: grid;
+    gap: var(--keanu-space-1);
+    padding: var(--keanu-space-2) var(--keanu-space-3);
+    border: 1px solid var(--keanu-color-border);
+    border-radius: var(--keanu-radius-medium);
+    background-color: var(--keanu-color-surface);
+  }
+  .keanu-table-card:has(:checked) {
+    border-color: var(--keanu-color-accent);
+    background-color: var(--keanu-color-surface-accent);
+  }
+  // Each detail is a term over its value, side by side as room allows: a long value (a status at twice the text size)
+  // takes a line of its own instead of pushing the page sideways.
+  .keanu-table-card-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+    gap: var(--keanu-space-1) var(--keanu-space-3);
+    margin: 0;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+  }
+  .keanu-table-card-details > div {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+  }
+  .keanu-table-card-details dd {
+    margin: 0;
+    color: var(--keanu-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  @container (max-width: 599.98px) {
+    .keanu-table-scroll {
+      display: none;
+    }
+    .keanu-table-cards {
+      display: grid;
+    }
+    .keanu-table-sorting {
+      display: flex;
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r1"}}
+{"seq":2,"event":{"type":"TOOL_CALL_START","toolCallId":"tc1","toolCallName":"pay_invoice"}}
+{"seq":3,"event":{"type":"TOOL_CALL_ARGS","toolCallId":"tc1","delta":"{\"invoice\":\"INV-7\"}"}}
+{"seq":4,"event":{"type":"TOOL_CALL_END","toolCallId":"tc1"}}
+{"seq":5,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r1","outcome":{"type":"interrupt","interrupts":[{"id":"int1","reason":"tool_call","toolCallId":"tc1","message":"Pay invoice INV-7?","expiresAt":"2026-01-01T00:00:00Z","metadata":{"keanu":{"confirmation":{"id":"cf1","tool":"pay_invoice","effect":"external","level":"confirm","summary":[{"label":"Invoice","value":"INV-7"}],"tainted":false,"sources":[],"argumentsHash":"sha256:7c07","policyVersion":"2026-12","expiresAt":"2026-01-01T00:00:00Z"}}}}]}}}
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r2","input":{"threadId":"t1","runId":"r2","messages":[],"resume":[{"interruptId":"int1","status":"cancelled"}]}}}
+{"seq":2,"event":{"type":"TOOL_CALL_RESULT","messageId":"tm1","toolCallId":"tc1","content":"expired","metadata":{"keanu":{"toolOutcome":"denied"}}}}
+{"seq":3,"event":{"type":"TEXT_MESSAGE_START","messageId":"m1","role":"assistant"}}
+{"seq":4,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"The approval expired, so nothing was paid."}}
+{"seq":5,"event":{"type":"TEXT_MESSAGE_END","messageId":"m1"}}
+{"seq":6,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r2"}}

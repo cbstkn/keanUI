@@ -1,0 +1,28 @@
+...@../../../../docs/diagrams/_keanu
+direction: right
+
+user: "The guards and the reviewer" {class: outside}
+guards: "@keanui/ui-guards" {class: pkg}
+thread: "@keanui/agent-core\nmessage tree and stream events" {class: pkg}
+ui: "@keanui/ui-react" {class: pkg}
+
+package: "web/react/gallery/" {
+  class: group
+  catalogue: "src/catalogue/\n?embed=component\none live example\nchecklist · draft · approval" {class: pkg}
+  frame: "Gallery frame\nmessages, language menu, screens" {class: pkg}
+  screens: "Screens\nevery component in every state" {class: pkg}
+  index: "Screens index\none line per component package" {class: pkg}
+  serve: "Server\nserves the built gallery to the guards" {class: pkg}
+  index -> screens: lists
+  serve -> catalogue: serves
+  catalogue -> screens: reuses examples from
+  serve -> frame: serves
+  frame -> index: shows
+}
+
+user -> package.serve: open
+package.catalogue -> ui: renders
+package.catalogue -> thread: replays local answers with
+package.screens -> ui: show
+package.frame -> ui: renders the messages and the language menu
+package.serve -> guards: is checked by

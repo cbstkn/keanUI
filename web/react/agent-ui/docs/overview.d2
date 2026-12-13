@@ -1,0 +1,29 @@
+...@../../../../docs/diagrams/_keanu
+direction: right
+
+user: "React application" {
+  class: tech
+  icon: ../../../../docs/diagrams/icons/react.svg
+}
+core: "@keanui/agent-core\nthread, transport, uploads" {class: pkg}
+view: "@keanui/agent-core/view\nbranches and approvals" {class: pkg}
+mcp: "@keanui/agent-core/mcp\nthread-scoped requests and apps" {class: pkg}
+ui: "@keanui/ui-react\nUiProvider, Assistant, Card and Button" {class: pkg}
+md: "@keanui/agent-markdown\nclosed tree" {class: pkg}
+css: "@keanui/agent-css\nwords and styles" {class: pkg}
+
+package: "web/react/agent-ui/" {
+  class: group
+  hooks: "useAssistant\nReact subscriptions" {class: pkg}
+  components: "Assistant\nmessages, decisions and files" {class: pkg}
+}
+user -> package.hooks: configures
+user -> package.components: renders
+package.hooks -> core: drives
+package.hooks -> view: branches
+package.components -> view: validates
+package.components -> ui: composes
+package.components -> css: reads
+package.components -> md: parses
+package.hooks -> mcp: scopes
+package.components -> mcp: "answers and mounts"

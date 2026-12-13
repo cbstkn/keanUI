@@ -1,0 +1,26 @@
+{
+  // The settings every part of the package shares: the library (tsconfig.lib.json),
+  // its specs (tsconfig.spec.json) and the catalogue extraction (tsconfig.catalogue.json).
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    // Angular compiles a bundle, not files Node runs one by one.
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    // Angular components are written with decorators, which are not erasable syntax.
+    "erasableSyntaxOnly": false,
+    "experimentalDecorators": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "resolveJsonModule": true,
+    "types": ["@angular/localize"]
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "enableI18nLegacyMessageIdFormat": false
+  },
+  "files": []
+}

@@ -1,0 +1,14 @@
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r1","timestamp":1765000000000}}
+{"seq":2,"event":{"type":"REASONING_START","messageId":"sp1"}}
+{"seq":3,"event":{"type":"REASONING_MESSAGE_START","messageId":"rm1","role":"reasoning","timestamp":1765000001000}}
+{"seq":4,"event":{"type":"REASONING_MESSAGE_CONTENT","messageId":"rm1","delta":"The contract has a notice clause. "}}
+{"seq":5,"event":{"type":"REASONING_MESSAGE_CONTENT","messageId":"rm1","delta":"Quote it."}}
+{"seq":6,"event":{"type":"REASONING_MESSAGE_END","messageId":"rm1","timestamp":1765000003500}}
+{"seq":7,"event":{"type":"REASONING_ENCRYPTED_VALUE","subtype":"message","entityId":"rm1","encryptedValue":"b3BhcXVlLWJ5dGVz"}}
+{"seq":8,"event":{"type":"REASONING_END","messageId":"sp1"}}
+{"seq":9,"event":{"type":"STEP_STARTED","stepName":"answer"}}
+{"seq":10,"event":{"type":"TEXT_MESSAGE_START","messageId":"m1","role":"assistant"}}
+{"seq":11,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"Thirty days."}}
+{"seq":12,"event":{"type":"TEXT_MESSAGE_END","messageId":"m1"}}
+{"seq":13,"event":{"type":"STEP_FINISHED","stepName":"answer"}}
+{"seq":14,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r1"}}

@@ -1,0 +1,44 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "Counting: one, two",
+          "streaming": false,
+          "citations": []
+        },
+        {
+          "type": "tool",
+          "id": "tc1",
+          "name": "slow_report",
+          "argsText": "{}",
+          "state": "cancelled",
+          "args": {}
+        }
+      ],
+      "runId": "r1",
+      "end": "stopped"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r1",
+    "end": "stopped",
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {},
+  "lastSeq": 8,
+  "warnings": []
+}

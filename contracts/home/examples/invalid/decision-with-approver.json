@@ -1,0 +1,10 @@
+{
+  "schema": "DecisionRequest",
+  "reason": "The approver comes from the server's session, never from the body.",
+  "expectedError": "'approver', 'authenticated' were unexpected",
+  "value": {
+    "decision": "approve",
+    "approver": "anna",
+    "authenticated": true
+  }
+}

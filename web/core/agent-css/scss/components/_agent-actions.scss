@@ -1,0 +1,23 @@
+// keanu-agent-actions: what a person may do with an answer, under it. Parts: -copy (copies its text; the feedback
+// is @keanui/ui's). An application projects more buttons into it, which are @keanui/ui buttons and style themselves.
+// Option: data-icons (none, leading, only).
+@use '../shared';
+
+@mixin agent-actions() {
+  .keanu-agent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--keanu-space-1);
+  }
+  // The copy control is @keanui/ui's: its host draws no box, so its button is a child of the line. The 44 px are the
+  // button's own (the shared styles); the class names the part for the contract.
+  .keanu-agent-actions-copy {
+    @include shared.target;
+    display: contents;
+  }
+  // The words or the icon of the control: `only` keeps the controls of a line close, the words give them room.
+  .keanu-agent-actions[data-icons='only'] {
+    gap: 0;
+  }
+}

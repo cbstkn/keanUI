@@ -1,0 +1,15 @@
+...@../../../../docs/diagrams/_keanu
+direction: right
+
+user: "A React application" {class: outside}
+contract: "contracts/home/\nthe endpoint it reads" {class: contract}
+
+package: "web/react/home-ui/" {
+  class: group
+  panel: "Panel\nnow strip, rooms, energy, activity" {class: pkg}
+  confirmation: "Confirmation\nrisk badge, countdown, focus on Cancel" {class: pkg}
+  panel -> confirmation: opens
+}
+
+user -> package.panel: install
+package.panel -> contract: reads

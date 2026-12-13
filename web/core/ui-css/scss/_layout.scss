@@ -1,0 +1,356 @@
+// Layout mixins for the application's component styles, and the utilities that
+// `styles()` includes once: `.keanu-visually-hidden-phone`, the fades and scroll buttons
+// of a scroll row and `.keanu-label-value`.
+//
+//   @use '@keanui/ui/scss' as ui;
+//   .tabs { @include ui.scroll-row(); }
+//   .screen { @include ui.page-content(narrow); }
+@use 'sass:map';
+
+// The widths of page content: tokens of @keanui/design.
+$content-widths: (
+  narrow: var(--keanu-content-narrow),
+  regular: var(--keanu-content-regular),
+  wide: var(--keanu-content-wide),
+);
+
+// The viewports on which an application is a shell: it fills exactly the viewport, the top bar and the navigation
+// never move, and the content scrolls inside (at least 600 px wide and 480 px tall, on screen). Everything else is a document that scrolls as a whole: a phone, a short viewport (a phone on its side,
+// a small window at 200% zoom, where a fixed frame would leave too little room) and print, which needs every page.
+// Rules that hold the shell in place go inside this mixin; nothing inside it may make the document scroll.
+@mixin app-shell {
+  @media screen and (min-width: 600px) and (min-height: 480px) {
+    @content;
+  }
+}
+
+// A block wider than its place (a table with many columns) scrolls sideways inside its own box instead of widening
+// the page. Give the element `tabindex="0"`, `role="group"` and a label (`aria-labelledby` its heading or caption),
+// so the keyboard can scroll it and a screen reader can name it. Not `role="region"`: inside a section named by the
+// same heading that would be a second landmark with one name.
+@mixin scroll-area {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+// Text that stays for screen readers and for focus where a viewport has no room to show it (a title that repeats the
+// selected tab on a phone). The `.keanu-visually-hidden` class of @keanui/design does the same at every width. It shows while it, or something
+// inside it, has the keyboard focus (the heading a pager sends the reader to): a focus must be seen. It shows over
+// the page, still out of the flow, so that appearing and leaving moves nothing under a pointer.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  &:focus-visible,
+  &:has(:focus-visible) {
+    z-index: 1;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    background: var(--keanu-color-surface);
+  }
+}
+
+// A row of tabs: links, the current one `aria-current="page"`. Classic underlines the current tab; a modern style of
+// @keanui/design fills it as a pill or a segment (`--keanu-tab-*`), tints a tab under the pointer and insets the row so
+// the pill has room. Include it on the row, with `scroll-row()` where the row may be wider than the screen. With
+// `$slide: true` (one row per page) the current tab carries a view-transition name: where the browser animates
+// navigations between pages, and the reader allows motion, the pill slides from the old tab to the new one.
+@mixin tabs($slide: false) {
+  padding-block: var(--keanu-tabs-inset, 0px);
+  counter-reset: keanu-tab;
+  > a {
+    counter-increment: keanu-tab;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--keanu-target-size);
+    padding-inline: var(--keanu-space-3);
+    border-radius: var(--keanu-tab-radius, 0);
+    box-shadow: var(--keanu-tab-rest-shadow, none);
+    color: var(--keanu-color-text-muted);
+    text-decoration: none;
+    transition:
+      background-color var(--keanu-duration-short) var(--keanu-easing-standard),
+      box-shadow var(--keanu-duration-medium) var(--keanu-easing-standard),
+      color var(--keanu-duration-short) var(--keanu-easing-standard);
+  }
+  // A style that numbers its tabs (`01 Overview`): decoration, out of the tab's name.
+  > a::before {
+    content: var(--keanu-tab-number, none);
+    margin-inline-end: 0.5em;
+    color: var(--keanu-color-text-muted);
+    font-family: var(--keanu-font-mono);
+    font-size: 0.8em;
+    font-weight: var(--keanu-font-weight-regular);
+  }
+  > a[aria-current='page'] {
+    background: var(--keanu-tab-current-background, transparent);
+    box-shadow: var(--keanu-tab-current-shadow, inset 0 -3px 0 var(--keanu-color-accent));
+    color: var(--keanu-tab-current-color, var(--keanu-color-accent));
+    font-weight: var(--keanu-font-weight-strong);
+    @if $slide {
+      view-transition-name: var(--keanu-tab-transition, none);
+    }
+  }
+  @media (hover: hover) {
+    > a:not([aria-current='page']):hover {
+      background: var(--keanu-tab-hover-background, transparent);
+      color: var(--keanu-tab-hover-color, var(--keanu-color-text-muted));
+    }
+  }
+}
+
+// Navigation between the pages of an application as a view transition, where the browser has them and the reader
+// allows motion: the page cross-fades and a tab row included with `tabs($slide: true)` slides its pill. Include it
+// once, at the top level of the application's global styles.
+@mixin page-transitions() {
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+  ::view-transition-group(*) {
+    animation-duration: var(--keanu-duration-long);
+    animation-timing-function: var(--keanu-easing-enter);
+  }
+}
+
+// The width of a screen's content: the whole width it is given, up to one of the three widths of @keanui/design
+// (`narrow` 40 rem for a form or a text to read, `regular` 64 rem for most screens, `wide` 80 rem for tables). In rem,
+// so a reader who enlarges the text keeps as many words on a line. At the start of its place, or in its middle with
+// `$centred: true`.
+@mixin page-content($width: regular, $centred: false) {
+  @if not map.has-key($content-widths, $width) {
+    @error "page-content(): the width is one of #{map.keys($content-widths)}, not #{$width}";
+  }
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: map.get($content-widths, $width);
+  @if $centred {
+    margin-inline: auto;
+  }
+}
+
+// A disclosure that only a phone folds (`details[keanuPhoneFold]`, which keeps it open from 600 px): where its
+// summary only says "open me" (filters, an explanation), include this so a wider screen shows the content alone, as
+// if it had never been folded. Leave it out when the summary is the heading of what it holds.
+@mixin phone-fold {
+  @media (min-width: 600px) {
+    > summary {
+      display: none;
+    }
+  }
+}
+
+// A row of tabs that scrolls sideways on a narrow screen instead of wrapping a label over two lines. An end fades out
+// only while more tabs lie past it, so a cut tab reads as "more this way", and the end padding lets the last tab
+// scroll clear of the fade. Put the scroll row directive (`keanuScrollRow`) on the row: it marks the hidden ends and
+// opens the row on the current tab with part of the previous one showing. A row without it keeps a fixed end fade,
+// or follows its scroll position where the browser has scroll-driven animations. Under a mouse the directive's scroll
+// buttons cover the ends that hide more, drawn on `$background` (the colour behind the row), the fade just inside them.
+@mixin scroll-row($fade: 28px, $background: var(--keanu-color-background)) {
+  --keanu-scroll-row-fade: #{$fade};
+  --keanu-scroll-row-background: #{$background};
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-inline-end: $fade;
+  // A mask reads only the opacity of its colours: the opaque text colour shows the row, transparent hides it. A scroll
+  // button covers an end (`cover`), shown whole; the fade starts inside it.
+  mask-image: linear-gradient(
+    to right,
+    currentColor var(--keanu-scroll-row-cover-start, 0px),
+    transparent var(--keanu-scroll-row-cover-start, 0px),
+    currentColor calc(var(--keanu-scroll-row-cover-start, 0px) + var(--keanu-scroll-row-fade-start, 0px)),
+    currentColor calc(100% - var(--keanu-scroll-row-cover-end, 0px) - var(--keanu-scroll-row-fade-end, #{$fade})),
+    transparent calc(100% - var(--keanu-scroll-row-cover-end, 0px)),
+    currentColor calc(100% - var(--keanu-scroll-row-cover-end, 0px))
+  );
+
+  @supports (animation-timeline: scroll()) {
+    &:not([data-keanu-scroll-row]) {
+      --keanu-scroll-row-fade-end: 0px;
+      animation:
+        keanu-scroll-row-start linear both,
+        keanu-scroll-row-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range:
+        0 8px,
+        calc(100% - 8px) 100%;
+    }
+  }
+
+  > * {
+    flex: none;
+    white-space: nowrap;
+  }
+  // The row clips what leaves it, the focus ring too: draw it inside the tab.
+  > :focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+// A description list of terms and values: two columns where there is room; on a phone each value goes under its
+// term, so a long value (an email, a file name) keeps the full width instead of breaking a letter at a time.
+@mixin term-list($column-gap: 12px) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px $column-gap;
+  margin: 8px 0;
+
+  > dt {
+    color: var(--keanu-color-text-muted);
+  }
+  > dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 599.98px) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+
+    > dd + dt {
+      margin-top: 8px;
+    }
+  }
+}
+
+// A grid of tiles (KPI tiles): one column on a phone, as many columns of at least 14rem as fit on a wider screen.
+@mixin tile-grid($gap: var(--keanu-space-3)) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: $gap;
+}
+
+// Included once by styles().
+@mixin utilities() {
+  // For screen readers only on a phone: a title that repeats the selected tab, the long form of a short label.
+  @media (max-width: 599.98px) {
+    .keanu-visually-hidden-phone {
+      @include visually-hidden;
+    }
+  }
+  // The scroll-row() fades, shared by every row: set by the scroll row directive, or by scroll-driven animation.
+  [data-keanu-scroll-row] {
+    --keanu-scroll-row-fade-end: 0px;
+  }
+  [data-keanu-scroll-row][data-more-start] {
+    --keanu-scroll-row-fade-start: var(--keanu-scroll-row-fade);
+  }
+  [data-keanu-scroll-row][data-more-end] {
+    --keanu-scroll-row-fade-end: var(--keanu-scroll-row-fade);
+  }
+  // The scroll buttons of the directive: for a pointer that can rest, which cannot swipe the row. They stay in the
+  // row's layout (hidden ones invisible), so showing one moves no tab; each covers its end while there is more that
+  // way, over the tabs, which scroll under it.
+  .keanu-scroll-row-button {
+    display: none;
+  }
+  @media (hover: hover) {
+    .keanu-scroll-row-button {
+      position: sticky;
+      z-index: 1;
+      display: inline-flex;
+      flex: none;
+      align-self: stretch;
+      align-items: center;
+      justify-content: center;
+      min-width: var(--keanu-target-size);
+      min-height: var(--keanu-target-size);
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background-color: var(--keanu-scroll-row-background, var(--keanu-color-background));
+      color: var(--keanu-color-text-muted);
+      font: inherit;
+      cursor: pointer;
+      visibility: hidden;
+    }
+    .keanu-scroll-row-button[data-direction='start'] {
+      inset-inline-start: 0;
+      margin-inline-end: calc(-1 * var(--keanu-target-size));
+    }
+    .keanu-scroll-row-button[data-direction='end'] {
+      inset-inline-end: 0;
+      margin-inline-start: calc(-1 * var(--keanu-target-size));
+    }
+    .keanu-scroll-row-button:not([hidden]) {
+      visibility: visible;
+    }
+    .keanu-scroll-row-button:hover {
+      color: var(--keanu-color-text);
+    }
+    [data-keanu-scroll-row][data-more-start] {
+      --keanu-scroll-row-cover-start: var(--keanu-target-size);
+    }
+    [data-keanu-scroll-row][data-more-end] {
+      --keanu-scroll-row-cover-end: var(--keanu-target-size);
+    }
+  }
+  .keanu-scroll-row-button:active {
+    color: var(--keanu-color-text);
+  }
+  .keanu-scroll-row-button:dir(rtl) .keanu-icon {
+    transform: scaleX(-1);
+  }
+  @keyframes keanu-scroll-row-start {
+    from {
+      --keanu-scroll-row-fade-start: 0px;
+    }
+    to {
+      --keanu-scroll-row-fade-start: var(--keanu-scroll-row-fade);
+    }
+  }
+  @keyframes keanu-scroll-row-end {
+    from {
+      --keanu-scroll-row-fade-end: var(--keanu-scroll-row-fade);
+    }
+    to {
+      --keanu-scroll-row-fade-end: 0px;
+    }
+  }
+
+  .keanu-tile-grid {
+    @include tile-grid;
+  }
+
+  // A label and its value on one line when both fit, the value wrapping under the label otherwise. On a phone the
+  // value always sits under its label: never a narrow column with one word per line. A long word breaks last.
+  .keanu-label-value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+    min-height: var(--keanu-target-size);
+    padding-block: 10px;
+    box-sizing: border-box;
+  }
+  .keanu-label-value > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .keanu-label-value > :last-child:not(:first-child) {
+    color: var(--keanu-color-text-muted);
+    text-align: end;
+    margin-inline-start: auto;
+  }
+  @media (max-width: 599.98px) {
+    .keanu-label-value {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .keanu-label-value > :last-child:not(:first-child) {
+      text-align: start;
+      margin-inline-start: 0;
+    }
+  }
+}

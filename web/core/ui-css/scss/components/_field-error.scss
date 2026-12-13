@@ -1,0 +1,17 @@
+// [keanuFieldError]: why a field is refused, under it. Parts: -icon, and the explanation (keanu-field-explanation).
+@mixin field-error() {
+  .keanu-field-error {
+    display: flex;
+    align-items: baseline;
+    gap: var(--keanu-space-1);
+    margin: var(--keanu-space-1) 0 0;
+    color: var(--keanu-color-danger);
+    font-size: var(--keanu-font-size-small);
+  }
+  .keanu-field-error:has(.keanu-field-explanation:empty) {
+    display: none;
+  }
+  .keanu-field-error .keanu-field-error-icon {
+    align-self: center;
+  }
+}

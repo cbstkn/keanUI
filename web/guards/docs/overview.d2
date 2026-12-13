@@ -1,0 +1,30 @@
+...@../../../docs/diagrams/_keanu
+direction: right
+
+angular: "Angular gallery\nweb/angular/gallery\ntest/gallery.config.mjs" {class: pkg}
+react: "React gallery\nweb/react/gallery\ntest/gallery.config.mjs" {class: pkg}
+
+guards: web/guards/ {
+  class: group
+  define: "defineGallery\nbuild or address · screens\nplayground · pictures" {class: contract}
+  screens: "SCREENS · PLAYGROUND\naddresses · data-gallery-* hooks\nstates" {class: pkg}
+  start: "startGallery\nserver · browser · looks" {class: pkg}
+  checks: "Guards\naccessibility · contrast · keyboard\nlayout · messages · sheets · states\nplayground · catalogue · engines · trees" {class: pkg}
+  inpage: "in-page.mjs\nwindow.galleryChecks" {class: pkg}
+  compare: "record and compare\ntrees · pictures" {class: pkg}
+  parity: "Parity\nunion of screens and states\nexact differences" {class: pkg}
+  paritypage: "window.parityChecks\nparts · focus · live region exposure" {class: pkg}
+  define -> parity: both definitions
+  parity -> start: runs shared states
+  parity -> paritypage: compares measures
+  checks -> start: runs on
+  start -> inpage: installs
+  checks -> compare: trees guard uses
+}
+
+browser: "Playwright\nChromium · WebKit · Firefox" {class: outside}
+
+angular -> guards.define: describes itself with
+angular -> guards.screens: shows the states of
+react -> guards.define: describes itself with
+guards.start -> browser: drives

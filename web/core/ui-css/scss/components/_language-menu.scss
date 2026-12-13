@@ -1,0 +1,66 @@
+// keanu-language-menu: the languages of the application. Parts: -trigger, -value, -code (in the trigger), and in the
+// overlay -panel, -option, -name, -check (the classes keanu-language-*). State: aria-checked on an option.
+@mixin language-menu() {
+  .keanu-language-menu {
+    display: inline-flex;
+  }
+  .keanu-language-menu .keanu-language-trigger {
+    gap: var(--keanu-space-1);
+    padding-inline: var(--keanu-space-2);
+    font-weight: var(--keanu-font-weight-strong);
+  }
+  // The menu opens in the overlay, outside the component.
+  .keanu-language-menu-panel {
+    display: grid;
+    // Never wider than a phone leaves room for: with the root text at twice its size 12rem would reach past a
+    // 320 px window. The margin is in rem too, so it grows with the panel's offset from the edge (a fixed 32 px
+    // leaves Base UI's panel 1 px past the window).
+    min-width: min(12rem, calc(100vw - 2rem));
+    padding: var(--keanu-space-1) var(--keanu-menu-inset, 0);
+    border: 1px solid var(--keanu-edge, var(--keanu-color-border));
+    border-radius: var(--keanu-radius-medium);
+    background: var(--keanu-color-surface);
+    box-shadow: var(--keanu-menu-shadow, var(--keanu-shadow-2));
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    @media (prefers-reduced-transparency: no-preference) {
+      .keanu-language-menu-panel {
+        background-color: var(--keanu-surface-glass, var(--keanu-color-surface));
+        backdrop-filter: var(--keanu-blur-glass, none);
+      }
+    }
+  }
+  .keanu-language-option {
+    display: flex;
+    align-items: center;
+    gap: var(--keanu-space-3);
+    min-height: var(--keanu-target-size);
+    padding-inline: var(--keanu-space-3);
+    border-radius: var(--keanu-menu-item-radius, 0);
+    color: var(--keanu-color-text);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  // Hover is for a pointer that rests: a touch screen keeps it on what was tapped last.
+  @media (hover: hover) {
+    .keanu-language-option:hover {
+      background: var(--keanu-color-surface-subtle);
+    }
+  }
+  .keanu-language-option:focus-visible {
+    outline-offset: -2px;
+    background: var(--keanu-color-surface-subtle);
+  }
+  .keanu-language-option:active {
+    background: color-mix(in srgb, var(--keanu-color-text) 14%, var(--keanu-color-surface));
+  }
+  .keanu-language-name {
+    flex: 1;
+  }
+  .keanu-language-option[aria-checked='true'] .keanu-language-name {
+    font-weight: var(--keanu-font-weight-strong);
+  }
+  .keanu-language-check {
+    color: var(--keanu-color-accent);
+  }
+}

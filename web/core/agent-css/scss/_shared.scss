@@ -1,0 +1,49 @@
+// What the partials of the agent set share. Nothing here writes a rule by itself: each is a mixin a partial includes
+// in the rule of one of its own parts, so every selector stays inside its own component.
+
+// Hidden on screen, read by assistive technology: the clip pattern of @keanui/ui, for a part that has no room on screen
+// (the heading of a message, the status region of the thread).
+@mixin hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Whatever a finger or a key reaches is at least the target size of the design (44 px) in both directions.
+@mixin target {
+  box-sizing: border-box;
+  min-width: var(--keanu-target-size);
+  min-height: var(--keanu-target-size);
+}
+
+// The triangle of a disclosure, drawn with borders in the colour of the text (no glyph for a reader to hear, no
+// transform to animate): pointing to the start while closed, down while open. `$summary` and `$details` are the
+// selectors of the two elements; call it at the top level of a partial.
+@mixin disclosure-marker($summary, $details) {
+  #{$summary}::before {
+    content: '';
+    flex: none;
+    inline-size: 0;
+    block-size: 0;
+    border-block: 0.3em solid transparent;
+    border-inline-start: 0.45em solid currentColor;
+  }
+  #{$details}[open] > #{$summary}::before {
+    border-block-start: 0.45em solid currentColor;
+    border-block-end: 0;
+    border-inline: 0.3em solid transparent;
+  }
+}
+
+// Text from outside the set (tool arguments and results, reasoning): shown as it is, wrapped, never clipped.
+@mixin quiet-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-family: var(--keanu-font-mono);
+  font-size: var(--keanu-font-size-small);
+  line-height: var(--keanu-line-height-body);
+}

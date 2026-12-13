@@ -1,0 +1,43 @@
+...@../../../../docs/diagrams/_keanu
+direction: right
+
+angular: "@keanui/ui\nAngular adapter" {class: pkg}
+react: "@keanui/ui-react\nReact adapter" {class: pkg}
+
+core: web/core/ui-core/ {
+  class: group
+  store: "Store\nget · subscribe · set" {class: pkg}
+  feedback: "createFeedback\noutcomes · incidents · question" {class: pkg}
+  messages: "Messages\norder · folding · times · timers" {class: pkg}
+  pager: "pagerModel\nrange · pages · resize · typed page" {class: pkg}
+  sheets: "Sheets\npresentation · widths · swipe" {class: pkg}
+  tooltips: "tooltipGroup\none at a time · warm · keys" {class: pkg}
+  variants: "Variants\nwidths · icons · densities" {class: pkg}
+  formats: "Formats\ndates · instants · references" {class: pkg}
+  clock: "Clock\nsystem · manual" {class: pkg}
+  catalogues: "Catalogues\nmessage() · it · en" {class: contract}
+  manifest: "MANIFEST\nparts · options · states\ntokens · texts · status" {class: contract}
+  interactions: "Preferences · appearance · reorder\nmodifier shortcuts" {class: pkg}
+  consent: "Optional service gate\nversion · grant · withdrawal" {class: pkg}
+  consent -> store: publishes decisions
+  carousel: "Carousel\nfeature · compact · poster\nindex · swipe · local images" {class: pkg}
+  interactions -> store: updates
+  feedback -> store: is a
+  messages -> clock: sets timers on
+  tooltips -> clock: reads
+}
+
+angular -> core.feedback: wraps as signals
+angular -> core.pager: computes with
+angular -> core.formats: provides locale and labels
+angular -> core.manifest: is checked against
+react -> core.feedback: reads with useSyncExternalStore
+react -> core.formats: provides locale and labels
+react -> core.manifest: is checked against
+
+angular -> core.interactions: inject and release
+react -> core.interactions: subscribe and detach
+angular -> core.consent: manage optional services
+react -> core.consent: manage optional services
+angular -> core.carousel: resolve slide
+react -> core.carousel: resolve slide

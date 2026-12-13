@@ -1,0 +1,53 @@
+// keanu-agent-citation: the chip that stands for a source inside the text of an answer, a button that opens the
+// source panel. Parts: -number (the pill the reader sees). The button is a 44 px target, drawn around a smaller pill,
+// and takes no more room in the line than the pill does.
+// State: aria-pressed (its source is the one selected in the panel).
+@use '../shared';
+
+@mixin agent-citation() {
+  .keanu-agent-citation {
+    @include shared.target;
+    --keanu-agent-chip: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    // The hit area is larger than the pill: the margin gives back what the 44 px takes from the line.
+    margin: calc((var(--keanu-agent-chip) - var(--keanu-target-size)) / 2) 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    vertical-align: middle;
+    cursor: pointer;
+  }
+
+  .keanu-agent-citation-number {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--keanu-agent-chip);
+    block-size: var(--keanu-agent-chip);
+    padding: 0 var(--keanu-space-1);
+    border: 1px solid var(--keanu-color-border-control);
+    border-radius: var(--keanu-radius-full);
+    background: var(--keanu-color-surface-subtle);
+    color: var(--keanu-color-text);
+    font-size: var(--keanu-font-size-small);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  @media (hover: hover) {
+    .keanu-agent-citation:hover .keanu-agent-citation-number {
+      background: var(--keanu-color-surface-accent);
+    }
+  }
+  // Selected: filled, and heavier; not by colour alone.
+  .keanu-agent-citation[aria-pressed='true'] .keanu-agent-citation-number {
+    border-color: var(--keanu-color-accent);
+    background: var(--keanu-color-accent);
+    color: var(--keanu-color-on-accent);
+    font-weight: var(--keanu-font-weight-bold);
+  }
+}

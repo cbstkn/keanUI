@@ -1,0 +1,4 @@
+// The gallery's global styles in cascade layers, loaded for `?cascade=layered` (`_gallery.scss`, `cascade.ts`).
+@use 'gallery';
+
+@include gallery.styles($layered: true);

@@ -1,0 +1,66 @@
+body {background:var(--sidebar); min-height:100dvh}
+body>header, body>main {padding-inline:clamp(12px,4vw,70px)}
+body>header {display:flex; align-items:center; gap:18px; border-bottom:1px solid var(--line); background:var(--bg); min-height:70px}
+#library {font:600 19px Geist,sans-serif; letter-spacing:-.04em}
+#language {margin-left:auto; font-size:14px; border:none}
+#revision, small {color:var(--muted); font:500 12px "Geist Mono",monospace; text-transform:uppercase; letter-spacing:.06em}
+#revision {padding-left:18px; border-left:1px solid var(--line)}
+body>main {margin:0; padding-block:clamp(22px,3vw,44px)}
+body>main>* {max-width:1512px}
+.brief,.settings,.heading,.links,.heading label {display:flex; align-items:center; gap:10px}
+.brief {flex-wrap:wrap; justify-content:space-between; margin-block-end:26px; gap:18px}
+.brief h1 {font-size:clamp(28px,2.7vw,41px); margin-bottom:8px}
+.brief .settings {margin:0; flex-wrap:wrap; gap:6px}
+.settings select {min-width:0; max-width:100%; font-size:14px; padding-inline:10px}
+#options {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,2vw,28px)}
+article {min-width:0; display:flex; flex-direction:column; background:var(--bg); border:1px solid var(--line); border-radius:20px; box-shadow:0 6px 24px var(--shadow)}
+article.expanded {grid-column:1/-1}
+article:has(input:checked) {outline:2px solid var(--accent)}
+.heading {padding:16px 18px 10px; flex-wrap:wrap}
+.heading label {flex:1; min-height:44px; cursor:pointer; position:relative; gap:14px}
+.heading input {position:absolute; opacity:0; width:44px; height:44px; margin:0; cursor:pointer}
+.heading strong {display:grid; place-items:center; min-width:44px; height:44px; border-radius:13px; font:600 19px Geist,sans-serif; color:var(--accent); background:var(--wash); border:1px solid var(--line)}
+.heading input:focus-visible+strong {outline:3px solid var(--accent); outline-offset:3px}
+.heading input:checked+strong {color:white; background:var(--solid)}
+.heading span {min-width:0; overflow-wrap:anywhere}
+.heading .title {display:block; font:600 20px/1.2 Geist,sans-serif; letter-spacing:-.035em}
+.heading button,.links {font-size:13px}
+.detail {padding:0 18px 16px; font-size:14px; overflow-wrap:anywhere}
+.examples {min-width:0; flex:1; border-block:1px solid var(--line); background:var(--soft)}
+iframe {display:block; width:100%; border:0; margin:auto; background:var(--bg)}
+iframe.tall {height:clamp(660px,63dvh,760px)}
+iframe.medium {height:450px}
+iframe.short {height:240px}
+[data-size=phone] iframe {max-width:390px}
+.links {flex-wrap:wrap; gap:0 16px; padding:4px 18px}
+.links a {color:var(--accent); overflow-wrap:anywhere}
+.clear {margin-left:auto; color:var(--muted); border:none}
+.choose {margin-left:auto; color:var(--accent); background:var(--wash); border:none}
+article:has(:checked) .choose,article:not(:has(:checked)) .clear {display:none}
+form {background:var(--bg); display:grid; grid-template-columns:1fr auto; align-items:center; margin-top:24px; gap:10px 24px; border:1px solid var(--line); border-radius:18px; padding:20px}
+form label {font:600 18px Geist,sans-serif; letter-spacing:-.03em; grid-column:1/-1}
+textarea {min-width:0; width:100%; resize:vertical; min-height:58px; background:var(--bg); color:var(--text); border-radius:10px; border:1px solid var(--line); padding:10px 12px; font:inherit}
+textarea::placeholder {color:var(--muted)}
+#save {background:var(--solid); color:white; padding-inline:18px; justify-content:center}
+#save:disabled {background:var(--soft); color:var(--muted); cursor:default}
+form #status:not(:empty) {position:static; transform:none; padding:0; background:none; color:var(--muted); grid-column:1/-1}
+form #status:empty {display:none}
+@media (max-width:850px) {
+  #options, form {grid-template-columns:minmax(0,1fr)}
+  .brief .settings {display:flex; width:100%}
+  .settings select {width:auto; flex:1 1 auto}
+}
+@media (max-width:520px) {
+  body>header {min-height:60px; gap:8px; flex-wrap:wrap}
+  #revision {padding:0; border:none; font-size:11px}
+  #library {font-size:16px}
+  #language {padding-inline:4px}
+  .heading {padding:12px}
+  .heading button {display:none}
+  iframe.tall {height:750px}
+  .heading label {gap:8px}
+  .heading .title {font-size:17px}
+  .heading button {padding-inline:8px}
+  .detail,.links {padding-inline:12px}
+  form {padding:14px}
+}

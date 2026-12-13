@@ -1,0 +1,17 @@
+{
+  "schema": "ActionRequest",
+  "reason": "Property names are camelCase: the target key is entityIds, not entity_ids.",
+  "expectedError": "'entity_ids' was unexpected",
+  "value": {
+    "domain": "light",
+    "action": "turn_on",
+    "target": {
+      "entity_ids": [
+        "light.hall"
+      ]
+    },
+    "data": {
+      "brightness_pct": 60
+    }
+  }
+}

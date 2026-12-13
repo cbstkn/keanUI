@@ -1,0 +1,8 @@
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r1"}}
+{"seq":2,"event":{"type":"TEXT_MESSAGE_START","messageId":"m1","role":"assistant"}}
+{"seq":3,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"Counting: one, two"}}
+{"seq":4,"event":{"type":"TOOL_CALL_START","toolCallId":"tc1","toolCallName":"slow_report"}}
+{"seq":5,"event":{"type":"TOOL_CALL_ARGS","toolCallId":"tc1","delta":"{}"}}
+{"seq":6,"event":{"type":"TOOL_CALL_END","toolCallId":"tc1"}}
+{"seq":7,"event":{"type":"TEXT_MESSAGE_END","messageId":"m1"}}
+{"seq":8,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r1","outcome":{"type":"cancelled"}}}

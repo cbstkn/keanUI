@@ -1,0 +1,33 @@
+...@../../../../docs/diagrams/_keanu
+direction: right
+
+user: "The agent interfaces\nAngular and React" {class: outside}
+server: "An agent backend\nPOST and SSE" {class: outside}
+contract: "contracts/agent-stream/\nschemas and recorded streams" {class: contract}
+
+package: "web/core/agent-core/" {
+  class: group
+  controller: "Thread controller\nsend, stop, retry, respond, attach" {class: pkg}
+  transport: "Transports\nHTTP, and a fake that plays a recording" {class: pkg}
+  sse: "SSE parser\nbytes to frames" {class: pkg}
+  decode: "Decoder\nchecks events, warns on the unknown" {class: pkg}
+  reducer: "Reducer\npure: thread and event to thread" {class: pkg}
+  attachments: "Attachments\nchecked, uploaded, ready" {class: pkg}
+  view: "View model, /view\nbranches, actions and presentation" {class: pkg}
+  mcp: "Optional MCP host, /mcp\nvalidated fields and isolated apps" {class: pkg}
+  view -> reducer: reads the threads of
+  controller -> transport: reads frames from
+  transport -> sse: parses with
+  controller -> decode: checks each frame with
+  controller -> reducer: folds with
+}
+
+user -> package.controller: subscribes to
+user -> package.attachments: shows
+user -> package.view: draws from
+package.transport -> server: calls
+package.decode -> contract: follows
+package.reducer -> contract: is held to
+client: "Authenticated MCP client" {class: outside}
+client -> package.mcp: supplies verified prompts and resources
+user -> package.mcp: answers and mounts

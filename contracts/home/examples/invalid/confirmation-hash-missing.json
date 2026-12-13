@@ -1,0 +1,38 @@
+{
+  "schema": "ConfirmationRequest",
+  "reason": "A confirmation is bound to the hash of the resolved call.",
+  "expectedError": "'argumentsHash' is a required property",
+  "value": {
+    "id": "Vq3x9mJ2kP0aXzT4wB7nLg",
+    "tool": "cover.open_cover",
+    "effect": "physical",
+    "level": "step_up",
+    "summary": [
+      {
+        "label": "action",
+        "value": "cover.open_cover"
+      },
+      {
+        "label": "target",
+        "value": "\"Garage door\" (cover.garage_door)"
+      },
+      {
+        "label": "data",
+        "value": "{}"
+      },
+      {
+        "label": "risk",
+        "value": "high"
+      }
+    ],
+    "tainted": true,
+    "sources": [
+      {
+        "kind": "tool_result",
+        "ref": "calendar.family"
+      }
+    ],
+    "policyVersion": "2026-12",
+    "expiresAt": "2026-12-09T08:02:00Z"
+  }
+}

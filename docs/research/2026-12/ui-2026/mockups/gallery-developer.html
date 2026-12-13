@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue site, developer (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="lucid.css">
+</head>
+<body>
+<!-- Mockup: the catalogue site, one component page in developer mode. Synthetic content. -->
+<div class="site">
+  <header class="site-head"><span class="product"><span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M3 13V3h2.2l5.6 6.6V3H13v10h-2.2L5.2 6.4V13z"/></svg></span>Components</span><span class="version">0.4.0</span><span class="spacer"></span>
+    <div class="command"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z"/></svg><span>Find a component</span><span class="key">/</span></div>
+    <button class="button ghost square" type="button" aria-label="Dark theme"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q8 0 17 .5t23 1.5q-36 32-56 79t-20 99q0 90 63 153t153 63q52 0 99-18.5t79-51.5q1 12 1.5 19.5t.5 14.5q0 150-105 255T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.67 16.5Q688.67-384 660-384q-114.69 0-195.34-80.66Q384-545.31 384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg></button>
+    <button class="button ghost square" type="button" aria-label="Source repository"><svg class="icon" viewBox="0 -960 960 960" aria-hidden="true"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h279v60H180v600h600v-279h60v279q0 24-18 42t-42 18H180Zm202-219-42-43 398-398H519v-60h321v321h-60v-218L382-339Z"/></svg></button></header>
+  <nav class="aisle" aria-label="Components"><div class="aisle-track"><a href="#overview">Overview</a><span class="divider" aria-hidden="true"></span><a href="#button" aria-current="page">Button</a><a href="#icon-button">Icon button</a><a href="#field">Field</a><a href="#choices">Choices</a><a href="#segmented">Segmented</a><a href="#menu">Menu</a><span class="divider" aria-hidden="true"></span><a href="#tabs">Tabs</a><a href="#pager">Pager</a><a href="#page-header">Page header</a><a href="#shell">App shell</a><span class="divider" aria-hidden="true"></span><a href="#notice">Notice</a><a href="#toast">Toast</a><a href="#dialog">Dialog</a><a href="#sheet">Sheet</a><a href="#empty">Empty state</a><a href="#skeleton">Skeleton</a><span class="divider" aria-hidden="true"></span><a href="#table">Table</a><a href="#status">Status chip</a><a href="#avatar">Avatar</a><a href="#chart">Chart</a><a href="#kpi">Figure</a><span class="divider" aria-hidden="true"></span><a href="#composer">Composer</a><a href="#thread">Thread</a><a href="#tool-call">Tool call</a></div><a class="more" href="#all">All 116 <svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z"/></svg></a></nav>
+  <main class="doc">
+    <div class="doc-head">
+      <div class="crumb"><span>Actions</span><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M530-481 332-679l43-43 241 241-241 241-43-43 198-198Z"/></svg><span>Button</span></div>
+      <div class="doc-title">
+        <div><h1>Button</h1><p>Starts an action. One primary button per view; the label says what happens.</p></div>
+        <div class="facts"><span class="badge success">Angular and React</span><span class="badge">Parity checked</span><span class="badge">WCAG 2.2 AA</span></div>
+      </div>
+    </div>
+    <div class="modes">
+      <div class="segmented" role="group" aria-label="Mode"><button type="button" aria-pressed="false">Preview</button><button type="button" aria-pressed="true">Developer</button><button type="button" aria-pressed="false">Setup</button></div>
+      <button class="button" type="button" aria-label="Full screen"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h279v60H180v600h600v-279h60v279q0 24-18 42t-42 18H180Zm202-219-42-43 398-398H519v-60h321v321h-60v-218L382-339Z"/></svg><span class="wide-only">Full screen</span></button>
+    </div>
+    <section class="panel code" aria-label="Code">
+      <div class="code-bar" role="tablist">
+        <a class="tab" role="tab" aria-selected="false" href="#">HTML</a>
+        <a class="tab" role="tab" aria-selected="false" href="#">CSS</a>
+        <a class="tab" role="tab" aria-selected="true" href="#">Angular</a>
+        <a class="tab" role="tab" aria-selected="false" href="#">React</a>
+        <span class="grow"></span>
+        <span class="copied wide-only"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg>Copied</span>
+        <button class="button ghost small" type="button"><svg class="icon small" viewBox="0 -960 960 960" aria-hidden="true"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-620h60v620h500v60H180Zm120-180v-560 560Z"/></svg>Copy</button>
+      </div>
+      <pre class="listing"><span class="line"><span class="at">import</span> { Component } <span class="at">from</span> <span class="st">'@angular/core'</span>;</span><span class="line"><span class="at">import</span> { KeanuButton } <span class="at">from</span> <span class="st">'@keanui/ui'</span>;</span><span class="line"> </span><span class="line">@Component({</span><span class="line">  selector: <span class="st">'app-invite-actions'</span>,</span><span class="line">  imports: [KeanuButton],</span><span class="line">  template: `</span><span class="line">    &lt;button type=<span class="st">"button"</span> keanuButton <span class="at">class</span>=<span class="st">"keanu-button-primary"</span> icon=<span class="st">"send"</span>&gt;Send invitation&lt;/button&gt;</span><span class="line">    &lt;button type=<span class="st">"button"</span> keanuButton&gt;Save draft&lt;/button&gt;</span><span class="line">  `,</span><span class="line">})</span><span class="line"><span class="at">export</span> <span class="at">class</span> InviteActions {}</span></pre>
+    </section>
+    <div class="ways">
+      <section class="panel table-wrap" aria-label="Tokens">
+        <div class="panel-head"><h2>Tokens it reads</h2><span class="muted">From @keanui/design</span></div>
+        <table class="table token-table">
+          <thead><tr><th>Token</th><th>Value</th><th class="wide-only">Role</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">--keanu-color-accent</td><td><span class="swatch-box" style="background:var(--keanu-color-accent)"></span><span class="mono v-ql">#2457d6</span><span class="mono v-qd">#7ea4ff</span><span class="mono v-ll">#0a63d6</span><span class="mono v-ld">#3d8bff</span></td><td class="wide-only">Primary fill</td></tr>
+            <tr><td class="mono">--keanu-color-on-accent</td><td><span class="swatch-box" style="background:var(--keanu-color-on-accent)"></span><span class="mono v-ql">#ffffff</span><span class="mono v-qd">#0b1633</span><span class="mono v-ll">#ffffff</span><span class="mono v-ld">#04122b</span></td><td class="wide-only">Primary label</td></tr>
+            <tr><td class="mono">--keanu-color-border-control</td><td><span class="swatch-box" style="background:var(--keanu-color-border-control)"></span><span class="mono v-ql">#8a8a93</span><span class="mono v-qd">#6e6e78</span><span class="mono v-ll">#8e8e96</span><span class="mono v-ld">#6f6f78</span></td><td class="wide-only">Plain outline</td></tr>
+            <tr><td class="mono">--keanu-radius-small</td><td><span class="mono v-ql">6px</span><span class="mono v-qd">6px</span><span class="mono v-ll">8px</span><span class="mono v-ld">8px</span></td><td class="wide-only">Corners</td></tr>
+            <tr><td class="mono">--keanu-control-height</td><td><span class="mono">36px, 44px on a phone</span></td><td class="wide-only">Visible height</td></tr>
+            <tr><td class="mono">--keanu-target-size</td><td><span class="mono">44px</span></td><td class="wide-only">Hit area</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="panel table-wrap" aria-label="Inputs">
+        <div class="panel-head"><h2>Inputs</h2><span class="muted">Same names in both</span></div>
+        <table class="table token-table">
+          <thead><tr><th>Name</th><th>Values</th><th class="wide-only">Default</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">icon</td><td>an icon of the set</td><td class="wide-only">none</td></tr>
+            <tr><td class="mono">icons</td><td class="mono">none, leading, only</td><td class="wide-only mono">leading</td></tr>
+            <tr><td class="mono">density</td><td class="mono">compact, standard, comfortable</td><td class="wide-only">the brand's</td></tr>
+            <tr><td class="mono">class</td><td class="mono">keanu-button-primary, -danger</td><td class="wide-only">plain</td></tr>
+            <tr><td class="mono">aria-busy</td><td class="mono">true, false</td><td class="wide-only mono">false</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

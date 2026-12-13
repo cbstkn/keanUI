@@ -1,0 +1,67 @@
+// keanu-messages: the floating messages of the application. Parts: -host (the element of the component, which lays
+// out nothing itself), the region (the class keanu-messages, an aside), -list, -more. State: data-width (narrow,
+// regular, wide) on the root, data-keanu-density, and the class keanu-messages-leaving while the last one leaves.
+@mixin messages() {
+  .keanu-messages-host {
+    display: contents;
+  }
+  .keanu-messages-host .keanu-messages {
+    position: fixed;
+    z-index: 990;
+    inset-block-start: var(--keanu-messages-top, var(--keanu-space-2));
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    width: min(34rem, calc(100vw - 1.5rem));
+  }
+  .keanu-messages-host[data-width='narrow'] .keanu-messages {
+    width: min(22rem, calc(100vw - 1.5rem));
+  }
+  .keanu-messages-host[data-width='wide'] .keanu-messages {
+    width: min(48rem, calc(100vw - 1.5rem));
+  }
+  .keanu-messages-host {
+    // The stack never leaves the viewport (twice the text size, a short window): it scrolls inside itself, and a
+    // scroll that reaches its end does not move the page. Its padding keeps the shadows and focus rings of the
+    // messages from being clipped; its negative margin keeps the column where it was. It reaches the bottom of the
+    // viewport at most, its last message a padding above it.
+    .keanu-messages-list {
+      --keanu-messages-room: var(--keanu-space-3);
+      container: keanu-messages / inline-size;
+      display: grid;
+      gap: var(--keanu-space-2);
+      margin: calc(-1 * var(--keanu-messages-room));
+      padding: var(--keanu-messages-room);
+      max-height: calc(100vh - var(--keanu-messages-top, var(--keanu-space-2)) + var(--keanu-messages-room));
+      max-height: calc(100dvh - var(--keanu-messages-top, var(--keanu-space-2)) + var(--keanu-messages-room));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      // A message brought into view (by the focus) comes whole, out of the padding.
+      scroll-padding-block: var(--keanu-messages-room);
+    }
+    // What a phone folds, as a message would float: at the end of the column, over the page.
+    .keanu-messages-more {
+      justify-self: end;
+      box-shadow: var(--keanu-shadow-2);
+    }
+    // The last message leaves with the column; reduced motion makes the duration zero, and it goes at once.
+    .keanu-messages-leaving {
+      animation: keanu-messages-out var(--keanu-duration-short) var(--keanu-easing-exit) forwards;
+      pointer-events: none;
+    }
+  }
+  // A message slides in; it does not fade, so its text has its contrast from the first frame. The question's notice
+  // is its own and does not slide. Below the weight of a notice that leaves, whose animation takes over.
+  :where(.keanu-messages-list) > .keanu-notice {
+    animation: keanu-message-in var(--keanu-duration-medium) var(--keanu-easing-enter);
+  }
+  @keyframes keanu-message-in {
+    from {
+      translate: 0 -8px;
+    }
+  }
+  @keyframes keanu-messages-out {
+    to {
+      opacity: 0;
+    }
+  }
+}

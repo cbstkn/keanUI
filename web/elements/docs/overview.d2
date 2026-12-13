@@ -1,0 +1,19 @@
+...@../../../docs/diagrams/_keanu
+direction: down
+
+core: "Shared logic, manifest and messages\nui-core" {class: pkg}
+theme: "Brands, styles and components\ndesign · ui-css" {class: pkg}
+bundle: "Build once\nelements.mjs + elements.css" {class: pkg}
+page: "Plain HTML\ncustom elements registry" {class: outside}
+controls: "Native controls in light DOM\nlabel · input · fieldset · button" {class: tech}
+form: "Validation, reset, FormData" {class: contract}
+table: "Shared store\nsearch, sort and paginate" {class: pkg}
+views: "Table or cards\npagechange · tablechange" {class: contract}
+
+core -> bundle
+theme -> bundle
+bundle -> page: "same-origin assets"
+page -> controls
+controls -> form
+page -> table
+table -> views

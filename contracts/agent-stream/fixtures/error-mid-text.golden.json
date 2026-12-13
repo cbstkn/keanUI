@@ -1,0 +1,44 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "The contract sta",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "error",
+      "error": {
+        "code": "provider_unavailable",
+        "message": "The model stopped answering."
+      }
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "error",
+    "active": false,
+    "runId": "r1",
+    "end": "error",
+    "interrupts": [],
+    "open": [],
+    "chunks": {},
+    "error": {
+      "code": "provider_unavailable",
+      "message": "The model stopped answering."
+    }
+  },
+  "agentState": {},
+  "lastSeq": 4,
+  "warnings": []
+}

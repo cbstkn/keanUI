@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "dist",
+  "lib": {
+    "entryFile": "src/public-api.ts"
+  },
+  "assets": [{ "input": "node_modules/@keanui/agent-css/i18n", "glob": "*.json", "output": "i18n" }],
+  "allowedNonPeerDependencies": ["@keanui/design", "@keanui/agent-core", "@keanui/agent-css", "@keanui/agent-markdown"]
+}

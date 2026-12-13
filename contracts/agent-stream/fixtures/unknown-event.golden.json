@@ -1,0 +1,60 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "Still here.",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "error",
+      "error": {
+        "code": "unknown_outcome",
+        "message": "The run ended in a way this version does not know."
+      }
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "error",
+    "active": false,
+    "runId": "r1",
+    "end": "error",
+    "error": {
+      "code": "unknown_outcome",
+      "message": "The run ended in a way this version does not know."
+    },
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {},
+  "lastSeq": 6,
+  "warnings": [
+    {
+      "code": "unknown_event",
+      "detail": "FUTURE_EVENT",
+      "seq": 2
+    },
+    {
+      "code": "unknown_property",
+      "detail": "TEXT_MESSAGE_START/futureField",
+      "seq": 3
+    },
+    {
+      "code": "unrecognised_value",
+      "detail": "RUN_FINISHED/outcome",
+      "seq": 6
+    }
+  ]
+}

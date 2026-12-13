@@ -1,0 +1,24 @@
+...@../../../docs/diagrams/_keanu
+direction: right
+
+client: "@keanui/agent-core\nfolds a stream to a thread" {class: pkg}
+emitter: "An agent backend\nemits the stream" {class: outside}
+upstream: "AG-UI 1.0\nthe protocol's own schema" {class: outside}
+
+contract: "contracts/agent-stream/" {
+  class: group
+  protocol: "ag-ui-1.0.schema.json\nthe pinned copy, 31 events" {class: contract}
+  extensions: "extensions.schema.json\nsources, citations, grounding" {class: contract}
+  binding: "openapi.yaml\nrun, replay, active run, cancel" {class: contract}
+  thread: "thread.schema.json\nwhat a client holds" {class: contract}
+  fixtures: "fixtures/\nrecorded streams and golden threads" {class: pkg}
+  fixtures -> protocol: validate against
+  fixtures -> extensions: validate against
+  fixtures -> thread: goldens match
+}
+
+contract.protocol -> upstream: copies
+emitter -> contract.binding: implements
+emitter -> contract.fixtures: must reproduce
+client -> contract.binding: calls
+client -> contract.fixtures: must fold

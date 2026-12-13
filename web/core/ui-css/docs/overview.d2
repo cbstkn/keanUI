@@ -1,0 +1,24 @@
+...@../../../../docs/diagrams/_keanu
+direction: right
+
+app: "Project application\nits global styles" {class: tech}
+design: "@keanui/design\ntokens · base()" {class: pkg}
+
+css: web/core/ui-css/ {
+  class: group
+  shared: "Shared\nworkspace · phone menu · records\nstyle details · motion · materials\nbuttons · fields\noverlays · layout utilities" {class: pkg}
+  components: "Pages · PasswordField\nCarousel · Consent · Assistant\none partial per component\nkeanu-<name>-<part>" {class: pkg}
+  index: "styles(layer)\nscss/_index.scss" {class: contract}
+  dist: "dist/\nall.css · layered.css\ncomponents/*.css" {class: pkg}
+  index -> shared: includes
+  index -> components: includes, after
+  index -> dist: compiled to
+}
+
+angular: "@keanui/ui\nhost and part classes\nkeanu-sheet on the CDK pane" {class: pkg}
+react: "@keanui/ui-react\nshared class contract" {class: outside}
+
+app -> css.index: "@include ui.styles()"
+css.components -> design: reads var(--keanu-*) of
+angular -> css.components: renders the classes of
+react -> css.components: renders the classes of

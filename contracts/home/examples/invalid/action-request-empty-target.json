@@ -1,0 +1,13 @@
+{
+  "schema": "ActionRequest",
+  "reason": "A target names at least one thing; the house resolves it, it does not guess.",
+  "expectedError": "should be non-empty",
+  "value": {
+    "domain": "light",
+    "action": "turn_on",
+    "target": {},
+    "data": {
+      "brightness_pct": 60
+    }
+  }
+}

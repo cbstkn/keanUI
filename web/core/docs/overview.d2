@@ -1,0 +1,26 @@
+...@../../../docs/diagrams/_keanu
+direction: right
+
+angular: "web/angular/\nAngular packages" {class: tech; icon: ../../../docs/diagrams/icons/angular.svg}
+react: "web/react/\nReact packages" {class: tech; icon: ../../../docs/diagrams/icons/react.svg}
+guards: "@keanui/ui-guards\nweb/guards/" {class: pkg}
+wire: "contracts/agent-stream/\nthe agent wire and its fixtures" {class: contract}
+
+core: "web/core/" {
+  class: group
+  uicss: "@keanui/ui-css\nshared styles" {class: pkg}
+  uicore: "@keanui/ui-core\nlogic · manifest" {class: pkg}
+  agentcore: "@keanui/agent-core\nstream client" {class: pkg}
+  markdown: "@keanui/agent-markdown\nsafe streaming Markdown" {class: pkg}
+  agentcss: "@keanui/agent-css\nagent styles" {class: pkg}
+  agentcss -> uicss: extends
+}
+
+angular -> core.uicore: wraps
+angular -> core.uicss: draws with
+angular -> core.agentcore: drives
+react -> core.uicore: wraps
+react -> core.uicss: draws with
+react -> core.agentcore: drives
+core.agentcore -> wire: follows
+guards -> core.uicore: reads the manifest of

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home, quiet proposal (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+</head>
+<body>
+<!-- Mockup: the home panel. Live readings and one chart carry the colour; rooms are cards, never cards in cards. -->
+{{shell:home:Home}}
+    <div class="page">
+      <header class="header">
+        <div><h1>Home</h1><p>Thursday 11 December, 18:40 <span class="live">Live</span></p></div>
+        <div class="scenes" role="group" aria-label="Scenes">
+          <button class="scene" type="button" aria-pressed="false">{{icon:light-mode:small}}Morning</button>
+          <button class="scene" type="button" aria-pressed="true">{{icon:dark-mode:small}}Evening</button>
+          <button class="scene" type="button" aria-pressed="false">{{icon:lock:small}}Away</button>
+        </div>
+      </header>
+      <div class="notice warning">{{icon:warning}}<span class="body"><strong>The kitchen window is open</strong><span>It is 7.5 °C outside and the heating is on in the kitchen</span></span><button class="button small" type="button">Remind me at 19:00</button></div>
+      <div class="grid-4">
+        <section class="panel kpi"><span class="label">Indoors</span><span class="value">20.4<span class="unit">°C</span></span><span class="trend"><span class="delta up">↑ 0.6 °C</span>since 17:00</span></section>
+        <section class="panel kpi"><span class="label">Outdoors</span><span class="value">7.5<span class="unit">°C</span></span><span class="trend">Low tonight 3 °C</span></section>
+        <section class="panel kpi"><span class="label">Using now</span><span class="value">412<span class="unit">W</span></span><span class="trend"><span class="delta up">↓ 18%</span>vs this time yesterday</span><div class="spark">{{spark:power}}</div></section>
+        <section class="panel kpi"><span class="label">Today</span><span class="value">6.8<span class="unit">kWh</span></span><span class="trend"><span>{{money:2.31}} so far</span></span><div class="spark">{{spark:power}}</div></section>
+      </div>
+      <section class="panel" aria-labelledby="energy"><div class="panel-head"><h2 id="energy">Energy by hour</h2><div class="legend"><span><i class="swatch"></i>This hour</span><span><i class="swatch reference"></i>Earlier today</span></div></div><div class="chart">{{chart:energy}}</div></section>
+      <div class="rooms">
+        <section class="panel room"><div class="room-head"><span><h3>Living room</h3><p>2 people</p></span><span class="status success">Occupied</span></div><div class="reading"><span class="big">19.8<span class="unit">°C</span></span><span class="facts"><span>{{icon:light-mode}}2 of 3 on</span><span>CO₂ 640 ppm</span></span></div><div class="controls"><span class="muted" style="font-size: 0.8125rem">Blinds</span><span class="slider"><span class="fill" style="width: 40%"></span><span class="thumb" style="left: 40%"></span></span><span class="mono muted">40%</span></div></section>
+        <section class="panel room"><div class="room-head"><span><h3>Kitchen</h3><p>Window open</p></span><span class="status warning">Heating on</span></div><div class="reading"><span class="big">21.0<span class="unit">°C</span></span><span class="facts"><span>{{icon:light-mode}}1 of 2 on</span><span>CO₂ 580 ppm</span></span></div><div class="controls"><span class="muted" style="font-size: 0.8125rem">Lights</span><span class="grow"></span><span class="switch on" role="switch" aria-checked="true"></span></div></section>
+        <section class="panel room"><div class="room-head"><span><h3>Study</h3><p>Empty since 16:10</p></span><span class="status">Vacant</span></div><div class="reading"><span class="big">18.6<span class="unit">°C</span></span><span class="facts"><span>{{icon:light-mode}}All off</span><span>CO₂ 470 ppm</span></span></div><div class="controls"><span class="muted" style="font-size: 0.8125rem">Heating</span><span class="grow"></span><span class="switch" role="switch" aria-checked="false"></span></div></section>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

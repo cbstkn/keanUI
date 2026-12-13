@@ -1,0 +1,323 @@
+// The fields of an application's forms, included once by styles(): a field with its label, its control and a hint or
+// an error under it, and the controls themselves.
+//
+//   <div class="keanu-field">
+//     <label class="keanu-field-label" for="name">Name</label>
+//     <input id="name" class="keanu-input" aria-describedby="name-hint" />
+//     <p id="name-hint" class="keanu-field-hint">As it appears on the invoices.</p>
+//   </div>
+//
+// A `<label class="keanu-field">` may hold its words and its control instead. The control's edge has 3:1 on its
+// surface (`--keanu-color-border-control`), so the reader sees where to write; it takes the whole width of its field
+// and never less than a 44 px target. Its paddings follow the density around it.
+//
+// The choices are fields too: a checkbox, a radio or a switch (`role="switch"`, a setting that applies at once) inside
+// a `<label class="keanu-choice">`, which is the 44 px target, and the choices that answer one question in a
+// `<fieldset class="keanu-choices">` whose `<legend>` asks it:
+//
+//   <fieldset class="keanu-choices">
+//     <legend class="keanu-choices-legend">Privacy</legend>
+//     <label class="keanu-choice"><input type="radio" name="privacy" class="keanu-radio" checked /> Private</label>
+//     <label class="keanu-choice"><input type="radio" name="privacy" class="keanu-radio" /> Public</label>
+//   </fieldset>
+//   <label class="keanu-choice"><input type="checkbox" role="switch" class="keanu-switch" /> Read answers aloud</label>
+@mixin fields() {
+  .keanu-field {
+    display: grid;
+    align-content: start;
+    gap: var(--keanu-space-1);
+    min-width: 0;
+  }
+  .keanu-field-label {
+    font-weight: var(--keanu-font-weight-medium);
+  }
+  .keanu-field-hint {
+    margin: 0;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+  }
+
+  .keanu-input,
+  .keanu-select,
+  .keanu-textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--keanu-control-height, var(--keanu-target-size));
+    margin: 0;
+    padding: var(--keanu-control-padding-block) var(--keanu-space-3);
+    border: 1px solid var(--keanu-color-border-control);
+    // A modern style fills the field (its edge keeps 3:1) and rounds it more; the fallbacks are classic.
+    border-radius: var(--keanu-radius-field, var(--keanu-radius-small));
+    background-color: var(--keanu-field-background, var(--keanu-color-surface));
+    color: var(--keanu-color-text);
+    font: inherit;
+    line-height: var(--keanu-line-height-body);
+    transition:
+      border-color var(--keanu-duration-short) var(--keanu-easing-standard),
+      background-color var(--keanu-duration-short) var(--keanu-easing-standard),
+      box-shadow var(--keanu-duration-medium) var(--keanu-easing-enter);
+  }
+
+  // The browser's default grey can fall below 4.5:1 on a tinted field. Both the resting and focused
+  // surfaces pass the contrast guard with the muted role, provided no browser opacity weakens it.
+  .keanu-input::placeholder,
+  .keanu-textarea::placeholder {
+    color: var(--keanu-color-text-muted);
+    opacity: 1;
+  }
+
+  // A list draws its chevron in the colour of its text, two triangles of a gradient (no colour written here), and
+  // keeps room for it. It takes the width of its column: where the column is narrower than an option, the option
+  // ends in an ellipsis rather than pushing the page sideways.
+  .keanu-select {
+    appearance: none;
+    padding-inline-end: calc(var(--keanu-space-3) * 2 + 0.75em);
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      right calc(var(--keanu-space-3) + 0.375em) top 55%,
+      right var(--keanu-space-3) top 55%;
+    background-size: 0.375em 0.375em;
+    background-repeat: no-repeat;
+    text-overflow: ellipsis;
+  }
+  .keanu-select:dir(rtl) {
+    background-position:
+      left var(--keanu-space-3) top 55%,
+      left calc(var(--keanu-space-3) + 0.375em) top 55%;
+  }
+
+  // A text area starts at three lines and grows with what is written where the browser can, up to half the window.
+  .keanu-textarea {
+    min-height: calc(4.5em + 2 * var(--keanu-control-padding-block));
+    resize: vertical;
+  }
+  @supports (field-sizing: content) {
+    .keanu-textarea {
+      field-sizing: content;
+      max-height: 50vh;
+    }
+  }
+
+  // A field the reader must correct: a thicker edge in the danger colour, with its explanation under it
+  // (`keanuFieldError`), so the colour is never the only sign.
+  .keanu-input[aria-invalid=true],
+  .keanu-select[aria-invalid=true],
+  .keanu-textarea[aria-invalid=true] {
+    border-color: var(--keanu-color-danger);
+    box-shadow: inset 0 0 0 1px var(--keanu-color-danger);
+  }
+
+  // A field that cannot be used now: quieter, and says so to a pointer.
+  .keanu-input:disabled,
+  .keanu-select:disabled,
+  .keanu-textarea:disabled {
+    border-color: var(--keanu-color-border);
+    background-color: var(--keanu-color-surface-subtle);
+    color: var(--keanu-color-text-muted);
+    cursor: not-allowed;
+  }
+
+  // The focus ring of base(), stated here so a field drawn by this class keeps it whatever a page sets.
+  .keanu-input:focus-visible,
+  .keanu-select:focus-visible,
+  .keanu-textarea:focus-visible {
+    outline: 2px solid var(--keanu-color-focus);
+    outline-offset: 2px;
+    // A modern style: the field lights up to its surface and a halo of the focus colour grows around the ring.
+    background-color: var(--keanu-field-focus-background, var(--keanu-field-background, var(--keanu-color-surface)));
+    box-shadow: var(--keanu-focus-glow, none);
+  }
+  .keanu-input[aria-invalid=true]:focus-visible,
+  .keanu-select[aria-invalid=true]:focus-visible,
+  .keanu-textarea[aria-invalid=true]:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--keanu-color-danger);
+  }
+
+  @media (hover: hover) {
+    .keanu-input:hover:not(:disabled, [aria-invalid=true]),
+    .keanu-select:hover:not(:disabled, [aria-invalid=true]),
+    .keanu-textarea:hover:not(:disabled, [aria-invalid=true]) {
+      border-color: var(--keanu-color-text-muted);
+    }
+  }
+
+  // `font: inherit` above would undo what base() gives every field on a touch screen: a phone zooms the page into a
+  // field whose text is under 16 px.
+  @media (pointer: coarse) {
+    .keanu-input,
+    .keanu-select,
+    .keanu-textarea {
+      font-size: max(1rem, 1em);
+    }
+  }
+
+  @include choices();
+}
+
+// The choices: the stylesheet draws each control (`appearance: none`) so that every colour is a token. Its edge has
+// 3:1 on its surface, as a field's; a chosen control takes the accent, and its mark the colour on the accent. The mark
+// is the control's `::before`, shown by a scale, so it never moves the words beside it.
+@mixin choices() {
+  .keanu-choice {
+    display: flex;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    box-sizing: border-box;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    min-width: var(--keanu-target-size);
+    min-height: var(--keanu-target-size);
+    cursor: pointer;
+  }
+  .keanu-choice:has(:disabled) {
+    color: var(--keanu-color-text-muted);
+    cursor: not-allowed;
+  }
+
+  .keanu-checkbox,
+  .keanu-radio,
+  .keanu-switch {
+    appearance: none;
+    display: inline-grid;
+    flex: none;
+    place-content: center;
+    box-sizing: border-box;
+    margin: 0;
+    border: 2px solid var(--keanu-color-border-control);
+    background-color: var(--keanu-color-surface);
+    font: inherit;
+    cursor: pointer;
+  }
+  .keanu-checkbox,
+  .keanu-radio {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+  .keanu-checkbox {
+    border-radius: var(--keanu-radius-small);
+  }
+  .keanu-radio {
+    border-radius: var(--keanu-radius-full);
+  }
+  .keanu-checkbox::before,
+  .keanu-radio::before {
+    content: '';
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    scale: 0;
+  }
+  .keanu-checkbox::before {
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+    background-color: var(--keanu-color-on-accent);
+  }
+  .keanu-radio::before {
+    inline-size: 0.625em;
+    block-size: 0.625em;
+    border-radius: var(--keanu-radius-full);
+    background-color: var(--keanu-color-accent);
+  }
+  .keanu-checkbox:checked,
+  .keanu-radio:checked,
+  .keanu-switch:checked {
+    border-color: var(--keanu-color-accent);
+  }
+  .keanu-checkbox:checked,
+  .keanu-checkbox:indeterminate,
+  .keanu-switch:checked {
+    background-color: var(--keanu-color-accent);
+  }
+  .keanu-checkbox:checked::before,
+  .keanu-radio:checked::before {
+    scale: 1;
+  }
+  // Mixed: some of what it stands for is chosen. A bar, not a tick.
+  .keanu-checkbox:indeterminate {
+    border-color: var(--keanu-color-accent);
+  }
+  .keanu-checkbox:indeterminate::before {
+    clip-path: inset(38% 0);
+    scale: 1;
+  }
+
+  // The switch: a track twice as long as it is high, and its thumb at the start (off) or at the end (on).
+  .keanu-switch {
+    place-content: center start;
+    padding: 2px;
+    inline-size: 2.75em;
+    block-size: 1.5em;
+    border-radius: var(--keanu-radius-full);
+  }
+  .keanu-switch::before {
+    content: '';
+    inline-size: calc(1.5em - 8px);
+    block-size: calc(1.5em - 8px);
+    border-radius: var(--keanu-radius-full);
+    background-color: var(--keanu-color-text-muted);
+    transition: translate var(--keanu-duration-short) var(--keanu-easing-standard);
+  }
+  .keanu-switch:checked::before {
+    background-color: var(--keanu-color-on-accent);
+    translate: calc(2.75em - 1.5em);
+  }
+  .keanu-switch:checked:dir(rtl)::before {
+    translate: calc(-1 * (2.75em - 1.5em));
+  }
+
+  // A control that cannot be used now: quieter, chosen or not, and says so to a pointer.
+  .keanu-checkbox:disabled,
+  .keanu-radio:disabled,
+  .keanu-switch:disabled {
+    border-color: var(--keanu-color-border);
+    background-color: var(--keanu-color-surface-subtle);
+    cursor: not-allowed;
+  }
+  .keanu-checkbox:disabled:checked,
+  .keanu-checkbox:disabled:indeterminate,
+  .keanu-switch:disabled:checked {
+    border-color: var(--keanu-color-text-muted);
+    background-color: var(--keanu-color-text-muted);
+  }
+  .keanu-radio:disabled::before {
+    background-color: var(--keanu-color-text-muted);
+  }
+
+  .keanu-checkbox:focus-visible,
+  .keanu-radio:focus-visible,
+  .keanu-switch:focus-visible {
+    outline: 2px solid var(--keanu-color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .keanu-choice:hover .keanu-checkbox:not(:disabled, :checked, :indeterminate),
+    .keanu-choice:hover .keanu-radio:not(:disabled, :checked),
+    .keanu-choice:hover .keanu-switch:not(:disabled, :checked) {
+      border-color: var(--keanu-color-text-muted);
+    }
+  }
+
+  // With forced colours the browser replaces every background: the mark is drawn in the text's system colour.
+  @media (forced-colors: active) {
+    .keanu-checkbox::before,
+    .keanu-radio::before,
+    .keanu-switch::before {
+      background-color: CanvasText;
+    }
+  }
+
+  .keanu-choices {
+    display: grid;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .keanu-choices-legend {
+    margin-block-end: var(--keanu-space-1);
+    padding: 0;
+    font-weight: var(--keanu-font-weight-medium);
+  }
+}

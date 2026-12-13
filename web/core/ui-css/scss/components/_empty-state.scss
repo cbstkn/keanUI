@@ -1,0 +1,48 @@
+// keanu-empty-state: why a list is empty. Parts: -body, -icon, -heading, -help. State: data-keanu-density.
+@mixin empty-state() {
+  .keanu-empty-state {
+    display: block;
+    grid-column: 1 / -1;
+
+    .keanu-empty-state-body {
+      display: grid;
+      justify-items: center;
+      gap: var(--keanu-space-2);
+      padding: var(--keanu-space-8) var(--keanu-space-4);
+      border: 1px solid var(--keanu-edge, var(--keanu-color-border));
+      border-radius: var(--keanu-card-radius, var(--keanu-radius-medium));
+      background: var(--keanu-color-surface);
+      box-shadow: var(--keanu-shadow-panel, none);
+      color: var(--keanu-color-text);
+      text-align: center;
+    }
+    .keanu-empty-state-heading {
+      margin: 0;
+      font-family: var(--keanu-font-display);
+      font-size: var(--keanu-font-size-section);
+      font-weight: var(--keanu-font-weight-display);
+      line-height: var(--keanu-line-height-tight);
+    }
+    .keanu-empty-state-help {
+      margin: 0;
+      color: var(--keanu-color-text-muted);
+    }
+  }
+  .keanu-empty-state[data-keanu-density='compact'] .keanu-empty-state-body {
+    gap: var(--keanu-space-1);
+    padding: var(--keanu-space-4) var(--keanu-space-3);
+  }
+  .keanu-empty-state[data-keanu-density='comfortable'] .keanu-empty-state-body {
+    gap: var(--keanu-space-3);
+    padding: var(--keanu-space-12) var(--keanu-space-6);
+  }
+  // A modern style sets the icon in a round well of the accent tint.
+  .keanu-empty-state .keanu-empty-state-icon {
+    box-sizing: content-box;
+    padding: var(--keanu-icon-well-pad, 0);
+    border-radius: var(--keanu-radius-full);
+    background: var(--keanu-icon-well, transparent);
+    color: var(--keanu-icon-well-ink, var(--keanu-color-text-muted));
+    font-size: 1.25rem;
+  }
+}

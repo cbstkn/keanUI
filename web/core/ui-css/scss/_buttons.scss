@@ -1,0 +1,162 @@
+// The buttons of the components' own templates, for the application's dialogs too:
+// `keanu-button` (with `-primary`, `-plain` or `-danger`, and `-icon-only` for the 44 px square of an
+// icon-only `keanuButton`), `keanu-icon-button` (44 px square, for an icon with a name) and
+// `keanu-link-button` (a button that reads as a link).
+@mixin buttons() {
+  .keanu-button,
+  .keanu-icon-button,
+  .keanu-link-button {
+    // The containing block of a label hidden inside (`.keanu-visually-hidden`): placed against the page, it would
+    // make a page whose content scrolls inside a shell scroll as a whole.
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--keanu-space-2);
+    min-width: var(--keanu-target-size);
+    min-height: var(--keanu-target-size);
+    font: inherit;
+    cursor: pointer;
+    transition:
+      background-color var(--keanu-duration-short) var(--keanu-easing-standard),
+      border-radius var(--keanu-duration-short) var(--keanu-easing-standard),
+      box-shadow var(--keanu-duration-short) var(--keanu-easing-standard),
+      translate var(--keanu-duration-short) var(--keanu-easing-standard),
+      scale var(--keanu-duration-short) var(--keanu-easing-standard);
+  }
+
+  // A modern style (tokens of @keanui/design) makes the secondary button a raised or tonal fill rather than an outline,
+  // with its own radius and height; each fallback is the classic value.
+  .keanu-button {
+    min-height: var(--keanu-control-height, var(--keanu-target-size));
+    padding: var(--keanu-control-padding-block) var(--keanu-control-padding-inline);
+    border: 1px solid var(--keanu-button-secondary-border, var(--keanu-color-border-control));
+    border-radius: var(--keanu-radius-control, var(--keanu-radius-small));
+    background: var(--keanu-button-secondary-background, var(--keanu-color-surface));
+    box-shadow: var(--keanu-shadow-raised, none);
+    color: var(--keanu-color-text);
+    font-weight: var(--keanu-font-weight-strong);
+    line-height: var(--keanu-line-height-tight);
+    text-align: center;
+  }
+  .keanu-button-primary {
+    border-radius: var(--keanu-primary-radius, var(--keanu-radius-control, var(--keanu-radius-small)));
+    border-color: var(--keanu-color-accent);
+    background: var(--keanu-color-accent);
+    background-image: var(--keanu-accent-gradient, none);
+    box-shadow: var(--keanu-shadow-button, none);
+    color: var(--keanu-color-on-accent);
+  }
+  // Secondary actions identified by a label and an icon keep the full target and focus ring.
+  .keanu-button-plain {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    color: var(--keanu-color-accent);
+    --keanu-button-secondary-hover: var(--keanu-color-surface-accent);
+    --keanu-shadow-card-hover: none;
+    --keanu-hover-lift: none;
+  }
+  .keanu-button-danger {
+    border-color: var(--keanu-color-danger);
+    background: var(--keanu-color-danger);
+    color: var(--keanu-color-on-danger);
+  }
+
+  .keanu-icon-button {
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--keanu-radius-control, var(--keanu-radius-small));
+    background: transparent;
+    color: inherit;
+  }
+
+  .keanu-link-button {
+    justify-content: flex-start;
+    padding: 0;
+    border: 0;
+    border-radius: var(--keanu-radius-small);
+    background: transparent;
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  // Hover is for a pointer that rests: a touch screen keeps `:hover` on what was tapped last, and the tint would
+  // stay behind. A filled button mixes its fill with the text colour (darker on a light theme, lighter on a dark
+  // one), so its words keep their contrast; the others take a tint of their own colour.
+  @media (hover: hover) {
+    .keanu-button:hover:not(:disabled) {
+      background: var(--keanu-button-secondary-hover, var(--keanu-color-surface-subtle));
+      box-shadow: var(--keanu-shadow-card-hover, none);
+      // A modern style lifts the button under the pointer; reduced motion keeps it in place (below).
+      translate: var(--keanu-hover-lift, none);
+    }
+    .keanu-button-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--keanu-color-accent) 82%, var(--keanu-color-text));
+      box-shadow: var(--keanu-shadow-button-hover, none);
+    }
+    .keanu-button-danger:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--keanu-color-danger) 82%, var(--keanu-color-text));
+    }
+    .keanu-icon-button:hover:not(:disabled) {
+      background: color-mix(in srgb, currentColor 8%, transparent);
+    }
+    .keanu-link-button:hover:not(:disabled) {
+      background: color-mix(in srgb, currentColor 8%, transparent);
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  // Pressed, by a pointer, a finger or the keyboard's Space: one step deeper than hover, and after it, so it wins.
+  .keanu-button:active:not(:disabled) {
+    background: color-mix(in srgb, var(--keanu-color-text) 14%, var(--keanu-color-surface));
+    // A modern style presses the button in: back on its surface, a little smaller.
+    translate: none;
+    scale: var(--keanu-press-scale, none);
+  }
+  .keanu-button-primary:active:not(:disabled) {
+    background: color-mix(in srgb, var(--keanu-color-accent) 66%, var(--keanu-color-text));
+  }
+  .keanu-button-danger:active:not(:disabled) {
+    background: color-mix(in srgb, var(--keanu-color-danger) 66%, var(--keanu-color-text));
+  }
+  .keanu-icon-button:active:not(:disabled) {
+    background: color-mix(in srgb, currentColor 16%, transparent);
+  }
+  .keanu-link-button:active:not(:disabled) {
+    background: color-mix(in srgb, currentColor 16%, transparent);
+  }
+
+  // A button of the set that shows only its icon (`keanuButton` with icons="only"): a 44 px square, its words
+  // hidden inside for assistive technology and shown in a tooltip.
+  .keanu-button.keanu-button-icon-only {
+    min-width: var(--keanu-control-height, var(--keanu-target-size));
+    padding: 0;
+  }
+
+  // The focus ring of base(), and in a modern style a soft halo of the focus colour around it.
+  :is(.keanu-button, .keanu-icon-button):focus-visible {
+    box-shadow: var(--keanu-focus-glow, none);
+  }
+
+  // Shape feedback belongs to the primary action. Keep the hit box and icon-only controls fixed.
+  @media (prefers-reduced-motion: no-preference) {
+    .keanu-button-primary:active:not(:disabled, .keanu-button-icon-only) {
+      border-radius: var(--keanu-press-radius, var(--keanu-primary-radius, var(--keanu-radius-control, var(--keanu-radius-small))));
+    }
+  }
+
+  // With reduced motion a button neither rises nor shrinks: the colour alone says it is under the pointer or pressed.
+  @media (prefers-reduced-motion: reduce) {
+    .keanu-button {
+      --keanu-hover-lift: none;
+      --keanu-press-scale: none;
+    }
+  }
+
+  :is(.keanu-button, .keanu-icon-button, .keanu-link-button):disabled {
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}

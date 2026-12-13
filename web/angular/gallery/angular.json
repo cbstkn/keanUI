@@ -1,0 +1,91 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "pnpm",
+    "analytics": false,
+    "cache": {
+      "enabled": false
+    }
+  },
+  "newProjectRoot": ".",
+  "projects": {
+    "gallery": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "gallery",
+      "i18n": {
+        "sourceLocale": {
+          "code": "en",
+          "subPath": "en"
+        },
+        "locales": {
+          "it": {
+            "translation": [
+              "node_modules/@keanui/ui/i18n/messages.it.json",
+              "node_modules/@keanui/agent-ui/i18n/messages.it.json",
+              "src/i18n/messages.it.json"
+            ],
+            "subPath": "it"
+          }
+        }
+      },
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "assets": [{ "glob": "**/*.svg", "input": "public", "output": "/" }],
+            "index": "src/index.html",
+            "tsConfig": "tsconfig.app.json",
+            "polyfills": [
+              "@angular/localize/init"
+            ],
+            "styles": [
+              "@angular/cdk/overlay-prebuilt.css",
+              "src/styles.scss",
+              {
+                "input": "@angular/cdk/overlay-prebuilt.css",
+                "bundleName": "layered",
+                "inject": false
+              },
+              {
+                "input": "src/layered.scss",
+                "bundleName": "layered",
+                "inject": false
+              }
+            ],
+            "outputPath": "dist",
+            "localize": true,
+            "i18nMissingTranslation": "error",
+            "optimization": true,
+            "outputHashing": "all",
+            "sourceMap": false,
+            "budgets": [
+              {
+                "type": "initial",
+                "maximumError": "1mb"
+              },
+              {
+                "type": "anyComponentStyle",
+                "maximumError": "8kb"
+              }
+            ],
+            "loader": {
+              ".jsonl": "text"
+            }
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "buildTarget": "gallery:build",
+            "format": "json",
+            "outputPath": "dist-test/i18n"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "@keanui/agent-ui-react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Agent interface components for React",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/deps.ts && tsc -p tsconfig.build.json",
+    "lint": "eslint src test",
+    "typecheck": "node scripts/deps.ts && tsc -p tsconfig.json",
+    "test": "node scripts/deps.ts && vitest run --environment jsdom"
+  },
+  "dependencies": {
+    "@keanui/agent-core": "workspace:^",
+    "@keanui/agent-css": "workspace:^",
+    "@keanui/agent-markdown": "workspace:^",
+    "@keanui/ui-react": "workspace:^"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "jsdom": "~31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vitest": "~5.1.2"
+  }
+}

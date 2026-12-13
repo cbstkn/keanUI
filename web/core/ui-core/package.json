@@ -1,0 +1,32 @@
+{
+  "name": "@keanui/ui-core",
+  "version": "0.0.0",
+  "description": "The framework-free part of the UI components: stores for feedback, pager, sheets, swipe and tooltip timing, option resolution, the message catalogues and the component manifest",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./manifest": {
+      "types": "./dist/src/manifest.d.ts",
+      "default": "./dist/src/manifest.js"
+    },
+    "./i18n/*": "./i18n/*"
+  },
+  "files": [
+    "dist",
+    "i18n"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=90 --test-coverage-branches=90 --test-coverage-functions=90 \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.0"
+  },
+  "private": true
+}

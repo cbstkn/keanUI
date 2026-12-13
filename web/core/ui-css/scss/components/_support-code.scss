@@ -1,0 +1,30 @@
+// keanu-support-code: the code of a failure, to give to whoever helps, with the way to copy it. Parts: -reference,
+// -label, -value. State: the class keanu-support-code-short on a shortened value.
+@mixin support-code() {
+  .keanu-support-code {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--keanu-space-1) var(--keanu-space-2);
+    font-size: var(--keanu-font-size-small);
+
+    // The containing block of the whole code, hidden here for assistive technology.
+    .keanu-support-code-reference {
+      position: relative;
+    }
+    // One piece: beside its label where it fits, on the next line whole where it does not, and broken only where it
+    // is wider than a line (large text on a phone), rather than push the page sideways.
+    .keanu-support-code-value {
+      display: inline-block;
+      max-width: 100%;
+      margin-inline-start: 0.25em;
+      font-family: var(--keanu-font-mono);
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+    // A shortened code is read and copied whole (its button); selected by hand it would be its two ends.
+    .keanu-support-code-value.keanu-support-code-short {
+      user-select: none;
+    }
+  }
+}

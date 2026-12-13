@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-d2-version="v0.7.1" preserveAspectRatio="xMinYMin meet" viewBox="0 0 2150 478"><svg class="d2-658998224 d2-svg" width="2150" height="478" viewBox="-29 -29 2150 478"><rect x="-29.000000" y="-29.000000" width="2150.000000" height="478.000000" rx="0.000000" class=" fill-N7" stroke-width="0" /><style type="text/css"><![CDATA[
+.d2-658998224 .text-bold {
+	font-family: "d2-658998224-font-bold";
+}
+@font-face {
+	font-family: d2-658998224-font-bold;
+	src: url("data:application/font-woff;base64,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");
+}
+.d2-658998224 .text-italic {
+	font-family: "d2-658998224-font-italic";
+}
+@font-face {
+	font-family: d2-658998224-font-italic;
+	src: url("data:application/font-woff;base64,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");
+}]]></style><style type="text/css"><![CDATA[.shape {
+  shape-rendering: geometricPrecision;
+  stroke-linejoin: round;
+}
+.connection {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blend {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+		.d2-658998224 .fill-N1{fill:#0A0F25;}
+		.d2-658998224 .fill-N2{fill:#676C7E;}
+		.d2-658998224 .fill-N3{fill:#9499AB;}
+		.d2-658998224 .fill-N4{fill:#CFD2DD;}
+		.d2-658998224 .fill-N5{fill:#DEE1EB;}
+		.d2-658998224 .fill-N6{fill:#EEF1F8;}
+		.d2-658998224 .fill-N7{fill:#FFFFFF;}
+		.d2-658998224 .fill-B1{fill:#0D32B2;}
+		.d2-658998224 .fill-B2{fill:#0D32B2;}
+		.d2-658998224 .fill-B3{fill:#E3E9FD;}
+		.d2-658998224 .fill-B4{fill:#E3E9FD;}
+		.d2-658998224 .fill-B5{fill:#EDF0FD;}
+		.d2-658998224 .fill-B6{fill:#F7F8FE;}
+		.d2-658998224 .fill-AA2{fill:#4A6FF3;}
+		.d2-658998224 .fill-AA4{fill:#EDF0FD;}
+		.d2-658998224 .fill-AA5{fill:#F7F8FE;}
+		.d2-658998224 .fill-AB4{fill:#EDF0FD;}
+		.d2-658998224 .fill-AB5{fill:#F7F8FE;}
+		.d2-658998224 .stroke-N1{stroke:#0A0F25;}
+		.d2-658998224 .stroke-N2{stroke:#676C7E;}
+		.d2-658998224 .stroke-N3{stroke:#9499AB;}
+		.d2-658998224 .stroke-N4{stroke:#CFD2DD;}
+		.d2-658998224 .stroke-N5{stroke:#DEE1EB;}
+		.d2-658998224 .stroke-N6{stroke:#EEF1F8;}
+		.d2-658998224 .stroke-N7{stroke:#FFFFFF;}
+		.d2-658998224 .stroke-B1{stroke:#0D32B2;}
+		.d2-658998224 .stroke-B2{stroke:#0D32B2;}
+		.d2-658998224 .stroke-B3{stroke:#E3E9FD;}
+		.d2-658998224 .stroke-B4{stroke:#E3E9FD;}
+		.d2-658998224 .stroke-B5{stroke:#EDF0FD;}
+		.d2-658998224 .stroke-B6{stroke:#F7F8FE;}
+		.d2-658998224 .stroke-AA2{stroke:#4A6FF3;}
+		.d2-658998224 .stroke-AA4{stroke:#EDF0FD;}
+		.d2-658998224 .stroke-AA5{stroke:#F7F8FE;}
+		.d2-658998224 .stroke-AB4{stroke:#EDF0FD;}
+		.d2-658998224 .stroke-AB5{stroke:#F7F8FE;}
+		.d2-658998224 .background-color-N1{background-color:#0A0F25;}
+		.d2-658998224 .background-color-N2{background-color:#676C7E;}
+		.d2-658998224 .background-color-N3{background-color:#9499AB;}
+		.d2-658998224 .background-color-N4{background-color:#CFD2DD;}
+		.d2-658998224 .background-color-N5{background-color:#DEE1EB;}
+		.d2-658998224 .background-color-N6{background-color:#EEF1F8;}
+		.d2-658998224 .background-color-N7{background-color:#FFFFFF;}
+		.d2-658998224 .background-color-B1{background-color:#0D32B2;}
+		.d2-658998224 .background-color-B2{background-color:#0D32B2;}
+		.d2-658998224 .background-color-B3{background-color:#E3E9FD;}
+		.d2-658998224 .background-color-B4{background-color:#E3E9FD;}
+		.d2-658998224 .background-color-B5{background-color:#EDF0FD;}
+		.d2-658998224 .background-color-B6{background-color:#F7F8FE;}
+		.d2-658998224 .background-color-AA2{background-color:#4A6FF3;}
+		.d2-658998224 .background-color-AA4{background-color:#EDF0FD;}
+		.d2-658998224 .background-color-AA5{background-color:#F7F8FE;}
+		.d2-658998224 .background-color-AB4{background-color:#EDF0FD;}
+		.d2-658998224 .background-color-AB5{background-color:#F7F8FE;}
+		.d2-658998224 .color-N1{color:#0A0F25;}
+		.d2-658998224 .color-N2{color:#676C7E;}
+		.d2-658998224 .color-N3{color:#9499AB;}
+		.d2-658998224 .color-N4{color:#CFD2DD;}
+		.d2-658998224 .color-N5{color:#DEE1EB;}
+		.d2-658998224 .color-N6{color:#EEF1F8;}
+		.d2-658998224 .color-N7{color:#FFFFFF;}
+		.d2-658998224 .color-B1{color:#0D32B2;}
+		.d2-658998224 .color-B2{color:#0D32B2;}
+		.d2-658998224 .color-B3{color:#E3E9FD;}
+		.d2-658998224 .color-B4{color:#E3E9FD;}
+		.d2-658998224 .color-B5{color:#EDF0FD;}
+		.d2-658998224 .color-B6{color:#F7F8FE;}
+		.d2-658998224 .color-AA2{color:#4A6FF3;}
+		.d2-658998224 .color-AA4{color:#EDF0FD;}
+		.d2-658998224 .color-AA5{color:#F7F8FE;}
+		.d2-658998224 .color-AB4{color:#EDF0FD;}
+		.d2-658998224 .color-AB5{color:#F7F8FE;}.appendix text.text{fill:#0A0F25}.md{--color-fg-default:#0A0F25;--color-fg-muted:#676C7E;--color-fg-subtle:#9499AB;--color-canvas-default:#FFFFFF;--color-canvas-subtle:#EEF1F8;--color-border-default:#0D32B2;--color-border-muted:#0D32B2;--color-neutral-muted:#EEF1F8;--color-accent-fg:#0D32B2;--color-accent-emphasis:#0D32B2;--color-attention-subtle:#676C7E;--color-danger-fg:red;}.sketch-overlay-B1{fill:url(#streaks-darker-d2-658998224);mix-blend-mode:lighten}.sketch-overlay-B2{fill:url(#streaks-darker-d2-658998224);mix-blend-mode:lighten}.sketch-overlay-B3{fill:url(#streaks-bright-d2-658998224);mix-blend-mode:darken}.sketch-overlay-B4{fill:url(#streaks-bright-d2-658998224);mix-blend-mode:darken}.sketch-overlay-B5{fill:url(#streaks-bright-d2-658998224);mix-blend-mode:darken}.sketch-overlay-B6{fill:url(#streaks-bright-d2-658998224);mix-blend-mode:darken}.sketch-overlay-AA2{fill:url(#streaks-dark-d2-658998224);mix-blend-mode:overlay}.sketch-overlay-AA4{fill:url(#streaks-bright-d2-658998224);mix-blend-mode:darken}.sketch-overlay-AA5{fill:url(#streaks-bright-d2-658998224);mix-blend-mode:darken}.sketch-overlay-AB4{fill:url(#streaks-bright-d2-658998224);mix-blend-mode:darken}.sketch-overlay-AB5{fill:url(#streaks-bright-d2-658998224);mix-blend-mode:darken}.sketch-overlay-N1{fill:url(#streaks-darker-d2-658998224);mix-blend-mode:lighten}.sketch-overlay-N2{fill:url(#streaks-dark-d2-658998224);mix-blend-mode:overlay}.sketch-overlay-N3{fill:url(#streaks-normal-d2-658998224);mix-blend-mode:color-burn}.sketch-overlay-N4{fill:url(#streaks-normal-d2-658998224);mix-blend-mode:color-burn}.sketch-overlay-N5{fill:url(#streaks-bright-d2-658998224);mix-blend-mode:darken}.sketch-overlay-N6{fill:url(#streaks-bright-d2-658998224);mix-blend-mode:darken}.sketch-overlay-N7{fill:url(#streaks-bright-d2-658998224);mix-blend-mode:darken}.light-code{display: block}.dark-code{display: none}@media screen and (prefers-color-scheme:dark){
+		.d2-658998224 .fill-N1{fill:#CDD6F4;}
+		.d2-658998224 .fill-N2{fill:#BAC2DE;}
+		.d2-658998224 .fill-N3{fill:#A6ADC8;}
+		.d2-658998224 .fill-N4{fill:#585B70;}
+		.d2-658998224 .fill-N5{fill:#45475A;}
+		.d2-658998224 .fill-N6{fill:#313244;}
+		.d2-658998224 .fill-N7{fill:#1E1E2E;}
+		.d2-658998224 .fill-B1{fill:#CBA6f7;}
+		.d2-658998224 .fill-B2{fill:#CBA6f7;}
+		.d2-658998224 .fill-B3{fill:#6C7086;}
+		.d2-658998224 .fill-B4{fill:#585B70;}
+		.d2-658998224 .fill-B5{fill:#45475A;}
+		.d2-658998224 .fill-B6{fill:#313244;}
+		.d2-658998224 .fill-AA2{fill:#f38BA8;}
+		.d2-658998224 .fill-AA4{fill:#45475A;}
+		.d2-658998224 .fill-AA5{fill:#313244;}
+		.d2-658998224 .fill-AB4{fill:#45475A;}
+		.d2-658998224 .fill-AB5{fill:#313244;}
+		.d2-658998224 .stroke-N1{stroke:#CDD6F4;}
+		.d2-658998224 .stroke-N2{stroke:#BAC2DE;}
+		.d2-658998224 .stroke-N3{stroke:#A6ADC8;}
+		.d2-658998224 .stroke-N4{stroke:#585B70;}
+		.d2-658998224 .stroke-N5{stroke:#45475A;}
+		.d2-658998224 .stroke-N6{stroke:#313244;}
+		.d2-658998224 .stroke-N7{stroke:#1E1E2E;}
+		.d2-658998224 .stroke-B1{stroke:#CBA6f7;}
+		.d2-658998224 .stroke-B2{stroke:#CBA6f7;}
+		.d2-658998224 .stroke-B3{stroke:#6C7086;}
+		.d2-658998224 .stroke-B4{stroke:#585B70;}
+		.d2-658998224 .stroke-B5{stroke:#45475A;}
+		.d2-658998224 .stroke-B6{stroke:#313244;}
+		.d2-658998224 .stroke-AA2{stroke:#f38BA8;}
+		.d2-658998224 .stroke-AA4{stroke:#45475A;}
+		.d2-658998224 .stroke-AA5{stroke:#313244;}
+		.d2-658998224 .stroke-AB4{stroke:#45475A;}
+		.d2-658998224 .stroke-AB5{stroke:#313244;}
+		.d2-658998224 .background-color-N1{background-color:#CDD6F4;}
+		.d2-658998224 .background-color-N2{background-color:#BAC2DE;}
+		.d2-658998224 .background-color-N3{background-color:#A6ADC8;}
+		.d2-658998224 .background-color-N4{background-color:#585B70;}
+		.d2-658998224 .background-color-N5{background-color:#45475A;}
+		.d2-658998224 .background-color-N6{background-color:#313244;}
+		.d2-658998224 .background-color-N7{background-color:#1E1E2E;}
+		.d2-658998224 .background-color-B1{background-color:#CBA6f7;}
+		.d2-658998224 .background-color-B2{background-color:#CBA6f7;}
+		.d2-658998224 .background-color-B3{background-color:#6C7086;}
+		.d2-658998224 .background-color-B4{background-color:#585B70;}
+		.d2-658998224 .background-color-B5{background-color:#45475A;}
+		.d2-658998224 .background-color-B6{background-color:#313244;}
+		.d2-658998224 .background-color-AA2{background-color:#f38BA8;}
+		.d2-658998224 .background-color-AA4{background-color:#45475A;}
+		.d2-658998224 .background-color-AA5{background-color:#313244;}
+		.d2-658998224 .background-color-AB4{background-color:#45475A;}
+		.d2-658998224 .background-color-AB5{background-color:#313244;}
+		.d2-658998224 .color-N1{color:#CDD6F4;}
+		.d2-658998224 .color-N2{color:#BAC2DE;}
+		.d2-658998224 .color-N3{color:#A6ADC8;}
+		.d2-658998224 .color-N4{color:#585B70;}
+		.d2-658998224 .color-N5{color:#45475A;}
+		.d2-658998224 .color-N6{color:#313244;}
+		.d2-658998224 .color-N7{color:#1E1E2E;}
+		.d2-658998224 .color-B1{color:#CBA6f7;}
+		.d2-658998224 .color-B2{color:#CBA6f7;}
+		.d2-658998224 .color-B3{color:#6C7086;}
+		.d2-658998224 .color-B4{color:#585B70;}
+		.d2-658998224 .color-B5{color:#45475A;}
+		.d2-658998224 .color-B6{color:#313244;}
+		.d2-658998224 .color-AA2{color:#f38BA8;}
+		.d2-658998224 .color-AA4{color:#45475A;}
+		.d2-658998224 .color-AA5{color:#313244;}
+		.d2-658998224 .color-AB4{color:#45475A;}
+		.d2-658998224 .color-AB5{color:#313244;}.appendix text.text{fill:#CDD6F4}.md{--color-fg-default:#CDD6F4;--color-fg-muted:#BAC2DE;--color-fg-subtle:#A6ADC8;--color-canvas-default:#1E1E2E;--color-canvas-subtle:#313244;--color-border-default:#CBA6f7;--color-border-muted:#CBA6f7;--color-neutral-muted:#313244;--color-accent-fg:#CBA6f7;--color-accent-emphasis:#CBA6f7;--color-attention-subtle:#BAC2DE;--color-danger-fg:red;}.sketch-overlay-B1{fill:url(#streaks-normal-d2-658998224);mix-blend-mode:color-burn}.sketch-overlay-B2{fill:url(#streaks-normal-d2-658998224);mix-blend-mode:color-burn}.sketch-overlay-B3{fill:url(#streaks-dark-d2-658998224);mix-blend-mode:overlay}.sketch-overlay-B4{fill:url(#streaks-dark-d2-658998224);mix-blend-mode:overlay}.sketch-overlay-B5{fill:url(#streaks-darker-d2-658998224);mix-blend-mode:lighten}.sketch-overlay-B6{fill:url(#streaks-darker-d2-658998224);mix-blend-mode:lighten}.sketch-overlay-AA2{fill:url(#streaks-normal-d2-658998224);mix-blend-mode:color-burn}.sketch-overlay-AA4{fill:url(#streaks-darker-d2-658998224);mix-blend-mode:lighten}.sketch-overlay-AA5{fill:url(#streaks-darker-d2-658998224);mix-blend-mode:lighten}.sketch-overlay-AB4{fill:url(#streaks-darker-d2-658998224);mix-blend-mode:lighten}.sketch-overlay-AB5{fill:url(#streaks-darker-d2-658998224);mix-blend-mode:lighten}.sketch-overlay-N1{fill:url(#streaks-normal-d2-658998224);mix-blend-mode:color-burn}.sketch-overlay-N2{fill:url(#streaks-normal-d2-658998224);mix-blend-mode:color-burn}.sketch-overlay-N3{fill:url(#streaks-normal-d2-658998224);mix-blend-mode:color-burn}.sketch-overlay-N4{fill:url(#streaks-dark-d2-658998224);mix-blend-mode:overlay}.sketch-overlay-N5{fill:url(#streaks-darker-d2-658998224);mix-blend-mode:lighten}.sketch-overlay-N6{fill:url(#streaks-darker-d2-658998224);mix-blend-mode:lighten}.sketch-overlay-N7{fill:url(#streaks-darker-d2-658998224);mix-blend-mode:lighten}.light-code{display: none}.dark-code{display: block}}]]></style><g class="Y2xpZW50 pkg"><g class="shape" ><rect x="12.000000" y="77.000000" width="226.000000" height="82.000000" rx="10.000000" stroke="#1f5a44" fill="#eef6f1" style="stroke-width:2;" /></g><text x="125.000000" y="115.500000" fill="#1c1c1a" class="text-bold" style="text-anchor:middle;font-size:16px"><tspan x="125.000000" dy="0.000000">@keanui/agent-core</tspan><tspan x="125.000000" dy="18.500000">folds a stream to a thread</tspan></text></g><g class="ZW1pdHRlcg== outside"><g class="shape" ><rect x="66.000000" y="188.000000" width="172.000000" height="82.000000" rx="10.000000" stroke="#8a8a82" fill="#ffffff" style="stroke-width:2;stroke-dasharray:8.000000,7.892511;" /></g><text x="152.000000" y="226.500000" fill="#1c1c1a" class="text-bold" style="text-anchor:middle;font-size:16px"><tspan x="152.000000" dy="0.000000">An agent backend</tspan><tspan x="152.000000" dy="18.500000">emits the stream</tspan></text></g><g class="dXBzdHJlYW0= outside"><g class="shape" ><rect x="1844.000000" y="71.000000" width="236.000000" height="82.000000" rx="10.000000" stroke="#8a8a82" fill="#ffffff" style="stroke-width:2;stroke-dasharray:8.000000,7.892511;" /></g><text x="1962.000000" y="109.500000" fill="#1c1c1a" class="text-bold" style="text-anchor:middle;font-size:16px"><tspan x="1962.000000" dy="0.000000">AG-UI 1.0</tspan><tspan x="1962.000000" dy="18.500000">the protocol&#39;s own schema</tspan></text></g><g class="Y29udHJhY3Q= group"><g class="shape" ><rect x="557.000000" y="12.000000" width="1099.000000" height="396.000000" rx="16.000000" stroke="#c9c9c2" fill="transparent" style="stroke-width:2;" /></g><text x="1106.500000" y="39.000000" class="text-bold fill-N1" style="text-anchor:middle;font-size:22px">contracts/agent-stream/</text></g><g class="Y29udHJhY3QucHJvdG9jb2w= contract"><g class="shape" ><rect x="1363.000000" y="71.000000" width="234.000000" height="82.000000" rx="10.000000" stroke="#1f5a44" fill="#1f5a44" style="stroke-width:2;" /></g><text x="1480.000000" y="109.500000" fill="#ffffff" class="text-bold" style="text-anchor:middle;font-size:16px"><tspan x="1480.000000" dy="0.000000">ag-ui-1.0.schema.json</tspan><tspan x="1480.000000" dy="18.500000">the pinned copy, 31 events</tspan></text></g><g class="Y29udHJhY3QuZXh0ZW5zaW9ucw== contract"><g class="shape" ><rect x="1354.000000" y="173.000000" width="252.000000" height="82.000000" rx="10.000000" stroke="#1f5a44" fill="#1f5a44" style="stroke-width:2;" /></g><text x="1480.000000" y="211.500000" fill="#ffffff" class="text-bold" style="text-anchor:middle;font-size:16px"><tspan x="1480.000000" dy="0.000000">extensions.schema.json</tspan><tspan x="1480.000000" dy="18.500000">sources, citations, grounding</tspan></text></g><g class="Y29udHJhY3QuYmluZGluZw== contract"><g class="shape" ><rect x="737.000000" y="62.000000" width="256.000000" height="82.000000" rx="10.000000" stroke="#1f5a44" fill="#1f5a44" style="stroke-width:2;" /></g><text x="865.000000" y="100.500000" fill="#ffffff" class="text-bold" style="text-anchor:middle;font-size:16px"><tspan x="865.000000" dy="0.000000">openapi.yaml</tspan><tspan x="865.000000" dy="18.500000">run, replay, active run, cancel</tspan></text></g><g class="Y29udHJhY3QudGhyZWFk contract"><g class="shape" ><rect x="1354.000000" y="275.000000" width="186.000000" height="82.000000" rx="10.000000" stroke="#1f5a44" fill="#1f5a44" style="stroke-width:2;" /></g><text x="1447.000000" y="313.500000" fill="#ffffff" class="text-bold" style="text-anchor:middle;font-size:16px"><tspan x="1447.000000" dy="0.000000">thread.schema.json</tspan><tspan x="1447.000000" dy="18.500000">what a client holds</tspan></text></g><g class="Y29udHJhY3QuZml4dHVyZXM= pkg"><g class="shape" ><rect x="737.000000" y="164.000000" width="309.000000" height="120.000000" rx="10.000000" stroke="#1f5a44" fill="#eef6f1" style="stroke-width:2;" /></g><text x="891.500000" y="221.500000" fill="#1c1c1a" class="text-bold" style="text-anchor:middle;font-size:16px"><tspan x="891.500000" dy="0.000000">fixtures/</tspan><tspan x="891.500000" dy="18.500000">recorded streams and golden threads</tspan></text></g><g class="Y29udHJhY3QuKGZpeHR1cmVzIC0mZ3Q7IHByb3RvY29sKVswXQ=="><marker id="mk-d2-658998224-3488378134" markerWidth="10.000000" markerHeight="12.000000" refX="7.000000" refY="6.000000" viewBox="0.000000 0.000000 10.000000 12.000000" orient="auto" markerUnits="userSpaceOnUse"> <polygon points="0.000000,0.000000 10.000000,6.000000 0.000000,12.000000" class="connection fill-B1" stroke-width="2" /> </marker><path d="M 1048.000000 194.000000 L 1076.000000 194.000000 S 1086.000000 194.000000 1086.000000 184.000000 L 1086.000000 122.500000 S 1086.000000 112.500000 1096.000000 112.500000 L 1359.000000 112.500000" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-658998224-3488378134)" mask="url(#d2-658998224)" /><text x="1164.000000" y="118.000000" class="text-italic fill-N2" style="text-anchor:middle;font-size:16px">validate against</text></g><g class="Y29udHJhY3QuKGZpeHR1cmVzIC0mZ3Q7IGV4dGVuc2lvbnMpWzBd"><path d="M 1048.000000 214.500000 L 1350.000000 214.500000" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-658998224-3488378134)" mask="url(#d2-658998224)" /><text x="1200.000000" y="220.000000" class="text-italic fill-N2" style="text-anchor:middle;font-size:16px">validate against</text></g><g class="Y29udHJhY3QuKGZpeHR1cmVzIC0mZ3Q7IHRocmVhZClbMF0="><path d="M 1048.000000 254.000000 L 1076.000000 254.000000 S 1086.000000 254.000000 1086.000000 264.000000 L 1086.000000 306.500000 S 1086.000000 316.500000 1096.000000 316.500000 L 1350.000000 316.500000" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-658998224-3488378134)" mask="url(#d2-658998224)" /><text x="1168.500000" y="322.000000" class="text-italic fill-N2" style="text-anchor:middle;font-size:16px">goldens match</text></g><g class="KGNvbnRyYWN0LnByb3RvY29sIC0mZ3Q7IHVwc3RyZWFtKVswXQ=="><path d="M 1599.000000 112.500000 L 1840.000000 112.500000" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-658998224-3488378134)" mask="url(#d2-658998224)" /><text x="1720.500000" y="118.000000" class="text-italic fill-N2" style="text-anchor:middle;font-size:16px">copies</text></g><g class="KGVtaXR0ZXIgLSZndDsgY29udHJhY3QuYmluZGluZylbMF0="><path d="M 240.000000 203.332993 L 637.000000 203.332993 S 647.000000 203.332993 647.000000 193.332993 L 647.000000 126.666000 S 647.000000 116.666000 657.000000 116.666000 L 733.000000 116.666000" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-658998224-3488378134)" mask="url(#d2-658998224)" /><text x="531.000000" y="209.000000" class="text-italic fill-N2" style="text-anchor:middle;font-size:16px">implements</text></g><g class="KGVtaXR0ZXIgLSZndDsgY29udHJhY3QuZml4dHVyZXMpWzBd"><path d="M 240.000000 245.916000 L 733.000000 245.916000" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-658998224-3488378134)" mask="url(#d2-658998224)" /><text x="488.000000" y="251.000000" class="text-italic fill-N2" style="text-anchor:middle;font-size:16px">must reproduce</text></g><g class="KGNsaWVudCAtJmd0OyBjb250cmFjdC5iaW5kaW5nKVswXQ=="><path d="M 240.000000 89.583000 L 733.000000 89.583000" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-658998224-3488378134)" mask="url(#d2-658998224)" /><text x="487.500000" y="95.000000" class="text-italic fill-N2" style="text-anchor:middle;font-size:16px">calls</text></g><g class="KGNsaWVudCAtJmd0OyBjb250cmFjdC5maXh0dXJlcylbMF0="><path d="M 240.000000 132.416000 L 502.000000 132.416000 S 512.000000 132.416000 512.000000 142.416000 L 512.000000 171.832993 S 512.000000 181.832993 522.000000 181.832993 L 687.000000 181.832993 S 697.000000 181.832993 697.000000 191.832993 L 697.000000 194.000000 S 697.000000 204.000000 707.000000 204.000000 L 733.000000 204.000000" fill="none" class="connection stroke-B1" style="stroke-width:2;" marker-end="url(#mk-d2-658998224-3488378134)" mask="url(#d2-658998224)" /><text x="512.000000" y="149.000000" class="text-italic fill-N2" style="text-anchor:middle;font-size:16px">must fold</text></g><mask id="d2-658998224" maskUnits="userSpaceOnUse" x="-29" y="-29" width="2150" height="478">
+<rect x="-29" y="-29" width="2150" height="478" fill="white"></rect>
+<rect x="1108.000000" y="102.000000" width="112" height="21" fill="black"></rect>
+<rect x="1144.000000" y="204.000000" width="112" height="21" fill="black"></rect>
+<rect x="1118.000000" y="306.000000" width="101" height="21" fill="black"></rect>
+<rect x="1697.000000" y="102.000000" width="47" height="21" fill="black"></rect>
+<rect x="490.000000" y="193.000000" width="82" height="21" fill="black"></rect>
+<rect x="434.000000" y="235.000000" width="108" height="21" fill="black"></rect>
+<rect x="470.000000" y="79.000000" width="35" height="21" fill="black"></rect>
+<rect x="479.000000" y="133.000000" width="66" height="21" fill="black"></rect>
+</mask></svg></svg>

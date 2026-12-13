@@ -1,0 +1,10 @@
+{
+  // The tests and the build step that Node runs as they are: test/*.test.ts and scripts/.
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true
+  },
+  "include": ["test/*.test.ts", "scripts"]
+}

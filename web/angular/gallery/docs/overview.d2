@@ -1,0 +1,38 @@
+...@../../../../docs/diagrams/_keanu
+direction: right
+
+gallery: web/angular/gallery/ {
+  class: group
+  catalogue: "src/catalogue/\n?embed=component\none live example\nchecklist · draft · approval" {class: pkg}
+  screens: src/\none screen per component\nit and en builds {class: pkg}
+  playground: "src/playground/\nevery variant, live\nits code, its address" {class: pkg}
+  serve: serve.mjs\none page per screen {class: pkg}
+  guards: "test/\none file per guard\ngallery.config.mjs" {class: pkg}
+  shots: screenshots/\nevery state, ignored by git {class: outside}
+  guards -> serve: starts
+  guards -> shots: writes
+  guards -> catalogue: opens every component in
+  catalogue -> playground: reuses previews from
+  guards -> playground: opens every variant of
+}
+
+thread: "@keanui/agent-core\nmessage tree and stream events" {class: pkg}
+ui: "@keanui/ui" {class: pkg}
+home: "@keanui/home-ui" {class: pkg}
+design: "@keanui/design\nthree brands" {class: pkg}
+chromium: Chromium\nthrough Playwright {class: outside}
+engines: "WebKit and Firefox\nsampled runs" {class: outside}
+axe: axe-core {class: outside}
+
+gallery.screens -> ui: shows every state of
+gallery.screens -> home: shows every state of
+gallery.screens -> design: loads the tokens of
+gallery.catalogue -> ui: renders
+gallery.catalogue -> thread: replays local answers with
+gallery.playground -> ui: sets the variants of
+gallery.guards -> chromium: drives
+gallery.guards -> engines: samples in
+gallery.guards -> axe: runs in the page
+
+shared: "@keanui/ui-guards\nthe guards, the screens\nthe recordings" {class: pkg}
+gallery.guards -> shared: runs the guards of

@@ -1,0 +1,77 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "pnpm",
+    "analytics": false,
+    "cache": {
+      "enabled": false
+    }
+  },
+  "newProjectRoot": ".",
+  "projects": {
+    "agent-ui": {
+      "projectType": "library",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "keanu",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "ng-package.json",
+            "tsConfig": "tsconfig.lib.json"
+          },
+          "configurations": {
+            "production": {},
+            "development": {}
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "tsconfig.spec.json",
+            "polyfills": [
+              "@angular/localize/init"
+            ],
+            "setupFiles": [
+              "src/test-setup.ts"
+            ],
+            "isolate": true
+          }
+        }
+      }
+    },
+    "catalogue": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "test/catalogue",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "test/catalogue/main.ts",
+            "tsConfig": "tsconfig.catalogue.json",
+            "polyfills": [
+              "@angular/localize/init"
+            ],
+            "outputPath": "dist-test/catalogue",
+            "index": false,
+            "optimization": false,
+            "outputHashing": "none",
+            "sourceMap": false
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "buildTarget": "catalogue:build",
+            "format": "json",
+            "outputPath": "dist-test/i18n"
+          }
+        }
+      }
+    }
+  }
+}

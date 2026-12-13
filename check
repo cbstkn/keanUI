@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Run from the workspace. Install the pinned toolchain first (see README).
+set -euo pipefail
+cd "$(dirname "$0")"
+case "${1:-repo}" in
+  repo)
+    pnpm catalogue:build
+    pnpm catalogue:test
+    pnpm lint
+    pnpm typecheck
+    exit 0 ;;
+  design) folders=(design) ;;
+  angular) folders=(web/angular/ui) ;;
+  react) folders=(web/react/ui) ;;
+  gallery) folders=(web/angular/gallery) ;;
+  reactgallery) folders=(web/react/gallery) ;;
+  webcore) folders=(web/core/ui-css web/core/ui-core) ;;
+  agentcore|contracts) folders=(web/core/agent-core web/core/agent-markdown web/core/agent-css) ;;
+  agentui) folders=(web/angular/agent-ui) ;;
+  agentuireact) folders=(web/react/agent-ui) ;;
+  homeui) folders=(web/angular/home-ui web/react/home-ui) ;;
+  guards) folders=(web/guards) ;;
+  parity) exec pnpm --filter ./web/guards run parity ;;
+  *) echo "Unknown check: $1" >&2; exit 2 ;;
+esac
+for folder in "${folders[@]}"; do
+  pnpm --filter "./${folder}..." run --if-present build
+  for task in lint typecheck test; do
+    pnpm --filter "./$folder" run --if-present "$task"
+  done
+done

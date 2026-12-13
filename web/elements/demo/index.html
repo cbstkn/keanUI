@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Web Components</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./elements.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.mjs"></script>
+</head>
+<body>
+  <main></main>
+  <template>
+    <keanu-web-header context="Web Components" heading="Spazio di lavoro" data-en-heading="Workspace">
+      <label class="keanu-visually-hidden" for="style" data-en="Style">Stile</label>
+      <select class="keanu-select" id="style"></select>
+      <a class="keanu-button keanu-button-host" id="language"></a>
+    </keanu-web-header>
+    <div class="summary">
+      <keanu-web-kpi label="Progetti" data-en-label="Projects" value="8"></keanu-web-kpi>
+      <keanu-web-kpi label="Attività aperte" data-en-label="Open tasks" value="72"></keanu-web-kpi>
+      <keanu-web-kpi label="Completamento" data-en-label="Completion" value=".84" format="percent"></keanu-web-kpi>
+    </div>
+    <div class="panels">
+      <section>
+        <div class="row">
+          <h2 data-en="Reports">Report</h2>
+          <keanu-web-status tone="positive" data-en="Active">Attivo</keanu-web-status>
+        </div>
+        <form>
+          <keanu-web-field label="Email" hint="La demo non invia email." data-en-hint="No email is sent in this demo."
+            error="Inserisci un indirizzo email valido." data-en-error="Enter a valid email address.">
+            <input name="email" type="email" autocomplete="email" required>
+          </keanu-web-field>
+          <keanu-web-segments name="frequency" label="Frequenza" data-en-label="Frequency" show-label fill>
+            <label><input type="radio" value="daily" checked><span data-en="Daily">Giornaliera</span></label>
+            <label><input type="radio" value="weekly"><span data-en="Weekly">Settimanale</span></label>
+          </keanu-web-segments>
+          <keanu-web-switch name="digest" label="Includi riepilogo" data-en-label="Include summary" checked></keanu-web-switch>
+          <keanu-web-choice name="archive" label="Allega CSV" data-en-label="Attach CSV"></keanu-web-choice>
+          <div class="row">
+            <keanu-web-button type="reset" data-en="Reset">Ripristina</keanu-web-button>
+            <keanu-web-button type="submit" variant="primary" data-en="Save">Salva</keanu-web-button>
+          </div>
+          <keanu-web-notice tone="success"></keanu-web-notice>
+        </form>
+      </section>
+      <section>
+        <h2 data-en="Project overview">Panoramica progetti</h2>
+        <keanu-web-table search="Cerca progetti" data-en-search="Search projects" label="Progetti" data-en-label="Projects"></keanu-web-table>
+        <keanu-web-progress label="Ore pianificate" data-en-label="Scheduled hours" value="72" percentage></keanu-web-progress>
+      </section>
+    </div>
+    <details>
+      <summary data-en="Use in plain HTML">Usa in HTML</summary>
+      <p data-en="Copy elements.css and elements.mjs next to your HTML file.">Copia elements.css ed elements.mjs accanto al tuo file HTML.</p>
+      <pre><code>&lt;link rel="stylesheet" href="./elements.css"&gt;
+&lt;script type="module" src="./elements.mjs"&gt;&lt;/script&gt;
+
+&lt;keanu-web-field label="Email" name="email" type="email" required&gt;&lt;/keanu-web-field&gt;</code></pre>
+      <div class="row">
+        <a class="keanu-button keanu-button-host" href="./elements.css" download>elements.css</a>
+        <a class="keanu-button keanu-button-host" href="./elements.mjs" download>elements.mjs</a>
+      </div>
+    </details>
+  </template>
+</body>
+</html>

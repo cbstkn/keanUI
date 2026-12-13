@@ -1,0 +1,77 @@
+// keanu-command-palette: a command chosen by typing, in a dialog of the set (a bottom sheet on a phone). Parts: -input
+// (a field of the set, role=combobox), -list (role=listbox) holding -group (each with its -heading) and -option (with
+// -label and -hint), and -empty when nothing matches. The active option is aria-selected; a disabled one
+// aria-disabled.
+@mixin command-palette() {
+  .keanu-command-palette {
+    display: grid;
+    gap: var(--keanu-space-2);
+    min-width: 0;
+    padding: var(--keanu-space-3);
+  }
+  .keanu-command-palette-input {
+    width: 100%;
+  }
+
+  // The list scrolls inside the palette, never the page behind it.
+  .keanu-command-palette-list {
+    display: grid;
+    gap: var(--keanu-space-1);
+    max-height: min(24rem, 60vh);
+    margin: 0 calc(-1 * var(--keanu-space-1));
+    padding: var(--keanu-space-1);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .keanu-command-palette-heading {
+    padding: var(--keanu-space-2) var(--keanu-space-2) var(--keanu-space-1);
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+    font-weight: var(--keanu-font-weight-medium);
+  }
+
+  .keanu-command-palette-option {
+    display: flex;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    box-sizing: border-box;
+    min-height: var(--keanu-target-size);
+    padding: var(--keanu-control-padding-block) var(--keanu-space-2);
+    border-radius: var(--keanu-radius-small);
+    color: var(--keanu-color-text);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  // The active option: a tint and an edge at its start, so it never depends on the colour alone.
+  .keanu-command-palette-option[aria-selected=true] {
+    background-color: var(--keanu-color-surface-accent);
+    box-shadow: inset 3px 0 0 var(--keanu-color-accent);
+  }
+  .keanu-command-palette-option[aria-disabled=true] {
+    color: var(--keanu-color-text-muted);
+    cursor: not-allowed;
+  }
+  @media (hover: hover) {
+    .keanu-command-palette-option:hover:not([aria-disabled=true], [aria-selected=true]) {
+      background-color: var(--keanu-color-surface-subtle);
+    }
+  }
+  .keanu-command-palette-hint {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+  }
+  .keanu-command-palette-empty {
+    margin: 0;
+    padding: var(--keanu-space-3) var(--keanu-space-2);
+    color: var(--keanu-color-text-muted);
+  }
+
+  @media (forced-colors: active) {
+    .keanu-command-palette-option[aria-selected=true] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

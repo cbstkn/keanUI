@@ -1,0 +1,45 @@
+// keanu-agent-reasoning: what the assistant said while it thought, collapsed by default (a <details>). Parts:
+// -summary (the line that opens it: "Thinking…" or "Thought for 4 s"), -time (the words that give the duration, "Thought for 4 s", once it is known),
+// -text (the reasoning, plain text as it came, wrapped). State: data-keanu-streaming (the reasoning is still
+// arriving), the native `open`.
+@use '../shared';
+
+@mixin agent-reasoning() {
+  .keanu-agent-reasoning {
+    min-inline-size: 0;
+    padding-inline-start: var(--keanu-space-3);
+    border-inline-start: 2px solid var(--keanu-color-border);
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+  }
+  .keanu-agent-reasoning[data-keanu-streaming='true'] {
+    border-inline-start-color: var(--keanu-color-accent);
+  }
+
+  .keanu-agent-reasoning-summary {
+    @include shared.target;
+    display: flex;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    list-style: none;
+    font-weight: var(--keanu-font-weight-medium);
+    cursor: pointer;
+  }
+  .keanu-agent-reasoning-summary::-webkit-details-marker {
+    display: none;
+  }
+  @include shared.disclosure-marker('.keanu-agent-reasoning-summary', '.keanu-agent-reasoning');
+
+  .keanu-agent-reasoning-time {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .keanu-agent-reasoning-text {
+    margin: 0;
+    padding-block: var(--keanu-space-2);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    line-height: var(--keanu-line-height-body);
+  }
+}

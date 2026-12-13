@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue site, full screen (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<!-- Mockup: the catalogue site, the full-screen preview at desktop width. Synthetic content. -->
+<div class="float-bar" role="toolbar" aria-label="Full screen">
+  <span class="name">Button</span>
+  <div class="segmented" role="group" aria-label="Viewport"><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Phone</button></div>
+  <span class="sep" aria-hidden="true"></span>
+  <button class="button ghost square" type="button" aria-label="Theme">{{icon:dark-mode}}</button>
+  <button class="button ghost square" type="button" aria-label="Close full screen">{{icon:close}}</button>
+</div>
+<main class="full">
+  <section class="panel page-sample" aria-label="Button in context">
+    <div class="panel-head"><h2>Invite people</h2><span class="muted">North yard extension</span></div>
+    <div class="panel-body form">
+      <div class="halves">
+        <div class="field"><span class="label">Email</span><div class="input">{{icon:mail:small}}<span class="value">teo.lind@northwind.example</span></div></div>
+        <div class="field"><span class="label">Access</span><div class="input"><span class="value">Editor</span>{{icon:chevron-down:small}}</div></div>
+      </div>
+      <div class="sample-actions"><button class="button ghost" type="button">Cancel</button><button class="button" type="button">Save draft</button><button class="button primary" type="button">{{icon:send:small}}Send invitation</button></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

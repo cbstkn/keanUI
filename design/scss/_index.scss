@@ -1,0 +1,9 @@
+// The Sass entry point of @keanui/design:
+//
+//   @use '<brand partial>' as brand;   // from `keanu-design build`, or @keanui/design/scss/brands/<id>
+//   @use '@keanui/design/scss' as keanu;
+//   @include brand.tokens();
+//   @include keanu.base();
+//   .card { padding: keanu.token(space-4); }
+@forward 'base';
+@forward 'functions';

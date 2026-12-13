@@ -1,0 +1,92 @@
+@use '../page-composition' as composition;
+
+// The task stays first in reading and keyboard order. Optional content follows on narrow screens.
+@mixin login-page() {
+  .keanu-login-page {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-content: center;
+    container: sign-in / inline-size;
+    min-block-size: 100svh;
+    padding: clamp(var(--keanu-space-3), 4%, var(--keanu-space-12));
+    color: var(--keanu-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .keanu-login-page-panel {
+    inline-size: min(100%, 28rem);
+    align-self: center;
+  }
+
+  .keanu-login-page-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-4);
+    padding: clamp(var(--keanu-space-4), 5cqi, var(--keanu-space-8));
+  }
+
+  .keanu-login-page-brand {
+    @include composition.brand();
+    margin-block-end: var(--keanu-space-4);
+  }
+
+  .keanu-login-page-content .keanu-page-header {
+    margin: 0 0 var(--keanu-space-2);
+    --keanu-font-size-title: clamp(2rem, 3.8cqi, 2.75rem);
+  }
+
+  .keanu-login-page-secret {
+    min-inline-size: 0;
+  }
+
+  .keanu-login-page-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-1);
+    margin-block-start: var(--keanu-space-2);
+  }
+
+  .keanu-login-page-actions .keanu-button-plain {
+    justify-self: center;
+    font-weight: var(--keanu-font-weight-medium);
+    font-size: var(--keanu-font-size-small);
+  }
+
+  .keanu-login-page[data-busy='true'] .keanu-button-primary {
+    cursor: progress;
+  }
+
+  .keanu-login-page-art {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-3);
+    min-inline-size: 0;
+    inline-size: min(100%, 28rem);
+    margin-block-start: var(--keanu-space-6);
+  }
+
+  @include composition.supporting-content(login) {
+    padding-inline: min(3cqi, var(--keanu-space-8));
+    padding-block: var(--keanu-space-4);
+    gap: calc(var(--keanu-space-4) + var(--keanu-space-1));
+  }
+
+  @container sign-in (min-width: 47rem) {
+    .keanu-login-page-panel:has(+ .keanu-login-page-art > *) {
+      grid-area: 1 / 1;
+      justify-self: start;
+      inline-size: min(var(--keanu-entry-width, 45%), 30rem);
+      margin-inline-start: max(0px, (100% - 72rem) / 2);
+    }
+    .keanu-login-page-art {
+      grid-area: 1 / 1;
+      justify-self: end;
+      align-self: center;
+      inline-size: min(calc(96% - var(--keanu-entry-width, 45%)), 39rem);
+      margin-block-start: 0;
+      margin-inline-end: max(0px, (100% - 72rem) / 2);
+    }
+  }
+}

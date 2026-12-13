@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation and overlays, quiet proposal (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="navigation.css">
+</head>
+<body>
+<!-- Mockup: the navigation and overlay families, each drawn open inside its own canvas, with its phone form. -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="folder" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 5h4.6c.4 0 .8.16 1.06.44L11.9 7.2h7.6A1.5 1.5 0 0 1 21 8.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11A1.5 1.5 0 0 1 4.5 5Zm0 1.5v11h15V8.7h-8.2L9.1 6.5Z"/></symbol>
+  <symbol id="folder-open" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 5h4.6c.4 0 .8.16 1.06.44L11.9 7.2h6.6A1.5 1.5 0 0 1 20 8.7V10h.6a1.4 1.4 0 0 1 1.34 1.82l-1.9 6.1A1.5 1.5 0 0 1 18.6 19H4.5A1.5 1.5 0 0 1 3 17.5v-11A1.5 1.5 0 0 1 4.5 5Zm0 1.5v8.3l1.3-3.9A1.5 1.5 0 0 1 7.2 10h11.3V8.7h-7.2L9.1 6.5Zm2.7 5-2 6h13.4l1.9-6Z"/></symbol>
+</svg>
+{{shell:projects:Navigation and overlays}}
+    <div class="page">
+      <header class="header">
+        <div><h1>Navigation and overlays</h1><p>Every layer drawn open, in its own space, with the form it takes on a phone</p></div>
+      </header>
+      <div class="states">
+
+        <!-- 1. Breadcrumb -->
+        <section class="state">
+          <h2>Breadcrumb <span class="mono">four levels, middle collapsed</span></h2>
+          <div class="canvas canvas-rows">
+            <div class="canvas-row">
+              <span class="caption">At rest, one level hovered</span>
+              <nav class="trail" aria-label="Breadcrumb">
+                <a href="#">{{icon:home:small}}<span class="hide-narrow">Northwind</span></a><span class="sep">/</span>
+                <button class="collapse" type="button" aria-label="Show 2 more levels">…</button><span class="sep">/</span>
+                <a href="#" class="is-hover"><span class="truncate">Harbour front offices</span></a><span class="sep">/</span>
+                <span aria-current="page">Budget</span>
+              </nav>
+            </div>
+            <div class="canvas-row">
+              <span class="caption">The collapsed levels, opened from the keyboard</span>
+              <div class="crumb-stage">
+                <nav class="trail" aria-label="Breadcrumb">
+                  <a href="#">{{icon:home:small}}<span class="hide-narrow">Northwind</span></a><span class="sep">/</span>
+                  <button class="collapse is-open is-focus" type="button" aria-expanded="true" aria-label="Show 2 more levels">…</button><span class="sep">/</span>
+                  <a href="#"><span class="truncate">Harbour front offices</span></a><span class="sep">/</span>
+                  <span aria-current="page">Budget</span>
+                </nav>
+                <div class="layer" role="menu" style="min-width: 228px">
+                  <a class="layer-item" role="menuitem" href="#">{{icon:document:small}}<span class="grow">Projects</span><span class="shortcut">23</span></a>
+                  <a class="layer-item is-hover" role="menuitem" href="#">{{icon:people:small}}<span class="grow">Harbour Council</span><span class="shortcut">4</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="canvas-row phone-only">
+              <span class="caption">On a phone, one step back and the title</span>
+              <div class="crumb-title"><a class="back-link" href="#">{{icon:chevron-left:small}}Harbour front offices</a><strong>Budget</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Dropdown menu -->
+        <section class="state">
+          <h2>Dropdown menu <span class="mono">from a More button, open</span></h2>
+          <div class="canvas drop-stage">
+            <div class="object-head">
+              <span class="glyph">{{icon:document}}</span>
+              <span class="text"><strong>Harbour front offices</strong><span>Harbour Council, lead Lia Bassi</span></span>
+              <button class="button small wide-only" type="button">{{icon:mail:small}}Share</button>
+              <button class="button ghost square is-open" type="button" aria-label="More" aria-haspopup="menu" aria-expanded="true">{{icon:more-horizontal}}</button>
+            </div>
+            <div class="canvas-rows" style="padding: 16px 20px; gap: 14px">
+              <span class="ghost-line w60"></span><span class="ghost-line w40"></span><span class="ghost-line w30"></span>
+            </div>
+            <div class="layer dropdown" role="menu" aria-label="Project actions">
+              <a class="layer-item" role="menuitem" href="#">{{icon:edit:small}}<span class="grow">Edit details</span><span class="keys"><span class="key">E</span></span></a>
+              <a class="layer-item is-hover" role="menuitem" href="#">{{icon:copy:small}}<span class="grow">Duplicate</span><span class="keys"><span class="key">⌘</span><span class="key">D</span></span></a>
+              <a class="layer-item" role="menuitem" href="#">{{icon:attachment:small}}<span class="grow">Copy link</span><span class="keys"><span class="key">⌘</span><span class="key">L</span></span></a>
+              <a class="layer-item" role="menuitem" href="#">{{icon:open-in-new:small}}<span class="grow">Open in new tab</span></a>
+              <div class="layer-sep" role="separator"></div>
+              <a class="layer-item" role="menuitem" aria-disabled="true" href="#">{{icon:download:small}}<span class="grow">Export budget</span><span class="shortcut">No lines yet</span></a>
+              <a class="layer-item" role="menuitem" href="#">{{icon:inbox:small}}<span class="grow">Archive</span></a>
+              <div class="layer-sep" role="separator"></div>
+              <a class="layer-item danger" role="menuitem" href="#">{{icon:delete:small}}<span class="grow">Delete project</span><span class="keys"><span class="key">⌘</span><span class="key">⌫</span></span></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Menubar -->
+        <section class="state wide wide-only">
+          <h2>Menubar <span class="mono">View open, a check, a submenu</span></h2>
+          <div class="canvas app-window" style="height: 440px">
+            <div class="menubar" role="menubar">
+              {{mark}}
+              <button type="button" role="menuitem">File</button>
+              <button type="button" role="menuitem" class="is-hover">Edit</button>
+              <button type="button" role="menuitem" aria-expanded="true">View</button>
+              <button type="button" role="menuitem">Window</button>
+              <button type="button" role="menuitem">Help</button>
+              <span class="spacer"></span>
+              <span class="doc">North yard extension, schedule</span>
+            </div>
+            <div class="window-body">
+              <div class="window-side"><span class="ghost-line w80"></span><span class="ghost-line w60"></span><span class="ghost-line w80"></span><span class="ghost-line w40"></span></div>
+              <div class="window-main">
+                <span class="ghost-line w30"></span>
+                <div class="ghost-row"><span class="ghost-line w60"></span><span class="ghost-line"></span><span class="ghost-line"></span></div>
+                <div class="ghost-row"><span class="ghost-line w80"></span><span class="ghost-line"></span><span class="ghost-line"></span></div>
+                <div class="ghost-row"><span class="ghost-line w40"></span><span class="ghost-line"></span><span class="ghost-line"></span></div>
+                <div class="ghost-row"><span class="ghost-line w60"></span><span class="ghost-line"></span><span class="ghost-line"></span></div>
+              </div>
+            </div>
+            <div class="layer menubar-view" role="menu" aria-label="View">
+              <span class="layer-item" role="menuitem"><span class="tick"></span><span class="grow">Zoom in</span><span class="keys"><span class="key">⌘</span><span class="key">+</span></span></span>
+              <span class="layer-item" role="menuitem"><span class="tick"></span><span class="grow">Zoom out</span><span class="keys"><span class="key">⌘</span><span class="key">−</span></span></span>
+              <span class="layer-item" role="menuitem"><span class="tick"></span><span class="grow">Actual size</span><span class="keys"><span class="key">⌘</span><span class="key">0</span></span></span>
+              <div class="layer-sep" role="separator"></div>
+              <span class="layer-item" role="menuitemcheckbox" aria-checked="true"><span class="tick">{{icon:check:small}}</span><span class="grow">Show sidebar</span><span class="keys"><span class="key">⌘</span><span class="key">\</span></span></span>
+              <span class="layer-item" role="menuitemcheckbox" aria-checked="false"><span class="tick"></span><span class="grow">Show inspector</span><span class="keys"><span class="key">⌥</span><span class="key">⌘</span><span class="key">I</span></span></span>
+              <span class="layer-item" role="menuitemcheckbox" aria-checked="false" aria-disabled="true"><span class="tick"></span><span class="grow">Compact rows</span></span>
+              <div class="layer-sep" role="separator"></div>
+              <span class="layer-item" role="menuitem" aria-haspopup="menu" aria-expanded="true"><span class="tick"></span><span class="grow">Group by</span>{{icon:chevron-right:small}}</span>
+              <span class="layer-item" role="menuitem" aria-haspopup="menu"><span class="tick"></span><span class="grow">Sort by</span>{{icon:chevron-right:small}}</span>
+              <div class="layer-sep" role="separator"></div>
+              <span class="layer-item" role="menuitem"><span class="tick"></span><span class="grow">Enter full screen</span><span class="keys"><span class="key">⌃</span><span class="key">⌘</span><span class="key">F</span></span></span>
+            </div>
+            <div class="layer menubar-sub" role="menu" aria-label="Group by">
+              <span class="layer-item is-hover" role="menuitemradio" aria-checked="true"><span class="dot"></span><span class="grow">Status</span></span>
+              <span class="layer-item" role="menuitemradio" aria-checked="false"><span class="tick"></span><span class="grow">Client</span></span>
+              <span class="layer-item" role="menuitemradio" aria-checked="false"><span class="tick"></span><span class="grow">Lead</span></span>
+              <div class="layer-sep" role="separator"></div>
+              <span class="layer-item" role="menuitemradio" aria-checked="false"><span class="tick"></span><span class="grow">No grouping</span></span>
+            </div>
+          </div>
+        </section>
+        <section class="state phone-only">
+          <h2>Menubar <span class="mono">on a phone, a sheet</span></h2>
+          <div class="phone-scene">
+            <div class="press-list" style="padding-bottom: 32px">
+              <div class="press-row"><span class="grow">North yard extension<span>Schedule, week 50</span></span></div>
+              <div class="press-row"><span class="grow">Crew A<span>Ada Rossi and 5 more</span></span></div>
+            </div>
+            <span class="dim"></span>
+            <div class="bottom-sheet">
+              <span class="grabber"></span>
+              <div class="sheet-head" style="padding-bottom: 12px">
+                <div class="segmented"><button type="button" aria-pressed="false">File</button><button type="button" aria-pressed="false">Edit</button><button type="button" aria-pressed="true">View</button></div>
+              </div>
+              <div class="sheet-actions">
+                <div class="sheet-action">{{icon:add}}<span class="grow">Zoom in</span></div>
+                <div class="sheet-action">{{icon:remove}}<span class="grow">Zoom out</span></div>
+                <div class="sheet-sep"></div>
+                <div class="sheet-action is-hover">{{icon:menu}}<span class="grow">Show sidebar</span><span class="tick">{{icon:check}}</span></div>
+                <div class="sheet-action">{{icon:tune}}<span class="grow">Show inspector</span></div>
+                <div class="sheet-sep"></div>
+                <div class="sheet-action">{{icon:filter}}<span class="grow">Group by</span><span class="meta">Status</span>{{icon:chevron-right:small}}</div>
+                <div class="sheet-action">{{icon:sort}}<span class="grow">Sort by</span><span class="meta">Due date</span>{{icon:chevron-right:small}}</div>
+              </div>
+              <button class="sheet-cancel" type="button">Cancel</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Navigation menu -->
+        <section class="state wide wide-only">
+          <h2>Navigation menu <span class="mono">one item open, grouped links</span></h2>
+          <div class="canvas site-nav" style="height: 384px">
+            <div class="site-bar">
+              <span class="product">{{mark}}Northwind</span>
+              <a class="link" href="#" aria-expanded="true">Projects{{icon:chevron-down:small}}</a>
+              <a class="link" href="#">Crews{{icon:chevron-down:small}}</a>
+              <a class="link" href="#">Reports</a>
+              <a class="link" href="#">Help</a>
+              <span class="spacer"></span>
+              <div class="command" style="width: 220px">{{icon:search:small}}<span>Search</span><span class="keys"><span class="key">⌘</span><span class="key">K</span></span></div>
+              <span class="avatar small" style="margin-inline-start: 8px">AR</span>
+            </div>
+            <div class="canvas-rows" style="padding: 24px; gap: 14px"><span class="ghost-line w30"></span><span class="ghost-line w60"></span><span class="ghost-line w40"></span></div>
+            <div class="layer nav-panel">
+              <div class="nav-group">
+                <span class="layer-label">Plan</span>
+                <a class="nav-link" href="#"><span class="glyph">{{icon:calendar}}</span><span class="text"><strong>Schedule</strong><span>Weeks and crews on a timeline</span></span></a>
+                <a class="nav-link" href="#"><span class="glyph">{{icon:receipt}}</span><span class="text"><strong>Budgets</strong><span>Spend against plan, per line</span></span></a>
+                <a class="nav-link" href="#"><span class="glyph">{{icon:document}}</span><span class="text"><strong>Permits</strong><span>Renewals and inspections due</span></span></a>
+              </div>
+              <div class="nav-group">
+                <span class="layer-label">Build</span>
+                <a class="nav-link is-hover" href="#"><span class="glyph">{{icon:camera}}</span><span class="text"><strong>Site logs</strong><span>Daily notes, photos, weather</span></span></a>
+                <a class="nav-link" href="#"><span class="glyph">{{icon:stock}}</span><span class="text"><strong>Materials</strong><span>Orders, stock and deliveries</span></span></a>
+                <a class="nav-link" href="#"><span class="glyph">{{icon:warning}}</span><span class="text"><strong>Defects</strong><span>Snags to close before handover</span></span></a>
+              </div>
+              <div class="nav-feature">
+                <span class="caption">This week</span>
+                <span class="figure-line">23</span>
+                <span>Active projects. Harbour front offices hands over on 14 March</span>
+                <a href="#">Open the board{{icon:arrow-forward:small}}</a>
+              </div>
+              <div class="nav-foot"><span>Recent: North yard extension, Old mill conversion</span><span class="keys"><span class="key">G</span><span class="key">P</span></span></div>
+            </div>
+          </div>
+        </section>
+        <section class="state phone-only">
+          <h2>Navigation menu <span class="mono">on a phone, a full-width list</span></h2>
+          <div class="canvas">
+            <div class="site-bar" style="padding-inline-end: 4px"><span class="product">{{mark}}Northwind</span><span class="spacer"></span><button class="button ghost square" type="button" aria-label="Close menu">{{icon:close}}</button></div>
+            <div class="phone-list">
+              <a class="row open" href="#" aria-expanded="true"><span class="grow"><strong>Projects</strong></span>{{icon:chevron-up:small}}</a>
+              <span class="group-label">Plan</span>
+              <a class="row child" href="#">{{icon:calendar}}<span class="grow"><strong>Schedule</strong><span>Weeks and crews on a timeline</span></span></a>
+              <a class="row child" href="#">{{icon:receipt}}<span class="grow"><strong>Budgets</strong><span>Spend against plan, per line</span></span></a>
+              <span class="group-label">Build</span>
+              <a class="row child" href="#">{{icon:camera}}<span class="grow"><strong>Site logs</strong><span>Daily notes, photos, weather</span></span></a>
+              <a class="row child" href="#">{{icon:stock}}<span class="grow"><strong>Materials</strong><span>Orders, stock and deliveries</span></span></a>
+              <a class="row" href="#" style="border-top: 1px solid var(--keanu-color-border)"><span class="grow"><strong>Crews</strong></span>{{icon:chevron-down:small}}</a>
+              <a class="row" href="#"><span class="grow"><strong>Reports</strong></span></a>
+              <a class="row" href="#"><span class="grow"><strong>Help</strong></span></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Context menu -->
+        <section class="state wide wide-only">
+          <h2>Context menu <span class="mono">right click on a table row</span></h2>
+          <div class="canvas context-stage" style="height: 410px">
+            <table>
+              <thead><tr><th>Project</th><th>Client</th><th>Lead</th><th>Status</th><th class="figure">Budget</th></tr></thead>
+              <tbody>
+                <tr><td>North yard extension</td><td class="secondary">Greenfield Mills</td><td><span class="person"><span class="avatar small">AR</span>Ada Rossi</span></td><td><span class="status success">Active</span></td><td class="figure">{{money:1184220.00}}</td></tr>
+                <tr class="is-target"><td>Harbour front offices</td><td class="secondary">Harbour Council</td><td><span class="person"><span class="avatar small">LB</span>Lia Bassi</span></td><td><span class="status warning">Waiting</span></td><td class="figure">{{money:862400.00}}</td></tr>
+                <tr><td>Old mill conversion</td><td class="secondary">Greenfield Mills</td><td><span class="person"><span class="avatar small">TL</span>Teo Lind</span></td><td><span class="status danger">Blocked</span></td><td class="figure">{{money:540180.50}}</td></tr>
+                <tr><td>West school annex</td><td class="secondary">West School Trust</td><td><span class="person"><span class="avatar small">GC</span>Gio Conti</span></td><td><span class="status success">Active</span></td><td class="figure">{{money:398000.00}}</td></tr>
+                <tr><td>Riverside depot</td><td class="secondary">Harbour Council</td><td><span class="person"><span class="avatar small">ML</span>Mara Lind</span></td><td><span class="status">Draft</span></td><td class="figure">{{money:212650.00}}</td></tr>
+              </tbody>
+            </table>
+            <svg class="pointer" viewBox="0 0 16 20" aria-hidden="true"><path d="M1 1v15l4-3.6 2.6 5.8 2.4-1.1-2.5-5.6H13z"/></svg>
+            <div class="layer context-menu" role="menu" aria-label="Harbour front offices">
+              <span class="layer-item" role="menuitem">{{icon:arrow-forward:small}}<span class="grow">Open</span><span class="keys"><span class="key">↵</span></span></span>
+              <span class="layer-item" role="menuitem">{{icon:open-in-new:small}}<span class="grow">Open in new tab</span><span class="keys"><span class="key">⌘</span><span class="key">↵</span></span></span>
+              <div class="layer-sep" role="separator"></div>
+              <span class="layer-item" role="menuitem" aria-haspopup="menu" aria-expanded="true">{{icon:person:small}}<span class="grow">Assign lead</span>{{icon:chevron-right:small}}</span>
+              <span class="layer-item" role="menuitem" aria-haspopup="menu">{{icon:check-circle:small}}<span class="grow">Change status</span>{{icon:chevron-right:small}}</span>
+              <div class="layer-sep" role="separator"></div>
+              <span class="layer-item" role="menuitem">{{icon:attachment:small}}<span class="grow">Copy link</span><span class="keys"><span class="key">⌘</span><span class="key">L</span></span></span>
+              <span class="layer-item" role="menuitem">{{icon:copy:small}}<span class="grow">Duplicate</span><span class="keys"><span class="key">⌘</span><span class="key">D</span></span></span>
+              <div class="layer-sep" role="separator"></div>
+              <span class="layer-item danger" role="menuitem">{{icon:delete:small}}<span class="grow">Delete project</span><span class="keys"><span class="key">⌘</span><span class="key">⌫</span></span></span>
+            </div>
+            <div class="layer context-sub" role="menu" aria-label="Assign lead">
+              <span class="layer-item" role="menuitemradio" aria-checked="false"><span class="avatar small">AR</span><span class="grow">Ada Rossi</span></span>
+              <span class="layer-item" role="menuitemradio" aria-checked="true"><span class="avatar small">LB</span><span class="grow">Lia Bassi</span><span class="tick">{{icon:check:small}}</span></span>
+              <span class="layer-item is-hover" role="menuitemradio" aria-checked="false"><span class="avatar small">TL</span><span class="grow">Teo Lind</span></span>
+              <span class="layer-item" role="menuitemradio" aria-checked="false"><span class="avatar small">GC</span><span class="grow">Gio Conti</span></span>
+              <span class="layer-item" role="menuitemradio" aria-checked="false"><span class="avatar small">ML</span><span class="grow">Mara Lind</span></span>
+            </div>
+          </div>
+        </section>
+        <section class="state phone-only">
+          <h2>Context menu <span class="mono">on a phone, long press</span></h2>
+          <div class="phone-scene">
+            <div class="press-list">
+              <div class="press-row"><span class="avatar small">AR</span><span class="grow">North yard extension<span>Greenfield Mills, active</span></span></div>
+              <div class="press-row is-pressed"><span class="avatar small">LB</span><span class="grow">Harbour front offices<span>Harbour Council, waiting</span></span></div>
+              <div class="press-row"><span class="avatar small">TL</span><span class="grow">Old mill conversion<span>Greenfield Mills, blocked</span></span></div>
+            </div>
+            <span class="dim"></span>
+            <div class="bottom-sheet" style="margin-top: 12px">
+              <span class="grabber"></span>
+              <div class="sheet-head"><strong>Harbour front offices</strong><span>Harbour Council</span></div>
+              <div class="sheet-actions">
+                <div class="sheet-action">{{icon:arrow-forward}}<span class="grow">Open</span></div>
+                <div class="sheet-action">{{icon:person}}<span class="grow">Assign lead</span><span class="meta">Lia Bassi</span>{{icon:chevron-right:small}}</div>
+                <div class="sheet-action">{{icon:check-circle}}<span class="grow">Change status</span><span class="meta">Waiting</span>{{icon:chevron-right:small}}</div>
+                <div class="sheet-action">{{icon:attachment}}<span class="grow">Copy link</span></div>
+                <div class="sheet-action">{{icon:copy}}<span class="grow">Duplicate</span></div>
+                <div class="sheet-sep"></div>
+                <div class="sheet-action danger">{{icon:delete}}<span class="grow">Delete project</span></div>
+              </div>
+              <button class="sheet-cancel" type="button">Cancel</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Tabs -->
+        <section class="state wide">
+          <h2>Tabs <span class="mono">underline, contained, vertical</span></h2>
+          <div class="tab-board">
+            <div class="canvas canvas-rows">
+              <div class="canvas-row">
+                <span class="caption">Underline, with counts: selected, hovered, focused, disabled</span>
+                <nav class="tabs" role="tablist">
+                  <a href="#" role="tab">Overview</a>
+                  <a href="#" role="tab" aria-selected="true">Tasks <span class="count pill">24</span></a>
+                  <a href="#" role="tab" class="is-hover">Files <span class="count pill">12</span></a>
+                  <a href="#" role="tab" class="is-focus">Budget</a>
+                  <a href="#" role="tab" aria-disabled="true" class="wide-only">Archive</a>
+                </nav>
+                <div class="fade-rows">
+                  <div class="ghost-row"><span class="ghost-line w60"></span><span class="ghost-line"></span><span class="ghost-line"></span></div>
+                  <div class="ghost-row"><span class="ghost-line w80"></span><span class="ghost-line"></span><span class="ghost-line"></span></div>
+                  <div class="ghost-row"><span class="ghost-line w40"></span><span class="ghost-line"></span><span class="ghost-line"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="canvas canvas-rows">
+              <div class="canvas-row">
+                <span class="caption">Contained, to switch views of the same data</span>
+                <nav class="contained" role="tablist">
+                  <a href="#" role="tab" aria-selected="true">{{icon:drag-handle:small}}Board</a>
+                  <a href="#" role="tab" class="is-hover">{{icon:menu:small}}List</a>
+                  <a href="#" role="tab">{{icon:time:small}}<span class="label-long">Timeline</span></a>
+                  <a href="#" role="tab">{{icon:calendar:small}}<span class="label-long">Calendar</span></a>
+                </nav>
+                <div class="view-preview">
+                  <div class="col"><span>To do 4</span><span class="card"></span><span class="card"></span></div>
+                  <div class="col"><span>On site 3</span><span class="card"></span><span class="card"></span></div>
+                  <div class="col"><span>Done 9</span><span class="card"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="canvas settings">
+            <nav class="vtabs" role="tablist" aria-orientation="vertical">
+              <span class="layer-label">Account</span>
+              <a href="#" role="tab">{{icon:person:small}}Profile</a>
+              <a href="#" role="tab" aria-selected="true">{{icon:notifications:small}}Notifications<span class="count">3</span></a>
+              <a href="#" role="tab" class="is-hover">{{icon:lock:small}}Security</a>
+              <span class="layer-label">Workspace</span>
+              <a href="#" role="tab">{{icon:people:small}}Members<span class="count">41</span></a>
+              <a href="#" role="tab">{{icon:receipt:small}}Billing</a>
+              <a href="#" role="tab">{{icon:settings:small}}Integrations</a>
+            </nav>
+            <div class="settings-body" role="tabpanel">
+              <h3>Notifications</h3>
+              <p>What reaches you, and when</p>
+              <div class="toggle-row"><span><span>Daily summary</span><span class="hint">At 07:30, by email</span></span><span class="switch on" role="switch" aria-checked="true"></span></div>
+              <div class="toggle-row"><span><span>Site log mentions</span><span class="hint">As they happen</span></span><span class="switch on" role="switch" aria-checked="true"></span></div>
+              <div class="toggle-row"><span><span>Weekend messages</span><span class="hint">Off until Monday 07:00</span></span><span class="switch" role="switch" aria-checked="false"></span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Stepper -->
+        <section class="state">
+          <h2>Stepper <span class="mono">done, current, upcoming, error</span></h2>
+          <div class="canvas canvas-rows">
+            <div class="canvas-row">
+              <span class="caption">Horizontal</span>
+              <ol class="steps" style="margin: 4px 0 0; padding: 0; list-style: none">
+                <li class="step done"><span class="bullet">{{icon:check}}</span><span class="label-pair"><strong>Details</strong><span>Client and site</span></span></li>
+                <li class="step done"><span class="bullet">{{icon:check}}</span><span class="label-pair"><strong>Budget</strong><span>{{money:862400}}</span></span></li>
+                <li class="step current" aria-current="step"><span class="bullet">3</span><span class="label-pair"><strong>Team</strong><span>3 of 5 roles</span></span></li>
+                <li class="step upcoming"><span class="bullet">4</span><span class="label-pair"><strong>Review</strong><span>Send to client</span></span></li>
+              </ol>
+            </div>
+            <div class="canvas-row">
+              <span class="caption">Vertical, with descriptions</span>
+              <ol class="vsteps" style="margin: 4px 0 0; padding: 0; list-style: none">
+                <li class="vstep done"><span class="bullet">{{icon:check}}</span><span class="text"><strong>Project details</strong><span>Harbour front offices, Harbour Council</span></span></li>
+                <li class="vstep done"><span class="bullet">{{icon:check}}</span><span class="text"><strong>Budget</strong><span>{{money:862400}} over 14 months</span></span></li>
+                <li class="vstep error" aria-current="step"><span class="bullet">{{icon:error:small}}</span><span class="text"><strong>Upload the permit</strong><span class="why">permit-0412.pdf is 31 MB, the limit is 20 MB</span><div class="step-actions"><button class="button small" type="button">Choose another file</button><button class="button ghost small" type="button">Skip for now</button></div></span></li>
+                <li class="vstep upcoming"><span class="bullet">4</span><span class="text"><strong>Send for approval</strong><span>Lia Bassi signs budgets over {{money:500000}}</span></span></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15. Bottom sheet -->
+        <section class="state">
+          <h2>Bottom sheet <span class="mono">grabber, title, actions, cancel</span></h2>
+          <div class="canvas sunken frame-stage">
+            <div class="phone-frame">
+              <div class="status-bar"><span>9:41</span><span>5G</span></div>
+              <div class="app-behind">
+                <span class="title-line">Projects</span>
+                <div class="press-list" style="margin: 0 -16px">
+                  <div class="press-row"><span class="grow">North yard extension<span>Greenfield Mills</span></span></div>
+                  <div class="press-row"><span class="grow">Harbour front offices<span>Harbour Council</span></span></div>
+                  <div class="press-row"><span class="grow">Old mill conversion<span>Greenfield Mills</span></span></div>
+                </div>
+              </div>
+              <span class="dim"></span>
+              <div class="bottom-sheet" role="dialog" aria-label="Harbour front offices">
+                <span class="grabber"></span>
+                <div class="sheet-head"><strong>Harbour front offices</strong><span>Harbour Council, waiting on the permit</span></div>
+                <div class="sheet-actions">
+                  <div class="sheet-action">{{icon:edit}}<span class="grow">Edit details</span></div>
+                  <div class="sheet-action">{{icon:mail}}<span class="grow">Share</span></div>
+                  <div class="sheet-action is-hover">{{icon:copy}}<span class="grow">Duplicate</span></div>
+                  <div class="sheet-action">{{icon:people}}<span class="grow">Move to client</span>{{icon:chevron-right:small}}</div>
+                  <div class="sheet-sep"></div>
+                  <div class="sheet-action danger">{{icon:delete}}<span class="grow">Delete project</span></div>
+                </div>
+                <button class="sheet-cancel" type="button">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Pagination -->
+        <section class="state">
+          <h2>Pagination <span class="mono">numbered, compact, load more</span></h2>
+          <div class="canvas canvas-rows">
+            <div class="canvas-row">
+              <span class="caption">Numbered, with gaps</span>
+              <nav class="pages" aria-label="Pages">
+                <a class="nav-arrow" href="#" aria-label="Previous page">{{icon:chevron-left:small}}</a>
+                <a class="num" href="#">1</a><span class="gap">…</span>
+                <a class="num wide-num" href="#">4</a><a class="num wide-num is-hover" href="#">5</a>
+                <a class="num" href="#" aria-current="page">6</a>
+                <a class="num wide-num" href="#">7</a><a class="num wide-num" href="#">8</a>
+                <span class="gap">…</span><a class="num" href="#">24</a>
+                <a class="nav-arrow" href="#" aria-label="Next page">{{icon:chevron-right:small}}</a>
+                <span class="grow wide-only"></span><span class="caption wide-only">101 to 120 of 478</span>
+              </nav>
+            </div>
+            <div class="canvas-row">
+              <span class="caption">Compact</span>
+              <div class="compact-pages">
+                <button class="button small" type="button" aria-label="Previous page">{{icon:chevron-left:small}}<span class="label-long">Previous</span></button>
+                <span class="where">Page <b>3</b> of 12</span>
+                <button class="button small" type="button" aria-label="Next page"><span class="label-long">Next</span>{{icon:chevron-right:small}}</button>
+              </div>
+            </div>
+            <div class="canvas-row">
+              <span class="caption">Load more</span>
+              <div class="fade-rows">
+                <div class="ghost-row"><span class="ghost-line w60"></span><span class="ghost-line"></span><span class="ghost-line"></span></div>
+                <div class="ghost-row"><span class="ghost-line w40"></span><span class="ghost-line"></span><span class="ghost-line"></span></div>
+              </div>
+              <div class="load-more">
+                <span class="progress-line"><b></b></span>
+                <span class="caption">20 of 86 shown</span>
+                <button class="button" type="button">Load 20 more</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. Popover -->
+        <section class="state">
+          <h2>Popover <span class="mono">title, lines, two actions</span></h2>
+          <div class="canvas pop-stage">
+            <div class="pop-trigger-row">
+              <button class="button is-open" type="button" aria-expanded="true" aria-haspopup="dialog">{{icon:mail:small}}Share</button>
+              <button class="button ghost square" type="button" aria-label="More">{{icon:more-horizontal}}</button>
+            </div>
+            <div class="popover" role="dialog" aria-labelledby="share-title">
+              <div class="pop-body">
+                <h3 id="share-title">Share with Harbour Council</h3>
+                <p>They see the schedule and the approved budget. Costs, notes and crew rates stay private.</p>
+                <div class="link-box"><span>northwind.example/s/hfo-7q2k</span><button class="button ghost small square" type="button" aria-label="Copy link">{{icon:copy:small}}</button></div>
+              </div>
+              <div class="pop-foot"><button class="button ghost" type="button">Cancel</button><button class="button primary" type="button">Share link</button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Tree view -->
+        <section class="state">
+          <h2>Tree view <span class="mono">guides, selection, counts</span></h2>
+          <div class="canvas">
+            <div class="tree-head"><strong>Harbour front offices</strong><button class="button ghost small square" type="button" aria-label="New folder">{{icon:add:small}}</button></div>
+            <div class="tree" role="tree">
+              <div class="node folder" role="treeitem" aria-expanded="true"><span class="chev">{{icon:chevron-down}}</span><span class="kind"><svg class="icon" aria-hidden="true"><use href="#folder-open"/></svg></span><span class="name">Drawings</span><span class="count">12</span></div>
+              <div class="node folder" role="treeitem" aria-expanded="true"><span class="indent"><i></i></span><span class="chev">{{icon:chevron-down}}</span><span class="kind"><svg class="icon" aria-hidden="true"><use href="#folder-open"/></svg></span><span class="name">Ground floor</span></div>
+              <div class="node" role="treeitem" aria-selected="true"><span class="indent"><i></i><i></i></span><span class="chev none"></span><span class="kind">{{icon:document}}</span><span class="name">plan-ground-v4.pdf</span><span class="count">2.4 MB</span></div>
+              <div class="node is-hover" role="treeitem"><span class="indent"><i></i><i></i></span><span class="chev none"></span><span class="kind">{{icon:image}}</span><span class="name">facade-south.png</span></div>
+              <div class="node folder" role="treeitem" aria-expanded="false"><span class="indent"><i></i></span><span class="chev">{{icon:chevron-right}}</span><span class="kind"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg></span><span class="name">First floor</span><span class="count">4</span></div>
+              <div class="node" role="treeitem"><span class="indent"><i></i></span><span class="chev none"></span><span class="kind">{{icon:document}}</span><span class="name">site-plan.pdf</span></div>
+              <div class="node folder" role="treeitem" aria-expanded="false"><span class="chev">{{icon:chevron-right}}</span><span class="kind"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg></span><span class="name">Contracts</span><span class="count">3</span></div>
+              <div class="node folder" role="treeitem" aria-expanded="true"><span class="chev">{{icon:chevron-down}}</span><span class="kind"><svg class="icon" aria-hidden="true"><use href="#folder-open"/></svg></span><span class="name">Site photos</span><span class="count">48</span></div>
+              <div class="node folder is-focus" role="treeitem" aria-expanded="false"><span class="indent"><i></i></span><span class="chev">{{icon:chevron-right}}</span><span class="kind"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg></span><span class="name">Week 49</span><span class="count">31</span></div>
+              <div class="node folder" role="treeitem" aria-expanded="false"><span class="indent"><i></i></span><span class="chev">{{icon:chevron-right}}</span><span class="kind"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg></span><span class="name">Week 50</span><span class="count">17</span></div>
+              <div class="node" role="treeitem"><span class="chev none"></span><span class="kind">{{icon:receipt}}</span><span class="name">budget-2027.xlsx</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. Sidebar collapsed rail -->
+        <section class="state">
+          <h2>Sidebar rail <span class="mono">64 px, tooltip, badges</span></h2>
+          <div class="canvas rail-stage">
+            <nav class="rail" aria-label="Sections">
+              {{mark}}
+              <a href="#" aria-label="Overview">{{icon:home}}</a>
+              <a href="#" aria-label="Projects" aria-current="page">{{icon:document}}</a>
+              <a href="#" aria-label="Budgets" class="is-hover">{{icon:receipt}}</a>
+              <a href="#" aria-label="People, 3 requests">{{icon:people}}<span class="badge-count">3</span></a>
+              <a href="#" aria-label="Assistant">{{icon:assistant}}</a>
+              <span class="rail-sep"></span>
+              <a href="#" aria-label="Inbox, unread">{{icon:inbox}}<span class="badge-dot"></span></a>
+              <span class="spacer"></span>
+              <a href="#" aria-label="Settings">{{icon:settings}}</a>
+              <span class="avatar" style="margin-top: 6px">AR</span>
+            </nav>
+            <div class="rail-page">
+              <strong style="font-weight: 500; font-size: 1rem">Projects</strong>
+              <div class="ghost-row"><span class="ghost-line w60"></span><span class="ghost-line"></span></div>
+              <div class="ghost-row"><span class="ghost-line w80"></span><span class="ghost-line"></span></div>
+              <div class="ghost-row"><span class="ghost-line w40"></span><span class="ghost-line"></span></div>
+              <div class="ghost-row"><span class="ghost-line w60"></span><span class="ghost-line"></span></div>
+              <div class="ghost-row"><span class="ghost-line w80"></span><span class="ghost-line"></span></div>
+            </div>
+            <span class="tip tip-at-rail" role="tooltip">Budgets<span class="keys"><span class="key">G</span><span class="key">B</span></span></span>
+          </div>
+        </section>
+
+        <!-- 13. Hover card -->
+        <section class="state wide-only">
+          <h2>Hover card <span class="mono">a person, on hover of a name</span></h2>
+          <div class="canvas hover-stage" style="height: 300px">
+            <p>Budget approved by <a class="name-hover" href="#">Ada Rossi</a> on 9 December. The crew starts on site on Monday.</p>
+            <div class="hover-card person-card" role="dialog" aria-label="Ada Rossi">
+              <div class="who"><span class="avatar large presence">AR</span><span class="text"><strong>Ada Rossi</strong><span>Site manager, North yard extension</span></span></div>
+              <div class="facts"><span class="fact"><span>Local time</span><b>09:42</b></span><span class="fact"><span>On site</span><b>Mon to Thu</b></span></div>
+              <button class="button" type="button">{{icon:mail:small}}Send a message</button>
+            </div>
+          </div>
+        </section>
+        <section class="state phone-only">
+          <h2>Hover card <span class="mono">on a phone, tap the name</span></h2>
+          <div class="phone-scene">
+            <p style="padding: 16px 16px 40px; color: var(--keanu-color-text-secondary)">Budget approved by <a class="name-hover" href="#">Ada Rossi</a> on 9 December.</p>
+            <span class="dim"></span>
+            <div class="bottom-sheet person-card">
+              <span class="grabber"></span>
+              <div style="display: grid; gap: 14px; padding: 24px 8px 4px">
+                <div class="who"><span class="avatar large presence">AR</span><span class="text"><strong>Ada Rossi</strong><span>Site manager, North yard extension</span></span></div>
+                <div class="facts"><span class="fact"><span>Local time</span><b>09:42</b></span><span class="fact"><span>On site</span><b>Mon to Thu</b></span></div>
+                <button class="button primary" type="button">{{icon:mail:small}}Send a message</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14. Tooltip -->
+        <section class="state">
+          <h2>Tooltip <span class="mono">label and keycap, two lines</span></h2>
+          <div class="canvas tip-stage">
+            <div class="icon-toolbar">
+              <button class="button ghost square" type="button" aria-label="Search">{{icon:search:small}}</button>
+              <button class="button ghost square is-hover" type="button" aria-label="Filter" aria-describedby="tip-filter">{{icon:filter:small}}</button>
+              <button class="button ghost square" type="button" aria-label="Sort">{{icon:sort:small}}</button>
+              <span class="divider"></span>
+              <button class="button ghost square" type="button" aria-label="Download">{{icon:download:small}}</button>
+              <button class="button ghost square" type="button" aria-label="More">{{icon:more-horizontal:small}}</button>
+            </div>
+            <span class="tip tip-filter" id="tip-filter" role="tooltip">Filter<span class="keys"><span class="key">F</span></span></span>
+            <div class="info-line">
+              <span>Forecast at completion</span><span class="figure-line">{{money:1184220}}</span>
+              <span class="info-trigger" tabindex="0" aria-describedby="tip-forecast">{{icon:info:small}}
+                <span class="tip two-lines tip-info" id="tip-forecast" role="tooltip"><strong>Budget plus approved changes</strong><span>Pending change orders are not included</span></span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. Drawer -->
+        <section class="state wide">
+          <h2>Drawer <span class="mono">420 px from the right, over a dimmed page</span></h2>
+          <div class="canvas drawer-stage">
+            <div class="behind">
+              <strong style="font-weight: 500; font-size: 1.0625rem">Projects</strong>
+              <div class="ghost-row"><span>North yard extension</span><span class="secondary">Greenfield Mills</span><span class="status success">Active</span></div>
+              <div class="ghost-row"><span>Harbour front offices</span><span class="secondary">Harbour Council</span><span class="status warning">Waiting</span></div>
+              <div class="ghost-row"><span>Old mill conversion</span><span class="secondary">Greenfield Mills</span><span class="status danger">Blocked</span></div>
+              <div class="ghost-row"><span>West school annex</span><span class="secondary">West School Trust</span><span class="status success">Active</span></div>
+              <div class="ghost-row"><span>Riverside depot</span><span class="secondary">Harbour Council</span><span class="status">Draft</span></div>
+            </div>
+            <span class="scrim-local"></span>
+            <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+              <div class="drawer-head">
+                <span class="text"><h3 id="drawer-title">Edit project</h3><p>Harbour front offices, HFO-0412</p></span>
+                <button class="button ghost small square" type="button" aria-label="Close">{{icon:close:small}}</button>
+              </div>
+              <div class="drawer-body form">
+                <div class="field"><span class="label">Name</span><div class="input focus"><span class="value">Harbour front offices</span></div></div>
+                <div class="field"><span class="label">Client</span><div class="input"><span class="value">Harbour Council</span>{{icon:chevron-down:small}}</div></div>
+                <div class="halves">
+                  <div class="field"><span class="label">Start</span><div class="input">{{icon:calendar:small}}<span class="value">12 Jan 2027</span></div></div>
+                  <div class="field"><span class="label">Handover</span><div class="input">{{icon:calendar:small}}<span class="value">14 Mar 2028</span></div></div>
+                </div>
+                <div class="field"><span class="label">Lead</span><div class="input"><span class="avatar small">LB</span><span class="value">Lia Bassi</span>{{icon:chevron-down:small}}</div></div>
+                <div class="toggle-row"><span><span>Tell the crew</span><span class="hint">Five people get a message with the new dates</span></span><span class="switch on" role="switch" aria-checked="true"></span></div>
+              </div>
+              <div class="drawer-foot">
+                <span class="grow">Edited by Teo Lind 2 hours ago</span>
+                <button class="button ghost" type="button">Cancel</button>
+                <button class="button primary" type="button">Save changes</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

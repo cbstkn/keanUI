@@ -1,0 +1,57 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "tool",
+          "id": "tc1",
+          "name": "research",
+          "argsText": "{\"topic\":\"renewal\"}",
+          "state": "done",
+          "args": {
+            "topic": "renewal"
+          },
+          "result": "two clauses",
+          "resultMessageId": "tm1",
+          "subagentRunId": "sub1"
+        },
+        {
+          "type": "text",
+          "id": "sm1",
+          "text": "Found two clauses.",
+          "streaming": false,
+          "citations": [],
+          "subagentRunId": "sub1"
+        },
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "Summary ready.",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "complete"
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "idle",
+    "active": false,
+    "runId": "r1",
+    "end": "complete",
+    "interrupts": [],
+    "open": [],
+    "chunks": {}
+  },
+  "agentState": {},
+  "lastSeq": 13,
+  "warnings": []
+}

@@ -1,0 +1,14 @@
+{"seq":1,"event":{"type":"RUN_STARTED","threadId":"t1","runId":"r1","input":{"threadId":"t1","runId":"r1","messages":[{"id":"u1","role":"user","content":"Look up item 8."}]}}}
+{"seq":2,"event":{"type":"TEXT_MESSAGE_START","messageId":"m0","role":"assistant"}}
+{"seq":3,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m0","delta":"Thinking aloud."}}
+{"seq":4,"event":{"type":"TEXT_MESSAGE_END","messageId":"m0"}}
+{"seq":5,"event":{"type":"TEXT_MESSAGE_START","messageId":"m1","role":"assistant"}}
+{"seq":6,"event":{"type":"TEXT_MESSAGE_CONTENT","messageId":"m1","delta":"Draft answer."}}
+{"seq":7,"event":{"type":"TEXT_MESSAGE_END","messageId":"m1"}}
+{"seq":8,"event":{"type":"TOOL_CALL_START","toolCallId":"tc1","toolCallName":"lookup"}}
+{"seq":9,"event":{"type":"TOOL_CALL_ARGS","toolCallId":"tc1","delta":"{\"id\":7}"}}
+{"seq":10,"event":{"type":"TOOL_CALL_END","toolCallId":"tc1"}}
+{"seq":11,"event":{"type":"TOOL_CALL_RESULT","messageId":"tm1","toolCallId":"tc1","content":"ok"}}
+{"seq":12,"event":{"type":"ACTIVITY_SNAPSHOT","messageId":"a1","activityType":"note","content":{"text":"kept"}}}
+{"seq":13,"event":{"type":"MESSAGES_SNAPSHOT","messages":[{"id":"u1","role":"user","content":"Look up item 8."},{"id":"m1","role":"assistant","content":"Final answer.","toolCalls":[{"id":"tc1","type":"function","function":{"name":"lookup","arguments":"{\"id\":8}"}}]},{"id":"tm1","role":"tool","toolCallId":"tc1","content":"ok: 8"},{"id":"m3","role":"assistant","content":"Anything else?"}]}}
+{"seq":14,"event":{"type":"RUN_FINISHED","threadId":"t1","runId":"r1"}}

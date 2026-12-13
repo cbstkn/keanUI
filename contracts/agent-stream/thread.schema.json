@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://keanu.example/contracts/agent-stream/thread.schema.json",
+  "title": "Folded thread",
+  "description": "The state a client holds after folding a stream: the shape of every golden file beside a recorded stream. Offsets in this document are UTF-16 code units, because that is what a JavaScript string is indexed by; the wire counts code points and the fold converts.",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "messages": {
+      "type": "object",
+      "description": "Every message by id. A tree: each message names its parent, and the visible conversation is the path from the head to the root.",
+      "additionalProperties": { "$ref": "#/$defs/Message" }
+    },
+    "head": { "type": ["string", "null"], "description": "The last message of the visible path." },
+    "sources": { "type": "object", "additionalProperties": { "$ref": "extensions.schema.json#/$defs/Source" } },
+    "suggestions": { "type": "array", "items": { "type": "string" } },
+    "run": { "$ref": "#/$defs/Run" },
+    "agentState": { "description": "The shared state: the last STATE_SNAPSHOT as amended by every STATE_DELTA since. An empty object before any." },
+    "lastSeq": { "type": "integer", "minimum": 0, "description": "The sequence number of the last frame applied in the current run." },
+    "warnings": { "type": "array", "items": { "$ref": "#/$defs/Warning" } }
+  },
+  "required": ["id", "messages", "head", "sources", "suggestions", "run", "agentState", "lastSeq", "warnings"],
+  "additionalProperties": false,
+  "$defs": {
+    "Message": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The wire id for a user or system message. For an assistant turn, `turn:` followed by the id of the run that opened it." },
+        "role": { "enum": ["user", "assistant", "system"] },
+        "parentId": { "type": ["string", "null"] },
+        "parts": { "type": "array", "items": { "$ref": "#/$defs/Part" } },
+        "name": { "type": "string" },
+        "runId": { "type": "string" },
+        "createdAt": { "type": "integer", "description": "The timestamp of the event that created it, when that event carried one." },
+        "end": { "$ref": "#/$defs/EndReason" },
+        "error": { "$ref": "#/$defs/RunError" },
+        "pending": { "const": true, "description": "Shown before the server accepted it." },
+        "untrusted": { "const": true, "description": "A user or system message whose words came from the run, not from the person: written by its own text events, or brought or changed by a MESSAGES_SNAPSHOT. Shown as such, and sent back on the next run as the assistant's words, never in the user's or the system's name." }
+      },
+      "required": ["id", "role", "parentId", "parts"],
+      "additionalProperties": false
+    },
+    "EndReason": { "enum": ["complete", "stopped", "interrupted", "error", "truncated"] },
+    "RunError": {
+      "type": "object",
+      "properties": { "code": { "type": "string" }, "message": { "type": "string" } },
+      "required": ["message"],
+      "additionalProperties": false
+    },
+    "Part": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "text" },
+            "id": { "type": "string" },
+            "text": { "type": "string" },
+            "streaming": { "type": "boolean" },
+            "citations": { "type": "array", "items": { "$ref": "#/$defs/Citation" } },
+            "grounding": { "$ref": "#/$defs/Grounding" },
+            "encryptedValue": { "type": "string" },
+            "subagentRunId": { "type": "string" }
+          },
+          "required": ["type", "id", "text", "streaming", "citations"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "reasoning" },
+            "id": { "type": "string" },
+            "text": { "type": "string" },
+            "streaming": { "type": "boolean" },
+            "startedAt": { "type": "integer" },
+            "endedAt": { "type": "integer" },
+            "encryptedValue": { "type": "string" },
+            "subagentRunId": { "type": "string" }
+          },
+          "required": ["type", "id", "text", "streaming"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "tool" },
+            "id": { "type": "string" },
+            "name": { "type": "string" },
+            "argsText": { "type": "string" },
+            "args": { "description": "The arguments parsed as JSON once the call closed, when they parse." },
+            "state": { "enum": ["preparing", "awaiting-approval", "running", "done", "failed", "denied", "cancelled"] },
+            "result": { "description": "The content of the result as it travelled: text, or a list of content parts." },
+            "resultMessageId": { "type": "string" },
+            "error": { "type": "string" },
+            "parentMessageId": { "type": "string" },
+            "encryptedValue": { "type": "string" },
+            "subagentRunId": { "type": "string" }
+          },
+          "required": ["type", "id", "name", "argsText", "state"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "file" },
+            "id": { "type": "string" },
+            "kind": { "enum": ["image", "audio", "video", "document"] },
+            "source": { "type": "object" },
+            "name": { "type": "string" }
+          },
+          "required": ["type", "id", "kind", "source"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "activity" },
+            "id": { "type": "string" },
+            "activityType": { "type": "string" },
+            "content": { "type": "object" },
+            "subagentRunId": { "type": "string" }
+          },
+          "required": ["type", "id", "activityType", "content"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "data" },
+            "id": { "type": "string" },
+            "name": { "type": "string" },
+            "value": {}
+          },
+          "required": ["type", "id", "name", "value"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Citation": {
+      "type": "object",
+      "properties": {
+        "sourceId": { "type": "string" },
+        "start": { "type": "integer", "minimum": 0, "description": "UTF-16 code units." },
+        "end": { "type": "integer", "minimum": 0 },
+        "locator": { "$ref": "extensions.schema.json#/$defs/Locator" },
+        "quote": { "type": "string" }
+      },
+      "required": ["sourceId", "start", "end"],
+      "additionalProperties": false
+    },
+    "Grounding": {
+      "type": "object",
+      "properties": {
+        "status": { "enum": ["grounded", "partial", "conflicting", "unsupported", "insufficient"] },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "start": { "type": "integer", "minimum": 0 }, "end": { "type": "integer", "minimum": 0 } },
+            "required": ["start", "end"],
+            "additionalProperties": false
+          }
+        },
+        "limitations": { "type": "array", "items": { "type": "string" } },
+        "limitationCodes": { "type": "array", "items": { "type": "string" } },
+        "explanationCode": { "type": "string" }
+      },
+      "required": ["status"],
+      "additionalProperties": false
+    },
+    "Run": {
+      "type": "object",
+      "properties": {
+        "status": { "enum": ["idle", "submitted", "streaming", "reconnecting", "awaiting-input", "error"] },
+        "active": { "type": "boolean", "description": "A run is open on the wire: RUN_STARTED was applied and no terminal event since." },
+        "runId": { "type": "string" },
+        "end": { "$ref": "#/$defs/EndReason" },
+        "error": { "$ref": "#/$defs/RunError" },
+        "interrupts": { "type": "array", "items": { "$ref": "ag-ui-1.0.schema.json#/$defs/Interrupt" } },
+        "answers": {
+          "type": "array",
+          "description": "The answers this client sent to the open interrupts, kept until the run that continues echoes how the server took them. Never in a folded recording: only the echo resolves an interrupt.",
+          "items": { "$ref": "ag-ui-1.0.schema.json#/$defs/ResumeEntry" }
+        },
+        "usage": { "type": "array", "items": { "$ref": "ag-ui-1.0.schema.json#/$defs/TokenUsage" } },
+        "open": {
+          "type": "array",
+          "description": "What the run opened and has not closed, as `text:<id>`, `reasoning:<id>`, `tool:<id>`, `span:<id>` and `step:<name>`, in the order opened.",
+          "items": { "type": "string", "pattern": "^(text|reasoning|tool|span|step):" }
+        },
+        "chunks": {
+          "type": "object",
+          "description": "The item each lane is assembling from chunk events, by subagent run id; the parent agent's lane is the empty string.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "kind": { "enum": ["text", "reasoning", "tool"] },
+              "id": { "type": "string" },
+              "role": { "type": "string" },
+              "name": { "type": "string" },
+              "parentMessageId": { "type": "string" }
+            },
+            "required": ["kind", "id"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["status", "active", "interrupts", "open", "chunks"],
+      "additionalProperties": false
+    },
+    "Warning": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "unknown_event", "unknown_property", "unrecognised_value", "unknown_extension", "patch_failed",
+            "unknown_activity", "unknown_entity", "unknown_message", "unknown_source",
+            "citation_out_of_range", "out_of_place"
+          ],
+          "description": "`out_of_place`: an event that does not fit where it came, such as a RUN_ERROR after its run ended or an interrupt that names a call that already ended; nothing of it is applied."
+        },
+        "detail": { "type": "string" },
+        "seq": { "type": "integer" }
+      },
+      "required": ["code"],
+      "additionalProperties": false
+    }
+  }
+}

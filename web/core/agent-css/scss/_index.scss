@@ -1,0 +1,63 @@
+// The Sass entry point of @keanui/agent-css, the styles of the agent interface for every framework:
+//
+//   @use '@keanui/design/scss/brands/<id>' as brand;   // or the partial `keanu-design build` wrote
+//   @use '@keanui/design/scss' as design;
+//   @use '@keanui/ui/scss' as ui;                      // the shared buttons, fields and layout the partials place
+//   @use '@keanui/agent-css/scss' as agent;
+//   @include brand.tokens();
+//   @include design.base();
+//   @include ui.styles();
+//   @include agent.styles();                          // or agent.styles($layer: 'keanu.components')
+//
+// `styles()` holds every component of the agent set, one partial each (`components/_<name>.scss`, one mixin of the
+// same name): classes `keanu-agent-<component>[-<part>]`, ARIA attributes and `data-keanu-*` attributes for state, the
+// option attributes the UI set already uses (`data-layout`, `data-icons`, `data-width`, `data-tone`), and only the
+// custom properties of @keanui/design. Never a framework's own class or attribute (`ng-*`, `cdk-*`): each adapter
+// marks its elements with ours. The components carry no styles of their own.
+//
+// `$layer` puts every rule in a cascade layer (`keanu.components` in the order @keanui/ui-css declares), so that an
+// application's own unlayered rules win; without it the rules are unlayered, as the UI set's are by default.
+@use 'components/agent-thread';
+@use 'components/agent-messages';
+@use 'components/agent-message';
+@use 'components/agent-markdown';
+@use 'components/agent-reasoning';
+@use 'components/agent-activity';
+@use 'components/agent-tool-call';
+@use 'components/agent-approval';
+@use 'components/agent-citation';
+@use 'components/agent-sources';
+@use 'components/agent-actions';
+@use 'components/agent-composer';
+@use 'components/agent-attachments';
+@use 'components/agent-suggestions';
+@use 'components/agent-mcp';
+
+// Every component, in the order of the manifest.
+@mixin components() {
+  @include agent-thread.agent-thread();
+  @include agent-messages.agent-messages();
+  @include agent-message.agent-message();
+  @include agent-markdown.agent-markdown();
+  @include agent-reasoning.agent-reasoning();
+  @include agent-activity.agent-activity();
+  @include agent-tool-call.agent-tool-call();
+  @include agent-approval.agent-approval();
+  @include agent-citation.agent-citation();
+  @include agent-sources.agent-sources();
+  @include agent-actions.agent-actions();
+  @include agent-composer.agent-composer();
+  @include agent-attachments.agent-attachments();
+  @include agent-suggestions.agent-suggestions();
+  @include agent-mcp.agent-mcp();
+}
+
+@mixin styles($layer: null) {
+  @if $layer {
+    @layer #{$layer} {
+      @include components();
+    }
+  } @else {
+    @include components();
+  }
+}

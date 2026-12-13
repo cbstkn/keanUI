@@ -1,0 +1,21 @@
+...@../../../../docs/diagrams/_keanu
+direction: down
+
+app: "Filters, search and file inputs" {class: outside}
+table: "createDataTable\nDeclared columns or matches" {class: pkg}
+page: "createTableStore · pagerModel\nSort, select and page" {class: pkg}
+search: "createAutocomplete\nMinimum length and delay" {class: pkg}
+upload: "createUpload\nValidation and progress" {class: pkg}
+adapter: "Application callback\nAbortSignal" {class: tech}
+store: "Stable snapshot\nget() · subscribe()" {class: pkg}
+view: "Angular · React · other views" {class: outside}
+
+app -> table: "setQuery · setRows"
+app -> search: "search"
+app -> upload: "upload · retry"
+table -> page: "matching rows"
+page -> store: "one update"
+search -> adapter: "load"
+upload -> adapter: "send"
+adapter -> store: "latest request only"
+store -> view: "render"

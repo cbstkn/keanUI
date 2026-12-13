@@ -1,0 +1,76 @@
+@use '../page-composition' as composition;
+
+// Keep the cause and the way out together even when the host can supply no related content.
+@mixin courtesy-page() {
+  .keanu-courtesy-page {
+    box-sizing: border-box;
+    display: grid;
+    container: recovery / inline-size;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-content: center;
+    min-block-size: 100svh;
+    padding: clamp(var(--keanu-space-3), 4%, var(--keanu-space-12));
+    color: var(--keanu-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .keanu-courtesy-page-panel,
+  .keanu-courtesy-page-art {
+    inline-size: min(100%, 38rem);
+    min-inline-size: 0;
+  }
+
+  .keanu-courtesy-page-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--keanu-space-4);
+    padding: clamp(var(--keanu-space-4), 5cqi, var(--keanu-space-8));
+  }
+
+  .keanu-courtesy-page-brand {
+    @include composition.brand();
+    flex: auto;
+  }
+
+  .keanu-courtesy-page-content .keanu-status-chip {
+    white-space: normal;
+  }
+
+  .keanu-courtesy-page-content .keanu-page-header {
+    inline-size: 100%;
+    margin: var(--keanu-space-2) 0;
+    --keanu-font-size-title: clamp(2rem, 5cqi, 3rem);
+  }
+
+  .keanu-courtesy-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--keanu-space-2);
+    inline-size: 100%;
+  }
+
+  .keanu-courtesy-page-art {
+    margin-block-start: var(--keanu-space-3);
+  }
+
+  @include composition.supporting-content(courtesy) {
+    padding-inline: 0;
+  }
+
+  .keanu-courtesy-page-actions:empty {
+    display: none;
+  }
+
+  .keanu-courtesy-page[data-status='500'] .keanu-courtesy-page-art {
+    border-block-start: 1px solid var(--keanu-color-border);
+    padding-block-start: var(--keanu-space-3);
+  }
+
+  @container recovery (max-width: 25rem) {
+    .keanu-courtesy-page-actions {
+      flex-direction: column;
+    }
+  }
+}

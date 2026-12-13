@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue site, preview (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<!-- Mockup: the catalogue site, one component page in preview mode. Synthetic content. -->
+<div class="site">
+  {{site:button}}
+  <main class="doc">
+    <div class="doc-head">
+      <div class="crumb"><span>Actions</span>{{icon:chevron-right:small}}<span>Button</span></div>
+      <div class="doc-title">
+        <div><h1>Button</h1><p>Starts an action. One primary button per view; the label says what happens.</p></div>
+        <div class="facts"><span class="badge success">Angular and React</span><span class="badge">Parity checked</span><span class="badge">WCAG 2.2 AA</span></div>
+      </div>
+    </div>
+    <div class="modes">
+      <div class="segmented" role="group" aria-label="Mode"><button type="button" aria-pressed="true">Preview</button><button type="button" aria-pressed="false">Developer</button><button type="button" aria-pressed="false">Setup</button></div>
+      <button class="button" type="button" aria-label="Full screen">{{icon:open-in-new:small}}<span class="wide-only">Full screen</span></button>
+    </div>
+    <div class="workbench">
+      <section class="panel stage" aria-label="Preview">
+        <div class="stage-bar">
+          <div class="segmented" role="group" aria-label="Viewport"><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Phone</button></div>
+          <span class="grow wide-only"><span class="v-ql">Quiet, light</span><span class="v-qd">Quiet, dark</span><span class="v-ll">Lucid, light</span><span class="v-ld">Lucid, dark</span>, default brand</span>
+          <button class="button ghost square" type="button" aria-label="Theme">{{icon:dark-mode}}</button>
+          <button class="button" type="button"><span class="v-ql">Quiet</span><span class="v-qd">Quiet</span><span class="v-ll">Lucid</span><span class="v-ld">Lucid</span>{{icon:chevron-down:small}}</button>
+          <button class="button ghost square wide-only" type="button" aria-label="Full screen">{{icon:open-in-new}}</button>
+        </div>
+        <div class="canvas">
+          <div class="demo">
+            <div class="row-wrap"><button class="button primary" type="button">{{icon:send:small}}Send invitation</button><button class="button" type="button">Save draft</button><button class="button ghost" type="button">Cancel</button></div>
+            <div class="row-wrap"><button class="button danger" type="button">{{icon:delete:small}}Delete project</button><button class="button square" type="button" aria-label="Add">{{icon:add}}</button><button class="button busy" type="button" aria-label="Saving"><span class="spinner"></span>Saving</button><button class="button" type="button" disabled>Archived</button></div>
+          </div>
+        </div>
+      </section>
+      <section class="panel options" aria-label="Options">
+        <div class="panel-head"><h2>Options</h2><button class="button ghost small" type="button">Reset</button></div>
+        <div class="option-list">
+          <div class="field"><span class="label">Kind</span><div class="segmented" role="group"><button type="button" aria-pressed="true">Primary</button><button type="button" aria-pressed="false">Plain</button><button type="button" aria-pressed="false">Danger</button></div></div>
+          <div class="field"><span class="label">Density</span><div class="segmented" role="group"><button type="button" aria-pressed="false">Compact</button><button type="button" aria-pressed="true">Standard</button></div></div>
+          <div class="field"><span class="label">Label</span><div class="input"><span class="value">Send invitation</span></div></div>
+          <div class="field"><span class="label">Icon</span><div class="input">{{icon:send:small}}<span class="value">send</span>{{icon:chevron-down:small}}</div></div>
+          <label class="option-row"><span>Busy</span><span class="switch"></span></label>
+          <label class="option-row"><span>Disabled</span><span class="switch"></span></label>
+        </div>
+      </section>
+    </div>
+    <div class="ways">
+      <section class="panel way"><div class="way-head"><div><h2>Do</h2></div>{{icon:check-circle}}</div><p class="note">One primary button per view. Say what happens: “Send invitation”, not “OK”. Keep the busy label while the action runs.</p></section>
+      <section class="panel way"><div class="way-head"><div><h2>Avoid</h2></div>{{icon:warning}}</div><p class="note">Two filled buttons side by side. An icon-only button without a name. Disabling a button without saying why.</p></section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+...@../../../../docs/diagrams/_keanu
+direction: right
+
+user: "A React project" {class: outside}
+core: "@keanui/ui-core\nstores, texts" {class: pkg}
+css: "@keanui/ui-css\nevery style" {class: pkg}
+manifest: "The component manifest" {class: contract}
+angular: "@keanui/ui\n(the Angular set)" {class: outside}
+browser: "Browser" {class: outside}
+
+package: "web/react/ui/" {
+  class: group
+  provider: "UiProvider\nthe stores of the tree" {class: pkg}
+  components: "Components\nCard · Button · Assistant\nPageHeader · PasswordField\nPhoneFold · Sidebar\nLogin · Recovery · Carousel · Consent\none per Angular component" {class: pkg}
+  sheets: "useSheets and the overlay\nas the CDK lays it out" {class: pkg}
+  provider -> components: context
+  provider -> sheets: "renders outlet and dismisses on unmount"
+}
+
+user -> package.provider: renders
+package.provider -> core: holds
+package.components -> css: class names
+package.components -> manifest: contract test
+package.components -> angular: parity guard
+package.components -> browser: "reads connection after mount and base and URL on menu open"
+
+forms: "React Hook Form\nstandard and custom rules\npending · error · submission" {class: outside}
+package.components -> forms: "useForm · useSegmentedField"
+
+package.controllers: "useDataTable · useFilters\nsearch · files · preferences · theme\nshortcuts · reorder" {class: pkg}
+package.controllers -> core: "subscribe and detach"
+user -> package.controllers: calls

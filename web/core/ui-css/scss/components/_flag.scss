@@ -1,0 +1,15 @@
+// keanu-flag: the flag of a language, round. Part: -image. State: data-flag (it, gb).
+@mixin flag() {
+  .keanu-flag {
+    display: inline-flex;
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--keanu-color-border);
+  }
+  .keanu-flag .keanu-flag-image {
+    width: 100%;
+    height: 100%;
+  }
+}

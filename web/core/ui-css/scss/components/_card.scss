@@ -1,0 +1,25 @@
+@use '../surfaces';
+
+// Let the native host keep its display, visibility and layout. The application owns the content.
+@mixin card() {
+  .keanu-card {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    border: 1px solid var(--keanu-edge, var(--keanu-color-border));
+    border-radius: var(--keanu-card-radius, var(--keanu-radius-large));
+    background-color: var(--keanu-surface-panel, var(--keanu-color-surface));
+    overflow-wrap: anywhere;
+  }
+
+  .keanu-card[data-padding='standard'] {
+    padding: var(--keanu-space-4);
+  }
+
+  .keanu-card[data-surface='raised'] {
+    box-shadow: var(--keanu-shadow-panel, var(--keanu-shadow-raised, none));
+  }
+
+  .keanu-card[data-surface='glass'] {
+    @include surfaces.glass();
+  }
+}

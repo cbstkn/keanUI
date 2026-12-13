@@ -1,0 +1,44 @@
+{
+  "id": "t1",
+  "messages": {
+    "turn:r1": {
+      "id": "turn:r1",
+      "role": "assistant",
+      "parentId": null,
+      "parts": [
+        {
+          "type": "text",
+          "id": "m1",
+          "text": "Fine so far",
+          "streaming": false,
+          "citations": []
+        }
+      ],
+      "runId": "r1",
+      "end": "error",
+      "error": {
+        "code": "malformed_event",
+        "message": "TEXT_MESSAGE_CONTENT/delta"
+      }
+    }
+  },
+  "head": "turn:r1",
+  "sources": {},
+  "suggestions": [],
+  "run": {
+    "status": "error",
+    "active": false,
+    "runId": "r1",
+    "end": "error",
+    "interrupts": [],
+    "open": [],
+    "chunks": {},
+    "error": {
+      "code": "malformed_event",
+      "message": "TEXT_MESSAGE_CONTENT/delta"
+    }
+  },
+  "agentState": {},
+  "lastSeq": 3,
+  "warnings": []
+}

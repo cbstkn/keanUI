@@ -1,0 +1,80 @@
+// keanu-agent-sources: what an answer rests on, as a panel (a side sheet, a bottom sheet on a phone, both of
+// @keanui/ui). Parts: -list, -item (one source), -title, -origin (the host, as text), -snippet (what the source
+// says), -quote (the passage the answer cites), -locator (page or position), -open (the link that opens the source,
+// only where the address passes the policy). State: aria-current (on the item the activated citation names);
+// option data-width (narrow, regular, wide).
+@use '../shared';
+
+@mixin agent-sources() {
+  .keanu-agent-sources {
+    --keanu-agent-width: 28rem;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--keanu-agent-width);
+    min-inline-size: 0;
+    color: var(--keanu-color-text);
+  }
+  .keanu-agent-sources[data-width='narrow'] {
+    --keanu-agent-width: 20rem;
+  }
+  .keanu-agent-sources[data-width='wide'] {
+    --keanu-agent-width: 40rem;
+  }
+
+  .keanu-agent-sources-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .keanu-agent-sources-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-1);
+    min-inline-size: 0;
+    padding: var(--keanu-space-3);
+    border: 1px solid var(--keanu-color-border);
+    border-inline-start: 3px solid var(--keanu-color-border-control);
+    border-radius: var(--keanu-radius-medium);
+    background: var(--keanu-color-surface);
+  }
+  // The source the reader asked for: tinted and with an accent edge.
+  .keanu-agent-sources-item[aria-current='true'] {
+    border-inline-start-color: var(--keanu-color-accent);
+    background: var(--keanu-color-surface-accent);
+  }
+
+  .keanu-agent-sources-title {
+    margin: 0;
+    font-size: var(--keanu-font-size-body);
+    font-weight: var(--keanu-font-weight-strong);
+    overflow-wrap: anywhere;
+  }
+  .keanu-agent-sources-origin,
+  .keanu-agent-sources-locator {
+    margin: 0;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+    overflow-wrap: anywhere;
+  }
+  .keanu-agent-sources-snippet {
+    margin: 0;
+    overflow-wrap: anywhere;
+    line-height: var(--keanu-line-height-body);
+  }
+  .keanu-agent-sources-quote {
+    margin: 0;
+    padding-inline-start: var(--keanu-space-3);
+    border-inline-start: 3px solid var(--keanu-color-border-control);
+    color: var(--keanu-color-text-muted);
+    overflow-wrap: anywhere;
+  }
+  .keanu-agent-sources-open {
+    @include shared.target;
+    justify-self: start;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+}

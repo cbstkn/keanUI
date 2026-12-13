@@ -1,0 +1,5 @@
+// A token by its name without the prefix: token(space-4) is var(--keanu-space-4).
+// The value stays a custom property, so a brand and a theme change it at run time.
+@function token($name) {
+  @return var(--keanu-#{$name});
+}

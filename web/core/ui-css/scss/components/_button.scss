@@ -1,0 +1,7 @@
+// keanuButton: a button of the set with an icon (the classes of the buttons themselves are in _buttons.scss). Part:
+// -host (the element the directive is on), -label. A link drawn as a button reads as a button: no underline.
+@mixin button() {
+  .keanu-button-host {
+    text-decoration: none;
+  }
+}

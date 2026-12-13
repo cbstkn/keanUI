@@ -1,0 +1,19 @@
+...@../../../../docs/diagrams/_keanu
+direction: right
+
+reader: "The reader\nchooses a value" {class: outside}
+controls: "Controls\nin the page · in a bottom sheet on a phone" {class: pkg}
+state: "PlaygroundState\ncomponent · options · brand · theme · style" {class: pkg}
+preview: "Preview\nthe component of @keanui/ui\nwith its inputs" {class: pkg}
+code: "Code\nthe template of the inputs\nthat are not the default" {class: pkg}
+address: "Address\n/<locale>/playground?component=…&icons=…" {class: contract}
+other: "A link\nanother reader, another language" {class: outside}
+
+reader -> controls: "a list"
+controls -> state: "choose · set · setLook"
+state -> preview: draws
+state -> code: writes
+state -> address: replaces
+other -> address: opens
+address -> state: "read on arrival"
+code -> reader: "copied with one press"

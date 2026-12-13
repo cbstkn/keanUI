@@ -1,0 +1,27 @@
+{
+  "status": "needs_confirmation",
+  "risk": "high",
+  "entities": [
+    { "entityId": "cover.garage_door", "name": "Garage door", "nameTrust": "internal", "risk": "high" }
+  ],
+  "reasons": ["risk_high"],
+  "argumentsHash": "79bfb08a9313014e875b3106fa76a654e96349e0c2e63a160805f7f7554c3fdf",
+  "confirmation": {
+    "id": "Vq3x9mJ2kP0aXzT4wB7nLg",
+    "tool": "cover.open_cover",
+    "effect": "physical",
+    "level": "step_up",
+    "summary": [
+      { "label": "action", "value": "cover.open_cover" },
+      { "label": "target", "value": "\"Garage door\" (cover.garage_door)" },
+      { "label": "data", "value": "{}" },
+      { "label": "risk", "value": "high" }
+    ],
+    "tainted": false,
+    "sources": [],
+    "argumentsHash": "79bfb08a9313014e875b3106fa76a654e96349e0c2e63a160805f7f7554c3fdf",
+    "policyVersion": "2026-12",
+    "expiresAt": "2026-12-09T08:02:00Z"
+  },
+  "sentence": "Open \"Garage door\" (cover.garage_door)?"
+}

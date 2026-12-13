@@ -1,0 +1,98 @@
+// keanu-agent-thread: the whole conversation, which lays out what it holds: the messages, the approval cards, the
+// composer. Parts: -status (the one polite live region, in the page from the first render and empty, said into by
+// the announcer; visually hidden), -approvals (one card per open interrupt), -decisions (the bar that sends every
+// decision at once, shown only while more than one is open).
+// State: data-keanu-status (the run's status: the thread sets it for the application's own rules; no rule of the
+// set reads it here, the activity line and the composer do); options data-layout
+// (fill: the list scrolls inside and the composer stays; flow: the page scrolls and the composer is sticky at the
+// bottom), data-width (narrow, regular, wide), data-keanu-density. Mobile first: one column from 320 px.
+@use '../shared';
+
+@mixin agent-thread() {
+  .keanu-agent-thread {
+    --keanu-agent-width: var(--keanu-content-narrow);
+    --keanu-agent-gap: var(--keanu-space-3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--keanu-agent-gap);
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--keanu-agent-width);
+    min-inline-size: 0;
+    margin-inline: auto;
+    color: var(--keanu-color-text);
+    font-family: var(--keanu-font-sans);
+  }
+  .keanu-agent-thread[data-width='regular'] {
+    --keanu-agent-width: var(--keanu-content-regular);
+  }
+  .keanu-agent-thread[data-width='wide'] {
+    --keanu-agent-width: var(--keanu-content-wide);
+  }
+  .keanu-agent-thread[data-keanu-density='compact'] {
+    --keanu-agent-gap: var(--keanu-space-2);
+  }
+  .keanu-agent-thread[data-keanu-density='comfortable'] {
+    --keanu-agent-gap: var(--keanu-space-4);
+  }
+
+  // fill: the thread takes the height it is given; its list scrolls inside, the composer stays where it is.
+  .keanu-agent-thread[data-layout='fill'] {
+    block-size: 100%;
+    min-block-size: 0;
+
+    > .keanu-agent-messages {
+      flex: 1 1 0;
+      min-block-size: 0;
+    }
+    > .keanu-agent-composer {
+      flex: none;
+    }
+  }
+  // flow: the document scrolls; the composer sticks to the bottom of the screen over what scrolls under it. The list
+  // scrolls nothing, so it clips nothing: the focus ring of a marker at its edge stays whole.
+  .keanu-agent-thread[data-layout='flow'] > .keanu-agent-messages {
+    overflow: visible;
+  }
+  .keanu-agent-thread[data-layout='flow'] > .keanu-agent-composer {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    padding-block: var(--keanu-space-2);
+    background: var(--keanu-color-background);
+  }
+
+  // The status region has no room on screen: it is for assistive technology only. `agent-activity` is the visible line.
+  .keanu-agent-thread-status {
+    @include shared.hidden-text;
+  }
+  .keanu-agent-thread-approvals {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .keanu-agent-thread-approvals:empty {
+    display: none;
+  }
+
+  .keanu-agent-thread-decisions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--keanu-space-2) var(--keanu-space-4);
+    padding: var(--keanu-space-3);
+    border: 1px solid var(--keanu-color-border);
+    border-radius: var(--keanu-radius-medium);
+    background: var(--keanu-color-surface-subtle);
+    font-size: var(--keanu-font-size-small);
+  }
+  .keanu-agent-thread-decisions[hidden] {
+    display: none;
+  }
+}

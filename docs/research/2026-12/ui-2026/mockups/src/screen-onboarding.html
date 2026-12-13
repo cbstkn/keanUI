@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding, quiet proposal (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<!-- Mockup: step 2 of a 3-step onboarding; one question, role cards as large radios, Back and Continue, a skip link. -->
+<div class="onb">
+  <header class="onb-top">
+    <span class="product">{{mark}}Northwind</span>
+    <a class="button ghost small" href="#">Skip for now</a>
+  </header>
+  <main class="onb-main">
+    <ol class="steps" aria-label="Setup progress">
+      <li class="done"><span><span class="mono">1</span><span class="label-text">Workspace</span></span></li>
+      <li aria-current="step"><span><span class="mono">2</span><span class="label-text">Your role</span></span></li>
+      <li><span><span class="mono">3</span><span class="label-text">Invite people</span></span></li>
+    </ol>
+    <p class="steps-caption phone-only">Step 2 of 3, your role</p>
+    <div class="onb-head">
+      <h1>What do you do at Northwind?</h1>
+      <p>We open the screens you need first and hide the rest. You can change this later in Settings</p>
+    </div>
+    <div class="roles" role="radiogroup" aria-label="Role">
+      <div class="role" role="radio" aria-checked="true" tabindex="0"><span class="row-icon">{{icon:location}}</span><strong>Site manager</strong><span class="radio on"></span><span class="hint">Daily logs, crews and deliveries on site</span></div>
+      <div class="role is-hover" role="radio" aria-checked="false" tabindex="-1"><span class="row-icon">{{icon:document}}</span><strong>Project lead</strong><span class="radio"></span><span class="hint">Plans, budgets and the client's view</span></div>
+      <div class="role is-focus" role="radio" aria-checked="false" tabindex="-1"><span class="row-icon">{{icon:receipt}}</span><strong>Finance</strong><span class="radio"></span><span class="hint">Invoices, approvals and the monthly close</span></div>
+      <div class="role" role="radio" aria-checked="false" tabindex="-1"><span class="row-icon">{{icon:people}}</span><strong>Office and people</strong><span class="radio"></span><span class="hint">Contracts, timesheets and onboarding</span></div>
+      <div class="role" role="radio" aria-checked="false" tabindex="-1"><span class="row-icon">{{icon:stock}}</span><strong>Procurement</strong><span class="radio"></span><span class="hint">Suppliers, orders and stock in the yard</span></div>
+      <div class="role disabled" role="radio" aria-checked="false" aria-disabled="true" tabindex="-1"><span class="row-icon">{{icon:lock}}</span><strong>Owner</strong><span class="radio"></span><span class="hint">Given by an owner, not chosen here</span></div>
+    </div>
+    <footer class="onb-foot">
+      <span class="onb-aside"><span class="avatar small">AR</span>Signed in as Ada Rossi</span>
+      <div class="actions">
+        <button class="button" type="button">{{icon:arrow-back:small}}Back</button>
+        <button class="button primary" type="button">Continue{{icon:arrow-forward:small}}</button>
+      </div>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

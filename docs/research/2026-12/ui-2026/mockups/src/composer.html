@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composer, quiet proposal (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+</head>
+<body>
+<!-- Mockup: the agent's message box in every state. Synthetic texts and pictures. -->
+{{shell:assistant:Message box}}
+    <div class="page">
+      <header class="header"><div><h1>Message box</h1><p>One field that grows with the text; attachments above it; everything else inside it</p></div></header>
+      <div class="states">
+
+        <section class="state"><h2>Empty <span class="mono">placeholder, send off</span></h2>
+          <div class="prompt"><div class="prompt-line">
+            <button class="round" type="button" aria-label="Add photos and files">{{icon:add}}</button>
+            <span class="prompt-text placeholder">Ask the assistant</span>
+            <button class="round" type="button" aria-label="Dictate">{{icon:mic}}</button>
+            <button class="round send" type="button" aria-label="Send" disabled>{{icon:send}}</button>
+          </div></div>
+          <p class="fineprint-line">{{icon:info}}Answers can be wrong. Check what matters</p>
+        </section>
+
+        <section class="state"><h2>Typing <span class="mono">focus ring, send on</span></h2>
+          <div class="prompt focus"><div class="prompt-line">
+            <button class="round" type="button" aria-label="Add photos and files">{{icon:add}}</button>
+            <span class="prompt-text">Which invoices from Greenfield Mills are open<span class="prompt-caret"></span></span>
+            <button class="round" type="button" aria-label="Dictate">{{icon:mic}}</button>
+            <button class="round send ready" type="button" aria-label="Send">{{icon:send}}</button>
+          </div></div>
+          <p class="fineprint-line">{{icon:info}}Answers can be wrong. Check what matters</p>
+        </section>
+
+        <section class="state"><h2>Several lines and attachments <span class="mono">grows to 6 lines, then scrolls</span></h2>
+          <div class="prompt focus">
+            <div class="chips">
+              <span class="chip image">{{picture:site}}<button class="remove" type="button" aria-label="Remove north-yard.jpg">{{icon:close}}</button></span>
+              <span class="chip image">{{picture:plan}}<button class="remove" type="button" aria-label="Remove plan-level-3.png">{{icon:close}}</button></span>
+              <span class="chip"><span class="file">{{icon:document}}</span><span class="meta"><span>GM-2025-07.pdf</span><span>PDF, 1.2 MB</span></span><button class="remove" type="button" aria-label="Remove GM-2025-07.pdf">{{icon:close}}</button></span>
+            </div>
+            <div class="prompt-line">
+              <span class="prompt-text many" style="padding-inline-start: 10px">Compare the two photos of the north yard with the plan of level 3 and tell me which slabs are already poured.<br>Then check the contract: does the delay on the slabs change the payment dates for Greenfield Mills?<span class="prompt-caret"></span></span>
+            </div>
+            <div class="prompt-line">
+              <button class="round" type="button" aria-label="Add photos and files">{{icon:add}}</button>
+              <span class="grow" style="flex: 1"></span>
+              <button class="round" type="button" aria-label="Dictate">{{icon:mic}}</button>
+              <button class="round send ready" type="button" aria-label="Send">{{icon:send}}</button>
+            </div>
+          </div>
+          <p class="fineprint-line">{{icon:info}}Answers can be wrong. Check what matters</p>
+        </section>
+
+        <section class="state"><h2>Attachment states <span class="mono">uploading, too large, not accepted</span></h2>
+          <div class="prompt">
+            <div class="chips">
+              <span class="chip image">{{picture:site}}<span class="veil"><svg class="ring" viewBox="0 0 22 22" aria-label="Uploading, 60%"><circle cx="11" cy="11" r="9" fill="none" stroke="#ffffff55" stroke-width="2.5"/><circle cx="11" cy="11" r="9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="56.5" stroke-dashoffset="22.6" stroke-linecap="round" transform="rotate(-90 11 11)"/></svg></span></span>
+              <span class="chip"><span class="file">{{icon:document}}</span><span class="meta"><span>Site diary, week 49.docx</span><span>Uploading, 2.4 of 3.1 MB</span></span><span class="progress"><b style="width: 78%"></b></span><button class="remove" type="button" aria-label="Cancel the upload">{{icon:close}}</button></span>
+              <span class="chip failed"><span class="file">{{icon:error}}</span><span class="meta"><span>Drone survey.mp4</span><span>Too large, the limit is 20 MB</span></span><button class="remove" type="button" aria-label="Remove Drone survey.mp4">{{icon:close}}</button></span>
+              <span class="chip failed"><span class="file">{{icon:error}}</span><span class="meta"><span>model.dwg</span><span>This type is not accepted</span></span><button class="remove" type="button" aria-label="Remove model.dwg">{{icon:close}}</button></span>
+            </div>
+            <div class="prompt-line">
+              <button class="round" type="button" aria-label="Add photos and files">{{icon:add}}</button>
+              <span class="prompt-text placeholder">Add a message or send the files</span>
+              <button class="round" type="button" aria-label="Dictate">{{icon:mic}}</button>
+              <button class="round send" type="button" aria-label="Send, waiting for the upload" disabled>{{icon:send}}</button>
+            </div>
+          </div>
+          <p class="fineprint-line start danger">{{icon:error}}Two files cannot be sent. Remove them to send the rest</p>
+        </section>
+
+        <section class="state wide-only"><h2>Adding files <span class="mono">the + opens a menu; it also accepts paste</span></h2>
+          <div class="stage menu">
+            <div class="prompt focus">
+              <div class="attach-menu" role="menu" aria-label="Add">
+                <div class="item" role="menuitem" aria-selected="true">{{icon:image}}<span class="grow">Photos</span><span class="keys"><span class="key">⌘</span><span class="key">U</span></span></div>
+                <div class="item" role="menuitem">{{icon:camera}}<span class="grow">Take a photo</span></div>
+                <div class="item" role="menuitem">{{icon:attachment}}<span class="grow">Files</span></div>
+                <hr>
+                <p class="note">Up to 10 files, 20 MB each. Images, PDF, Word, Excel and text</p>
+              </div>
+              <div class="prompt-line">
+              <button class="round open" type="button" aria-label="Close the menu" aria-expanded="true">{{icon:add}}</button>
+              <span class="prompt-text placeholder">Ask the assistant</span>
+              <button class="round" type="button" aria-label="Dictate">{{icon:mic}}</button>
+              <button class="round send" type="button" aria-label="Send" disabled>{{icon:send}}</button>
+            </div></div>
+          </div>
+        </section>
+
+        <section class="state wide-only"><h2>Dropping files <span class="mono">desktop, while dragging over the field</span></h2>
+          <div class="stage">
+            <div class="prompt dragging"><div class="drop">{{icon:upload}}Drop to attach 3 files</div></div>
+          </div>
+        </section>
+
+        <section class="state phone-only"><h2>Adding files <span class="mono">phone, a sheet from the +</span></h2>
+          <div class="sheet-phone" role="dialog" aria-label="Add">
+            <span class="grabber"></span>
+            <div class="tiles"><span class="tile">{{icon:camera}}Camera</span><span class="tile">{{icon:image}}Photos</span><span class="tile">{{icon:attachment}}Files</span></div>
+            <div class="recent">{{picture:site}}{{picture:plan}}{{picture:site}}{{picture:plan}}</div>
+          </div>
+        </section>
+
+        <section class="state"><h2>Answering <span class="mono">send becomes stop</span></h2>
+          <div class="prompt"><div class="prompt-line">
+            <button class="round" type="button" aria-label="Add photos and files">{{icon:add}}</button>
+            <span class="prompt-text placeholder">Ask a follow-up</span>
+            <button class="round" type="button" aria-label="Dictate">{{icon:mic}}</button>
+            <button class="round stop" type="button" aria-label="Stop the answer"><span class="stop-square"></span></button>
+          </div></div>
+          <p class="fineprint-line">{{icon:info}}Answers can be wrong. Check what matters</p>
+        </section>
+
+        <section class="state"><h2>Dictating <span class="mono">the mic is on, the words appear as you speak</span></h2>
+          <div class="prompt focus"><div class="prompt-line">
+            <button class="round" type="button" aria-label="Add photos and files">{{icon:add}}</button>
+            <span class="prompt-text">Remind Greenfield Mills about the invoice from<span class="prompt-caret"></span></span>
+            <button class="round listening" type="button" aria-label="Stop dictating" aria-pressed="true">{{icon:mic}}</button>
+            <button class="round send ready" type="button" aria-label="Send">{{icon:send}}</button>
+          </div></div>
+          <p class="fineprint-line start">Listening. Tap the microphone to stop</p>
+        </section>
+
+        <section class="state"><h2>Offline <span class="mono">you can write; it sends when you reconnect</span></h2>
+          <div class="prompt"><div class="prompt-line">
+            <button class="round" type="button" aria-label="Add photos and files">{{icon:add}}</button>
+            <span class="prompt-text">Check the bank feed for Tuesday</span>
+            <button class="round" type="button" aria-label="Dictate" disabled style="opacity: 0.45">{{icon:mic-off}}</button>
+            <button class="round send" type="button" aria-label="Send when online" disabled>{{icon:send}}</button>
+          </div></div>
+          <p class="fineprint-line start">{{icon:offline}}You are offline. The message waits here until you reconnect</p>
+        </section>
+
+        <section class="state"><h2>Disabled <span class="mono">the assistant is not available</span></h2>
+          <div class="prompt disabled"><div class="prompt-line">
+            <button class="round" type="button" aria-label="Add photos and files" disabled style="opacity: 0.45">{{icon:add}}</button>
+            <span class="prompt-text placeholder">The assistant is paused by your administrator</span>
+            <button class="round send" type="button" aria-label="Send" disabled>{{icon:send}}</button>
+          </div></div>
+        </section>
+
+        <section class="state"><h2>On the phone, private mode <span class="mono">no AI answers, so no fine print</span></h2>
+          <div class="prompt"><div class="prompt-line">
+            <button class="round" type="button" aria-label="Add photos and files">{{icon:add}}</button>
+            <span class="prompt-text placeholder">Search your notes and files</span>
+            <button class="round" type="button" aria-label="Dictate">{{icon:mic}}</button>
+            <button class="round send" type="button" aria-label="Search" disabled>{{icon:search}}</button>
+          </div></div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

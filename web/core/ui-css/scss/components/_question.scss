@@ -1,0 +1,7 @@
+// keanu-question: the question the application asks, as a floating notice with its two answers. The element of
+// the component lays out nothing itself.
+@mixin question() {
+  .keanu-question {
+    display: contents;
+  }
+}

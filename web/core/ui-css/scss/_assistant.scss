@@ -1,0 +1,536 @@
+@use 'layout';
+
+// The host places the panel. Its own column decides when the evidence fits beside the conversation.
+@mixin assistant() {
+  .keanu-assistant {
+    position: relative;
+    container: assistant / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-2);
+    align-content: start;
+    inline-size: 100%;
+    max-inline-size: var(--keanu-content-narrow);
+    margin-inline: auto;
+    font: inherit;
+    line-height: var(--keanu-line-height-body);
+    color: var(--keanu-color-text);
+    overflow-wrap: anywhere;
+  }
+  .keanu-assistant-log,
+  .keanu-assistant-turn {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-2);
+    align-content: start;
+    min-inline-size: 0;
+  }
+  // A single, continuous reading surface. The preset supplies its depth and material.
+  .keanu-assistant-log:not(:empty) {
+    gap: var(--keanu-space-3);
+    padding: var(--keanu-space-3);
+    box-shadow: var(--keanu-conversation-shadow, var(--keanu-shadow-panel, none));
+  }
+  .keanu-assistant-log:empty {
+    border-width: 0;
+  }
+  @container assistant (min-width: 32rem) {
+    .keanu-assistant-log:not(:empty) {
+      padding: var(--keanu-space-5) var(--keanu-space-6) var(--keanu-space-4);
+    }
+  }
+  .keanu-assistant-author {
+    display: flex;
+    gap: var(--keanu-space-2);
+    align-items: center;
+    font-size: var(--keanu-font-size-small);
+    font-weight: var(--keanu-font-weight-strong);
+  }
+  .keanu-assistant-turn[data-role=assistant] .keanu-assistant-author .keanu-icon-host {
+    padding: var(--keanu-icon-well-pad, var(--keanu-space-1));
+    background-color: var(--keanu-assistant-marker, var(--keanu-icon-well, var(--keanu-color-surface-accent)));
+    border-radius: var(--keanu-assistant-marker-radius, var(--keanu-radius-control, var(--keanu-radius-medium)));
+    color: var(--keanu-assistant-marker-ink, var(--keanu-icon-well-ink, var(--keanu-color-accent)));
+    font-size: var(--keanu-font-size-body);
+    box-shadow: var(--keanu-shadow-raised, none);
+  }
+  .keanu-assistant-turn[data-role=assistant] {
+    row-gap: var(--keanu-space-3);
+    .keanu-assistant-author {
+      font-family: var(--keanu-font-display);
+      font-size: var(--keanu-font-size-large);
+      font-weight: var(--keanu-font-weight-display);
+      letter-spacing: var(--keanu-tracking-display, normal);
+      text-shadow: var(--keanu-title-glow, none);
+    }
+    // A compact progress disclosure shares the byline where space permits.
+    @container assistant (min-width: 32rem) {
+      :where(.keanu-assistant:not([data-layout=workbench])) &:has(> details.keanu-assistant-steps) {
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: var(--keanu-space-4);
+        > * {
+          grid-column: 1 / -1;
+        }
+        > .keanu-assistant-author {
+          grid-column: 1;
+          align-self: start;
+          min-block-size: var(--keanu-target-size);
+        }
+        > details.keanu-assistant-steps {
+          grid-column: 2;
+        }
+      }
+    }
+  }
+  .keanu-assistant-body {
+    margin: 0;
+    white-space: pre-wrap;
+    line-height: 1.6;
+  }
+
+  // Keep the text bubble separate from the editing controls, feedback and keyboard focus rings.
+  .keanu-assistant-turn[data-role=user] {
+    justify-items: end;
+    gap: var(--keanu-space-1);
+    .keanu-assistant-author {
+      @include layout.visually-hidden();
+    }
+    .keanu-assistant-body {
+      max-inline-size: 90%;
+      padding: var(--keanu-space-3) var(--keanu-space-4);
+      border-radius: var(--keanu-conversation-radius, var(--keanu-radius-large));
+      border-end-end-radius: var(--keanu-bubble-tail, var(--keanu-radius-small));
+      background: var(--keanu-bubble-background, var(--keanu-color-surface-subtle));
+      color: var(--keanu-bubble-ink, var(--keanu-color-text));
+      box-shadow: var(--keanu-shadow-raised, none);
+    }
+    .keanu-assistant-commands {
+      justify-content: end;
+    }
+  }
+
+  // Every icon keeps the full hit area. Only the glyph changes weight visually when feedback is selected.
+  .keanu-assistant-commands,
+  .keanu-assistant-suggestions,
+  .keanu-assistant-sources,
+  .keanu-assistant-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .keanu-assistant-commands {
+    gap: 0;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+    .keanu-icon-button {
+      box-shadow: none;
+    }
+    // Keep the shared button press and pointer-only hover states, without lifting the command row.
+    --keanu-hover-lift: none;
+    --keanu-shadow-card-hover: none;
+    --keanu-button-secondary-hover: var(--keanu-color-surface-subtle);
+    [aria-pressed=true] {
+      color: var(--keanu-color-accent);
+      background: var(--keanu-color-surface-accent);
+      border-color: currentColor;
+    }
+    button:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+  // Group the answer toolbar in styles with a segmented track. Leave other presets open.
+  .keanu-assistant-turn[data-role=assistant] .keanu-assistant-commands {
+    inline-size: fit-content;
+    border-radius: var(--keanu-radius-control, var(--keanu-radius-small));
+    background-color: var(--keanu-segmented-track, transparent);
+    --keanu-button-secondary-hover: var(--keanu-color-surface-accent);
+  }
+  .keanu-assistant-branch {
+    display: inline-flex;
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+    color: var(--keanu-color-text);
+    white-space: nowrap;
+  }
+  .keanu-assistant-branch:dir(rtl) [data-action] .keanu-icon {
+    transform: scaleX(-1);
+  }
+
+  .keanu-assistant-steps,
+  .keanu-assistant-source-detail {
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+  }
+  p.keanu-assistant-steps {
+    margin: 0;
+  }
+  .keanu-assistant-steps > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--keanu-space-2);
+    min-block-size: var(--keanu-target-size);
+    inline-size: fit-content;
+    border-radius: var(--keanu-radius-control, var(--keanu-radius-small));
+    font-weight: var(--keanu-font-weight-medium);
+    list-style: none;
+    cursor: pointer;
+  }
+  .keanu-assistant-steps .keanu-status-chip {
+    --keanu-chip-dot: none;
+    min-inline-size: 0;
+    padding-block: var(--keanu-space-1);
+    white-space: normal;
+    font-weight: var(--keanu-font-weight-medium);
+  }
+  .keanu-assistant-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--keanu-space-1);
+  }
+  .keanu-assistant-steps > summary::-webkit-details-marker {
+    display: none;
+  }
+  .keanu-assistant-steps > summary::after {
+    content: '';
+    flex: none;
+    inline-size: 0.55em;
+    block-size: 0.55em;
+    margin-inline: var(--keanu-space-1);
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+    transition: rotate var(--keanu-duration-short) var(--keanu-easing-standard);
+  }
+  .keanu-assistant-steps:open > summary::after {
+    rotate: 225deg;
+  }
+  .keanu-assistant-tools {
+    margin: 0 var(--keanu-space-3);
+    padding: 0;
+    list-style: none;
+  }
+  .keanu-assistant-tool {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--keanu-space-1) var(--keanu-space-2);
+    padding-block: var(--keanu-space-2);
+    border-block-start: 1px solid var(--keanu-color-border);
+  }
+  .keanu-assistant-tool > span {
+    flex: 1 1 8rem;
+  }
+  .keanu-assistant-tool > small {
+    margin-inline-start: auto;
+    font-family: var(--keanu-font-mono);
+    font-size: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  .keanu-assistant-tool[data-progress=done] .keanu-icon {
+    color: var(--keanu-color-success);
+  }
+  .keanu-assistant-tool[data-progress=failed] .keanu-icon {
+    color: var(--keanu-color-danger);
+  }
+
+  // A disclosure describes its own source. Its detail gets a fresh line even when several sources fit together.
+  .keanu-assistant-source.keanu-button,
+  .keanu-assistant-suggestions button {
+    justify-content: flex-start;
+    max-inline-size: 100%;
+    padding: var(--keanu-space-1) var(--keanu-space-3);
+    font-size: var(--keanu-font-size-small);
+    font-weight: var(--keanu-font-weight-medium);
+    text-align: start;
+  }
+  .keanu-assistant-source.keanu-button {
+    color: var(--keanu-color-text);
+    padding-inline-start: var(--keanu-space-2);
+  }
+  .keanu-assistant-source > span,
+  .keanu-assistant-suggestions button > span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--keanu-space-2);
+    min-inline-size: 0;
+    flex: auto;
+  }
+  .keanu-assistant-suggestions .keanu-icon {
+    rotate: -45deg;
+  }
+  .keanu-assistant-suggestions:dir(rtl) .keanu-icon {
+    rotate: -135deg;
+  }
+  .keanu-assistant-source [data-reference] {
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-inline-size: 1.6em;
+    min-block-size: 1.6em;
+    border-radius: var(--keanu-radius-chip, var(--keanu-radius-small));
+    background: var(--keanu-color-accent);
+    color: var(--keanu-color-on-accent);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--keanu-font-weight-strong);
+  }
+  .keanu-assistant-source[aria-expanded=true] {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .keanu-assistant-source-detail {
+    flex: 1 1 100%;
+    margin: 0;
+    --keanu-surface-panel: var(--keanu-color-surface-subtle);
+    border-inline-start: var(--keanu-space-1) solid var(--keanu-color-accent);
+    color: var(--keanu-color-text);
+    white-space: pre-wrap;
+  }
+  .keanu-assistant-approval {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--keanu-space-1) var(--keanu-space-3);
+    margin-block-start: var(--keanu-space-1);
+  }
+  .keanu-assistant-approval > * {
+    grid-column: 2;
+  }
+  .keanu-assistant-approval > :first-child {
+    grid-column: 1;
+    color: var(--keanu-color-accent);
+    padding: var(--keanu-space-2);
+    background-color: var(--keanu-color-surface-accent);
+    border-radius: var(--keanu-radius-control, var(--keanu-radius-medium));
+  }
+  .keanu-assistant-approval > p {
+    margin: 0;
+    white-space: pre-wrap;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+  }
+  .keanu-assistant-actions {
+    grid-column: 1 / -1;
+    justify-content: end;
+    margin-block-start: var(--keanu-space-2);
+  }
+
+  @container assistant (min-width: 36rem) {
+    .keanu-assistant-approval {
+      grid-template-columns: auto minmax(0, 1fr) fit-content(44%);
+    }
+    .keanu-assistant-actions {
+      grid-column: 3;
+      grid-row: 1;
+      margin-block-start: 0;
+    }
+    .keanu-assistant-approval > p {
+      grid-column: 2 / -1;
+    }
+  }
+
+  // The text field draws the edge. Reserve the button's whole column as padding so the caret
+  // never slips underneath the action, including when a phone wraps a long draft.
+  .keanu-assistant-composer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    margin-block-start: var(--keanu-space-1);
+    border-width: 0;
+    border-radius: var(--keanu-composer-radius, var(--keanu-radius-large));
+    box-shadow: var(--keanu-composer-shadow, var(--keanu-shadow-panel, var(--keanu-shadow-2)));
+  }
+  .keanu-assistant-composer .keanu-assistant-field {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    padding-block: var(--keanu-space-5);
+    padding-inline: var(--keanu-space-4) calc(var(--keanu-control-height, var(--keanu-target-size)) + var(--keanu-space-4));
+    min-block-size: calc(var(--keanu-control-height, var(--keanu-target-size)) + var(--keanu-space-4));
+    border-radius: inherit;
+    background-color: transparent;
+  }
+  .keanu-assistant-composer .keanu-button {
+    grid-area: 1 / 1;
+    justify-self: end;
+    margin: var(--keanu-space-3);
+    border-radius: var(--keanu-radius-chip, var(--keanu-composer-send-radius, var(--keanu-radius-medium)));
+  }
+  .keanu-assistant:has(.keanu-assistant-log[aria-busy=false]) .keanu-assistant-composer .keanu-button .keanu-icon {
+    rotate: -90deg;
+  }
+  .keanu-assistant-editor:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    inline-size: 100%;
+    gap: var(--keanu-space-2);
+  }
+  .keanu-assistant-editor .keanu-assistant-field {
+    flex: 1 1 100%;
+    min-block-size: 5em;
+  }
+  .keanu-assistant-field {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: var(--keanu-target-size);
+    max-block-size: 10em;
+    field-sizing: content;
+    resize: vertical;
+    @supports (field-sizing: content) {
+      resize: none;
+    }
+    font-size: max(1em, 1rem);
+  }
+  .keanu-assistant-activity,
+  .keanu-assistant-help {
+    margin: 0;
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+  }
+  .keanu-assistant-help {
+    text-align: center;
+  }
+  // Keep the live regions in the accessibility tree before the first update.
+  .keanu-assistant-activity:empty,
+  .keanu-assistant-log:empty {
+    position: absolute;
+  }
+
+  // Embedded answers follow the page's reading column.
+  .keanu-assistant[data-layout=inline] {
+    max-inline-size: none;
+    .keanu-assistant-log:not(:empty) {
+      padding: 0;
+      padding-inline-start: var(--keanu-space-3);
+      border: 0;
+      border-inline-start: 2px solid var(--keanu-color-border);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+    .keanu-assistant-turn[data-role=user] {
+      justify-items: start;
+      .keanu-assistant-commands {
+        justify-content: start;
+      }
+    }
+    .keanu-assistant-approval,
+    .keanu-assistant-composer {
+      border-radius: var(--keanu-radius-medium);
+      box-shadow: none;
+    }
+  }
+
+  .keanu-assistant[data-layout=workbench] {
+    max-inline-size: var(--keanu-content-regular);
+    @container assistant (min-width: 40rem) {
+      .keanu-assistant-turn[data-role=assistant]:has(.keanu-assistant-steps, .keanu-assistant-sources) {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        grid-auto-flow: dense;
+        align-items: start;
+        column-gap: var(--keanu-space-5);
+        padding-block: var(--keanu-space-2);
+        border-block-start: 1px solid var(--keanu-color-border);
+        > * {
+          grid-column: 1;
+        }
+        .keanu-assistant-steps,
+        .keanu-assistant-sources {
+          grid-column: 2;
+        }
+        .keanu-assistant-steps {
+          grid-row: 1 / span 2;
+        }
+        .keanu-assistant-sources {
+          align-items: stretch;
+          flex-direction: column;
+        }
+      }
+    }
+  }
+
+  // The host can dock either panel without trapping keyboard focus or placing controls behind its footer.
+  .keanu-assistant[data-layout=sidecar],
+  .keanu-assistant[data-layout=floating] {
+    .keanu-assistant-log {
+      max-block-size: min(60dvh, 38rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scroll-padding-block: var(--keanu-space-2);
+      padding: var(--keanu-space-2);
+      margin-block-end: 0;
+      gap: var(--keanu-space-3);
+      border-width: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+      background-color: transparent;
+    }
+    .keanu-assistant-suggestions {
+      gap: var(--keanu-space-1);
+    }
+    .keanu-assistant-composer {
+      box-shadow: none;
+    }
+  }
+  .keanu-assistant[data-layout=sidecar] {
+    max-inline-size: 26rem;
+    padding: var(--keanu-space-3);
+    border-inline-start: 1px solid var(--keanu-color-border);
+    background: var(--keanu-color-surface);
+  }
+  .keanu-assistant[data-layout=floating] {
+    max-inline-size: 24rem;
+    margin-inline-end: 0;
+    &:has(.keanu-assistant-toggle[aria-expanded=true]) {
+      padding: var(--keanu-space-3);
+      border: 1px solid var(--keanu-edge, var(--keanu-color-border));
+      border-radius: var(--keanu-radius-large);
+      background: var(--keanu-color-surface);
+      box-shadow: var(--keanu-shadow-3);
+    }
+  }
+  .keanu-assistant-toggle {
+    min-block-size: var(--keanu-target-size);
+    justify-self: end;
+    border-radius: var(--keanu-radius-full);
+    box-shadow: var(--keanu-shadow-2);
+  }
+  .keanu-assistant-toggle[aria-expanded=true] {
+    justify-self: stretch;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    background: transparent;
+    border-color: transparent;
+    border-radius: var(--keanu-radius-medium);
+    box-shadow: none;
+    color: var(--keanu-color-text);
+  }
+  // A phone has room for fewer lines above the launcher, prompts and composer.
+  @media (max-width: 599.98px) {
+    .keanu-assistant[data-layout=floating] .keanu-assistant-log {
+      max-block-size: 45dvh;
+    }
+  }
+  @container assistant (max-width: 31.99rem) {
+    .keanu-assistant-turn[data-role=assistant] {
+      row-gap: var(--keanu-space-2);
+    }
+    .keanu-assistant-approval.keanu-card {
+      padding: var(--keanu-space-3);
+    }
+  }
+  @container assistant (max-width: 24rem) {
+    .keanu-assistant-suggestions button {
+      flex: 1 1 100%;
+    }
+    .keanu-assistant-actions .keanu-button,
+    .keanu-assistant-editor .keanu-button {
+      flex: 1 1 auto;
+      padding-inline: var(--keanu-space-2);
+    }
+  }
+}

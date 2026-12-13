@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue site, phone frame (mockup)</title>
+<link rel="stylesheet" href="quiet.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<!-- Mockup: the catalogue site, the full-screen preview in a phone frame. Synthetic content. -->
+<div class="float-bar" role="toolbar" aria-label="Full screen">
+  <span class="name">Button</span>
+  <div class="segmented" role="group" aria-label="Viewport"><button type="button" aria-pressed="false">Desktop</button><button type="button" aria-pressed="true">Phone</button></div>
+  <span class="sep" aria-hidden="true"></span>
+  <button class="button ghost square" type="button" aria-label="Theme">{{icon:dark-mode}}</button>
+  <button class="button ghost square" type="button" aria-label="Close full screen">{{icon:close}}</button>
+</div>
+<main class="full">
+  <div class="device"><div class="screen"><div class="screen-body">
+    <div class="phone-title"><h2>Invite people</h2><span class="muted">North yard extension</span></div>
+    <div class="field"><span class="label">Email</span><div class="input"><span class="value">teo.lind@northwind.example</span></div></div>
+    <div class="field"><span class="label">Access</span><div class="input"><span class="value">Editor</span>{{icon:chevron-down:small}}</div></div>
+    <button class="button primary block" type="button">{{icon:send:small}}Send invitation</button>
+    <button class="button block" type="button">Save draft</button>
+  </div></div></div>
+</main>
+</body>
+</html>

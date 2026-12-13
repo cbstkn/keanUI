@@ -1,0 +1,154 @@
+// keanu-notice: a message in a page, as a banner or floating. Parts: -icon, -body, -message, -heading, -actions,
+// -close. State: data-tone (info, success, warning, error, neutral), data-surface (inline, banner, toast),
+// data-keanu-density, and the class keanu-notice-leaving while it leaves.
+@mixin notice() {
+  .keanu-notice {
+    --keanu-notice-ink: var(--keanu-color-info);
+    --keanu-notice-surface: var(--keanu-color-info-surface);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--keanu-space-2);
+    min-width: 0;
+    color: var(--keanu-notice-ink);
+    // A word breaks only where it is wider than the line, never to save room beside an icon.
+    overflow-wrap: break-word;
+  }
+  .keanu-notice[data-tone='success'] {
+    --keanu-notice-ink: var(--keanu-color-success);
+    --keanu-notice-surface: var(--keanu-color-success-surface);
+  }
+  .keanu-notice[data-tone='warning'] {
+    --keanu-notice-ink: var(--keanu-color-warning);
+    --keanu-notice-surface: var(--keanu-color-warning-surface);
+  }
+  .keanu-notice[data-tone='error'] {
+    --keanu-notice-ink: var(--keanu-color-danger);
+    --keanu-notice-surface: var(--keanu-color-danger-surface);
+  }
+  .keanu-notice[data-tone='neutral'] {
+    --keanu-notice-ink: var(--keanu-color-text-muted);
+    --keanu-notice-surface: var(--keanu-color-surface-subtle);
+  }
+  .keanu-notice[data-surface='banner'],
+  .keanu-notice[data-surface='toast'] {
+    padding: var(--keanu-space-3) var(--keanu-space-4);
+    background-color: var(--keanu-notice-surface);
+    box-shadow: var(--keanu-shadow-panel, none);
+    border: 1px solid color-mix(in srgb, var(--keanu-notice-ink) var(--keanu-notice-edge, 40%), var(--keanu-notice-surface));
+    border-radius: var(--keanu-card-radius, var(--keanu-radius-medium));
+  }
+  // Classic marks a banner with a thick edge of its tone; a modern style with its icon in a well of the tone.
+  .keanu-notice[data-surface='banner'] {
+    border-inline-start: var(--keanu-banner-stripe, 4px) solid var(--keanu-notice-ink);
+  }
+  .keanu-notice[data-surface='banner'] .keanu-notice-icon {
+    box-sizing: content-box;
+    padding: var(--keanu-notice-well, 0);
+    border-radius: var(--keanu-radius-full);
+    background: var(--keanu-notice-well-colour, transparent);
+  }
+  // A floating message: one line where the message and what goes with it fit side by side, more on a phone.
+  // A modern style floats the message on a frosted surface, rounder, higher above the page.
+  .keanu-notice[data-surface='toast'] {
+    align-items: center;
+    padding-block: var(--keanu-space-1);
+    border-radius: var(--keanu-toast-radius, var(--keanu-radius-medium));
+    background-color: var(--keanu-toast-solid, var(--keanu-notice-surface));
+    box-shadow: var(--keanu-toast-shadow, var(--keanu-shadow-2));
+  }
+  // Frosted only where the browser blurs and the reader has not asked for less transparency.
+  @supports (backdrop-filter: blur(1px)) {
+    @media (prefers-reduced-transparency: no-preference) {
+      .keanu-notice[data-surface='toast'] {
+        background-color: var(--keanu-toast-background, var(--keanu-notice-surface));
+        backdrop-filter: var(--keanu-blur-glass, none);
+      }
+    }
+  }
+  .keanu-notice {
+    .keanu-notice-icon {
+      margin-block-start: 0.1rem;
+    }
+    .keanu-notice-body {
+      flex: 1;
+      min-width: 0;
+      align-self: center;
+    }
+    .keanu-notice-actions:not(:empty) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--keanu-space-2);
+      margin-block-start: var(--keanu-space-1);
+    }
+    .keanu-notice-close {
+      flex: none;
+      color: inherit;
+    }
+    .keanu-notice-heading {
+      display: block;
+      font-weight: var(--keanu-font-weight-strong);
+    }
+  }
+  .keanu-notice[data-surface='toast'] {
+    .keanu-notice-icon {
+      margin-block-start: 0;
+    }
+    .keanu-notice-body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--keanu-space-1) var(--keanu-space-3);
+    }
+    // On a phone the message wraps beside its action rather than pushing it to a second row.
+    .keanu-notice-message {
+      flex: 1 1 9rem;
+      min-width: 0;
+    }
+    .keanu-notice-actions:not(:empty) {
+      margin-block-start: 0;
+    }
+  }
+  .keanu-notice[data-keanu-density='compact']:is([data-surface='banner'], [data-surface='toast']) {
+    padding-inline: var(--keanu-space-3);
+  }
+  .keanu-notice[data-keanu-density='compact'][data-surface='banner'] {
+    padding-block: var(--keanu-space-2);
+  }
+  .keanu-notice[data-keanu-density='comfortable']:is([data-surface='banner'], [data-surface='toast']) {
+    padding-inline: var(--keanu-space-6);
+    gap: var(--keanu-space-3);
+  }
+  .keanu-notice[data-keanu-density='comfortable'][data-surface='banner'] {
+    padding-block: var(--keanu-space-4);
+  }
+  .keanu-notice[data-keanu-density='comfortable'][data-surface='toast'] {
+    padding-block: var(--keanu-space-2);
+  }
+  // In a narrow column of floating messages (large text on a phone), the icon and the close button share the
+  // first row and the words take the whole width under them.
+  @container keanu-messages (max-width: 18rem) {
+    .keanu-notice {
+      flex-wrap: wrap;
+
+      .keanu-notice-body {
+        order: 1;
+        flex-basis: 100%;
+      }
+      .keanu-notice-close {
+        margin-inline-start: auto;
+      }
+    }
+  }
+  // A message leaves with a short movement (keanu-messages); reduced motion makes it instant.
+  .keanu-notice.keanu-notice-leaving {
+    animation: keanu-notice-out var(--keanu-duration-short) var(--keanu-easing-exit) forwards;
+    pointer-events: none;
+  }
+  @keyframes keanu-notice-out {
+    to {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+}
