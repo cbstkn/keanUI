@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#4f97ae"/><stop offset="1" stop-color="#f8efd3"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#2ab8b6"/><stop offset=".45" stop-color="#5fd1bf"/><stop offset="1" stop-color="#006b82"/>
+    </linearGradient>
+    <path id="cypress" d="M0 0C-12-10-4-78 0-84 5-78 12-10 0 0"/>
+    <g id="house">
+      <path fill="#fbe8c1" d="M0 0h44v26H0z"/><path fill="#e99f64" d="M0 0v26h18V0L9-8Z"/>
+      <path fill="#ba4e32" d="M8-9h29l10 10H17Z"/><path fill="#53415a" d="M5 11h6v15H5zm19-4h4v8h-4zm11 0h4v8h-4z"/>
+    </g>
+    <g id="town">
+      <use href="#cypress" x="30" y="46"/><use href="#house"/><use href="#house" x="44" y="-13"/>
+      <use href="#house" x="24" y="18"/><use href="#house" x="69" y="10"/>
+      <use href="#cypress" x="90" y="47"/><use href="#cypress" x="101" y="65"/>
+    </g>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <pattern id="paper" width="160" height="160" patternUnits="userSpaceOnUse"><path filter="url(#grain)" d="M0 0h160v160H0z"/></pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v230H0z"/>
+  <circle fill="#fff1b1" cx="568" cy="110" r="52"/>
+  <path fill="#fff2d6" d="M26 90q168-8 209-19t88 7q36-1 48 10l81 4H26zm539 38 102-8q33-36 107-12t186 16z"/>
+  <path fill="#78aaaf" d="M0 144q185-79 312 4t271 45q166-71 377-40v84H0z"/>
+  <path fill="#437c8d" d="M0 118l164 17 111 49 90 14 49 20H0zm960 119H514l93-36 36-4 78-49 61-17 55-41 123-33z"/>
+  <path fill="url(#sea)" d="M0 216h960v264H0z"/>
+  <path fill="#20566a" d="M0 83q92-7 168 67t189 90H0zm960 185H535l148-29 88-65 189-76z"/>
+  <g fill="#114050">
+    <use href="#town" transform="translate(52 167) scale(.8)"/>
+    <use href="#town" transform="translate(170 200) scale(.5)"/>
+    <use href="#town" transform="translate(773 187) scale(.91)"/>
+    <use href="#town" transform="translate(679 223) scale(.72)"/>
+    <use href="#town" transform="translate(598 241) scale(.43)"/>
+  </g>
+  <path fill="#d0eee0" d="M0 257h360l-76 6-188 10 92 3-188 4zm960 18H611l172 8-80 5 257 1zM201 325h123l-26 5zm102 16 107-5-42 6zm311-29h130l-74 4zm33 50 193-10-37 10z"/>
+  <path fill="#17808a" d="M413 328h141l-73 5 68 3-52 4 35 6-38 2 36 8-36 10-5-6 10-4-44-11 20-5-46-3 32-5z"/>
+  <path fill="#fff9dc" d="M400 311q46-55 96-183v182q-60-8-96 1zm102-157q13 62 67 157l-67-11z"/>
+  <path stroke="#17384b" stroke-width="2" d="M499 123v197"/>
+  <path fill="#e14e30" d="M500 124l-35 7 35 3zM386 313q98 11 190 0l-22 15H415z"/>
+  <path fill="#17384b" d="M405 323l155 2-6 5H416z"/>
+  <path fill="#10334a" d="M0 279q88-14 186 74l73 20 57 62 97 45H0zm960 14-137 24-106 102-51 9-81 52h375z"/>
+  <g fill="#10334a">
+    <use href="#cypress" transform="translate(138 399) scale(2.6 3.2)"/><use href="#cypress" transform="translate(208 415) scale(2 2)"/>
+    <use href="#cypress" transform="translate(840 402) scale(4 3.8)"/><use href="#cypress" transform="translate(754 435) scale(2.4 2)"/>
+  </g>
+  <path fill="url(#paper)" opacity=".32" d="M0 0h960v480H0z"/>
+</svg>

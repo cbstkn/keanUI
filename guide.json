@@ -1,0 +1,2210 @@
+{
+  "version": 1,
+  "evidence": {
+    "manifest": "web/core/ui-core/src/manifest.ts",
+    "examples": "web/catalogue/components.mjs",
+    "recipes": "web/catalogue/site/recipes.mjs",
+    "html": "web/elements/README.md"
+  },
+  "setup": {
+    "angular": "# From the workspace root\npnpm install --frozen-lockfile\npnpm --filter '{./web/angular/gallery}^...' run --if-present build\npnpm --filter ./web/angular/gallery start\n\n# Global styles.scss in your own app\n# @use '@keanui/design/scss/brands/default' as brand;\n# @use '@keanui/design/scss/brands/styles' as presets;\n# @use '@keanui/design/scss' as design;\n# @use '@keanui/ui/scss' as ui;\n# @include brand.tokens();\n# @include presets.tokens();\n# @include design.base();\n# @include ui.styles();\n#\n# Set the style on the page root so dialogs inherit it too\n# <html lang=\"en\" data-keanu-style=\"quiet\">\n\n# angular.json → styles\n# [\"@angular/cdk/overlay-prebuilt.css\", \"src/styles.scss\"]\n#\n# main.ts\n# import '@angular/localize/init';\n# import { bootstrapApplication } from '@angular/platform-browser';\n# import { provideKeanuUi } from '@keanui/ui';\n# import { App } from './app';\n# bootstrapApplication(App, {\n#   providers: [provideKeanuUi({ density: 'standard' })]\n# });",
+    "react": "# From the workspace root\npnpm install --frozen-lockfile\npnpm --filter '{./web/react/gallery}^...' run --if-present build\npnpm --filter ./web/react/gallery start\n\n# Global styles.scss in your own app\n# @use '@keanui/design/scss/brands/default' as brand;\n# @use '@keanui/design/scss/brands/styles' as presets;\n# @use '@keanui/design/scss' as design;\n# @use '@keanui/ui-css/scss' as ui;\n# @include brand.tokens();\n# @include presets.tokens();\n# @include design.base();\n# @include ui.styles();\n#\n# Set the style on the page root so dialogs inherit it too\n# <html lang=\"en\" data-keanu-style=\"quiet\">\n\n# main.tsx\n# import './styles.scss';\n# import { createRoot } from 'react-dom/client';\n# import { UiProvider } from '@keanui/ui-react';\n# import { App } from './app';\n# createRoot(document.getElementById('root')!).render(\n#   <UiProvider locale=\"en\"><App /></UiProvider>\n# );",
+    "html": "<link rel=\"stylesheet\" href=\"./elements.css\">\n<script type=\"module\" src=\"./elements.mjs\"></script>"
+  },
+  "components": {
+    "login-page": {
+      "group": "pages",
+      "it": {
+        "name": "Pagina di accesso",
+        "purpose": "Accedi con nome utente e password. Nella demo usa solo dati inventati.",
+        "when": "Sceglila per l’autenticazione con password. Per un singolo campo in un modulo esistente usa Campo password.",
+        "automatic": "Segnala i campi obbligatori, mostra o nasconde la password e la cancella dopo l’invio.",
+        "host": "Collega authenticate al servizio di accesso. Non salvare le credenziali. Mostra un errore generico se l’accesso fallisce."
+      },
+      "en": {
+        "name": "Login page",
+        "purpose": "Sign in with a username and password. Use only fictional credentials in the demo.",
+        "when": "Use this page for password authentication. For one control in an existing form choose Password field.",
+        "automatic": "Validates required fields, toggles password visibility and clears the password on submit.",
+        "host": "Connect authenticate to your sign-in service. Never store credentials. Show a generic error if sign-in fails."
+      },
+      "related": "password-field",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanu-login-page",
+          "code": "import { Component, input, signal } from '@angular/core';\nimport { KeanuLoginPage, KeanuCarousel, type LoginCredentials } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuLoginPage, KeanuCarousel],\n  template: `\n    <keanu-login-page [copy]=\"copy\" [busy]=\"busy()\" [error]=\"error()\"\n      (signIn)=\"submit($event)\">\n      <keanu-carousel layout=\"poster\" label=\"Projects\" [slides]=\"slides\" />\n    </keanu-login-page>\n  `\n})\nexport class Example {\n  readonly copy = {\n    brand: 'Atlas', heading: 'Sign in', description: 'Open your workspace.',\n    username: 'Account', password: 'Password', signIn: 'Continue', busy: 'Signing in…',\n    showPassword: 'Show password', hidePassword: 'Hide password', required: 'Required'\n  };\n  readonly slides = [\n    { title: 'North', description: 'Design review', icon: 'document' },\n    { title: 'West', description: 'Site visit', icon: 'location' },\n    { title: 'East', description: 'Team meeting', icon: 'people' }\n  ] as const;\n  readonly authenticate = input.required<(data: LoginCredentials) => Promise<void>>();\n  readonly busy = signal(false);\n  readonly error = signal('');\n\n  async submit(data: LoginCredentials) {\n    this.busy.set(true);\n    this.error.set('');\n    try { await this.authenticate()(data); }\n    catch { this.error.set('Sign-in failed. Try again.'); }\n    finally { this.busy.set(false); }\n  }\n}",
+          "preview": "#login-page?framework=angular"
+        },
+        "react": {
+          "binding": "LoginPage",
+          "code": "import { useState } from 'react';\nimport { LoginPage, Carousel, type LoginCredentials } from '@keanui/ui-react';\n\nexport function Example({ authenticate }: { authenticate: (data: LoginCredentials) => Promise<void> }) {\n  const copy = {\n    brand: 'Atlas', heading: 'Sign in', description: 'Open your workspace.',\n    username: 'Account', password: 'Password', signIn: 'Continue', busy: 'Signing in…',\n    showPassword: 'Show password', hidePassword: 'Hide password', required: 'Required'\n  };\n  const slides = [\n    { title: 'North', description: 'Design review', icon: 'document' },\n    { title: 'West', description: 'Site visit', icon: 'location' },\n    { title: 'East', description: 'Team meeting', icon: 'people' }\n  ] as const;\n  const [busy, setBusy] = useState(false);\n  const [error, setError] = useState('');\n\n  async function submit(data: LoginCredentials) {\n    setBusy(true);\n    setError('');\n    try { await authenticate(data); }\n    catch { setError('Sign-in failed. Try again.'); }\n    finally { setBusy(false); }\n  }\n  return (\n    <LoginPage copy={copy} busy={busy} error={error} onSignIn={submit}>\n      <Carousel layout=\"poster\" label=\"Projects\" slides={slides} />\n    </LoginPage>\n  );\n}",
+          "preview": "#login-page?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": [
+        "button",
+        "card",
+        "field",
+        "field-error",
+        "notice",
+        "page-header",
+        "password-field"
+      ]
+    },
+    "courtesy-page": {
+      "group": "pages",
+      "it": {
+        "name": "Pagina di cortesia",
+        "purpose": "Spiega un errore 403, 404, 500, 503 o una connessione assente e offri un modo per proseguire.",
+        "when": "Usala per una pagina non trovata o in manutenzione. Se puoi mantenere il contesto usa un avviso.",
+        "automatic": "Compone stato, titolo e azioni con i controlli del tema attivo.",
+        "host": "Fornisci messaggi sicuri e destinazioni note. Il server imposta il codice HTTP."
+      },
+      "en": {
+        "name": "Courtesy page",
+        "purpose": "Explain a 403, 404, 500, 503 or offline state and offer a way forward.",
+        "when": "Use for a page not found or maintenance error page. Show a notice when work can continue on the current screen.",
+        "automatic": "Composes a status, heading and actions using the current theme.",
+        "host": "Provide safe copy and trusted destinations. The server sets the HTTP status."
+      },
+      "related": "notice",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanu-courtesy-page",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuCourtesyPage, KeanuCarousel } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuCourtesyPage, KeanuCarousel],\n  template: `\n    <keanu-courtesy-page [copy]=\"copy\" [status]=\"404\" (action)=\"recover()\">\n      <keanu-carousel label=\"Projects\" [slides]=\"slides\" />\n    </keanu-courtesy-page>\n  `\n})\nexport class Example {\n  readonly copy = {\n    brand: 'Atlas', heading: 'Page not found', offline: 'Offline',\n    description: 'Check the address or return home.', action: 'Go home'\n  };\n  readonly slides = [\n    { title: 'North', description: 'Design review', icon: 'document' },\n    { title: 'West', description: 'Site visit', icon: 'location' },\n    { title: 'East', description: 'Team meeting', icon: 'people' }\n  ] as const;\n  recover() { window.location.assign('/'); }\n}",
+          "preview": "#courtesy-page?framework=angular"
+        },
+        "react": {
+          "binding": "CourtesyPage",
+          "code": "import { CourtesyPage, Carousel } from '@keanui/ui-react';\n\nexport function Example() {\n  const copy = {\n    brand: 'Atlas', heading: 'Page not found', offline: 'Offline',\n    description: 'Check the address or return home.', action: 'Go home'\n  };\n  const slides = [\n    { title: 'North', description: 'Design review', icon: 'document' },\n    { title: 'West', description: 'Site visit', icon: 'location' },\n    { title: 'East', description: 'Team meeting', icon: 'people' }\n  ] as const;\n  return (\n    <CourtesyPage copy={copy} status={404} onAction={() => window.location.assign('/')}>\n      <Carousel label=\"Projects\" slides={slides} />\n    </CourtesyPage>\n  );\n}",
+          "preview": "#courtesy-page?framework=react"
+        }
+      },
+      "options": {
+        "status": {
+          "values": [
+            "403",
+            "404",
+            "500",
+            "503",
+            "offline"
+          ],
+          "default": "",
+          "required": true,
+          "attribute": "data-status"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": [
+        "button",
+        "card",
+        "page-header",
+        "status-chip"
+      ]
+    },
+    "carousel": {
+      "group": "data",
+      "it": {
+        "name": "Carosello",
+        "purpose": "Sfoglia una sequenza di immagini o schede con tastiera, gesti o pulsanti.",
+        "when": "Usalo per presentare più progetti uno alla volta. Per un unico progetto scegli una scheda.",
+        "automatic": "Gestisce i gesti orizzontali, le frecce e i tasti Inizio e Fine.",
+        "host": "Dai un nome alla raccolta. Usa immagini locali e descrivi quelle informative con alt."
+      },
+      "en": {
+        "name": "Carousel",
+        "purpose": "Browse a slideshow of images or cards with keys, swipes or buttons.",
+        "when": "Use a carousel to present several projects one at a time. Choose a card for a single project.",
+        "automatic": "Handles horizontal swipes, arrow keys, Home and End.",
+        "host": "Name the collection. Use local images and describe informative ones with alt."
+      },
+      "related": "card",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanu-carousel",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuCarousel } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuCarousel],\n  template: `\n    <keanu-carousel label=\"Projects\" [slides]=\"slides\" layout=\"feature\" />\n  `\n})\nexport class Example {\n  readonly slides = [\n    { title: 'North', description: 'Design review', icon: 'document' },\n    { title: 'West', description: 'Site visit', icon: 'location' },\n    { title: 'East', description: 'Team meeting', icon: 'people' }\n  ] as const;\n}",
+          "preview": "#carousel?framework=angular"
+        },
+        "react": {
+          "binding": "Carousel",
+          "code": "import { Carousel } from '@keanui/ui-react';\n\nexport function Example() {\n  const slides = [\n    { title: 'North', description: 'Design review', icon: 'document' },\n    { title: 'West', description: 'Site visit', icon: 'location' },\n    { title: 'East', description: 'Team meeting', icon: 'people' }\n  ] as const;\n  return (\n    <Carousel label=\"Projects\" slides={slides} layout=\"feature\" />\n  );\n}",
+          "preview": "#carousel?framework=react"
+        }
+      },
+      "options": {
+        "layout": {
+          "values": [
+            "feature",
+            "compact",
+            "poster"
+          ],
+          "default": "feature",
+          "attribute": "data-layout"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": [
+        "button",
+        "card",
+        "icon"
+      ]
+    },
+    "consent": {
+      "group": "feedback",
+      "it": {
+        "name": "Consenso ai cookie",
+        "purpose": "Scegli quali servizi facoltativi attivare e rivedi le preferenze sulla privacy.",
+        "when": "Chiedi il consenso solo se esistono servizi facoltativi. Per una normale preferenza usa una casella.",
+        "automatic": "Le finalità facoltative restano disattivate fino alla conferma. Puoi riaprire le scelte e revocare il consenso.",
+        "host": "Attiva ogni servizio solo tramite gate. Fornisci una funzione di arresto, l’informativa e le regole di conservazione."
+      },
+      "en": {
+        "name": "Cookie consent",
+        "purpose": "Choose optional services that use cookies and revisit privacy settings.",
+        "when": "Ask for consent when optional services are present. For an ordinary preference use a checkbox.",
+        "automatic": "Optional services stay off until confirmed. Visitors can review choices and withdraw consent.",
+        "host": "Start each service only through gate. Supply a cleanup function, privacy notice and retention rules."
+      },
+      "related": "choice",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanu-consent",
+          "code": "import { Component, input } from '@angular/core';\nimport { KeanuConsent, createConsent } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuConsent],\n  template: `\n    <keanu-consent [controller]=\"consent\" [labels]=\"labels\" />\n  `\n})\nexport class Example {\n  readonly labels = {\n    title: 'Privacy settings', description: 'Choose optional services.',\n    necessary: 'Essential services are always active.',\n    analytics: 'Usage statistics', media: 'Embedded videos',\n    accept: 'Accept all', reject: 'Reject all', save: 'Save choices', manage: 'Manage choices'\n  };\n  readonly consent = createConsent({ version: 'v1', purposes: ['analytics', 'media'] });\n  readonly startAnalytics = input.required<() => () => void>();\n  readonly startMedia = input.required<() => () => void>();\n  private dispose: (() => void)[] = [];\n\n  ngOnInit() {\n    this.dispose = [\n      this.consent.gate('analytics', this.startAnalytics()),\n      this.consent.gate('media', this.startMedia())\n    ];\n  }\n  ngOnDestroy() { this.dispose.forEach(stop => stop()); }\n}",
+          "preview": "#consent?framework=angular"
+        },
+        "react": {
+          "binding": "Consent",
+          "code": "import { useEffect, useState } from 'react';\nimport { Consent, createConsent } from '@keanui/ui-react';\n\nexport function Example({ startAnalytics, startMedia }: { startAnalytics: () => () => void; startMedia: () => () => void }) {\n  const labels = {\n    title: 'Privacy settings', description: 'Choose optional services.',\n    necessary: 'Essential services are always active.',\n    analytics: 'Usage statistics', media: 'Embedded videos',\n    accept: 'Accept all', reject: 'Reject all', save: 'Save choices', manage: 'Manage choices'\n  };\n  const [consent] = useState(() => createConsent({ version: 'v1', purposes: ['analytics', 'media'] }));\n  useEffect(() => consent.gate('analytics', startAnalytics), [consent, startAnalytics]);\n  useEffect(() => consent.gate('media', startMedia), [consent, startMedia]);\n  return (\n    <Consent controller={consent} labels={labels} />\n  );\n}",
+          "preview": "#consent?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": [
+        "button",
+        "card",
+        "choice"
+      ]
+    },
+    "button": {
+      "group": "actions",
+      "it": {
+        "name": "Pulsante",
+        "purpose": "Dai risalto a un’azione con una parola, un’icona o entrambe.",
+        "when": "Sceglilo per un’azione come salvare. Usa keanu-button-plain per un comando secondario e un interruttore per una preferenza immediata.",
+        "automatic": "Il pulsante nativo risponde a Invio e Spazio.",
+        "host": "Collega il clic e disabilita il pulsante durante il salvataggio."
+      },
+      "en": {
+        "name": "Button",
+        "purpose": "Highlight an action with a label, an icon or both.",
+        "when": "Use a button for a command like Save. Use keanu-button-plain for a secondary command and a switch for an immediate preference.",
+        "automatic": "The native button responds to Enter and Space.",
+        "host": "Handle the click and disable the button while saving."
+      },
+      "related": "switch",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanuButton",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuButton } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuButton],\n  template: `\n    <button type=\"button\" keanuButton icon=\"add\" class=\"keanu-button-primary\">\n      New project\n    </button>\n  `\n})\nexport class Example {}",
+          "preview": "#button?framework=angular"
+        },
+        "react": {
+          "binding": "Button",
+          "code": "import { Button } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <Button type=\"button\" icon=\"add\" className=\"keanu-button-primary\">\n      New project\n    </Button>\n  );\n}",
+          "preview": "#button?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-button",
+          "code": "<keanu-web-button type=\"submit\" variant=\"primary\">Save</keanu-web-button>",
+          "demo": "elements/"
+        }
+      },
+      "options": {
+        "icons": {
+          "values": [
+            "none",
+            "leading",
+            "only"
+          ],
+          "default": "leading"
+        },
+        "density": {
+          "values": [
+            "compact",
+            "standard",
+            "comfortable"
+          ],
+          "default": "",
+          "attribute": "data-keanu-density"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "tooltip": {
+      "group": "actions",
+      "it": {
+        "name": "Suggerimento",
+        "purpose": "Mostra il nome di un comando al passaggio del mouse o al focus.",
+        "when": "Usalo per un suggerimento facoltativo. Lascia sempre visibili le istruzioni indispensabili.",
+        "automatic": "Appare al focus da tastiera e si chiude con Esc senza spostarlo.",
+        "host": "Dai un nome accessibile anche al pulsante, utile su schermi touch."
+      },
+      "en": {
+        "name": "Tooltip",
+        "purpose": "Reveal a control’s name on hover or keyboard focus.",
+        "when": "Use a tooltip for an optional hint. Keep essential instructions in a visible notice.",
+        "automatic": "Opens on keyboard focus. Escape dismisses it without moving focus.",
+        "host": "Give the button an accessible name that works on touch screens too."
+      },
+      "related": "notice",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanuTooltip",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuTooltip, KeanuIcon } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuTooltip, KeanuIcon],\n  template: `\n    <button type=\"button\" class=\"keanu-icon-button\"\n      aria-label=\"Search\" keanuTooltip>\n      <keanu-icon name=\"search\" />\n    </button>\n  `\n})\nexport class Example {}",
+          "preview": "#tooltip?framework=angular"
+        },
+        "react": {
+          "binding": "Tooltip",
+          "code": "import { Tooltip, Icon } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <Tooltip text=\"Search\">\n      <button type=\"button\" className=\"keanu-icon-button\" aria-label=\"Search\">\n        <Icon name=\"search\" />\n      </button>\n    </Tooltip>\n  );\n}",
+          "preview": "#tooltip?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "icon": {
+      "group": "actions",
+      "it": {
+        "name": "Icona",
+        "purpose": "Usa un simbolo del tema e dagli un nome se compare da solo.",
+        "when": "Usala per dare un indizio visivo. Se il simbolo attiva un comando, inseriscilo in un pulsante.",
+        "automatic": "Senza etichetta, l’icona è decorativa.",
+        "host": "Usa label quando il simbolo da solo comunica un significato."
+      },
+      "en": {
+        "name": "Icon",
+        "purpose": "Use a theme icon and give it a name when it stands alone.",
+        "when": "Use an icon for a visual cue. Put it in a labelled button when it runs a command.",
+        "automatic": "An unlabelled icon is decorative.",
+        "host": "Set label when the symbol conveys meaning on its own."
+      },
+      "related": "button",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanu-icon",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuIcon } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuIcon],\n  template: `\n    <keanu-icon name=\"calendar\" label=\"Calendar\" />\n  `\n})\nexport class Example {}",
+          "preview": "#icon?framework=angular"
+        },
+        "react": {
+          "binding": "Icon",
+          "code": "import { Icon } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <Icon name=\"calendar\" label=\"Calendar\" />\n  );\n}",
+          "preview": "#icon?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "page-header": {
+      "group": "layout",
+      "it": {
+        "name": "Intestazione",
+        "purpose": "Filtra i progetti o aggiungine uno dalle azioni accanto al titolo.",
+        "when": "Raggruppa titolo e azioni della pagina corrente. Riserva la barra laterale alle destinazioni dell’app.",
+        "automatic": "Su telefono i dettagli possono ridursi per lasciare visibili le azioni.",
+        "host": "Gestisci i filtri, la creazione dei record e lo stato aria-expanded."
+      },
+      "en": {
+        "name": "Page header",
+        "purpose": "Filter projects or add one using the actions beside the title.",
+        "when": "Group the title and actions for this page. Keep app destinations in the sidebar.",
+        "automatic": "On phones, details can fold away to keep actions visible.",
+        "host": "Own the filters, record creation and aria-expanded state."
+      },
+      "related": "sidebar",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "(click)",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuPageHeader, KeanuButton } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuPageHeader, KeanuButton],\n  template: `\n    <keanu-page-header title=\"Projects\" context=\"North / Sample\" layout=\"inline\"\n      description=\"Every project of the team, newest first.\" phoneDetails>\n      <button keanuButton type=\"button\" icon=\"filter\" [attr.aria-expanded]=\"filters\"\n        (click)=\"filters = !filters\">Filters</button>\n      <button keanuButton type=\"button\" icon=\"add\" class=\"keanu-button-primary\"\n        [attr.aria-expanded]=\"adding\" (click)=\"adding = !adding\">New project</button>\n    </keanu-page-header>\n    <select #status class=\"keanu-select\" aria-label=\"Status\" [hidden]=\"!filters\"\n      (change)=\"openOnly = status.value === 'open'\">\n      <option value=\"all\">All</option>\n      <option value=\"open\">Open</option>\n    </select>\n    @if (adding) {\n      <form (submit)=\"$event.preventDefault(); create(name.value.trim())\">\n        <input #name class=\"keanu-input\" aria-label=\"Project name\" required />\n        <button keanuButton type=\"submit\">Create</button>\n      </form>\n    }\n    <ul>\n      @for (project of projects; track project.id) {\n        @if (!openOnly || project.open) { <li>{{ project.name }}</li> }\n      }\n    </ul>\n  `\n})\nexport class Example {\n  filters = false;\n  adding = false;\n  openOnly = false;\n  projects = [\n    { id: 1, name: 'North', open: true },\n    { id: 0, name: 'West', open: false }\n  ];\n\n  create(name: string) {\n    if (!name) return;\n    this.projects.unshift({ id: this.projects.length, name, open: true });\n    this.adding = false;\n  }\n}",
+          "preview": "#page-header?framework=angular"
+        },
+        "react": {
+          "binding": "onClick",
+          "code": "import { useState } from 'react';\nimport { PageHeader, Button } from '@keanui/ui-react';\n\nexport function Example() {\n  const [filters, setFilters] = useState(false);\n  const [adding, setAdding] = useState(false);\n  const [openOnly, setOpenOnly] = useState(false);\n  const [projects, setProjects] = useState([\n    { id: 1, name: 'North', open: true },\n    { id: 0, name: 'West', open: false }\n  ]);\n\n  function create(data: FormData) {\n    const name = String(data.get('name') ?? '').trim();\n    if (!name) return;\n    setProjects(items => [{ id: items.length, name, open: true }, ...items]);\n    setAdding(false);\n  }\n  return (\n    <>\n      <PageHeader title=\"Projects\" context=\"North / Sample\" layout=\"inline\"\n        description=\"Every project of the team, newest first.\" phoneDetails>\n        <Button type=\"button\" icon=\"filter\" aria-expanded={filters}\n          onClick={() => setFilters(!filters)}>Filters</Button>\n        <Button type=\"button\" icon=\"add\" className=\"keanu-button-primary\"\n          aria-expanded={adding} onClick={() => setAdding(!adding)}>New project</Button>\n      </PageHeader>\n      <select className=\"keanu-select\" aria-label=\"Status\" hidden={!filters}\n        onChange={event => setOpenOnly(event.target.value === 'open')}>\n        <option value=\"all\">All</option>\n        <option value=\"open\">Open</option>\n      </select>\n      {adding && <form action={create}>\n        <input name=\"name\" className=\"keanu-input\" aria-label=\"Project name\" required />\n        <Button type=\"submit\">Create</Button>\n      </form>}\n      <ul>{projects.filter(p => !openOnly || p.open).map(p =>\n        <li key={p.id}>{p.name}</li>\n      )}</ul>\n    </>\n  );\n}",
+          "preview": "#page-header?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-header",
+          "code": "<keanu-web-header context=\"Workspace\" heading=\"Projects\"></keanu-web-header>",
+          "demo": "elements/"
+        }
+      },
+      "options": {
+        "layout": {
+          "values": [
+            "inline",
+            "stacked"
+          ],
+          "default": "inline",
+          "attribute": "data-layout"
+        },
+        "icons": {
+          "values": [
+            "none",
+            "leading",
+            "only"
+          ],
+          "default": ""
+        },
+        "density": {
+          "values": [
+            "compact",
+            "standard",
+            "comfortable"
+          ],
+          "default": "",
+          "attribute": "data-keanu-density"
+        },
+        "phoneDetails": {
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "attribute": "data-phone-details"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "scroll-row": {
+      "group": "layout",
+      "it": {
+        "name": "Riga scorrevole",
+        "purpose": "Scorri i collegamenti mantenendo in vista la pagina attiva.",
+        "when": "Usala per collegamenti che cambiano pagina. Per cambiare la vista sul posto scegli un controllo segmentato.",
+        "automatic": "Mantiene visibile il link attivo e segue il focus durante lo scorrimento.",
+        "host": "Aggiorna aria-current a ogni cambio di pagina."
+      },
+      "en": {
+        "name": "Scroll row",
+        "purpose": "Scroll through links while keeping the active page in view.",
+        "when": "Use for links to other pages. Choose a segmented control for a local view setting.",
+        "automatic": "Keeps the active link in view and follows keyboard focus.",
+        "host": "Update aria-current whenever the route changes."
+      },
+      "related": "segmented-control",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanuScrollRow",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuScrollRow } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuScrollRow],\n  template: `\n    <nav class=\"tabs\" keanuScrollRow aria-label=\"Project\">\n      <a href=\"#overview\" aria-current=\"page\">Overview</a>\n      <a href=\"#history\">History</a>\n    </nav>\n  `\n})\nexport class Example {}\n\n// styles.scss (after setup)\n// .tabs { @include ui.scroll-row(); }",
+          "preview": "#scroll-row?framework=angular"
+        },
+        "react": {
+          "binding": "ScrollRow",
+          "code": "import { ScrollRow } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <ScrollRow render={<nav />} className=\"tabs\" aria-label=\"Project\">\n      <a href=\"#overview\" aria-current=\"page\">Overview</a>\n      <a href=\"#history\">History</a>\n    </ScrollRow>\n  );\n}\n\n// styles.scss (after setup)\n// .tabs { @include ui.scroll-row(); }",
+          "preview": "#scroll-row?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "sheet": {
+      "group": "layout",
+      "it": {
+        "name": "Pannello modale",
+        "purpose": "Apri un pannello con sfondo oscurato e focus al suo interno.",
+        "when": "Costruisci un pannello con contenuto personalizzato. Se basta un sì o un no, scegli la conferma.",
+        "automatic": "Il pannello contiene il focus e adatta la posizione allo schermo.",
+        "host": "Fornisci titolo e contenuto. Leggi il risultato alla chiusura."
+      },
+      "en": {
+        "name": "Sheet",
+        "purpose": "Open a panel that dims the page and keeps keyboard focus inside.",
+        "when": "Compose a panel with custom content. For a simple yes or no, use a confirmation.",
+        "automatic": "The panel contains focus and adapts its position to the screen.",
+        "host": "Supply the title and content. Read the result on close."
+      },
+      "related": "confirmation",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "inject(KeanuSheets)",
+          "code": "import { Component, inject } from '@angular/core';\nimport { KeanuDialogHeader, KeanuDialogTitle, KeanuDialogContent, KeanuSheets } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuDialogHeader, KeanuDialogTitle, KeanuDialogContent],\n  template: `\n    <button type=\"button\" class=\"keanu-button\"\n      (click)=\"sheets.open(panel)\">\n      Project details\n    </button>\n    <ng-template #panel>\n      <header keanuDialogHeader>\n        <h2 keanuDialogTitle>Project details</h2>\n      </header>\n      <div keanuDialogContent>North · 12 files</div>\n    </ng-template>\n  `\n})\nexport class Example {\n  readonly sheets = inject(KeanuSheets);\n}",
+          "preview": "#sheet?framework=angular"
+        },
+        "react": {
+          "binding": "useSheets()",
+          "code": "import { DialogHeader, DialogTitle, DialogContent, useSheets } from '@keanui/ui-react';\n\nexport function Example() {\n  const sheets = useSheets();\n  return (\n    <button type=\"button\" className=\"keanu-button\"\n      onClick={() => sheets.open(Panel, null)}>\n      Project details\n    </button>\n  );\n}\n\nfunction Panel() {\n  return (\n    <>\n      <DialogHeader>\n        <DialogTitle>Project details</DialogTitle>\n      </DialogHeader>\n      <DialogContent>North · 12 files</DialogContent>\n    </>\n  );\n}",
+          "preview": "#sheet?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "dialog": {
+      "group": "layout",
+      "it": {
+        "name": "Finestra di dialogo",
+        "purpose": "Porta al centro della pagina un’attività breve.",
+        "when": "Usalo per un compito breve che richiede attenzione. Per consultare un record accanto alla lista scegli il pannello laterale.",
+        "automatic": "Centra il dialogo su desktop e lo apre dal basso su telefono.",
+        "host": "Aprilo con openDialog e salva solo dopo la conferma."
+      },
+      "en": {
+        "name": "Dialog",
+        "purpose": "Bring a short task to the centre of the page.",
+        "when": "Use a dialog for a short focused task. A side sheet keeps a record beside its list.",
+        "automatic": "Centres the dialog on desktop and opens it from below on phones.",
+        "host": "Call openDialog and save only after confirmation."
+      },
+      "related": "side-sheet",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "inject(KeanuSheets)",
+          "code": "import { Component, inject } from '@angular/core';\nimport { KeanuDialogHeader, KeanuDialogTitle, KeanuDialogContent, KeanuSheets } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuDialogHeader, KeanuDialogTitle, KeanuDialogContent],\n  template: `\n    <button type=\"button\" class=\"keanu-button\"\n      (click)=\"sheets.openDialog(panel, null, { width: 'narrow' })\">\n      Project summary\n    </button>\n    <ng-template #panel>\n      <header keanuDialogHeader>\n        <h2 keanuDialogTitle>Project summary</h2>\n      </header>\n      <div keanuDialogContent>Three tasks are due today.</div>\n    </ng-template>\n  `\n})\nexport class Example {\n  readonly sheets = inject(KeanuSheets);\n}",
+          "preview": "#dialog?framework=angular"
+        },
+        "react": {
+          "binding": "useSheets()",
+          "code": "import { DialogHeader, DialogTitle, DialogContent, useSheets } from '@keanui/ui-react';\n\nexport function Example() {\n  const sheets = useSheets();\n  return (\n    <button type=\"button\" className=\"keanu-button\"\n      onClick={() => sheets.openDialog(Panel, null, { width: 'narrow' })}>\n      Project summary\n    </button>\n  );\n}\n\nfunction Panel() {\n  return (\n    <>\n      <DialogHeader>\n        <DialogTitle>Project summary</DialogTitle>\n      </DialogHeader>\n      <DialogContent>Three tasks are due today.</DialogContent>\n    </>\n  );\n}",
+          "preview": "#dialog?framework=react"
+        }
+      },
+      "options": {
+        "width": {
+          "values": [
+            "narrow",
+            "regular",
+            "wide"
+          ],
+          "default": "regular"
+        },
+        "density": {
+          "values": [
+            "compact",
+            "standard",
+            "comfortable"
+          ],
+          "default": "",
+          "attribute": "data-keanu-density"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "side-sheet": {
+      "group": "layout",
+      "it": {
+        "name": "Pannello laterale",
+        "purpose": "Apri i dettagli a destra lasciando visibile la pagina.",
+        "when": "Aprilo per esaminare una riga senza perdere il contesto della tabella. Per un passaggio autonomo usa un dialogo.",
+        "automatic": "Si apre di lato su desktop e dal basso su telefono.",
+        "host": "Passa i dati del record a openSideSheet e gestisci il risultato."
+      },
+      "en": {
+        "name": "Side sheet",
+        "purpose": "Show details on the right while keeping the page in view.",
+        "when": "Inspect a row in context beside the table. Use a dialog for a self-contained step.",
+        "automatic": "Opens from the side on desktop and from below on phones.",
+        "host": "Pass the record to openSideSheet and handle the result."
+      },
+      "related": "dialog",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "inject(KeanuSheets)",
+          "code": "import { Component, inject } from '@angular/core';\nimport { KeanuDialogHeader, KeanuDialogTitle, KeanuDialogContent, KeanuSheets } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuDialogHeader, KeanuDialogTitle, KeanuDialogContent],\n  template: `\n    <button type=\"button\" class=\"keanu-button\"\n      (click)=\"sheets.openSideSheet(panel, null, { width: 'regular' })\">\n      Activity\n    </button>\n    <ng-template #panel>\n      <header keanuDialogHeader>\n        <h2 keanuDialogTitle>Activity</h2>\n      </header>\n      <div keanuDialogContent>Two files added today.</div>\n    </ng-template>\n  `\n})\nexport class Example {\n  readonly sheets = inject(KeanuSheets);\n}",
+          "preview": "#side-sheet?framework=angular"
+        },
+        "react": {
+          "binding": "useSheets()",
+          "code": "import { DialogHeader, DialogTitle, DialogContent, useSheets } from '@keanui/ui-react';\n\nexport function Example() {\n  const sheets = useSheets();\n  return (\n    <button type=\"button\" className=\"keanu-button\"\n      onClick={() => sheets.openSideSheet(Panel, null, { width: 'regular' })}>\n      Activity\n    </button>\n  );\n}\n\nfunction Panel() {\n  return (\n    <>\n      <DialogHeader>\n        <DialogTitle>Activity</DialogTitle>\n      </DialogHeader>\n      <DialogContent>Two files added today.</DialogContent>\n    </>\n  );\n}",
+          "preview": "#side-sheet?framework=react"
+        }
+      },
+      "options": {
+        "width": {
+          "values": [
+            "narrow",
+            "regular",
+            "wide"
+          ],
+          "default": "regular"
+        },
+        "density": {
+          "values": [
+            "compact",
+            "standard",
+            "comfortable"
+          ],
+          "default": "",
+          "attribute": "data-keanu-density"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "bottom-sheet": {
+      "group": "layout",
+      "it": {
+        "name": "Pannello dal basso",
+        "purpose": "Sul telefono i pannelli si aprono dal basso e si chiudono con un gesto.",
+        "when": "Verifica qui i gesti su telefono. La stessa chiamata apre un dialogo al centro su desktop.",
+        "automatic": "Su telefono abilita la chiusura con un gesto verso il basso.",
+        "host": "Usa lo stesso metodo del dialogo anche su telefono."
+      },
+      "en": {
+        "name": "Bottom sheet",
+        "purpose": "On phones, sheets open from the bottom and close with a swipe.",
+        "when": "Check touch gestures here. The same call opens a centred dialog on desktop.",
+        "automatic": "On phones, a downward swipe dismisses the sheet.",
+        "host": "Use the same dialog method on phones too."
+      },
+      "related": "dialog",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "inject(KeanuSheets)",
+          "code": "import { Component, inject } from '@angular/core';\nimport { KeanuDialogHeader, KeanuDialogTitle, KeanuDialogContent, KeanuSheets } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuDialogHeader, KeanuDialogTitle, KeanuDialogContent],\n  template: `\n    <button type=\"button\" class=\"keanu-button\"\n      (click)=\"sheets.openDialog(panel, null, { density: 'comfortable' })\">\n      Downloads\n    </button>\n    <ng-template #panel>\n      <header keanuDialogHeader>\n        <h2 keanuDialogTitle>Downloads</h2>\n      </header>\n      <div keanuDialogContent>Your files are ready.</div>\n    </ng-template>\n  `\n})\nexport class Example {\n  readonly sheets = inject(KeanuSheets);\n}",
+          "preview": "#bottom-sheet?framework=angular"
+        },
+        "react": {
+          "binding": "useSheets()",
+          "code": "import { DialogHeader, DialogTitle, DialogContent, useSheets } from '@keanui/ui-react';\n\nexport function Example() {\n  const sheets = useSheets();\n  return (\n    <button type=\"button\" className=\"keanu-button\"\n      onClick={() => sheets.openDialog(Panel, null, { density: 'comfortable' })}>\n      Downloads\n    </button>\n  );\n}\n\nfunction Panel() {\n  return (\n    <>\n      <DialogHeader>\n        <DialogTitle>Downloads</DialogTitle>\n      </DialogHeader>\n      <DialogContent>Your files are ready.</DialogContent>\n    </>\n  );\n}",
+          "preview": "#bottom-sheet?framework=react"
+        }
+      },
+      "options": {
+        "density": {
+          "values": [
+            "compact",
+            "standard",
+            "comfortable"
+          ],
+          "default": "",
+          "attribute": "data-keanu-density"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "confirmation": {
+      "group": "actions",
+      "it": {
+        "name": "Conferma",
+        "purpose": "Chiedi conferma prima di applicare una modifica importante.",
+        "when": "Chiedi conferma prima di eliminare un record. Per una scelta rinviabile usa una domanda.",
+        "automatic": "Il focus iniziale va su Annulla. Esc chiude senza confermare.",
+        "host": "Attendi confirm e procedi solo se il risultato è true."
+      },
+      "en": {
+        "name": "Confirmation",
+        "purpose": "Ask before making a change with lasting effects.",
+        "when": "Confirm before deleting a record. Use a question for a choice that can wait.",
+        "automatic": "Cancel gets initial focus. Escape dismisses without confirming.",
+        "host": "Wait for confirm and proceed only if the result is true."
+      },
+      "related": "question",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "inject(KeanuSheets)",
+          "code": "import { Component, inject, signal } from '@angular/core';\nimport { KeanuSheets } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  template: `\n    <button type=\"button\" class=\"keanu-button\" (click)=\"archive()\">\n      Archive\n    </button>\n    @if (archived()) { <p>Archived</p> }\n  `\n})\nexport class Example {\n  readonly sheets = inject(KeanuSheets);\n  readonly archived = signal(false);\n\n  archive() {\n    this.sheets.confirm({\n      title: 'Archive project?',\n      message: 'You can restore it later.',\n      confirmLabel: 'Archive'\n    }).closed.subscribe(ok => {\n      if (ok) this.archived.set(true);\n    });\n  }\n}",
+          "preview": "#confirmation?framework=angular"
+        },
+        "react": {
+          "binding": "useSheets()",
+          "code": "import { useState } from 'react';\nimport { useSheets } from '@keanui/ui-react';\n\nexport function Example() {\n  const sheets = useSheets();\n  const [archived, setArchived] = useState(false);\n\n  async function archive() {\n    if (await sheets.confirm({\n      title: 'Archive project?',\n      message: 'You can restore it later.',\n      confirmLabel: 'Archive'\n    })) setArchived(true);\n  }\n  return (\n    <>\n      <button type=\"button\" className=\"keanu-button\" onClick={archive}>\n        Archive\n      </button>\n      {archived && <p>Archived</p>}\n    </>\n  );\n}",
+          "preview": "#confirmation?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "messages": {
+      "group": "feedback",
+      "it": {
+        "name": "Messaggi",
+        "purpose": "Raccogli conferme, avvisi ed errori in un’unica area della pagina.",
+        "when": "Annuncia un esito breve dopo un’azione. Se il testo deve restare vicino al record usa un avviso.",
+        "automatic": "La coda ordina e annuncia le notifiche.",
+        "host": "Monta una sola area messaggi e segnala l’esito di ogni operazione."
+      },
+      "en": {
+        "name": "Messages",
+        "purpose": "Show confirmations, warnings and errors in one place.",
+        "when": "Announce a brief outcome after an action. Use a notice to keep guidance beside the record.",
+        "automatic": "Queues and announces notifications.",
+        "host": "Mount one message area and report the outcome of each operation."
+      },
+      "related": "notice",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "inject(KeanuFeedback)",
+          "code": "import { Component, inject } from '@angular/core';\nimport { KeanuMessages, KeanuFeedback } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuMessages],\n  template: `\n    <keanu-messages />\n    <button type=\"button\" class=\"keanu-button\"\n      (click)=\"feedback.success('Draft saved.')\">\n      Save draft\n    </button>\n  `\n})\nexport class Example {\n  readonly feedback = inject(KeanuFeedback);\n}",
+          "preview": "#messages?framework=angular"
+        },
+        "react": {
+          "binding": "useFeedback()",
+          "code": "import { Messages, useFeedback } from '@keanui/ui-react';\n\nexport function Example() {\n  const feedback = useFeedback();\n  return (\n    <>\n      <Messages />\n      <button type=\"button\" className=\"keanu-button\"\n        onClick={() => feedback.success('Draft saved.')}>\n        Save draft\n      </button>\n    </>\n  );\n}",
+          "preview": "#messages?framework=react"
+        }
+      },
+      "options": {
+        "width": {
+          "values": [
+            "narrow",
+            "regular",
+            "wide"
+          ],
+          "default": "regular",
+          "attribute": "data-width"
+        },
+        "density": {
+          "values": [
+            "compact",
+            "standard",
+            "comfortable"
+          ],
+          "default": "",
+          "attribute": "data-keanu-density"
+        },
+        "paused": {
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        "connection": {
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "true"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": [
+        "notice",
+        "question"
+      ]
+    },
+    "question": {
+      "group": "feedback",
+      "it": {
+        "name": "Domanda",
+        "purpose": "Proponi due risposte senza interrompere il lavoro.",
+        "when": "Usala per offrire una scelta mentre si continua a lavorare. Prima di un’azione irreversibile chiedi conferma.",
+        "automatic": "La domanda rimane visibile finché arriva una risposta.",
+        "host": "Fornisci due risposte e attendi il risultato di ask."
+      },
+      "en": {
+        "name": "Question",
+        "purpose": "Offer two answers without interrupting the task.",
+        "when": "Offer a choice while work continues. Require confirmation before an irreversible action.",
+        "automatic": "The question stays visible until answered.",
+        "host": "Supply two choices and await the result of ask."
+      },
+      "related": "confirmation",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "inject(KeanuFeedback)",
+          "code": "import { Component, inject } from '@angular/core';\nimport { KeanuQuestion, KeanuFeedback } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuQuestion],\n  template: `\n    <button type=\"button\" class=\"keanu-button\" (click)=\"check()\">\n      Check for updates\n    </button>\n    <keanu-question />\n  `\n})\nexport class Example {\n  readonly feedback = inject(KeanuFeedback);\n\n  async check() {\n    const open = await this.feedback.ask({\n      message: 'Open the latest version?',\n      accept: 'Open', decline: 'Later'\n    });\n    if (open) window.location.reload();\n  }\n}",
+          "preview": "#question?framework=angular"
+        },
+        "react": {
+          "binding": "useFeedback()",
+          "code": "import { Question, useFeedback } from '@keanui/ui-react';\n\nexport function Example() {\n  const feedback = useFeedback();\n\n  async function check() {\n    const open = await feedback.ask({\n      message: 'Open the latest version?',\n      accept: 'Open', decline: 'Later'\n    });\n    if (open) window.location.reload();\n  }\n  return (\n    <>\n      <button type=\"button\" className=\"keanu-button\" onClick={check}>\n        Check for updates\n      </button>\n      <Question />\n    </>\n  );\n}",
+          "preview": "#question?framework=react"
+        }
+      },
+      "options": {
+        "announce": {
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "true"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "notice": {
+      "group": "feedback",
+      "it": {
+        "name": "Avviso",
+        "purpose": "Spiega cosa è successo accanto al contenuto interessato.",
+        "when": "Spiega un problema che riguarda tutta una sezione. Per un solo valore errato mostra l’errore sul campo.",
+        "automatic": "Il tono determina lo stile del messaggio.",
+        "host": "Scegli testo, tono e momento in cui rimuovere l’avviso."
+      },
+      "en": {
+        "name": "Notice",
+        "purpose": "Explain what happened beside the affected content.",
+        "when": "Explain an issue affecting a whole section. Use a field error for one invalid value.",
+        "automatic": "The tone sets the appearance of the message.",
+        "host": "Choose the text, tone and when to remove the notice."
+      },
+      "related": "field-error",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanu-notice",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuNotice } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuNotice],\n  template: `\n    <keanu-notice tone=\"warning\" heading=\"Offline\"\n      message=\"Changes will sync when you reconnect.\" />\n  `\n})\nexport class Example {}",
+          "preview": "#notice?framework=angular"
+        },
+        "react": {
+          "binding": "Notice",
+          "code": "import { Notice } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <Notice tone=\"warning\" heading=\"Offline\"\n      message=\"Changes will sync when you reconnect.\" />\n  );\n}",
+          "preview": "#notice?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-notice",
+          "code": "<keanu-web-notice tone=\"success\" message=\"Saved\"></keanu-web-notice>",
+          "demo": "elements/"
+        }
+      },
+      "options": {
+        "tone": {
+          "values": [
+            "info",
+            "success",
+            "warning",
+            "error",
+            "neutral"
+          ],
+          "default": "info",
+          "attribute": "data-tone"
+        },
+        "surface": {
+          "values": [
+            "inline",
+            "banner",
+            "toast"
+          ],
+          "default": "inline",
+          "attribute": "data-surface"
+        },
+        "icons": {
+          "values": [
+            "none",
+            "leading",
+            "only"
+          ],
+          "default": "leading"
+        },
+        "density": {
+          "values": [
+            "compact",
+            "standard",
+            "comfortable"
+          ],
+          "default": "",
+          "attribute": "data-keanu-density"
+        },
+        "dismissible": {
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        "announce": {
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "true"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "countdown": {
+      "group": "feedback",
+      "it": {
+        "name": "Conto alla rovescia",
+        "purpose": "Mostra quanti secondi mancano al prossimo tentativo.",
+        "when": "Usalo quando conosci l’istante finale. Per un trasferimento misurato in byte mostra l’avanzamento.",
+        "automatic": "Aggiorna il tempo residuo e interrompe il timer alla rimozione.",
+        "host": "Passa la scadenza del server in millisecondi Unix."
+      },
+      "en": {
+        "name": "Countdown",
+        "purpose": "Show how many seconds remain before the next attempt.",
+        "when": "Use when the end time is known. Show progress for a transfer measured in bytes.",
+        "automatic": "Updates time remaining and cancels the timer on removal.",
+        "host": "Supply the server deadline in Unix milliseconds."
+      },
+      "related": "progress",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "[deadline]",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuCountdown } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuCountdown],\n  template: `\n    <keanu-countdown [deadline]=\"retryAt\" />\n  `\n})\nexport class Example {\n  readonly retryAt = Date.now() + 30_000;\n}",
+          "preview": "#countdown?framework=angular"
+        },
+        "react": {
+          "binding": "deadline",
+          "code": "import { useState } from 'react';\nimport { Countdown } from '@keanui/ui-react';\n\nexport function Example() {\n  const [retryAt] = useState(() => Date.now() + 30_000);\n  return (\n    <Countdown deadline={retryAt} />\n  );\n}",
+          "preview": "#countdown?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "support-code": {
+      "group": "feedback",
+      "it": {
+        "name": "Codice di assistenza",
+        "purpose": "Fornisci un codice da copiare per segnalare un problema.",
+        "when": "Mostra il riferimento di una richiesta di assistenza. Per copiare testo generico usa il riscontro di copia.",
+        "automatic": "Abbrevia i codici lunghi sullo schermo e copia il valore intero.",
+        "host": "Usa un riferimento pubblico privo di credenziali."
+      },
+      "en": {
+        "name": "Support code",
+        "purpose": "Give people a reference they can copy into a support request.",
+        "when": "Show a support request reference. Use copy feedback for general clipboard text.",
+        "automatic": "Shortens long codes on screen and copies the full value.",
+        "host": "Supply a public reference free of credentials."
+      },
+      "related": "copy-feedback",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanu-support-code",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuSupportCode } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuSupportCode],\n  template: `\n    <keanu-support-code code=\"S-0428\" />\n  `\n})\nexport class Example {}",
+          "preview": "#support-code?framework=angular"
+        },
+        "react": {
+          "binding": "SupportCode",
+          "code": "import { SupportCode } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <SupportCode code=\"S-0428\" />\n  );\n}",
+          "preview": "#support-code?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "copy-feedback": {
+      "group": "actions",
+      "it": {
+        "name": "Copia negli appunti",
+        "purpose": "Conferma la copia o offri il testo da selezionare a mano.",
+        "when": "Usalo dopo la copia di testo libero. Per un identificativo lungo valuta il codice di assistenza.",
+        "automatic": "Se gli appunti non sono disponibili, permette la copia manuale.",
+        "host": "Passa il valore e i testi di conferma e di recupero."
+      },
+      "en": {
+        "name": "Copy to clipboard",
+        "purpose": "Confirm a successful copy or offer the text for manual selection.",
+        "when": "Use after copying free text. For a long case identifier, consider a support code.",
+        "automatic": "Offers manual selection if clipboard access fails.",
+        "host": "Pass the value, success message and fallback instructions."
+      },
+      "related": "support-code",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanu-copy-feedback",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuCopyFeedback } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuCopyFeedback],\n  template: `\n    <keanu-copy-feedback value=\"PRJ-084\" label=\"Copy reference\"\n      copiedMessage=\"Reference copied\"\n      manualMessage=\"Select and copy the reference.\" />\n  `\n})\nexport class Example {}",
+          "preview": "#copy-feedback?framework=angular"
+        },
+        "react": {
+          "binding": "CopyFeedback",
+          "code": "import { CopyFeedback } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <CopyFeedback value=\"PRJ-084\" label=\"Copy reference\"\n      copiedMessage=\"Reference copied\"\n      manualMessage=\"Select and copy the reference.\" />\n  );\n}",
+          "preview": "#copy-feedback?framework=react"
+        }
+      },
+      "options": {
+        "compact": {
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "empty-state": {
+      "group": "feedback",
+      "it": {
+        "name": "Stato vuoto",
+        "purpose": "Spiega perché mancano i risultati e indica come proseguire.",
+        "when": "Mostralo quando la ricerca è terminata senza risultati. Durante il caricamento riserva spazio alle righe.",
+        "automatic": "Mostra l’icona e il testo predefiniti per la situazione scelta.",
+        "host": "Distingui una lista nuova da una ricerca senza risultati."
+      },
+      "en": {
+        "name": "Empty state",
+        "purpose": "Explain why there are no results and suggest what to do next.",
+        "when": "Show after a completed search with no results. Use a skeleton while rows are loading.",
+        "automatic": "Shows an icon and default text for the selected situation.",
+        "host": "Distinguish a new list from a search with no results."
+      },
+      "related": "skeleton",
+      "recipe": "lookup",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-empty-state",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuEmptyState } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuEmptyState],\n  template: `\n    <keanu-empty-state kind=\"filtered-empty\" />\n  `\n})\nexport class Example {}",
+          "preview": "#empty-state?framework=angular"
+        },
+        "react": {
+          "binding": "EmptyState",
+          "code": "import { EmptyState } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <EmptyState kind=\"filtered-empty\" />\n  );\n}",
+          "preview": "#empty-state?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-empty",
+          "code": "<keanu-web-empty kind=\"filtered-empty\"></keanu-web-empty>",
+          "demo": "elements/"
+        }
+      },
+      "options": {
+        "kind": {
+          "values": [
+            "first-use",
+            "filtered-empty",
+            "no-permission",
+            "no-data"
+          ],
+          "default": "first-use"
+        },
+        "headingLevel": {
+          "values": [
+            "2",
+            "3",
+            "4"
+          ],
+          "default": "2"
+        },
+        "icons": {
+          "values": [
+            "none",
+            "leading",
+            "only"
+          ],
+          "default": "leading"
+        },
+        "density": {
+          "values": [
+            "compact",
+            "standard",
+            "comfortable"
+          ],
+          "default": "",
+          "attribute": "data-keanu-density"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "skeleton": {
+      "group": "feedback",
+      "it": {
+        "name": "Segnaposto",
+        "purpose": "Riserva lo spazio per le righe durante il caricamento.",
+        "when": "Riserva il posto a contenuti di forma nota. Se conosci la percentuale mostra l’avanzamento.",
+        "automatic": "Riserva spazio alle righe e presenta un’etichetta di caricamento.",
+        "host": "Alla fine della richiesta mostra i dati, lo stato vuoto o l’errore."
+      },
+      "en": {
+        "name": "Skeleton",
+        "purpose": "Hold space for rows while their contents load.",
+        "when": "Reserve space when the content shape is known. Use progress when you know the percentage.",
+        "automatic": "Reserves space for rows and presents a loading label.",
+        "host": "When the request ends, show the data, an empty state or an error."
+      },
+      "related": "progress",
+      "recipe": "lookup",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-skeleton",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuSkeleton } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuSkeleton],\n  template: `\n    <keanu-skeleton label=\"Loading projects\" [rows]=\"4\" />\n  `\n})\nexport class Example {}",
+          "preview": "#skeleton?framework=angular"
+        },
+        "react": {
+          "binding": "Skeleton",
+          "code": "import { Skeleton } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <Skeleton label=\"Loading projects\" rows={4} />\n  );\n}",
+          "preview": "#skeleton?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-skeleton",
+          "code": "<div role=\"status\" aria-label=\"Loading\"><keanu-web-skeleton rows=\"3\"></keanu-web-skeleton></div>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "progress": {
+      "group": "feedback",
+      "it": {
+        "name": "Avanzamento",
+        "purpose": "Mostra a che punto è un’operazione, anche quando la durata è incerta.",
+        "when": "Indica un lavoro in corso come il caricamento di un file. Per una scadenza fissa usa il conto alla rovescia.",
+        "automatic": "Visualizza la percentuale o un indicatore di durata incerta.",
+        "host": "Aggiorna il valore dai dati reali dell’operazione."
+      },
+      "en": {
+        "name": "Progress",
+        "purpose": "Show how work is progressing, even when the duration is unknown.",
+        "when": "Track work such as a file upload. Use a countdown for a fixed deadline.",
+        "automatic": "Shows a percentage or an indeterminate indicator.",
+        "host": "Update the value from actual operation progress."
+      },
+      "related": "countdown",
+      "recipe": "upload",
+      "adapters": {
+        "angular": {
+          "binding": "[value]",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuProgress } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuProgress],\n  template: `\n    <keanu-progress label=\"Uploading\" [value]=\"65\" percentage />\n  `\n})\nexport class Example {}",
+          "preview": "#progress?framework=angular"
+        },
+        "react": {
+          "binding": "value",
+          "code": "import { Progress } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <Progress label=\"Uploading\" value={65} percentage />\n  );\n}",
+          "preview": "#progress?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-progress",
+          "code": "<keanu-web-progress label=\"Upload\" value=\"60\" percentage></keanu-web-progress>",
+          "demo": "elements/"
+        }
+      },
+      "options": {
+        "percentage": {
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "field-error": {
+      "group": "forms",
+      "it": {
+        "name": "Errore del campo",
+        "purpose": "Collega il messaggio di errore al campo da correggere.",
+        "when": "Indica come correggere il singolo valore che non supera la validazione. Per un errore generale usa un avviso.",
+        "automatic": "Il messaggio adotta lo stile degli errori del modulo.",
+        "host": "Nel controllo manuale collega l’ID con aria-describedby e aggiorna aria-invalid."
+      },
+      "en": {
+        "name": "Field error",
+        "purpose": "Connect an error message to the field that needs attention.",
+        "when": "Explain how to fix a single validation failure. Use a notice for a form-wide error.",
+        "automatic": "The message uses the form error style.",
+        "host": "In manual mode, link the ID with aria-describedby and update aria-invalid."
+      },
+      "related": "notice",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanuFieldError",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuFieldError } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuFieldError],\n  template: `\n    <input class=\"keanu-input\" aria-label=\"Project name\"\n      aria-invalid=\"true\" aria-describedby=\"name-error\" />\n    <p id=\"name-error\" keanuFieldError>Enter a project name.</p>\n  `\n})\nexport class Example {}",
+          "preview": "#field-error?framework=angular"
+        },
+        "react": {
+          "binding": "FieldError",
+          "code": "import { FieldError } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <>\n      <input className=\"keanu-input\" aria-label=\"Project name\"\n        aria-invalid=\"true\" aria-describedby=\"name-error\" />\n      <FieldError id=\"name-error\">Enter a project name.</FieldError>\n    </>\n  );\n}",
+          "preview": "#field-error?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "pager": {
+      "group": "data",
+      "it": {
+        "name": "Paginazione",
+        "purpose": "Sfoglia i risultati e scegli quante righe vedere per pagina.",
+        "when": "Usalo per paginare un elenco esterno. La tabella può già suddividere le righe locali.",
+        "automatic": "Calcola le pagine disponibili dal totale e dalla dimensione.",
+        "host": "Carica le righe per la pagina scelta. La prima ha indice zero."
+      },
+      "en": {
+        "name": "Pagination",
+        "purpose": "Browse results and choose how many rows to show per page.",
+        "when": "Page an external list. The table can already paginate local rows.",
+        "automatic": "Calculates available pages from the total and the page size.",
+        "host": "Load the requested rows. The first page has index zero."
+      },
+      "related": "table",
+      "recipe": "records",
+      "adapters": {
+        "angular": {
+          "binding": "[(page)]",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuPager } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuPager],\n  template: `\n    <keanu-pager label=\"Project pages\" [total]=\"120\"\n      [(page)]=\"page\" [(size)]=\"size\" [sizes]=\"[10, 25, 50]\" />\n  `\n})\nexport class Example {\n  page = 0;\n  size = 10;\n}",
+          "preview": "#pager?framework=angular"
+        },
+        "react": {
+          "binding": "onPageChange",
+          "code": "import { useState } from 'react';\nimport { Pager } from '@keanui/ui-react';\n\nexport function Example() {\n  const [page, setPage] = useState(0);\n  const [size, setSize] = useState(10);\n  return (\n    <Pager label=\"Project pages\" total={120}\n      page={page} onPageChange={setPage}\n      size={size} onSizeChange={setSize} sizes={[10, 25, 50]} />\n  );\n}",
+          "preview": "#pager?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-pager",
+          "code": "<keanu-web-pager label=\"Projects\" total=\"42\" page=\"0\" size=\"10\"></keanu-web-pager>",
+          "demo": "elements/"
+        }
+      },
+      "options": {
+        "layout": {
+          "values": [
+            "full",
+            "minimal"
+          ],
+          "default": "full",
+          "attribute": "data-layout"
+        },
+        "icons": {
+          "values": [
+            "none",
+            "leading",
+            "only"
+          ],
+          "default": "only",
+          "attribute": "data-icons"
+        },
+        "density": {
+          "values": [
+            "compact",
+            "standard",
+            "comfortable"
+          ],
+          "default": "",
+          "attribute": "data-keanu-density"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "status-chip": {
+      "group": "data",
+      "it": {
+        "name": "Etichetta di stato",
+        "purpose": "Rendi leggibile lo stato di una voce anche senza il colore.",
+        "when": "Riassumi lo stato di un record con poche parole. Per spiegare come intervenire usa un avviso.",
+        "automatic": "Il tono cambia la presentazione del testo.",
+        "host": "Deriva dal record sia il tono sia l’etichetta leggibile."
+      },
+      "en": {
+        "name": "Status chip",
+        "purpose": "Make an item’s status clear even without colour.",
+        "when": "Summarise one record’s state in a few words. Give instructions in a notice.",
+        "automatic": "The tone changes the presentation of the text.",
+        "host": "Derive both tone and readable label from the record."
+      },
+      "related": "notice",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanu-status-chip",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuStatusChip } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuStatusChip],\n  template: `\n    <keanu-status-chip tone=\"positive\">Approved</keanu-status-chip>\n  `\n})\nexport class Example {}",
+          "preview": "#status-chip?framework=angular"
+        },
+        "react": {
+          "binding": "StatusChip",
+          "code": "import { StatusChip } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <StatusChip tone=\"positive\">Approved</StatusChip>\n  );\n}",
+          "preview": "#status-chip?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-status",
+          "code": "<keanu-web-status tone=\"positive\">Active</keanu-web-status>",
+          "demo": "elements/"
+        }
+      },
+      "options": {
+        "tone": {
+          "values": [
+            "neutral",
+            "positive",
+            "attention",
+            "critical",
+            "info"
+          ],
+          "default": "",
+          "required": true,
+          "attribute": "data-tone"
+        },
+        "icons": {
+          "values": [
+            "none",
+            "leading",
+            "only"
+          ],
+          "default": "none",
+          "attribute": "data-icons"
+        },
+        "density": {
+          "values": [
+            "compact",
+            "standard",
+            "comfortable"
+          ],
+          "default": "",
+          "attribute": "data-keanu-density"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "language-menu": {
+      "group": "layout",
+      "it": {
+        "name": "Menu delle lingue",
+        "purpose": "Cambia lingua mantenendo la pagina e i filtri correnti.",
+        "when": "Usalo per passare a una traduzione. Una bandiera da sola non identifica una lingua.",
+        "automatic": "I link di lingua predefiniti conservano pagina e filtri.",
+        "host": "Servi ogni versione tradotta o personalizza gli indirizzi."
+      },
+      "en": {
+        "name": "Language menu",
+        "purpose": "Switch languages while keeping the current page and filters.",
+        "when": "Use to open a translation. A flag by itself cannot identify a language.",
+        "automatic": "Default language links preserve the page and filters.",
+        "host": "Serve each translation or customise the target URLs."
+      },
+      "related": "flag",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanu-language-menu",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuLanguageMenu } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuLanguageMenu],\n  template: `\n    <keanu-language-menu labelled />\n  `\n})\nexport class Example {}\n\n// Serve the same page under /en/ and /it/ or pass a custom href function.",
+          "preview": "#language-menu?framework=angular"
+        },
+        "react": {
+          "binding": "LanguageMenu",
+          "code": "import { LanguageMenu } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <LanguageMenu labelled />\n  );\n}\n\n// Serve the same page under /en/ and /it/ or pass a custom href function.",
+          "preview": "#language-menu?framework=react"
+        }
+      },
+      "options": {
+        "icons": {
+          "values": [
+            "none",
+            "leading",
+            "only"
+          ],
+          "default": "leading"
+        },
+        "flags": {
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "true"
+        },
+        "labelled": {
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "flag": {
+      "group": "layout",
+      "it": {
+        "name": "Bandiera",
+        "purpose": "Affianca una bandiera al nome della lingua.",
+        "when": "Affiancala al nome di un territorio. Per scegliere la traduzione usa il menu delle lingue.",
+        "automatic": "Disegna la bandiera associata al codice.",
+        "host": "Scrivi il nome della lingua accanto al simbolo."
+      },
+      "en": {
+        "name": "Flag",
+        "purpose": "Pair a flag with the written name of a language.",
+        "when": "Place beside a territory name. Use the language menu to select a translation.",
+        "automatic": "Draws the flag for the given code.",
+        "host": "Write the language name beside the symbol."
+      },
+      "related": "language-menu",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanu-flag",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuFlag } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuFlag],\n  template: `\n    <span><keanu-flag code=\"gb\" /> English</span>\n  `\n})\nexport class Example {}",
+          "preview": "#flag?framework=angular"
+        },
+        "react": {
+          "binding": "Flag",
+          "code": "import { Flag } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <span><Flag code=\"gb\" /> English</span>\n  );\n}",
+          "preview": "#flag?framework=react"
+        }
+      },
+      "options": {
+        "code": {
+          "values": [
+            "it",
+            "gb"
+          ],
+          "default": "",
+          "required": true,
+          "attribute": "data-flag"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "segmented-control": {
+      "group": "forms",
+      "it": {
+        "name": "Controllo segmentato",
+        "purpose": "Scegli una sola opzione tra poche alternative sempre visibili.",
+        "when": "Usalo per poche opzioni brevi come giorno e mese. Per risposte più lunghe scegli un gruppo di pulsanti radio.",
+        "automatic": "Consente una sola scelta e gestisce i tasti freccia.",
+        "host": "Assegna valori univoci e aggiorna la vista alla selezione."
+      },
+      "en": {
+        "name": "Segmented control",
+        "purpose": "Pick one option from a short list of visible alternatives.",
+        "when": "Use for short alternatives like day and month. Choose a radio group for longer answers.",
+        "automatic": "Allows a single choice and handles arrow keys.",
+        "host": "Assign unique values and update the view on selection."
+      },
+      "related": "choices",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "[(value)]",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuSegmentedControl } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuSegmentedControl],\n  template: `\n    <keanu-segmented-control label=\"View\"\n      [options]=\"views\" [(value)]=\"view\" />\n  `\n})\nexport class Example {\n  readonly views = [\n    { value: 'list', label: 'List' },\n    { value: 'grid', label: 'Grid' }\n  ];\n  view: string | undefined = 'list';\n}",
+          "preview": "#segmented-control?framework=angular"
+        },
+        "react": {
+          "binding": "onValueChange",
+          "code": "import { useState } from 'react';\nimport { SegmentedControl } from '@keanui/ui-react';\n\nexport function Example() {\n  const views = [\n    { value: 'list', label: 'List' },\n    { value: 'grid', label: 'Grid' }\n  ];\n  const [view, setView] = useState('list');\n  return (\n    <SegmentedControl label=\"View\"\n      options={views} value={view} onValueChange={setView} />\n  );\n}",
+          "preview": "#segmented-control?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-segments",
+          "code": "<keanu-web-segments name=\"interval\" label=\"Interval\" show-label>\n  <label><input type=\"radio\" value=\"day\" checked><span>Day</span></label>\n  <label><input type=\"radio\" value=\"month\"><span>Month</span></label>\n</keanu-web-segments>",
+          "demo": "elements/"
+        }
+      },
+      "options": {
+        "icons": {
+          "values": [
+            "none",
+            "leading"
+          ],
+          "default": "none",
+          "attribute": "data-icons"
+        },
+        "density": {
+          "values": [
+            "compact",
+            "standard",
+            "comfortable"
+          ],
+          "default": "",
+          "attribute": "data-keanu-density"
+        },
+        "fill": {
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "attribute": "data-fill"
+        },
+        "showLabel": {
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "attribute": "data-show-label"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "card": {
+      "group": "data",
+      "it": {
+        "name": "Scheda informativa",
+        "purpose": "Raggruppa titolo, dettagli e azioni su una superficie piana, in rilievo o in vetro.",
+        "when": "Usala per riunire i dettagli di un progetto o le fonti di una risposta. Per un solo valore con andamento scegli KPI.",
+        "automatic": "Applica i token del tema a sfondo, bordo, ombra e spaziatura interna.",
+        "host": "Inserisci contenuto e pulsanti. Scegli padding=\"none\" se il contenuto gestisce già gli spazi."
+      },
+      "en": {
+        "name": "Card",
+        "purpose": "Group a heading, details and actions on a panel, raised surface or glass.",
+        "when": "Use a card for project details or the sources behind an answer. Choose a KPI for a single value with a trend.",
+        "automatic": "Uses theme tokens for background, border, shadow and padding.",
+        "host": "Supply content and buttons. Choose padding=\"none\" when children already provide spacing."
+      },
+      "related": "kpi",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanuCard",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuCard } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuCard],\n  template: `\n    <div keanuCard surface=\"panel\" padding=\"standard\">\n      <strong>North</strong>\n      <div>Project review</div>\n    </div>\n  `\n})\nexport class Example {}",
+          "preview": "#card?framework=angular"
+        },
+        "react": {
+          "binding": "Card",
+          "code": "import { Card } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <Card surface=\"panel\" padding=\"standard\">\n      <strong>North</strong>\n      <div>Project review</div>\n    </Card>\n  );\n}",
+          "preview": "#card?framework=react"
+        }
+      },
+      "options": {
+        "surface": {
+          "values": [
+            "panel",
+            "raised",
+            "glass"
+          ],
+          "default": "panel",
+          "attribute": "data-surface"
+        },
+        "padding": {
+          "values": [
+            "none",
+            "standard"
+          ],
+          "default": "standard",
+          "attribute": "data-padding"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "kpi": {
+      "group": "data",
+      "it": {
+        "name": "Indicatore KPI",
+        "purpose": "Affianca a un valore la variazione e l’andamento nel tempo.",
+        "when": "Metti in evidenza una metrica come le vendite mensili. Per confrontare singole righe usa una tabella.",
+        "automatic": "Formatta il valore e traccia l’andamento della serie.",
+        "host": "Calcola la variazione e indica il periodo di confronto."
+      },
+      "en": {
+        "name": "KPI",
+        "purpose": "Pair a value with its change and trend over time.",
+        "when": "Highlight one metric such as monthly sales. Use a table to compare individual rows.",
+        "automatic": "Formats the value and plots the series.",
+        "host": "Compute the change and specify the comparison period."
+      },
+      "related": "table",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanu-kpi",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuKpi } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuKpi],\n  template: `\n    <keanu-kpi label=\"Active projects\" [value]=\"24\"\n      [delta]=\"{ value: 4, tone: 'positive' }\" period=\"since Monday\"\n      [series]=\"[20, 21, 19, 22, 24]\" />\n  `\n})\nexport class Example {}",
+          "preview": "#kpi?framework=angular"
+        },
+        "react": {
+          "binding": "Kpi",
+          "code": "import { Kpi } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <Kpi label=\"Active projects\" value={24}\n      delta={{ value: 4, tone: 'positive' }} period=\"since Monday\"\n      series={[20, 21, 19, 22, 24]} />\n  );\n}",
+          "preview": "#kpi?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-kpi",
+          "code": "<keanu-web-kpi label=\"Projects\" value=\"8\"></keanu-web-kpi>",
+          "demo": "elements/"
+        }
+      },
+      "options": {
+        "format": {
+          "values": [
+            "number",
+            "percent",
+            "compact"
+          ],
+          "default": "number"
+        },
+        "state": {
+          "values": [
+            "ready",
+            "loading",
+            "empty"
+          ],
+          "default": "ready",
+          "attribute": "data-keanu-state"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": [
+        "skeleton"
+      ]
+    },
+    "table": {
+      "group": "data",
+      "it": {
+        "name": "Tabella",
+        "purpose": "Ordina e seleziona righe che diventano schede negli spazi stretti.",
+        "when": "Confronta record con le stesse colonne. Per mostrare un solo totale usa un indicatore.",
+        "automatic": "Gestisce ordine, selezione e pagine locali. In spazi stretti mostra schede.",
+        "host": "Fornisci colonne, righe e ID stabili tra gli aggiornamenti."
+      },
+      "en": {
+        "name": "Table",
+        "purpose": "Sort and select rows that turn into cards in narrow spaces.",
+        "when": "Compare records with matching columns. Use a KPI for one headline total.",
+        "automatic": "Handles local sorting, selection and paging. Narrow layouts use cards.",
+        "host": "Supply columns, rows and IDs that survive refreshes."
+      },
+      "related": "kpi",
+      "recipe": "records",
+      "adapters": {
+        "angular": {
+          "binding": "[rowKey]",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuTable } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuTable],\n  template: `\n    <keanu-table label=\"Projects\" [rows]=\"rows\"\n      [columns]=\"columns\" [rowKey]=\"key\" />\n  `\n})\nexport class Example {\n  readonly rows = [{ id: 'a', name: 'North' }, { id: 'b', name: 'West' }];\n  readonly columns = [\n    { key: 'name', header: 'Project', sortable: true, phone: 'title' }\n  ] as const;\n  readonly key = (row: { id: string }) => row.id;\n}",
+          "preview": "#table?framework=angular"
+        },
+        "react": {
+          "binding": "rowKey",
+          "code": "import { Table } from '@keanui/ui-react';\n\nexport function Example() {\n  const rows = [{ id: 'a', name: 'North' }, { id: 'b', name: 'West' }];\n  const columns = [\n    { key: 'name', header: 'Project', sortable: true, phone: 'title' }\n  ] as const;\n  return (\n    <Table label=\"Projects\" rows={rows}\n      columns={columns} rowKey={row => row.id} />\n  );\n}",
+          "preview": "#table?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-table",
+          "code": "<keanu-web-table label=\"Projects\" search=\"Find projects\"></keanu-web-table>\n<script type=\"module\">\n  import './elements.mjs';\n  const table = document.querySelector('keanu-web-table');\n  table.options = {\n    key: row => row.id,\n    rows: [{ id: 'one', name: 'Atlas' }],\n    columns: [{ key: 'name', header: 'Project', sortable: true }],\n    size: 10,\n  };\n</script>",
+          "demo": "elements/"
+        }
+      },
+      "options": {
+        "density": {
+          "values": [
+            "compact",
+            "standard",
+            "comfortable"
+          ],
+          "default": "",
+          "attribute": "data-keanu-density"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "command-palette": {
+      "group": "actions",
+      "it": {
+        "name": "Ricerca comandi",
+        "purpose": "Trova e scegli un comando digitando poche lettere.",
+        "when": "Offri una scorciatoia per cercare azioni per nome. Mantieni le sezioni principali nella barra laterale.",
+        "automatic": "Registra Ctrl/⌘ K finché il pulsante è presente e filtra i comandi.",
+        "host": "Dichiara i comandi disponibili ed esegui quello selezionato tramite ID."
+      },
+      "en": {
+        "name": "Command palette",
+        "purpose": "Find and select a command by typing a few letters.",
+        "when": "Offer a shortcut to find actions by name. Keep main destinations in the sidebar.",
+        "automatic": "Registers Ctrl/⌘ K while mounted and filters commands.",
+        "host": "Declare available commands and run the selected one by ID."
+      },
+      "related": "sidebar",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "(chosen)",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuCommandsTrigger } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuCommandsTrigger],\n  template: `\n    <button type=\"button\" class=\"keanu-button\" keanuCommands [commands]=\"commands\"\n      (chosen)=\"choice = $event\">Commands</button>\n    <output>{{ choice }}</output>\n  `\n})\nexport class Example {\n  readonly commands = [\n    { id: 'new', label: 'New project', icon: 'add' },\n    { id: 'export', label: 'Export list', icon: 'download' }\n  ];\n  choice = '';\n}",
+          "preview": "#command-palette?framework=angular"
+        },
+        "react": {
+          "binding": "onChosen",
+          "code": "import { useState } from 'react';\nimport { CommandsTrigger } from '@keanui/ui-react';\n\nexport function Example() {\n  const commands = [\n    { id: 'new', label: 'New project', icon: 'add' },\n    { id: 'export', label: 'Export list', icon: 'download' }\n  ];\n  const [choice, setChoice] = useState('');\n  return (\n    <>\n      <CommandsTrigger commands={commands} onChosen={setChoice}>\n        Commands\n      </CommandsTrigger>\n      <output>{choice}</output>\n    </>\n  );\n}",
+          "preview": "#command-palette?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "sidebar": {
+      "group": "layout",
+      "it": {
+        "name": "Barra laterale",
+        "purpose": "Cambia sezione e mantieni visibile la voce attiva anche nel menu ridotto.",
+        "when": "Organizza la navigazione stabile dell’app. Per pochi collegamenti locali usa una riga scorrevole.",
+        "automatic": "Evidenzia la voce corrente e supporta la barra ridotta.",
+        "host": "Sincronizza la voce attiva con il router anche quando si torna indietro."
+      },
+      "en": {
+        "name": "Sidebar",
+        "purpose": "Switch sections and keep the active item visible even in the collapsed menu.",
+        "when": "Organise persistent app navigation. Use a scrolling row for a few local links.",
+        "automatic": "Highlights the current item and supports a collapsed rail.",
+        "host": "Sync the active item with the router, including back navigation."
+      },
+      "related": "scroll-row",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "(navigate)",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuSidebar, KeanuPageHeader, KeanuPhoneFold, KeanuIcon, type SidebarItem, type SidebarNavigation } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuSidebar, KeanuPageHeader, KeanuPhoneFold, KeanuIcon],\n  template: `\n    <div class=\"keanu-workspace\">\n      <details keanuPhoneFold class=\"keanu-workspace-menu\">\n        <summary><keanu-icon name=\"menu\" />Work<keanu-icon name=\"chevron-down\" /></summary>\n        <keanu-sidebar label=\"Main\" [sections]=\"sections\"\n          [current]=\"current.id\" [(collapsed)]=\"collapsed\"\n          (navigate)=\"select($event)\" />\n      </details>\n      <section class=\"keanu-workspace-body\">\n        <keanu-page-header [title]=\"current.label\" />\n      </section>\n    </div>\n  `\n})\nexport class Example {\n  readonly sections = [\n    { label: 'Work', items: [\n      { id: 'inbox', label: 'Inbox', icon: 'inbox', href: '#inbox', count: 12 },\n      { id: 'projects', label: 'Projects', icon: 'document', href: '#projects' },\n      { id: 'calendar', label: 'Calendar', icon: 'calendar', href: '#calendar', count: 3 }\n    ] },\n    { label: 'Team', items: [\n      { id: 'people', label: 'People', icon: 'people', href: '#people' },\n      { id: 'places', label: 'Places', icon: 'location', href: '#places' }\n    ] },\n    { items: [\n      { id: 'settings', label: 'Settings', icon: 'settings', href: '#settings' }\n    ] }\n  ] as const;\n  current: SidebarItem = this.sections[0].items[1];\n  collapsed = false;\n\n  select({ item, event }: SidebarNavigation) {\n    event.preventDefault();\n    this.current = item;\n  }\n}",
+          "preview": "#sidebar?framework=angular"
+        },
+        "react": {
+          "binding": "onNavigate",
+          "code": "import { useState } from 'react';\nimport { Sidebar, PageHeader, PhoneFold, Icon, type SidebarItem } from '@keanui/ui-react';\n\nexport function Example() {\n  const sections = [\n    { label: 'Work', items: [\n      { id: 'inbox', label: 'Inbox', icon: 'inbox', href: '#inbox', count: 12 },\n      { id: 'projects', label: 'Projects', icon: 'document', href: '#projects' },\n      { id: 'calendar', label: 'Calendar', icon: 'calendar', href: '#calendar', count: 3 }\n    ] },\n    { label: 'Team', items: [\n      { id: 'people', label: 'People', icon: 'people', href: '#people' },\n      { id: 'places', label: 'Places', icon: 'location', href: '#places' }\n    ] },\n    { items: [\n      { id: 'settings', label: 'Settings', icon: 'settings', href: '#settings' }\n    ] }\n  ] as const;\n  const [current, setCurrent] = useState<SidebarItem>(sections[0].items[1]);\n  const [collapsed, setCollapsed] = useState(false);\n  return (\n    <div className=\"keanu-workspace\">\n      <PhoneFold className=\"keanu-workspace-menu\">\n        <summary><Icon name=\"menu\" />Work<Icon name=\"chevron-down\" /></summary>\n        <Sidebar label=\"Main\" sections={sections} current={current.id}\n          collapsed={collapsed} onCollapsedChange={setCollapsed}\n          onNavigate={(item, event) => {\n            event.preventDefault();\n            setCurrent(item);\n          }} />\n      </PhoneFold>\n      <section className=\"keanu-workspace-body\">\n        <PageHeader title={current.label} />\n      </section>\n    </div>\n  );\n}",
+          "preview": "#sidebar?framework=react"
+        }
+      },
+      "options": {
+        "collapsed": {
+          "values": [
+            "false",
+            "true"
+          ],
+          "default": "false",
+          "attribute": "data-collapsed"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "password-field": {
+      "group": "forms",
+      "it": {
+        "name": "Campo password",
+        "purpose": "Mostra o nascondi la password lasciando intatto il campo del modulo. Nella demo usa dati inventati.",
+        "when": "Usalo per creare o cambiare una password in un modulo esistente. Per l’accesso completo scegli Pagina di accesso.",
+        "automatic": "Un pulsante con etichetta accessibile cambia la visibilità sullo stesso campo.",
+        "host": "Collega il campo al modulo, scegli il completamento automatico e fornisci le etichette. Disabilita insieme campo e pulsante."
+      },
+      "en": {
+        "name": "Password field",
+        "purpose": "Show or hide a password while keeping the original input. Use fictional data in the demo.",
+        "when": "Use for setting or changing a password in an existing form. For a complete sign-in flow choose Login page.",
+        "automatic": "A labelled button toggles visibility on the same input.",
+        "host": "Bind the input to your form, choose autocomplete and supply both labels. Disable the input and wrapper together."
+      },
+      "related": "login-page",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-password-field",
+          "code": "import { Component, input } from '@angular/core';\nimport { KeanuPasswordField } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuPasswordField],\n  template: `\n    <div class=\"keanu-field\">\n      <label class=\"keanu-field-label\" [for]=\"fieldId()\">New password</label>\n      <keanu-password-field showLabel=\"Show password\" hideLabel=\"Hide password\">\n        <input [id]=\"fieldId()\" class=\"keanu-input\" type=\"password\" autocomplete=\"new-password\"\n          autocapitalize=\"none\" spellcheck=\"false\" />\n      </keanu-password-field>\n    </div>\n  `\n})\nexport class Example {\n  readonly fieldId = input.required<string>();\n}",
+          "preview": "#password-field?framework=angular"
+        },
+        "react": {
+          "binding": "PasswordField",
+          "code": "import { PasswordField } from '@keanui/ui-react';\n\nexport function Example({ fieldId }: { fieldId: string }) {\n  return (\n    <div className=\"keanu-field\">\n      <label className=\"keanu-field-label\" htmlFor={fieldId}>New password</label>\n      <PasswordField showLabel=\"Show password\" hideLabel=\"Hide password\">\n        <input id={fieldId} className=\"keanu-input\" type=\"password\" autoComplete=\"new-password\"\n          autoCapitalize=\"none\" spellCheck={false} />\n      </PasswordField>\n    </div>\n  );\n}",
+          "preview": "#password-field?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": [
+        "button",
+        "field"
+      ]
+    },
+    "field": {
+      "group": "forms",
+      "it": {
+        "name": "Campo del modulo",
+        "purpose": "Accompagna ogni campo con un’etichetta e una breve indicazione.",
+        "when": "Raccogli testo libero con regole standard o validator personalizzati. Per risposte predefinite usa un gruppo di opzioni.",
+        "automatic": "Il campo nativo supporta tastiera, focus e invio del modulo.",
+        "host": "Assegna il nome del campo, collega gli aiuti e definisci i vincoli."
+      },
+      "en": {
+        "name": "Form field",
+        "purpose": "Give each field a clear label and a short hint.",
+        "when": "Collect text with standard rules or custom validators. Use a radio group for predefined answers.",
+        "automatic": "The native input supports keyboard focus and form submission.",
+        "host": "Set the field name, associate hints and define constraints."
+      },
+      "related": "choices",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-input",
+          "code": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-example',\n  template: `\n    <div>\n      <label class=\"keanu-field\">\n        <span class=\"keanu-field-label\">Project name</span>\n        <input class=\"keanu-input\" name=\"project\" aria-describedby=\"hint\" />\n        <span class=\"keanu-field-hint\" id=\"hint\">Use a short name.</span>\n      </label>\n      <label class=\"keanu-field\">\n        <span class=\"keanu-field-label\">Status</span>\n        <select class=\"keanu-select\" name=\"status\">\n          <option>Open</option>\n          <option>Closed</option>\n        </select>\n      </label>\n      <label class=\"keanu-field\">\n        <span class=\"keanu-field-label\">Notes</span>\n        <textarea class=\"keanu-textarea\" name=\"notes\"></textarea>\n      </label>\n    </div>\n  `\n})\nexport class Example {}",
+          "preview": "#field?framework=angular"
+        },
+        "react": {
+          "binding": "keanu-input",
+          "code": "export function Example() {\n  return (\n    <div>\n      <label className=\"keanu-field\">\n        <span className=\"keanu-field-label\">Project name</span>\n        <input className=\"keanu-input\" name=\"project\" aria-describedby=\"hint\" />\n        <span className=\"keanu-field-hint\" id=\"hint\">Use a short name.</span>\n      </label>\n      <label className=\"keanu-field\">\n        <span className=\"keanu-field-label\">Status</span>\n        <select className=\"keanu-select\" name=\"status\">\n          <option>Open</option>\n          <option>Closed</option>\n        </select>\n      </label>\n      <label className=\"keanu-field\">\n        <span className=\"keanu-field-label\">Notes</span>\n        <textarea className=\"keanu-textarea\" name=\"notes\"></textarea>\n      </label>\n    </div>\n  );\n}",
+          "preview": "#field?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-field",
+          "code": "<keanu-web-field label=\"Email\" name=\"email\" type=\"email\" required></keanu-web-field>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "choice": {
+      "group": "forms",
+      "it": {
+        "name": "Casella di controllo",
+        "purpose": "Seleziona un’opzione toccando la casella o il testo.",
+        "when": "Usala per una casella che si salva all’invio del modulo. Per applicare subito la modifica usa un interruttore.",
+        "automatic": "Un clic sull’etichetta o la barra spaziatrice cambia la spunta.",
+        "host": "Leggi checked. Una casella vuota non compare in FormData."
+      },
+      "en": {
+        "name": "Checkbox",
+        "purpose": "Select an option by tapping the box or its label.",
+        "when": "Use a checkbox to submit a preference with the form. Use a switch to apply it immediately.",
+        "automatic": "Clicking the label or pressing Space toggles the checkbox.",
+        "host": "Read checked. An unchecked box is omitted from FormData."
+      },
+      "related": "switch",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-checkbox",
+          "code": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-example',\n  template: `\n    <label class=\"keanu-choice\">\n      <input type=\"checkbox\" class=\"keanu-checkbox\" name=\"updates\" />\n      <span>Email me weekly updates</span>\n    </label>\n  `\n})\nexport class Example {}",
+          "preview": "#choice?framework=angular"
+        },
+        "react": {
+          "binding": "keanu-checkbox",
+          "code": "export function Example() {\n  return (\n    <label className=\"keanu-choice\">\n      <input type=\"checkbox\" className=\"keanu-checkbox\" name=\"updates\" />\n      <span>Email me weekly updates</span>\n    </label>\n  );\n}",
+          "preview": "#choice?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-choice",
+          "code": "<keanu-web-choice name=\"archive\" label=\"Attach CSV\"></keanu-web-choice>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "switch": {
+      "group": "forms",
+      "it": {
+        "name": "Interruttore",
+        "purpose": "Attiva o disattiva subito una preferenza.",
+        "when": "Usalo per una preferenza che cambia subito. Scegli una casella quando la modifica attende il salvataggio.",
+        "automatic": "Il controllo nativo espone lo stato acceso o spento.",
+        "host": "Salva la preferenza e ripristina lo stato precedente in caso di errore."
+      },
+      "en": {
+        "name": "Switch",
+        "purpose": "Turn a setting on or off immediately.",
+        "when": "Use a switch for a preference that takes effect immediately. Choose a checkbox if the change waits for Save.",
+        "automatic": "The native control exposes its on or off state.",
+        "host": "Save the preference and restore the old state on failure."
+      },
+      "related": "choice",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-switch",
+          "code": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-example',\n  template: `\n    <label class=\"keanu-choice\">\n      <input type=\"checkbox\" role=\"switch\" class=\"keanu-switch\" name=\"sound\" />\n      <span>Notification sounds</span>\n    </label>\n  `\n})\nexport class Example {}",
+          "preview": "#switch?framework=angular"
+        },
+        "react": {
+          "binding": "keanu-switch",
+          "code": "export function Example() {\n  return (\n    <label className=\"keanu-choice\">\n      <input type=\"checkbox\" role=\"switch\" className=\"keanu-switch\" name=\"sound\" />\n      <span>Notification sounds</span>\n    </label>\n  );\n}",
+          "preview": "#switch?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-switch",
+          "code": "<keanu-web-switch name=\"digest\" label=\"Send daily updates\"></keanu-web-switch>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "choices": {
+      "group": "forms",
+      "it": {
+        "name": "Gruppo di opzioni",
+        "purpose": "Raggruppa le possibili risposte a una domanda.",
+        "when": "Consenti una sola risposta fra più possibilità. Per selezioni indipendenti usa più caselle.",
+        "automatic": "A parità di nome, il browser consente una sola scelta nel gruppo.",
+        "host": "Fornisci una legenda e un valore distinto per ogni risposta."
+      },
+      "en": {
+        "name": "Radio group",
+        "purpose": "Group the possible answers to one question.",
+        "when": "Allow one answer from several alternatives. Use checkboxes for independent selections.",
+        "automatic": "With a shared name, the browser permits one selection in the group.",
+        "host": "Supply a legend and a distinct value for each answer."
+      },
+      "related": "choice",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-radio",
+          "code": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-example',\n  template: `\n    <fieldset class=\"keanu-choices\">\n      <legend class=\"keanu-choices-legend\">Who can read this?</legend>\n      <label class=\"keanu-choice\">\n        <input class=\"keanu-radio\" type=\"radio\" name=\"access\" value=\"me\" />\n        <span>Only me</span>\n      </label>\n      <label class=\"keanu-choice\">\n        <input class=\"keanu-radio\" type=\"radio\" name=\"access\" value=\"team\" />\n        <span>My team</span>\n      </label>\n    </fieldset>\n  `\n})\nexport class Example {}",
+          "preview": "#choices?framework=angular"
+        },
+        "react": {
+          "binding": "keanu-radio",
+          "code": "export function Example() {\n  return (\n    <fieldset className=\"keanu-choices\">\n      <legend className=\"keanu-choices-legend\">Who can read this?</legend>\n      <label className=\"keanu-choice\">\n        <input className=\"keanu-radio\" type=\"radio\" name=\"access\" value=\"me\" />\n        <span>Only me</span>\n      </label>\n      <label className=\"keanu-choice\">\n        <input className=\"keanu-radio\" type=\"radio\" name=\"access\" value=\"team\" />\n        <span>My team</span>\n      </label>\n    </fieldset>\n  );\n}",
+          "preview": "#choices?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "phone-fold": {
+      "group": "layout",
+      "it": {
+        "name": "Sezione richiudibile",
+        "purpose": "Riduci i dettagli sul telefono e mostrali sugli schermi più grandi.",
+        "when": "Riduci i dettagli secondari sul telefono. Per un compito separato apri un pannello laterale.",
+        "automatic": "Apre i dettagli quando lo schermo si allarga senza richiuderli durante l’uso.",
+        "host": "Scrivi un titolo breve in summary e inserisci i dettagli sotto."
+      },
+      "en": {
+        "name": "Phone fold",
+        "purpose": "Collapse details on phones and show them on larger screens.",
+        "when": "Fold secondary details on phones. Open a side sheet for a separate task.",
+        "automatic": "Opens details when the screen widens and keeps them open during use.",
+        "host": "Use a short summary and place details below it."
+      },
+      "related": "side-sheet",
+      "recipe": null,
+      "adapters": {
+        "angular": {
+          "binding": "keanuPhoneFold",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuPhoneFold } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuPhoneFold],\n  template: `\n    <details class=\"notes\" keanuPhoneFold>\n      <summary>Notes</summary>\n      <p>Changes are saved automatically.</p>\n    </details>\n  `\n})\nexport class Example {}\n\n// styles.scss (after setup)\n// .notes { @include ui.phone-fold(); }",
+          "preview": "#phone-fold?framework=angular"
+        },
+        "react": {
+          "binding": "PhoneFold",
+          "code": "import { PhoneFold } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <PhoneFold className=\"notes\">\n      <summary>Notes</summary>\n      <p>Changes are saved automatically.</p>\n    </PhoneFold>\n  );\n}\n\n// styles.scss (after setup)\n// .notes { @include ui.phone-fold(); }",
+          "preview": "#phone-fold?framework=react"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "density": {
+      "group": "layout",
+      "it": {
+        "name": "Densità",
+        "purpose": "Regola la spaziatura dei controlli in una sezione.",
+        "when": "Adatta la spaziatura di un’area di lavoro. Per nascondere dettagli facoltativi sul telefono usa una sezione richiudibile.",
+        "automatic": "I controlli della sezione ereditano la spaziatura.",
+        "host": "Scegli la densità della sezione e verifica i controlli su telefono."
+      },
+      "en": {
+        "name": "Density",
+        "purpose": "Adjust the spacing of controls within a section.",
+        "when": "Adjust work area spacing. Use a phone fold to hide optional details on small screens.",
+        "automatic": "Controls in this section inherit its spacing.",
+        "host": "Choose section density and check touch targets on phones."
+      },
+      "related": "phone-fold",
+      "recipe": "appearance",
+      "adapters": {
+        "angular": {
+          "binding": "keanuDensity",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuDensity, KeanuButton } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuDensity, KeanuButton],\n  template: `\n    <div keanuDensity=\"compact\">\n      <button type=\"button\" keanuButton icon=\"add\">Add row</button>\n    </div>\n  `\n})\nexport class Example {}",
+          "preview": "#density?framework=angular"
+        },
+        "react": {
+          "binding": "Density",
+          "code": "import { Density, Button } from '@keanui/ui-react';\n\nexport function Example() {\n  return (\n    <Density value=\"compact\">\n      <Button type=\"button\" icon=\"add\">Add row</Button>\n    </Density>\n  );\n}",
+          "preview": "#density?framework=react"
+        }
+      },
+      "options": {
+        "density": {
+          "values": [
+            "compact",
+            "standard",
+            "comfortable"
+          ],
+          "default": "",
+          "attribute": "data-keanu-density"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "assistant": {
+      "group": "assistant",
+      "it": {
+        "name": "Assistente",
+        "purpose": "Modifica una domanda, rigenera la risposta o apri un nuovo ramo. Confronta le versioni e verifica le fonti.",
+        "when": "Usalo per una conversazione con più turni, fonti e allegati. Per una singola scelta binaria basta una domanda.",
+        "automatic": "Gestisce la bozza e il focus di modifica. Card e Button ereditano i token dello stile scelto.",
+        "host": "La demo simula le risposte. Per dati reali collega il server e salva la cronologia."
+      },
+      "en": {
+        "name": "Assistant",
+        "purpose": "Edit a question, retry an answer or start a new branch. Compare versions and check the sources.",
+        "when": "Use for multi-turn chat with sources and attachments. A single binary choice needs only a question.",
+        "automatic": "Handles drafts and edit focus. Card and Button inherit tokens from the selected style.",
+        "host": "The demo simulates replies. Connect a server and save history for real use."
+      },
+      "related": "question",
+      "recipe": "agent",
+      "adapters": {
+        "angular": {
+          "binding": "(action)",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuAssistant, type AssistantMessage, type AssistantAction } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuAssistant],\n  template: `\n    <keanu-assistant layout=\"chat\" [messages]=\"messages\"\n      [suggestions]=\"suggestions\" (send)=\"dispatch($event)\"\n      (action)=\"dispatch($event)\" />\n  `\n})\nexport class Example {\n  readonly suggestions = ['Show the deadline', 'Check the review'];\n  private chat = update(new Map(), 'Which project is due next?');\n  messages = visible(this.chat);\n\n  dispatch(event: string | AssistantAction) {\n    this.chat = update(this.chat, event);\n    this.messages = visible(this.chat);\n  }\n}\n\n// Each message owns a choice of replies. A new version keeps the other replies intact.\ntype Chat = Map<string, { replies: AssistantMessage[]; selected: number }>;\n\nfunction visible(chat: Chat) {\n  const messages: AssistantMessage[] = [];\n  let parent = 'root';\n  while (chat.has(parent)) {\n    const { replies, selected } = chat.get(parent)!;\n    const branch = { position: selected + 1, total: replies.length };\n    const message = replies[selected]!;\n    messages.push({ ...message, branch });\n    parent = message.id;\n  }\n  return messages;\n}\n\nfunction update(chat: Chat, event: string | AssistantAction): Chat {\n  const next = new Map(chat);\n  const path = visible(chat);\n  const add = (parent: string, message: Omit<AssistantMessage, 'id'>) => {\n    const siblings = chat.get(parent)?.replies ?? [];\n    const id = parent + '/' + siblings.length;\n    next.set(parent, { replies: [...siblings, { ...message, id }], selected: siblings.length });\n    return id;\n  };\n  const answer = (parent: string, text: string) => add(parent, {\n    role: 'assistant', text,\n    summary: 'Checked the schedule',\n    tools: [{ label: 'Project lookup', status: 'done' }],\n    sources: [{ id: 'plan', label: 'Schedule', detail: 'North · Friday at 16:00' }]\n  });\n  const ask = (parent: string, text: string) => {\n    const id = add(parent, { role: 'user', text });\n    answer(id, /review/i.test(text) ? 'The review is still open.' : 'North is due on Friday.');\n  };\n\n  if (typeof event === 'string') {\n    ask(path.at(-1)?.id ?? 'root', event);\n    return next;\n  }\n  const index = path.findIndex(item => item.id === event.id);\n  if (index < 0) return chat;\n  const parent = path[index - 1]?.id ?? 'root';\n  const { replies, selected } = chat.get(parent)!;\n  const message = replies[selected]!;\n  switch (event.type) {\n    case 'edit': ask(parent, event.text); break;\n    case 'retry': answer(parent, 'The next deadline is Friday at 16:00.'); break;\n    case 'fork':\n      if (message.role === 'user') ask(parent, message.text);\n      else answer(parent, message.text);\n      break;\n    case 'previous':\n    case 'next': {\n      const target = selected + (event.type === 'next' ? 1 : -1);\n      if (replies[target]) next.set(parent, { replies, selected: target });\n      break;\n    }\n    case 'feedback': {\n      const voted = { ...message, feedback: event.value };\n      next.set(parent, { replies: replies.with(selected, voted), selected });\n    }\n  }\n  return next;\n}",
+          "preview": "#assistant?framework=angular"
+        },
+        "react": {
+          "binding": "onAction",
+          "code": "import { useState } from 'react';\nimport { Assistant, type AssistantMessage, type AssistantAction } from '@keanui/ui-react';\n\nexport function Example() {\n  const [chat, setChat] = useState(() => update(new Map(), 'Which project is due next?'));\n\n  function dispatch(event: string | AssistantAction) {\n    setChat(current => update(current, event));\n  }\n  return (\n    <Assistant layout=\"chat\" messages={visible(chat)}\n      suggestions={['Show the deadline', 'Check the review']} onSend={dispatch} onAction={dispatch} />\n  );\n}\n\n// Each message owns a choice of replies. A new version keeps the other replies intact.\ntype Chat = Map<string, { replies: AssistantMessage[]; selected: number }>;\n\nfunction visible(chat: Chat) {\n  const messages: AssistantMessage[] = [];\n  let parent = 'root';\n  while (chat.has(parent)) {\n    const { replies, selected } = chat.get(parent)!;\n    const branch = { position: selected + 1, total: replies.length };\n    const message = replies[selected]!;\n    messages.push({ ...message, branch });\n    parent = message.id;\n  }\n  return messages;\n}\n\nfunction update(chat: Chat, event: string | AssistantAction): Chat {\n  const next = new Map(chat);\n  const path = visible(chat);\n  const add = (parent: string, message: Omit<AssistantMessage, 'id'>) => {\n    const siblings = chat.get(parent)?.replies ?? [];\n    const id = parent + '/' + siblings.length;\n    next.set(parent, { replies: [...siblings, { ...message, id }], selected: siblings.length });\n    return id;\n  };\n  const answer = (parent: string, text: string) => add(parent, {\n    role: 'assistant', text,\n    summary: 'Checked the schedule',\n    tools: [{ label: 'Project lookup', status: 'done' }],\n    sources: [{ id: 'plan', label: 'Schedule', detail: 'North · Friday at 16:00' }]\n  });\n  const ask = (parent: string, text: string) => {\n    const id = add(parent, { role: 'user', text });\n    answer(id, /review/i.test(text) ? 'The review is still open.' : 'North is due on Friday.');\n  };\n\n  if (typeof event === 'string') {\n    ask(path.at(-1)?.id ?? 'root', event);\n    return next;\n  }\n  const index = path.findIndex(item => item.id === event.id);\n  if (index < 0) return chat;\n  const parent = path[index - 1]?.id ?? 'root';\n  const { replies, selected } = chat.get(parent)!;\n  const message = replies[selected]!;\n  switch (event.type) {\n    case 'edit': ask(parent, event.text); break;\n    case 'retry': answer(parent, 'The next deadline is Friday at 16:00.'); break;\n    case 'fork':\n      if (message.role === 'user') ask(parent, message.text);\n      else answer(parent, message.text);\n      break;\n    case 'previous':\n    case 'next': {\n      const target = selected + (event.type === 'next' ? 1 : -1);\n      if (replies[target]) next.set(parent, { replies, selected: target });\n      break;\n    }\n    case 'feedback': {\n      const voted = { ...message, feedback: event.value };\n      next.set(parent, { replies: replies.with(selected, voted), selected });\n    }\n  }\n  return next;\n}",
+          "preview": "#assistant?framework=react"
+        }
+      },
+      "options": {
+        "layout": {
+          "values": [
+            "chat",
+            "inline",
+            "workbench",
+            "sidecar",
+            "floating"
+          ],
+          "default": "chat",
+          "attribute": "data-layout"
+        }
+      },
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": [
+        "button",
+        "card",
+        "copy-feedback",
+        "field",
+        "icon",
+        "status-chip",
+        "progress"
+      ]
+    }
+  },
+  "recipes": {
+    "validation": {
+      "lead": [
+        "Usa required e minLength per le regole standard. Per ogni validatore personalizzato aggiungi una funzione. Prova “ab”, “root” (riservato), “reader” (verifica asincrona simulata) e “editor” (valido). Il campo collega gli errori e segnala l’attesa con aria-busy. Ripeti i controlli sul server.",
+        "Start with required and minLength. Add a function for each custom validator. Try “ab”, “root” (reserved), “reader” (simulated async check) and “editor” (valid). The field links error messages and signals pending checks with aria-busy. Validate again on the server."
+      ],
+      "angular": "import { Component, output } from '@angular/core';\nimport { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';\nimport { KeanuField } from '@keanui/ui';\n\n// Replace this local example with the application's availability service.\nfunction available(name: string) {\n  return Promise.resolve(name.toLowerCase() !== 'reader');\n}\n\n@Component({\n  selector: 'app-account',\n  imports: [ReactiveFormsModule, KeanuField],\n  template: `\n    <form [formGroup]=\"form\" (ngSubmit)=\"form.valid && save.emit(form.controls.name.value)\">\n      <label for=\"name\">Name</label>\n      <input id=\"name\" class=\"keanu-input\" formControlName=\"name\" [keanuField]=\"messages\" />\n      <button type=\"submit\" class=\"keanu-button\" [disabled]=\"form.pending\">Save</button>\n      <button type=\"reset\" class=\"keanu-button\">Reset</button>\n    </form>\n  `\n})\nexport class Account {\n  readonly save = output<string>();\n  readonly messages = {\n    required: 'Enter a name', minlength: 'Enter at least three characters',\n    reserved: 'Reserved name', taken: 'Already taken'\n  };\n  readonly form = new FormGroup({\n    name: new FormControl('', {\n      nonNullable: true,\n      validators: [\n        Validators.required, Validators.minLength(3),\n        field => String(field.value).toLowerCase() === 'root' ? { reserved: true } : null\n      ],\n      asyncValidators: [async field => await available(field.value) ? null : { taken: true }]\n    })\n  });\n}",
+      "react": "import { useForm } from '@keanui/ui-react';\n\n// Replace this local example with the application's availability service.\nfunction available(name: string) {\n  return Promise.resolve(name.toLowerCase() !== 'reader');\n}\n\nexport function Account({ save }: { save: (name: string) => void }) {\n  const form = useForm({ defaultValues: { name: '' } });\n  const { isValidating, isSubmitting } = form.formState;\n  return (\n    <form noValidate onSubmit={form.handleSubmit(values => save(values.name))}>\n      <label>Name\n        <input className=\"keanu-input\" {...form.field('name', {\n          required: 'Enter a name',\n          minLength: { value: 3, message: 'Enter at least three characters' },\n          validate: {\n            reserved: value => value.toLowerCase() !== 'root' || 'Reserved name',\n            available: async value => await available(value) || 'Already taken'\n          }\n        })} />\n      </label>\n      {form.error('name')}\n      <button type=\"submit\" className=\"keanu-button\" disabled={isValidating || isSubmitting}>Save</button>\n      <button type=\"button\" className=\"keanu-button\" onClick={() => form.reset()}>Reset</button>\n    </form>\n  );\n}"
+    },
+    "lookup": {
+      "lead": [
+        "Il controllo attende 200 ms e ignora le risposte superate. Sostituisci i dati locali in findCities passando il segnale di annullamento a fetch.",
+        "The controller waits 200 ms and ignores stale responses. Replace the local data in findCities and pass the abort signal to fetch."
+      ],
+      "angular": "import { Component } from '@angular/core';\nimport { injectAutocomplete } from '@keanui/ui';\n\n@Component({\n  selector: 'app-search',\n  template: `\n    <label>City\n      <input #query class=\"keanu-input\" list=\"cities\"\n        (input)=\"city.search(query.value)\" />\n    </label>\n    <datalist id=\"cities\">\n      @for (name of city.state().items; track name) {\n        <option [value]=\"name\"></option>\n      }\n    </datalist>\n  `\n})\nexport class Search {\n  readonly city = injectAutocomplete({ load: findCities, debounceMs: 200 });\n}\n\nasync function findCities(query: string, signal: AbortSignal) {\n  signal.throwIfAborted();\n  const cities = ['Roma', 'Rovigo', 'Torino'];\n  return cities.filter(city => city.toLowerCase().startsWith(query.toLowerCase()));\n}",
+      "react": "import { useId } from 'react';\nimport { useAutocomplete } from '@keanui/ui-react';\n\nexport function Search() {\n  const id = useId();\n  const city = useAutocomplete({ load: findCities, debounceMs: 200 });\n  return (\n    <label>City\n      <input className=\"keanu-input\" list={id}\n        onChange={event => city.search(event.target.value)} />\n      <datalist id={id}>\n        {city.state.items.map(name => <option key={name} value={name} />)}\n      </datalist>\n    </label>\n  );\n}\n\nasync function findCities(query: string, signal: AbortSignal) {\n  signal.throwIfAborted();\n  const cities = ['Roma', 'Rovigo', 'Torino'];\n  return cities.filter(city => city.toLowerCase().startsWith(query.toLowerCase()));\n}"
+    },
+    "records": {
+      "lead": [
+        "Il controller sincronizza selezione, ordinamento e pagine. Sostituisci i dati con setRows. Usa setQuery per cercare nelle colonne.",
+        "The controller keeps selection, sorting and pagination in sync. Replace data with setRows. Use setQuery to search across columns."
+      ],
+      "angular": "import { Component } from '@angular/core';\nimport { injectDataTable, KeanuDataTable } from '@keanui/ui';\n\n@Component({\n  selector: 'app-cities',\n  imports: [KeanuDataTable],\n  template: `\n    <label>Search <input #query class=\"keanu-input\" (input)=\"table.setQuery(query.value)\" /></label>\n    <keanu-data-table label=\"Cities\" [controller]=\"table\" />\n  `\n})\nexport class Cities {\n  readonly table = injectDataTable({\n    rows: [{ id: 'a', name: 'Roma' }, { id: 'b', name: 'Torino' }],\n    key: row => row.id,\n    columns: [{ key: 'name', header: 'City', sortable: true }]\n  });\n}",
+      "react": "import { Table, useDataTable } from '@keanui/ui-react';\n\nexport function Cities() {\n  const table = useDataTable({\n    rows: [{ id: 'a', name: 'Roma' }, { id: 'b', name: 'Torino' }],\n    key: row => row.id,\n    columns: [{ key: 'name', header: 'City', sortable: true }]\n  });\n  return (\n    <>\n      <label>Search <input className=\"keanu-input\"\n        onChange={event => table.setQuery(event.target.value)} /></label>\n      <Table label=\"Cities\" {...table.props} />\n    </>\n  );\n}"
+    },
+    "upload": {
+      "lead": [
+        "Fornisci una funzione di invio che rispetti AbortSignal. Il controller interrompe l’invio precedente e permette di riprovare. Controlla il file anche sul server.",
+        "Supply a sender that honours AbortSignal. The controller cancels the previous upload and lets you retry. Check the file on the server too."
+      ],
+      "angular": "import { Component, input } from '@angular/core';\nimport { injectUpload } from '@keanui/ui';\n\n@Component({\n  selector: 'app-upload',\n  template: `\n    <label>File <input #picker type=\"file\" class=\"keanu-input\"\n      (change)=\"picker.files?.[0] && files.upload(picker.files![0]!)\" /></label>\n    @if (files.state().status === 'uploading') {\n      <button type=\"button\" class=\"keanu-button\" (click)=\"files.cancel()\">Stop</button>\n    } @else if (files.state().status === 'error') {\n      <button type=\"button\" class=\"keanu-button\" (click)=\"files.retry()\">Retry</button>\n    }\n  `\n})\nexport class Upload {\n  readonly send = input.required<(file: File, signal: AbortSignal) => Promise<void>>();\n  readonly files = injectUpload({ send: (file, signal) => this.send()(file, signal) });\n}",
+      "react": "import { useUpload } from '@keanui/ui-react';\n\ntype Send = (file: File, signal: AbortSignal) => Promise<void>;\n\nexport function Upload({ send }: { send: Send }) {\n  const files = useUpload({ send });\n  return (\n    <>\n      <label>File <input type=\"file\" className=\"keanu-input\" onChange={event => {\n        const file = event.target.files?.[0];\n        if (file) void files.upload(file);\n      }} /></label>\n      {files.state.status === 'uploading' &&\n        <button type=\"button\" className=\"keanu-button\" onClick={files.cancel}>Stop</button>}\n      {files.state.status === 'error' &&\n        <button type=\"button\" className=\"keanu-button\" onClick={files.retry}>Retry</button>}\n    </>\n  );\n}"
+    },
+    "appearance": {
+      "lead": [
+        "Monta una sola volta nella pagina. Ctrl/⌘ J cambia tema come il pulsante. Le preferenze locali sono adatte a valori non sensibili. Alla chiusura si liberano scorciatoia e attributi.",
+        "Mount once per page. Ctrl/⌘ J toggles the theme like the button. Store only non-sensitive preferences. Unmounting releases the shortcut and restores the attributes."
+      ],
+      "angular": "import { Component, effect } from '@angular/core';\nimport { injectHotkeys, injectPreferences, injectTheme } from '@keanui/ui';\n\n@Component({\n  selector: 'app-theme',\n  template: `\n    <button class=\"keanu-button\" type=\"button\" (click)=\"toggle()\"\n      [attr.aria-pressed]=\"dark.state()\">Dark mode</button>\n  `\n})\nexport class Theme {\n  readonly dark = injectPreferences('dark', false, (v): v is boolean => typeof v === 'boolean');\n  readonly theme = injectTheme({ style: 'lucid' });\n  constructor() {\n    injectHotkeys({ 'mod+j': () => this.toggle() });\n    effect(() => this.theme.patch({ theme: this.dark.state() ? 'dark' : 'light' }));\n  }\n  toggle() { this.dark.set(!this.dark.state()); }\n}",
+      "react": "import { useEffect } from 'react';\nimport { useHotkeys, usePreferences, useTheme } from '@keanui/ui-react';\n\nexport function Theme() {\n  const dark = usePreferences('dark', false, (v): v is boolean => typeof v === 'boolean');\n  const { patch } = useTheme({ style: 'lucid' });\n  const toggle = () => dark.set(!dark.state);\n  useHotkeys({ 'mod+j': toggle });\n  useEffect(() => { patch({ theme: dark.state ? 'dark' : 'light' }); }, [dark.state, patch]);\n  return <button className=\"keanu-button\" type=\"button\" onClick={toggle}\n    aria-pressed={dark.state}>Dark mode</button>;\n}"
+    },
+    "reorder": {
+      "lead": [
+        "Trascina per riordinare o usa i pulsanti con la tastiera. Il filtro nasconde i comandi quando l’elenco è bloccato. Salva il nuovo ordine nella tua app.",
+        "Drag to reorder or use the keyboard buttons. The filter hides the controls when the list is locked. Save the new order in your app."
+      ],
+      "angular": "import { Component } from '@angular/core';\nimport { injectDragDrop, injectFilters } from '@keanui/ui';\n\n@Component({\n  selector: 'app-order',\n  template: `\n    <label><input #locked type=\"checkbox\" class=\"keanu-checkbox\"\n      (change)=\"filters.patch({locked: locked.checked})\" /> Lock order</label>\n    <ol>\n      @for (item of list.state().items; track item; let i = $index) {\n        <li [draggable]=\"!filters.state().locked\" (dragstart)=\"list.start(i)\"\n          (dragover)=\"$event.preventDefault()\" (drop)=\"list.drop(i)\" (dragend)=\"list.cancel()\">\n          {{ item }}\n          @if (!filters.state().locked) {\n            <button type=\"button\" class=\"keanu-button\" [disabled]=\"!i\"\n              (click)=\"list.move(i, i - 1)\">Move up</button>\n          }\n        </li>\n      }\n    </ol>\n  `\n})\nexport class Order {\n  readonly filters = injectFilters({ locked: false });\n  readonly list = injectDragDrop(['North', 'South', 'West']);\n}",
+      "react": "import { useDragDrop, useFilters } from '@keanui/ui-react';\n\nexport function Order() {\n  const filters = useFilters({ locked: false });\n  const list = useDragDrop(['North', 'South', 'West']);\n  return (\n    <>\n      <label><input type=\"checkbox\" className=\"keanu-checkbox\"\n        onChange={e => filters.patch({ locked: e.target.checked })} /> Lock order</label>\n      <ol>{list.state.items.map((item, i) => (\n        <li key={item} draggable={!filters.state.locked} onDragStart={() => list.start(i)}\n          onDragOver={e => e.preventDefault()} onDrop={() => list.drop(i)} onDragEnd={list.cancel}>\n          {item}\n          {!filters.state.locked && <button type=\"button\" className=\"keanu-button\"\n            disabled={!i} onClick={() => list.move(i, i - 1)}>Move up</button>}\n        </li>\n      ))}</ol>\n    </>\n  );\n}"
+    },
+    "mcp": {
+      "lead": [
+        "Usa un host per conversazione e server verificato. Collega elicitation/create al client MCP autenticato. Per le MCP Apps configura un proxy isolato su un’altra origine. Sostituisci i domini di esempio.",
+        "Use one host per conversation and verified server. Connect elicitation/create to your authenticated MCP client. For MCP Apps configure an isolated proxy on another origin. Replace the example domains."
+      ],
+      "angular": "import { Component } from '@angular/core';\nimport { KeanuAgentAssistant, provideAssistant } from '@keanui/agent-ui';\nimport { createMcpHost, type McpApp } from '@keanui/agent-core/mcp';\n\nexport function connectCalendar(threadId: string) {\n  const mcp = createMcpHost({\n    threadId, serverName: 'Calendar',\n    urlOrigins: ['https://connect.example.test'],\n    proxyUrl: 'https://sandbox.example.test/proxy',\n  });\n  return {\n    mcp,\n    // Pass capabilities to the MCP client before connecting.\n    capabilities: mcp.capabilities,\n    onRequest: mcp.onElicit,\n    showWeek: (resource: McpApp['resource']) =>\n      mcp.openApp({ title: 'Calendar', resource, arguments: { week: 24 } }),\n  };\n}\n// Call once for the current conversation. Register session.onRequest\n// with the authenticated MCP client.\nexport function calendarProviders(session: ReturnType<typeof connectCalendar>) {\n  const { mcp } = session;\n  return provideAssistant({ threadId: mcp.threadId, endpoint: '/api', mcp });\n}\n\n@Component({\n  selector: 'app-calendar',\n  imports: [KeanuAgentAssistant],\n  template: '<keanu-agent-assistant />'\n})\nexport class CalendarChat {}",
+      "react": "import { Assistant, useAssistant } from '@keanui/agent-ui-react';\nimport { createMcpHost, type McpApp } from '@keanui/agent-core/mcp';\n\nexport function connectCalendar(threadId: string) {\n  const mcp = createMcpHost({\n    threadId, serverName: 'Calendar',\n    urlOrigins: ['https://connect.example.test'],\n    proxyUrl: 'https://sandbox.example.test/proxy',\n  });\n  return {\n    mcp,\n    // Pass capabilities to the MCP client before connecting.\n    capabilities: mcp.capabilities,\n    onRequest: mcp.onElicit,\n    showWeek: (resource: McpApp['resource']) =>\n      mcp.openApp({ title: 'Calendar', resource, arguments: { week: 24 } }),\n  };\n}\n// Create one session per active thread in the application.\n// Register session.onRequest with the authenticated MCP client.\nexport function CalendarChat({ session }: { session: ReturnType<typeof connectCalendar> }) {\n  const { mcp } = session;\n  const controller = useAssistant({ threadId: mcp.threadId, endpoint: '/api', mcp });\n  return <Assistant controller={controller} />;\n}"
+    },
+    "agent": {
+      "lead": [
+        "Aggiungi @keanui/agent-css/all.css agli stili globali. Usa la base URL del tuo server AG-UI e un ID per conversazione. Autorizzazioni e persistenza restano sul server.",
+        "Add @keanui/agent-css/all.css to your global styles. Use your AG-UI server’s base URL and one ID per conversation. Keep authorisation and persistence on the server."
+      ],
+      "angular": "import { Component } from '@angular/core';\nimport { KeanuAgentAssistant, provideAssistant } from '@keanui/agent-ui';\n\n@Component({\n  selector: 'app-chat',\n  imports: [KeanuAgentAssistant],\n  providers: [provideAssistant({ threadId: 'demo', endpoint: '/api', branching: true })],\n  template: '<keanu-agent-assistant />'\n})\nexport class Chat {}",
+      "react": "import { Assistant, useAssistant } from '@keanui/agent-ui-react';\n\nexport function Chat() {\n  const assistant = useAssistant({ threadId: 'demo', endpoint: '/api', branching: true });\n  return <Assistant controller={assistant} />;\n}"
+    }
+  }
+}

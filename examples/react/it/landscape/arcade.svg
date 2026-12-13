@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#555398"/><stop offset=".64" stop-color="#e599a1"/><stop offset="1" stop-color="#ffbf81"/>
+    </linearGradient>
+    <path id="arch" fill-rule="evenodd" d="M0 0h320v480H0zM30 480V196a130 130 0 0 1 260 0v284z"/>
+    <g id="roof">
+      <path fill="#e99b72" d="M0 0h80v92H0z"/>
+      <path fill="#a94a5d" d="M-5 0 7-14h68l10 14z"/>
+      <path fill="#7c3454" d="M0 0h80v5H0zM12 16h10v20H12zm22 0h10v20H34zm22 0h10v20H56z"/>
+      <path fill="#ffd385" d="M34 16h10v20H34z"/>
+    </g>
+    <g id="town">
+      <use href="#roof"/><use href="#roof" x="82" y="10"/><use href="#roof" x="164" y="-28"/>
+      <use href="#roof" x="246" y="32"/><use href="#roof" x="326" y="4"/>
+    </g>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <pattern id="paper" width="160" height="160" patternUnits="userSpaceOnUse"><path filter="url(#grain)" d="M0 0h160v160H0z"/></pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v365H0z"/>
+  <circle cx="533" cy="180" r="43" fill="#ffefbe"/>
+  <path fill="#a86686" d="M0 202q180-29 355 68t289-16 316 5v191H0z"/>
+  <path fill="#723e68" d="M0 294h96v-62h35v64h279v-25h10v-61h25v61h11v22h123v-26h147v-69h29v122h205v126H0z"/>
+  <path fill="#a34a62" d="M382 263v-16q0-49 42-69v-20l8-21 8 21v20q42 20 42 69v16z"/>
+  <path fill="#f9a668" d="M432 178q50 14 50 69h-33q0-49-17-69zm-2 0q-20 27-20 69h8q0-44 12-69z"/>
+  <path fill="#542d56" d="M378 246h109v7H378zm7 16h94v33h-94z"/>
+  <use href="#town" y="281"/><use href="#town" x="410" y="316"/><use href="#town" x="733" y="260"/>
+  <use href="#town" x="-35" y="342"/><use href="#town" x="370" y="370"/><use href="#town" x="770" y="345"/>
+  <path fill="#4a2852" d="M0 306l118 8 43 43 102-20 57 60 51-19 27-20 90 2 49-41 86 13 41-24 296 34v98H0z"/>
+  <g fill="#bd666c">
+    <use href="#arch"/><use href="#arch" x="320"/><use href="#arch" x="640"/>
+  </g>
+  <g fill="#1e1a3b">
+    <use href="#arch" x="-18" y="-14"/><use href="#arch" x="302" y="-14"/><use href="#arch" x="622" y="-14"/><path d="M941 0h19v409h-19z"/>
+  </g>
+  <path fill="#2a2148" d="M0 408h960v72H0z"/>
+  <path fill="#df836a" d="M0 408h960v3H0zm30 3h235l-123 69H0v-38zm320 0h235l-88 69H230zm320 0h235l-54 69H586z"/>
+  <path fill="url(#paper)" opacity=".32" d="M0 0h960v480H0z"/>
+</svg>

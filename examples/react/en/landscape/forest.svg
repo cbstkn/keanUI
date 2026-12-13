@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240">
+  <defs>
+    <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#adc5c1"/><stop offset=".65" stop-color="#f5edbd"/></linearGradient>
+    <path id="pine" d="M0 0l-12 44h5l-11 20h6l-12 28h48L12 64h6L7 44h5Z"/>
+    <g id="trees"><use href="#pine"/><use href="#pine" x="30" y="-19"/><use href="#pine" x="57" y="12"/><use href="#pine" x="78" y="-4"/></g>
+  </defs>
+  <path fill="url(#mist)" d="M0 0h360v240H0z"/>
+  <circle cx="135" cy="78" r="37" fill="#fffdd6"/>
+  <path fill="#739e85" d="M0 71l133 70 122-72 105 37v134H0"/>
+  <path fill="#497661" d="M0 126l78-30 139 71 143-74v147H0"/>
+  <path fill="#b9d1c2" d="M0 155h360v85H0z"/>
+  <path fill="#fff3ba" d="M104 162h82l-59 4 41 7-95 5 78 7-114 3 114 1-47-10 89-5-42-7Z"/>
+  <g fill="#205745"><use href="#trees" x="0" y="80"/><use href="#trees" x="260" y="75"/></g>
+  <g fill="#0c352f"><use href="#trees" x="211" y="117"/><use href="#trees" x="293" y="106"/></g>
+  <path fill="#102c2b" d="M0 191l137 30 180-45 43-6v70H0"/>
+</svg>

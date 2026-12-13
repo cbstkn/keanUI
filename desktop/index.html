@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-keanu-style="lucid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Vista</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="desktop.css">
+  <script type="module" src="desktop.mjs"></script>
+</head>
+<body>
+  <div class="window">
+    <aside>
+      <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#287cf5"/><path d="M3 25 14 9l8 13 5-7 6 10Z" fill="#a0eaff"/><path d="M3 25 14 9l4 15 9-9 6 10Z" fill="white"/></svg>Vista</div>
+      <nav>
+        <button id="all" data-filter="all"><i data-icon="image"></i><span data-copy="all"></span></button>
+        <button id="saved" data-filter="saved"><i data-icon="heart"></i><span data-copy="saved"></span><small></small></button>
+        <h2 data-copy="groups"></h2>
+        <button data-filter="mountains"><b></b><span data-copy="mountains"></span></button>
+        <button data-filter="coasts"><b></b><span data-copy="coasts"></span></button>
+        <button data-filter="dunes"><b></b><span data-copy="dunes"></span></button>
+      </nav>
+      <div class="identity"><span>VS</span><strong>Vista Studio</strong><small data-copy="local"></small></div>
+    </aside>
+    <main>
+      <header>
+        <h1></h1>
+        <div class="view">
+          <button id="grid" data-label="grid"><i data-icon="grid"></i></button>
+          <button id="list" data-label="list"><i data-icon="list"></i></button>
+        </div>
+        <label><i data-icon="search"></i><input type="search" data-label="search" autocomplete="off"></label>
+      </header>
+      <div class="content">
+        <div id="items"></div>
+        <div id="empty" hidden><i data-icon="search-off"></i><p data-copy="empty"></p><button id="reset" data-copy="reset"></button></div>
+      </div>
+      <footer>
+        <span role="status"></span>
+        <button id="sort"><i data-icon="sort"></i><span></span></button>
+      </footer>
+    </main>
+  </div>
+  <dialog aria-labelledby="name">
+    <div class="preview">
+      <div class="bar">
+        <button id="close" autofocus data-label="close"><i data-icon="close"></i></button>
+        <h2 id="name"></h2>
+        <button id="star" data-label="saved"><i data-icon="heart"></i></button>
+      </div>
+      <div id="image"></div>
+      <div class="bar">
+        <button id="previous" data-label="previous"><i data-icon="chevron-left"></i></button>
+        <button id="next" data-label="next"><i data-icon="chevron-right"></i></button>
+        <span id="position" role="status"></span>
+        <a id="download" data-label="download" download><i data-icon="download"></i>SVG</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
