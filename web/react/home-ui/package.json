@@ -19,5 +19,6 @@
     "lint": "eslint src test",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"test/**/*.test.ts\""
-  }
+  },
+  "license": "MIT"
 }

@@ -55,5 +55,6 @@
     "directory": "dist",
     "linkDirectory": true
   },
-  "private": true
+  "private": true,
+  "license": "MIT"
 }

@@ -21,7 +21,7 @@ for (const locale of ['en', 'it']) {
     configFile: `${here}vite.config.ts`,
     mode: locale,
     logLevel: 'warn',
-    build: { outDir: `${folder}/browser/${locale}`, emptyOutDir: true },
+    build: { license: { fileName: 'licenses.md' }, outDir: `${folder}/browser/${locale}`, emptyOutDir: true },
   });
 }
 console.log(`gallery: built ${folder}/browser/en and /it${strict ? ', under the strict Content Security Policy' : ''}`);

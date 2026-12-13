@@ -94,7 +94,7 @@ The [design skill](../../skills/keanu-design/SKILL.md) builds a review board wit
 
 ## Deploy a static copy
 
-The catalogue is private by default. When you choose to deploy it, upload only `web/catalogue/dist/` to a static host. Review its example code, downloadable skills, screenshots and notices first. Keep the sources and Git history separate. There is no automatic deployment.
+The local catalogue binds to the loopback interface by default. When you choose to deploy it, upload only `web/catalogue/dist/` to a static host. Review its example code, downloadable skills, screenshots and notices first. Keep the sources and Git history separate. There is no automatic deployment.
 
 ## Maintain the library
 

@@ -9,6 +9,8 @@ const { compileString } = createRequire(new URL('../core/ui-css/package.json', i
 const here = fileURLToPath(new URL('.', import.meta.url));
 const dist = new URL('./dist/', import.meta.url);
 mkdirSync(dist, { recursive: true });
+cpSync(new URL('../../LICENSE', import.meta.url), new URL('LICENSE.txt', dist));
+cpSync(new URL('../../design/THIRD_PARTY_NOTICES.md', import.meta.url), new URL('NOTICE.md', dist));
 const styles = compileString(`
   @use 'design/dist/scss/brands/default' as brand;
   @use 'design/dist/scss/brands/styles' as presets;

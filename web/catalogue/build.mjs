@@ -36,7 +36,11 @@ copy(join(here, 'desktop'), 'desktop');
 copy(join(root, 'skills/keanu-ui/SKILL.md'), 'SKILL.md');
 copy(join(root, 'skills/keanu-refactor/SKILL.md'), 'skills/keanu-refactor/SKILL.md');
 copy(join(root, 'design/dist/icons/sprite.svg'), 'sprite.svg');
-copy(join(root, 'design/THIRD_PARTY_NOTICES.md'), 'NOTICE.md');
+copy(join(root, 'LICENSE'), 'LICENSE.txt');
+copy(join(root, 'web/angular/gallery/dist/pages/3rdpartylicenses.txt'), 'examples/angular/3rdpartylicenses.txt');
+const notices = ['design', 'web/angular/ui', 'web/react/ui', 'web/core/agent-markdown'];
+writeFileSync(join(output, 'NOTICE.md'), notices.map(folder =>
+  readFileSync(join(root, folder, 'THIRD_PARTY_NOTICES.md'), 'utf8')).join('\n\n'));
 copy(join(studies, 'mockups/fonts'), 'fonts');
 copy(join(studies, 'screens'), 'screens');
 

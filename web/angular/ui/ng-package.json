@@ -8,7 +8,8 @@
     { "input": "node_modules/@keanui/ui-css/scss", "glob": "**/*.scss", "output": "scss" },
     { "input": "node_modules/@keanui/ui-core/i18n", "glob": "*.json", "output": "i18n" },
     "README.md",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
   ],
   "allowedNonPeerDependencies": ["@keanui/design", "@keanui/ui-core", "@keanui/ui-css"]
 }

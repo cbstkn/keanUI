@@ -21,7 +21,8 @@
   "files": [
     "dist",
     "scss",
-    "i18n"
+    "i18n",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "sideEffects": [
     "*.css"
@@ -34,5 +35,6 @@
   },
   "devDependencies": {
     "sass": "1.108.2"
-  }
+  },
+  "license": "MIT"
 }

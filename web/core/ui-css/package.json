@@ -29,5 +29,6 @@
     "@keanui/ui-core": "workspace:^",
     "sass": "1.108.2"
   },
-  "private": true
+  "private": true,
+  "license": "MIT"
 }

@@ -4,6 +4,6 @@
   "lib": {
     "entryFile": "src/public-api.ts"
   },
-  "assets": [{ "input": "node_modules/@keanui/agent-css/i18n", "glob": "*.json", "output": "i18n" }],
+  "assets": ["LICENSE", "THIRD_PARTY_NOTICES.md", { "input": "node_modules/@keanui/agent-css/i18n", "glob": "*.json", "output": "i18n" }],
   "allowedNonPeerDependencies": ["@keanui/design", "@keanui/agent-core", "@keanui/agent-css", "@keanui/agent-markdown"]
 }

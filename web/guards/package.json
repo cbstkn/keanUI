@@ -23,5 +23,6 @@
   },
   "devDependencies": {
     "@keanui/ui-core": "workspace:*"
-  }
+  },
+  "license": "MIT"
 }

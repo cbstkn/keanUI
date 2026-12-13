@@ -11,7 +11,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "sideEffects": false,
   "scripts": {
@@ -32,5 +33,6 @@
     "@angular/core": "^22.3.2",
     "@keanui/ui": "workspace:^",
     "rxjs": "~7.8.2"
-  }
+  },
+  "license": "MIT"
 }

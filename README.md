@@ -1,6 +1,6 @@
 # keanUI
 
-A private frontend workspace for Angular, React and plain HTML. The shared [manifest](web/core/ui-core/src/manifest.ts) defines the component inventory. Both framework adapters use the same [design tokens](design/README.md), [logic](web/core/ui-core/README.md) and [CSS](web/core/ui-css/README.md). The [Web Components](web/elements/README.md) cover a subset of the inventory.
+An MIT-licensed frontend workspace for Angular, React and plain HTML. The shared [manifest](web/core/ui-core/src/manifest.ts) defines the component inventory. Both framework adapters use the same [design tokens](design/README.md), [logic](web/core/ui-core/README.md) and [CSS](web/core/ui-css/README.md). The [Web Components](web/elements/README.md) cover a subset of the inventory.
 
 ## Start here
 
@@ -16,7 +16,7 @@ Open [the catalogue](http://127.0.0.1:4173/) or jump to [styles](http://127.0.0.
 
 ## Use the library
 
-The packages are private workspace dependencies. Import them from a pnpm workspace containing the packages and their dependencies. Package names in examples identify local modules. No registry account or published release is required. Use `workspace:*` for local dependencies and build dependencies before starting your application.
+The source is available under MIT. The package manifests set `private: true` to prevent accidental registry publication. Import them from a pnpm workspace containing the packages and their dependencies. Package names in examples identify local modules. No registry account or published release is required. Use `workspace:*` for local dependencies and build dependencies before starting your application.
 
 | Need | Entry point |
 | --- | --- |
@@ -42,4 +42,9 @@ pnpm --workspace-concurrency=2 -r --filter '!./web/angular/gallery' --filter '!.
 
 Run `./check gallery` and `./check reactgallery` for the longer browser suites, and `./check parity` to compare the two accessibility trees. Rebuild historical design studies with `node docs/research/2026-12/ui-2026/mockups/render.ts` followed by `node scripts/studies.mjs`. Rebuild package diagrams with `bash scripts/diagrams.sh`.
 
-Keep third-party notices and font licences with their assets. This repository does not publish packages or deploy a site automatically.
+## License
+
+The original keanUI code and documentation are available under the [MIT License](LICENSE), including for commercial use. Keep the copyright and permission notice in copies or substantial portions of the software.
+
+Third-party material keeps its own terms. See the [Material Symbols](design/THIRD_PARTY_NOTICES.md), [flags](web/angular/ui/THIRD_PARTY_NOTICES.md), [React notices](web/react/ui/THIRD_PARTY_NOTICES.md), [Markdown dependencies](web/core/agent-markdown/THIRD_PARTY_NOTICES.md), [Devicon](docs/diagrams/icons/LICENSES.md), [AG-UI schema](contracts/agent-stream/ag-ui-1.0.LICENSE), [Geist](docs/research/2026-12/ui-2026/mockups/fonts/OFL.txt) and [Inter](docs/research/2026-12/ui-2026/mockups/fonts/OFL-inter.txt). Keep third-party notices and font licences with their assets.
+This repository does not publish packages or deploy a site automatically.

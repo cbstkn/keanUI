@@ -32,5 +32,6 @@
     "@keanui/agent-css": "workspace:^",
     "esbuild": "0.28.2",
     "fast-check": "4.11.0"
-  }
+  },
+  "license": "MIT"
 }
