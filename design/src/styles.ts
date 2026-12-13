@@ -48,6 +48,8 @@ export interface Effects {
     | 'record-surface' | 'record-glass' | 'record-blur' | 'record-weight' | 'record-rule' | 'record-divider' | 'record-shadow' | 'record-frame'
     | 'workspace-gap' | 'workspace-rail' | 'workspace-rail-shadow' | 'workspace-rail-radius'
     | 'sidebar-selection' | 'sidebar-current-fill' | 'sidebar-current-ink' | 'sidebar-icon'
+    | 'selection-shadow' | 'selection-ink' | 'segment-padding' | 'choice-width' | 'choice-inset' | 'choice-height' | 'choice-divider' | 'choice-fill'
+    | 'banner-stripe' | 'notice-well' | 'notice-well-colour' | 'dialog-divider' | 'field-background' | 'sidebar-solid'
     | 'context-tracking' | 'context-case' | 'eyebrow-background' | 'eyebrow-padding'
     | 'card-radius' | 'press-radius' | 'primary-radius' | 'chip-ring' | 'chip-fill' | 'chip-height'
     | 'composer-shadow' | 'composer-radius' | 'conversation-shadow' | 'conversation-radius' | 'bubble-tail'
@@ -424,27 +426,27 @@ export const presets: Readonly<Record<ModernStyle, Preset>> = {
       eyebrow: 'surface',
     },
   },
-  // Graphite, a single cobalt action and restrained depth. At night the card's hairline replaces its shadow.
+  // Margine: the active row and the current destination share a mark on the margin.
   quiet: {
     brand: {
       colours: {
         light: {
-          background: '#f7f7f8', surface: '#ffffff', 'surface-subtle': '#f4f4f5', 'surface-accent': '#eef3ff',
-          text: '#18181b', 'text-muted': '#60606a', border: '#e5e5e8', 'border-control': '#85858f',
-          accent: '#2457d6', focus: '#2457d6',
+          background: '#f4f6fa', surface: '#ffffff', 'surface-subtle': '#f3f6fb', 'surface-accent': '#eaf0ff',
+          text: '#14213a', 'text-muted': '#525d73', border: '#dce0e7', 'border-control': '#747e8c',
+          accent: '#2449c7', focus: '#2449c7',
         },
         dark: {
-          background: '#121214', surface: '#18181b', 'surface-subtle': '#1e1e21', 'surface-accent': '#1b2236',
-          text: '#ededef', 'text-muted': '#a1a1ab', border: '#2b2b30', 'border-control': '#75757f',
-          accent: '#7ea4ff', 'on-accent': '#0b1633', focus: '#7ea4ff',
+          background: '#11151e', surface: '#191c26', 'surface-subtle': '#202739', 'surface-accent': '#25355a',
+          text: '#f3f6ff', 'text-muted': '#b5bfd5', border: '#383d49', 'border-control': '#8996a9',
+          accent: '#a9c2ff', 'on-accent': '#132051', focus: '#a9c2ff',
         },
       },
-      radius: { small: 6, medium: 10, large: 14 },
+      radius: { small: 7, medium: 10, large: 12 },
       type: { sans: quietSans, display: quietSans, mono: '"Geist Mono", ui-monospace, Menlo, monospace', displayWeight: 500 },
       density: 'compact',
     },
-    title: { rem: 2 },
-    tracking: '-0.02em',
+    title: { rem: 1.6875, maxRem: 2 },
+    tracking: '-0.035em',
     elevation: {
       1: { y: 1, blur: 2, light: '#18181b0d', dark: '#00000000' },
       2: { y: 8, blur: 24, light: '#18181b0f', dark: '#00000000' },
@@ -455,21 +457,41 @@ export const presets: Readonly<Record<ModernStyle, Preset>> = {
     singleCurve: true,
     effects: {
       canvas: [],
-      edge: hairline,
-      card: [outline, contact],
-      cardHover: [outline, contact, { y: 8, blur: 24, colour: shade('#18181b0f', '#00000000') }],
-      raised: [outline, contact, highlight],
-      button: [contact, sheen],
-      buttonHover: [sheen, { y: 2, blur: 4, colour: shade('#18181b24', '#00000000') }],
-      radius: { control: 7, field: 7, chip: 6, tab: 6, toast: 10 },
-      controlHeight: 44,
+      edge: { role: 'border', alpha: 'ff' },
+      card: [contact],
+      cardHover: [contact, outline],
+      raised: [contact],
+      button: [contact],
+      buttonHover: [contact],
+      radius: { control: 8, field: 8, chip: 6, tab: 6, toast: 10 },
+      controlHeight: 48,
       secondary: 'surface',
       secondaryBorder: 'border-control',
       lift: 'none',
       press: 0.99,
-      tab: { background: 'surface', colour: 'text', shadow: 'raised' },
+      tab: { background: 'transparent', colour: 'accent', shadow: 'underline' },
       segmented: true,
       grouped: true,
+      details: {
+        'sidebar-solid': 'var(--keanu-color-surface)',
+        'sidebar-selection': 'inset 4px 0 0 var(--keanu-color-accent)',
+        'sidebar-current-ink': 'var(--keanu-color-accent)',
+        'selection-shadow': 'var(--keanu-sidebar-selection)',
+        'selection-ink': 'var(--keanu-color-accent)',
+        'segment-padding': 'var(--keanu-space-2)',
+        'choice-width': 'auto',
+        'choice-inset': 'var(--keanu-space-3)',
+        'choice-height': 'var(--keanu-row-height)',
+        'choice-divider': 'var(--keanu-row-divider)',
+        'choice-fill': 'var(--keanu-color-surface-accent)',
+        'field-background': 'var(--keanu-color-surface)',
+        'banner-stripe': 'var(--keanu-space-1)',
+        'notice-well': '0',
+        'notice-well-colour': 'transparent',
+        'dialog-divider': 'var(--keanu-color-border)',
+        'record-weight': 'var(--keanu-font-weight-strong)',
+        'record-tracking': '-0.015em',
+      },
       scrim: 'brightness(0.72)',
       title: 'plain',
       bubble: 'surface-subtle',

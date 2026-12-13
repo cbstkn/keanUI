@@ -82,6 +82,9 @@
   .keanu-table-row:has(> .keanu-table-select :checked) {
     background-color: var(--keanu-color-surface-accent);
   }
+  .keanu-table-row > .keanu-table-select:has(:checked) {
+    box-shadow: var(--keanu-selection-shadow, none);
+  }
   .keanu-table-cell {
     padding: var(--keanu-control-padding-block) var(--keanu-space-3);
     vertical-align: middle;
@@ -130,6 +133,7 @@
   .keanu-table-card:has(:checked) {
     border-color: var(--keanu-color-accent);
     background-color: var(--keanu-color-surface-accent);
+    box-shadow: var(--keanu-selection-shadow, none);
   }
   // Each detail is a term over its value, side by side as room allows: a long value (a status at twice the text size)
   // takes a line of its own instead of pushing the page sideways.

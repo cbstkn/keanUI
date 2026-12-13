@@ -46,7 +46,7 @@
     box-sizing: border-box;
     min-width: var(--keanu-target-size);
     min-height: var(--keanu-target-size);
-    padding: 0 var(--keanu-space-3);
+    padding: 0 var(--keanu-segment-padding, var(--keanu-space-3));
     border: 1px solid transparent;
     border-radius: var(--keanu-radius-small);
     color: var(--keanu-color-text);
@@ -68,6 +68,7 @@
   .keanu-segmented-control-option:has(> .keanu-segmented-control-input:checked) {
     border-color: var(--keanu-color-border-control);
     background-color: var(--keanu-color-surface);
+    color: var(--keanu-selection-ink, var(--keanu-color-text));
     box-shadow: var(--keanu-segment-shadow, var(--keanu-shadow-1));
   }
   .keanu-segmented-control-option:has(> .keanu-segmented-control-input:disabled) {

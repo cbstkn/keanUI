@@ -72,7 +72,7 @@ stylesheet draws classic and every modern style for both frameworks.
 | Ink | Dark-led graphite layers told apart by hairline rings, one glowing teal accent, compact density, Linear-like status chips (dot, ring, word). |
 | Form | Clay and cream, serif display, generous radii, buttons on a pressed edge, a spring-like entry curve. |
 | Paper | Warm paper with a fine SVG grain, white cards on wide soft shadows, a vivid blue, numbered tabs, segmented choices and list rows tinted by their state. |
-| Quiet | Graphite surfaces with fine edges, a cobalt accent, medium-weight titles, subtle shadows by day and rings at night. |
+| Quiet | Margine uses graphite text, indigo actions, fine dividers and a mark along the edge of selected rows. |
 | Lucid | The device interface font, blue capsule tabs, grouped lists and translucent bars. The sidebar stays opaque when transparency is reduced. |
 | Tide | Large system titles, sea-green active states, grouped rows with square covers, floating controls and translucent navigation. |
 | Studio | Swiss typography, ink separators, numbered records with landscape covers, burnt orange actions and short transitions. |
@@ -85,6 +85,13 @@ stylesheet draws classic and every modern style for both frameworks.
 | Mac | Compact system type, a continuous two-pane window with a tinted sidebar, filled navigation selection, raised tabs and a fine toolbar divider. |
 | Print | Vermilion actions, numbered tabs, heavy headlines, square corners and crisp offset shadows in the brand's text colour. |
 | Orchard | Ivory and leaf green, serif headings, generous spacing and rounded actions. |
+
+Set `data-keanu-style="quiet"` on the root for Margine. The preset keeps the
+Quiet identifier and compact density. It uses Geist when available, titles from
+1.6875 to 2 rem and a 48 px minimum height for buttons and text inputs.
+The [selection mark](../web/core/ui-css/README.md#selection-in-quiet) uses the
+brand accent in both themes. When customising focus, keep at least 3:1 contrast
+against `surface-accent` too. A checked choice puts the focus ring on that tint.
 
 Use `"style": "mac"` in the brand, or set `data-keanu-style="mac"` on the root
 when the application includes the style presets. The choice is independent of

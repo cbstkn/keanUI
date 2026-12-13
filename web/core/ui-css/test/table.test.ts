@@ -65,3 +65,9 @@ test('a chosen row or card is tinted from its checkbox; figures read evenly and 
 test('the table writes no colour of its own', () => {
   for (const match of css.matchAll(/([^{};]+)\{([^{}]*)\}/g)) assert.doesNotMatch(match[2] ?? '', /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i, match[1]);
 });
+
+test('selected rows and narrow cards show the same optional inset mark without moving the cells', () => {
+  for (const selector of ['.keanu-table-row > .keanu-table-select:has(:checked)', '.keanu-table-card:has(:checked)']) {
+    assert.equal(declarations(selector)['box-shadow'], 'var(--keanu-selection-shadow, none)', selector);
+  }
+});

@@ -74,6 +74,20 @@ test('a shared workspace places the real sidebar and page header in both adapter
   assert.match(all, /var\(--keanu-workspace-shadow,/);
 });
 
+test('a status chip can wrap a long label inside its column, including an unbroken reference', () => {
+  const chip = /\.keanu-status-chip \{([^}]+)\}/.exec(partial('status-chip'))?.[1] ?? '';
+  assert.match(chip, /max-inline-size: 100%/);
+  assert.match(chip, /white-space: normal/);
+  assert.match(chip, /overflow-wrap: anywhere/);
+});
+
+test('long identifiers can wrap in actions, field labels, validation feedback and empty states', () => {
+  for (const name of ['button', 'field', 'field-error', 'choice', 'choices-legend', 'empty-state']) {
+    const body = new RegExp('\n\\.keanu-' + name + ' \\{([^}]+)\\}').exec(all)?.[1] ?? '';
+    assert.match(body, /overflow-wrap: anywhere/, name);
+  }
+});
+
 test('an optional phone menu and record rows are shared by both adapters', () => {
   for (const name of ['keanu-workspace-menu', 'keanu-records', 'keanu-record-cover']) {
     assert.ok(Object.hasOwn(SHARED_CLASSES, name));

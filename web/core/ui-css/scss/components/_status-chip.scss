@@ -6,6 +6,8 @@
     --keanu-status-ink: var(--keanu-color-text-muted);
     --keanu-status-surface: var(--keanu-color-surface-subtle);
     display: inline-flex;
+    box-sizing: border-box;
+    max-inline-size: 100%;
     align-items: center;
     gap: var(--keanu-space-2);
     min-height: var(--keanu-chip-height, 1.75rem);
@@ -18,7 +20,8 @@
     font-size: var(--keanu-font-size-small);
     font-weight: var(--keanu-font-weight-strong);
     line-height: var(--keanu-line-height-tight);
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   // A modern style leads the word with a dot of the tone, where the chip has no icon: the word still says it all.
   .keanu-status-chip:not([data-icons='leading'], [data-icons='only'])::before {

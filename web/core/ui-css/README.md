@@ -67,6 +67,24 @@ The preset can change the radius on press, the row rhythm, the type of the
 reference, the marker and the composer. The shared rules preserve keyboard
 focus, the minimum hit area and the reduced motion and transparency settings.
 
+### Selection in Quiet
+
+With the [preset tokens](#examples) loaded, set `data-keanu-style="quiet"` on
+the document root. Margine places a 4 px accent mark beside the current sidebar
+item, checked table rows and enabled checked choices in a group. Keyboard focus
+has its own outline. A standalone choice or switch keeps its natural width.
+
+```html
+<fieldset class="keanu-choices">
+  <legend class="keanu-choices-legend">Who can read the project?</legend>
+  <label class="keanu-choice"><input class="keanu-radio" type="radio" name="access" value="team" checked> My team</label>
+  <label class="keanu-choice"><input class="keanu-radio" type="radio" name="access" value="all"> Everyone</label>
+</fieldset>
+```
+
+In every preset, let status chips grow vertically. Long labels and unbroken
+references can wrap inside the available width when the reader enlarges text.
+
 ### A component is drawn
 
 1. The application includes the styles once, after the brand's tokens and the design's base: `@include ui.styles();` (or links `@keanui/ui-css/all.css`).
@@ -90,9 +108,11 @@ Include the shared styles once. The login and courtesy layouts, carousel and con
 
 ```scss
 @use '@keanui/design/scss/brands/default' as brand;
+@use '@keanui/design/scss/brands/styles' as presets;
 @use '@keanui/design/scss' as design;
 @use '@keanui/ui-css/scss' as ui;   // the same files as '@keanui/ui/scss'
 @include brand.tokens();
+@include presets.tokens();         // Optional for switching styles at runtime.
 @include design.base();
 @include ui.styles();
 ```
@@ -100,6 +120,7 @@ Include the shared styles once. The login and courtesy layouts, carousel and con
 ```scss
 // In cascade layers: the application's own unlayered rules override the components and the utilities.
 @include brand.tokens();
+@include presets.tokens();
 @layer keanu.base {
   @include design.base();
 }

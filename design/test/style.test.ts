@@ -171,6 +171,29 @@ test('Quiet and Lucid keep neutral surfaces, plain titles and one calm motion cu
   }
 });
 
+test('Quiet shares an inset selection mark and readable focus across brands and themes', () => {
+  for (const base of BRANDS) {
+    const brand = defineBrand({ id: base.id, name: base.name, style: 'quiet' }, base);
+    for (const theme of THEMES) {
+      const values = resolveTheme(brand, theme);
+      assert.match(values['sidebar-selection'] ?? '', /^inset [1-9]\d*px 0 0 var\(--keanu-color-accent\)$/);
+      assert.equal(values['selection-shadow'], 'var(--keanu-sidebar-selection)');
+      assert.equal(values['selection-ink'], 'var(--keanu-color-accent)');
+      assert.equal(values['choice-fill'], 'var(--keanu-color-surface-accent)');
+      assert.equal(values['dialog-divider'], 'var(--keanu-color-border)');
+      assert.equal(values['choice-divider'], 'var(--keanu-row-divider)');
+      const palette = brand.colours[theme];
+      assert.ok(contrast(palette.focus, palette['surface-accent']) >= 3);
+      if (base.id !== 'default') assert.equal(palette.accent, base.colours[theme].accent);
+    }
+  }
+});
+
+test('Quiet checks focus against the tint behind a checked choice', () => {
+  const brand = defineBrand({ id: 'sample', name: 'Sample', style: 'quiet', colours: { light: { focus: '#8c8c8c' } } });
+  assert.deepEqual(contrastFailures(brand).map(({ rule }) => [rule.foreground, rule.background]), [['focus', 'surface-accent']]);
+});
+
 test('Print keeps crisp offset shadows and numbered tabs, Orchard uses serif type and soft shapes', () => {
   const print = resolveTheme(defineBrand({ id: 'sample', name: 'Sample', style: 'print' }), 'light');
   const orchard = resolveTheme(defineBrand({ id: 'sample', name: 'Sample', style: 'orchard' }), 'light');

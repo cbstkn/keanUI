@@ -2,6 +2,7 @@
 @mixin empty-state() {
   .keanu-empty-state {
     display: block;
+    overflow-wrap: anywhere;
     grid-column: 1 / -1;
 
     .keanu-empty-state-body {

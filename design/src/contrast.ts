@@ -99,6 +99,9 @@ export function contrastFailures(brand: Brand): readonly ContrastFailure[] {
     };
     for (const rule of CONTRAST_RULES) check(rule, contrast(palette[rule.foreground], palette[rule.background]));
     if (!effects) return failures;
+    if (effects.details?.['choice-fill']) {
+      check(ui('focus', 'surface-accent'), contrast(palette.focus, palette['surface-accent']));
+    }
     if (effects.glass) {
       const opacity = effects.glass / 100;
       const overGlass = (fill: string): readonly [string, string] =>

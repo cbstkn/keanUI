@@ -24,6 +24,7 @@
 @mixin fields() {
   .keanu-field {
     display: grid;
+    overflow-wrap: anywhere;
     align-content: start;
     gap: var(--keanu-space-1);
     min-width: 0;
@@ -163,6 +164,7 @@
 @mixin choices() {
   .keanu-choice {
     display: flex;
+    overflow-wrap: anywhere;
     align-items: center;
     gap: var(--keanu-space-2);
     box-sizing: border-box;
@@ -318,6 +320,21 @@
   .keanu-choices-legend {
     margin-block-end: var(--keanu-space-1);
     padding: 0;
+    overflow-wrap: anywhere;
     font-weight: var(--keanu-font-weight-medium);
+  }
+  // A standalone checkbox or switch keeps its natural width. Only grouped answers form rows.
+  .keanu-choices > .keanu-choice {
+    inline-size: var(--keanu-choice-width, fit-content);
+    min-height: var(--keanu-choice-height, var(--keanu-target-size));
+    padding-inline: var(--keanu-choice-inset, 0);
+  }
+  .keanu-choices > .keanu-choice + .keanu-choice {
+    border-block-start: var(--keanu-choice-divider, none);
+  }
+  .keanu-choices > .keanu-choice:has(> :checked:enabled) {
+    background-color: var(--keanu-choice-fill, transparent);
+    box-shadow: var(--keanu-selection-shadow, none);
+    color: var(--keanu-selection-ink, inherit);
   }
 }

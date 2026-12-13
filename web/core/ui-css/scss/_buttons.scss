@@ -29,6 +29,8 @@
   // with its own radius and height; each fallback is the classic value.
   .keanu-button {
     min-height: var(--keanu-control-height, var(--keanu-target-size));
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
     padding: var(--keanu-control-padding-block) var(--keanu-control-padding-inline);
     border: 1px solid var(--keanu-button-secondary-border, var(--keanu-color-border-control));
     border-radius: var(--keanu-radius-control, var(--keanu-radius-small));

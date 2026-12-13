@@ -2,6 +2,7 @@
 @mixin field-error() {
   .keanu-field-error {
     display: flex;
+    overflow-wrap: anywhere;
     align-items: baseline;
     gap: var(--keanu-space-1);
     margin: var(--keanu-space-1) 0 0;
