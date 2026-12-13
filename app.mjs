@@ -15,7 +15,7 @@ import { inventoryEntry } from './inventory.mjs';
 import { inputs } from './inputs.mjs';
 
 const $ = selector => document.querySelector(selector);
-const pages = ['overview', 'inputs', 'assistant', 'styles', 'desktop'];
+const pages = ['overview', 'inputs', 'styles'];
 const groups = ['pages', 'actions', 'forms', 'data', 'layout', 'feedback', 'assistant'];
 const essentials = ['button','switch','card','field','choice','notice','status-chip','page-header','dialog','skeleton','field-error','empty-state'];
 const manifest = Object.fromEntries(data.manifest.map(item=>[item.name,item]));
@@ -73,7 +73,7 @@ function readRoute() {
   }
   if (id === 'inventory') state.find = (params.get('find') || '').slice(0,120);
   component = components.find(entry => entry.id === id);
-  view = component || patterns.has(id) || [...pages, 'inventory','saved','setup','list'].includes(id) ? id : 'overview';
+  view = component || patterns.has(id) || [...pages, 'desktop','inventory','saved','setup','list'].includes(id) ? id : 'overview';
   if (!component) {
     for (const key of ['disabled','layout','stacked','collapsed','surface','padding','status','pageLayout']) {
       state[key] = options[key][0];
@@ -108,14 +108,15 @@ function toggles(key, keys = options[key]) {
 function shell() {
   document.documentElement.lang = state.lang;
   document.documentElement.dataset.theme = state.theme;
+  document.documentElement.dataset.density = state.density;
   document.title = (patterns.has(view) ? local(patterns.get(view)) : component?.[state.lang][0] || t(view === 'list' ? 'myList' : view)) + ' · keanUI';
   $('.skip').textContent = t('skip');
   navigation({t,state,view,url,link,patterns,toggles,pages,groups,rows});
 }
 
-function addButton(id, label) {
+function addButton(id, label, full = false) {
   const action = local(['Aggiungi alla lista','Add to list']);
-  return `<button type="button" class="add" data-add="${id}" title="${action}" aria-label="${action} · ${label}">${icon('add')}</button>`;
+  return `<button type="button" class="add${full ? ' cta' : ''}" data-add="${id}" title="${action}" aria-label="${action} · ${label}">${icon('add')}${full ? action : ''}</button>`;
 }
 
 function catalogue() {
@@ -137,10 +138,9 @@ function catalogue() {
       <div><h1>${t(view)} <span>${tiles.length}</span></h1><p class="lead">${lead}</p></div>
       <a class="cta" href="${url('list')}">${glyph('list')}${t('myList')} <span data-count>${listCount()}</span></a>
     </div>
-    <div class="tools filters">${saved ? link('overview',icon('arrow-back') + t('overview')) : toggles('group')}${display}</div>
-    <div class="tools view-options">${picker('style')} ${picker('density')}
-      <a href="${url('inputs')}">${t('inputs')}${icon('arrow-forward')}</a>
-      <a href="${url('styles')}">${local(['Confronta stili','Compare styles'])}${icon('arrow-forward')}</a>
+    <div class="tools filters">
+      ${saved ? link('overview',icon('arrow-back') + t('overview')) : picker('group')}
+      ${picker('density')}${display}
     </div>
     ${!tiles.length?`<p>${t('savedEmpty')}</p>`:''}
     <div class="grid catalogue-${state.display}">${tiles.map(item=>{
@@ -194,6 +194,7 @@ function selectionGuide() {
     <div><a data-related="${related}" href="${url(related)}">${t('alternative')} · ${alternative[state.lang][0]}${icon('arrow-forward')}</a>
       ${binding.recipe ? `<a href="${url(view,{mode:'setup',recipe:binding.recipe})}">${glyph('code')}${t(binding.recipe)}</a>` : ''}
       ${(manifest[view].holds ?? []).filter(id=>bindings[id] && id!==related).map(id=>link(id,components.find(entry=>entry.id===id)[state.lang][0])).join('')}
+      <a href="${url(view,{mode:'compare',against:state.style==='lucid'?'quiet':'lucid'})}">${t('compare')}</a>
       ${guideFile()}</div>
   </details>`;
 }
@@ -247,10 +248,11 @@ function api() {
     <h2>${t('part')}</h2>${tags(entry.parts)}</section>` : `<p>${t('noOptions')}</p>`;
 }
 
-function frame(src, phone = false) {
-  return `<section class="stage"><div class="tools">${phone ? t('phone') : toggles('device')}
+function frame(src, phone = false, modes = '') {
+  return `<section class="stage"><div class="tools">${modes}
+    <div class="devices">${phone ? t('phone') : toggles('device')}</div>
     <div class="actions"><a href="${src}" target="_blank" rel="noopener" title="${t('open')}" aria-label="${t('open')}">${icon('open-in-new')}</a>
-    ${tool('screen','visibility')}</div></div>
+    <button id="screen" type="button" title="${t('screen')}" aria-label="${t('screen')}">${glyph('expand')}</button></div></div>
     <iframe id="preview" title="${document.title}" src="${src}" class="${phone || state.device === 'phone' ? 'phone':''}"></iframe></section>`;
 }
 
@@ -260,7 +262,6 @@ function patternDemo() {
   if (view === 'home-confirmation') query.set('confirmation','pending');
   return `<a class="crumb" href="${url('inventory')}">${icon('arrow-back')}${t('inventory')}</a>
     ${heading(local(patterns.get(view)),t('patternLead'))}
-    <div class="tools settings">${picker('style')}${picker('brand')}</div>
     ${frame('examples/angular/' + lang + '/?' + query)}`;
 }
 
@@ -282,26 +283,34 @@ function checkBox(key) {
 function detail() {
   const {lang, mode} = state;
   const src = exampleUrl(view, state);
-  const controls = `<div class="tools settings">
+  const controls = `
     ${view === 'courtesy-page' ? picker('status', options.status, 'courtesy-status') : ''}
     ${view === 'carousel' ? picker('pageLayout') : ''}
     ${view === 'assistant' ? picker('layout') : ''}
     ${view === 'card' ? picker('surface') + picker('padding') : ''}
-    ${picker('style')}${mode === 'compare' ? picker('against') : ''}${picker('brand')}${picker('density')}
+    ${mode === 'compare' ? picker('style') + picker('against') : ''}
     ${view === 'sidebar' ? checkBox('collapsed') : ''}
     ${view === 'page-header' ? checkBox('stacked') : ''}
-    ${canDisable.includes(view) ? checkBox('disabled') : ''}</div>`;
-  const modes = options.mode.filter(key=>key!=='html' || tags[view]);
-  const body = mode === 'code' ? usage(codeFor(view, state)) : mode === 'setup' ? integration() :
+    ${canDisable.includes(view) ? checkBox('disabled') : ''}`.trim();
+  const preview = mode === 'preview' || mode === 'compare';
+  const modes = ['preview','code'];
+  if (mode === 'compare') modes.push('compare');
+  if (!preview) modes.push(...(tags[view] ? ['html'] : []),'api','setup');
+  const tabs = `<div class="mode">${toggles('mode',modes)}</div>${preview && controls ? `<div class="settings">${controls}</div>` : ''}`;
+  const body = mode === 'preview' ? frame(src,view === 'bottom-sheet',tabs) :
+    `<div class="tools reference">${tabs}</div>` + (
+    mode === 'code' ? usage(codeFor(view, state)) : mode === 'setup' ? integration() :
     mode === 'html' ? `<p class="recipe-lead">${local(['Carica elements.css ed elements.mjs una sola volta.','Load elements.css and elements.mjs once.'])}
       <a href="elements/?lang=${lang}">${t('elements')}${icon('arrow-forward')}</a></p>${codeBlock(codeFor(view,{...state,framework:'html'}),'HTML')}` :
-    mode === 'api' ? api() : controls + (mode === 'compare' ? compare(src) : frame(src,view === 'bottom-sheet'));
+    mode === 'api' ? api() : compare(src));
   return `<div class="trail">
       <a href="${url('overview')}">${t('overview')}</a>${icon('chevron-right')}
       <a href="${url('overview',{group:component.group})}">${t(component.group)}</a>
       <div class="actions"><a class="open-list" href="${url('list')}" title="${t('myList')}">${glyph('list')}<span class="sr-only">${t('myList')}</span><span data-count>${listCount()}</span></a>
-        ${addButton(view,component[lang][0])}${saveButton(view,t,component[lang][0])}${tool('link','copy')}</div>
-    </div>${heading(...component[lang])}${selectionGuide()}<div class="tools mode">${toggles('mode',modes)}</div>${body}`;
+        ${saveButton(view,t,component[lang][0])}${tool('link','copy')}</div>
+    </div>
+    <div class="overview-heading"><div>${heading(...component[lang])}</div>${addButton(view,component[lang][0],true)}</div>
+    ${body}${selectionGuide()}`;
 }
 
 
@@ -338,6 +347,9 @@ function styleTile(style) {
 
 function styles() {
   return `${heading(t('styles'),t('stylesLead'))}
+    <div class="tools settings">${picker('style')}${picker('brand')}
+      <a class="cta" href="${url('overview')}">${t('browseStyled')}</a>
+    </div>
     <div class="style-comparisons">${styleComparison('mac','lucid')}${styleComparison('tide','studio')}</div>
     <div class="grid styles">${options.style.map(styleTile).join('')}</div>`;
 }
@@ -414,13 +426,6 @@ function render() {
   }
   updateListCount();
   if (view === 'list') bindList({state,url,codeFor,refresh:render,notify});
-  // Keep the selected tab within the horizontal scroller on narrow screens.
-  for (const active of document.querySelectorAll('.mode [aria-current], .filters>.toggle [aria-current]')) {
-    const strip = active.parentElement;
-    if (strip.scrollWidth > strip.clientWidth) {
-      strip.scrollLeft = active.getBoundingClientRect().left - strip.getBoundingClientRect().left - 10;
-    }
-  }
   const rail = $('#rail-links');
   rail.scrollTop = railScroll;
   if (previous !== view && !window.matchMedia('(max-width:920px)').matches) {
