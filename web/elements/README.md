@@ -44,6 +44,7 @@ The module registers the elements when the browser loads it. Its exported `defin
 1. A field uses a supplied native input, select or textarea. Without one it creates an input from attributes such as `name`, `type`, `required`, `pattern` and `value`. A choice uses a checkbox or radio. A switch uses a checkbox with the switch role. A group of segments uses the native arrow-key behaviour of labelled radio buttons.
 2. The control lives in the light DOM. Listen to ordinary bubbling `input` and `change` events. Use `.control` for direct native operations and read the complete form with `new FormData(form)`. Use the wrapper's `.value` or `.checked` after connection for a live update. The HTML attributes provide defaults for reset.
 3. Errors appear after blur or a failed validity check. Use `error` for localized copy or omit it to use the browser's validation message. Call `.setCustomValidity(message)` for application validation and pass an empty string when resolved. The server must validate submissions independently. Reset restores native values and hides inline errors. Removing the field releases the form listener.
+4. For a radio group, put `keanu-web-choice type="radio"` elements in a fieldset with a legend. Give them the same `name` and distinct values. Selecting a radio or setting its wrapper's `.checked` refreshes existing errors on its peers in the same form. Reset hides the group's errors until the next blur or validity check.
 
 ```html
 <keanu-web-field label="Subject" name="subject" required></keanu-web-field>

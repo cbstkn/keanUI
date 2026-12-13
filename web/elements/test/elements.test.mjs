@@ -100,6 +100,47 @@ test('nested controls, generated controls, form reassociation and text-only erro
     invalid: 'Check <script>user input</script>', omitted: true, error: 'true', reset: 'Initial', count: 4, valid: null });
 });
 
+test('choosing a radio clears stale group feedback and reset hides errors again', async () => {
+  await page.goto(url + '?lang=en');
+  await page.evaluate(() => {
+    const form = document.createElement('form');
+    form.id = 'delivery';
+    form.innerHTML = `
+      <p id="delivery-hint">Choose one method.</p>
+      <keanu-web-choice label="Post" required error="Choose a method">
+        <input type="radio" name="method" value="post" aria-describedby="delivery-hint">
+      </keanu-web-choice>
+      <keanu-web-choice label="Pickup" type="radio" name="method" value="pickup" required></keanu-web-choice>`;
+    document.body.append(form);
+    form.checkValidity();
+  });
+  const form = page.locator('#delivery');
+  const post = form.getByRole('radio', { name: 'Post' });
+  const pickup = form.getByRole('radio', { name: 'Pickup' });
+  const errors = form.locator('.keanu-field-error:visible');
+  assert.equal(await errors.first().innerText(), 'Choose a method');
+  assert.match(await post.getAttribute('aria-describedby'), /^delivery-hint .+-error$/);
+  await pickup.press('Space');
+  assert.equal(await form.evaluate(el => el.checkValidity()), true);
+  assert.equal(await errors.count(), 0);
+  assert.equal(await post.getAttribute('aria-invalid'), null);
+  assert.equal(await post.getAttribute('aria-describedby'), 'delivery-hint');
+  await form.evaluate(el => el.reset());
+  assert.equal(await pickup.isChecked(), false);
+  assert.equal(await errors.count(), 0);
+  assert.equal(await form.evaluate(el => el.checkValidity()), false);
+  assert.equal(await post.getAttribute('aria-invalid'), 'true');
+  const choice = form.locator('keanu-web-choice').last();
+  await choice.evaluate(el => { el.checked = true; });
+  assert.equal(await errors.count(), 0);
+  assert.equal(await post.getAttribute('aria-describedby'), 'delivery-hint');
+  await choice.evaluate(el => { el.checked = false; });
+  assert.equal(await post.getAttribute('aria-invalid'), 'true');
+  await form.evaluate(el => el.reset());
+  assert.equal(await errors.count(), 0);
+  assert.equal(await post.getAttribute('aria-describedby'), 'delivery-hint');
+});
+
 test('table sort, paging, focus, row updates and reconnect use the shared store', async () => {
   await page.goto(url + '?lang=en');
   await page.setViewportSize({ width: 1200, height: 900 });
