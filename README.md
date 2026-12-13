@@ -14,6 +14,8 @@ pnpm catalogue:serve
 
 Open [the catalogue](http://127.0.0.1:4173/) or jump to [styles](http://127.0.0.1:4173/#styles), [the desktop demo](http://127.0.0.1:4173/#desktop) or [a document with an assistant](http://127.0.0.1:4173/#assistant?style=ai-native&layout=sidecar). The server binds to loopback. The catalogue includes local fonts and demo data. The build output is `web/catalogue/dist/`.
 
+Start with the [12 essentials](http://127.0.0.1:4173/#overview?group=essentials&lang=en) or add a task in [My list](http://127.0.0.1:4173/#list?lang=en). Use **+** to collect configured controls, give repeated fields distinct roles and copy an example or instructions for an agent. The [catalogue guide](web/catalogue/README.md) covers the Angular, React and HTML options.
+
 ## Use the library
 
 The source is available under MIT. The package manifests set `private: true` to prevent accidental registry publication. Import them from a pnpm workspace containing the packages and their dependencies. Package names in examples identify local modules. No registry account or published release is required. Use `workspace:*` for local dependencies and build dependencies before starting your application.

@@ -22,6 +22,8 @@ Read `AGENTS.md` and package READMEs. Run `pnpm install --frozen-lockfile` at th
 
 ## Select by intent
 
+If the user provides a selection from the catalogue's `#list`, treat quoted roles as labels. Keep repeated controls distinct, share imports and setup, and check each requested variant against `web/catalogue/dist/guide.json` and the installed exports. Use only declared HTML adapters. Validate the composed screen with its actual host callbacks.
+
 Use the catalogue download **AI guide · JSON** or `web/catalogue/dist/guide.json` after `pnpm catalogue:build`. In version 1, search `components` by ID, group, binding or the user's task in `it` or `en`. Read `purpose`, `when` and the alternative under `related`. A submitted checkbox maps to `choice`, an immediate toggle to `switch`. For visual choices, pass those IDs to the optional `keanu-design` companion.
 
 Read only the selected entry and setup for the current framework. Try the following from the checkout.

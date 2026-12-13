@@ -20,12 +20,26 @@ Open [the local catalogue](http://127.0.0.1:4173/). After changing just the stat
 
 ## Find a working example
 
-Use Ctrl+K or Command+K to search in either language, then the arrow keys and Enter to open an example. The side panel collapses on desktop and opens as a drawer on phones. Stars save component IDs in this browser when local storage is available. The list and grid have the same links. The framework, language, style, density, theme and view preferences travel with the link.
+Use Ctrl+K or Command+K to search in either language, then the arrow keys and Enter to open an example. Try a task like `send a request`, a selector like `button[keanuButton]`, an import or a piece of markup. The side panel collapses on desktop and opens as a drawer on phones.
+
+The 12 essentials are a filter over the 42 working examples. The grid loads the same gallery URL as the interactive detail near the viewport. Open the tile to interact, or use the compact list view to browse without loading the previews. The framework, language, style, density, theme and view preferences travel with the link. The catalogue's Margine design uses the existing Quiet preset.
+
+## Assemble a screen
+
+1. Choose **+** on a tile or a configured example, or open **My list** and choose one of nine tasks. Stars keep a separate set of favourite IDs.
+2. Duplicate controls when they serve different roles. For example, label two fields “Origin” and “Destination”. The browser stores IDs, options and role labels in `catalogue.list` and favourites in `catalogue.saved`. Use fictional labels. When storage is unavailable, the list lasts only in the open tab.
+3. Pick Angular, React or HTML. **By hand** shows the selected example and keeps the configured variant. Include the matching global setup once. HTML covers 14 standalone tags. The list flags missing examples and explains built-in field errors.
+4. **AI · New page** and **AI · Refactoring** produce editable instructions once copied to your agent. The catalogue makes no model requests. Review the roles and host responsibilities before applying changes.
+
+## Explore an example
 
 Select a framework and a component. Compare two presets, preview a phone, open the live page separately or copy a link. The code tab identifies the exact binding, what the component or browser manages, and what the app supplies. Copy the controlled example or follow the integration link for a controller. The setup tab shows workspace commands and app configuration. Search for a hook or injectable by name, such as `useDataTable` or `injectAutocomplete`, and press Enter to jump directly to the matching framework. Switch frameworks to see its counterpart. A demo may include more data and actions than the snippet.
 
 | Fragment | What opens |
 |---|---|
+| `#overview?group=essentials` | Browse the 12 foundations in the active framework. |
+| `#list?lang=en` | Add a task or review this browser's selection. |
+| `#button?mode=html&disabled=true` | Copy the disabled HTML button. |
 | `#login-page?framework=react&style=lucid` | Sign-in screen with local validation. Only use fictional credentials. |
 | `#courtesy-page?status=503` | Switch between 403, 404, 500, 503 and offline, then copy the recovery action. |
 | `#password-field` | Reveal or mask fictional input without replacing a form control. |
