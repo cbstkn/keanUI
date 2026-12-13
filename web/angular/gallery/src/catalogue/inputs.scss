@@ -1,0 +1,103 @@
+// Give open controls a place in the document flow in the gallery only.
+// In an application the popup floats over the content below its trigger.
+.gallery-example:has(.input-examples) {
+  background: var(--keanu-input-color-background);
+  color: var(--keanu-input-color-text);
+  > .gallery-example-content { width: min(100%, 536px); }
+  &:is([data-example='date-picker'], [data-example='time-picker']) > .gallery-example-content { max-width: 280px; }
+  &[data-example='date-range-picker'] > .gallery-example-content { width: min(100%, 730px); }
+  :is(gallery-inputs, .gallery-inputs) { width: 100%; }
+  .keanu-input-field .keanu-control > .keanu-ic-layer { position: relative; top: auto; margin-block-start: 6px; }
+  .input-examples { min-width: 0; }
+  [data-family='toggle'] .input-examples { display: flex; flex-wrap: wrap; gap: 10px; }
+  .keanu-input-toggle-group { width: 100%; }
+  section { min-width: 0; padding: 0; margin: 0; }
+}
+
+.gallery-example[data-example='inputs'] {
+  align-content: start;
+  padding: 24px;
+  > .gallery-example-content { width: min(100%, 1120px); }
+  :is(gallery-inputs, .gallery-inputs) {
+    display: grid;
+    gap: 40px 48px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    font: 500 0.8125rem/1.45 var(--keanu-font-sans);
+    margin: 0 0 10px;
+    a { color: var(--keanu-input-color-text-secondary); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    span { color: var(--keanu-input-color-text-muted); font: 400 0.75rem/1.45 var(--keanu-font-mono); }
+  }
+  // Reserve the footprint of each open menu even when a sibling dismisses it on pointerdown.
+  // This keeps the next control under the pointer through the corresponding pointerup.
+  .keanu-control { min-height: var(--room, 0); }
+  .keanu-input-select { --room: 254px; }
+  .keanu-input-combobox { --room: 192px; }
+  .keanu-input-combobox + .keanu-input-combobox { --room: 139px; }
+  .keanu-input-multiselect { --room: 256px; }
+  .keanu-input-date-range-picker:first-child { --room: 429px; }
+  .keanu-input-date-picker { --room: 371px; }
+  .keanu-input-time-picker:first-child { --room: 294px; }
+  .input-examples { display: grid; align-items: start; gap: 20px; }
+  :is([data-family='combobox'], [data-family='number-input'], [data-family='time-picker']) .input-examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px;
+  }
+  [data-family='toggle'] .keanu-input-toggle-group {
+    border-block-start: 1px solid var(--keanu-input-color-border);
+    margin-block-start: 6px;
+    padding-block-start: 16px;
+  }
+  [data-family='date-range-picker'] {
+    grid-column: 1/-1;
+    .input-examples { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 48px; grid-template-rows: auto auto 1fr; }
+    .keanu-input-date-range-picker:first-child { grid-row: span 3; }
+  }
+  @media (max-width: 1125px) {
+    [data-family='date-range-picker'] .input-examples { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  }
+  @media (max-width: 880px) {
+    padding: 16px;
+    :is(gallery-inputs, .gallery-inputs) { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  @media (max-width: 780px) {
+    .keanu-input-date-range-picker:first-child { --room: 650px; }
+  }
+  @media (max-width: 640px), (pointer: coarse) {
+    .keanu-input-select { --room: 314px; }
+    .keanu-input-combobox { --room: 236px; }
+    .keanu-input-combobox + .keanu-input-combobox { --room: 159px; }
+    .keanu-input-multiselect { --room: 364px; }
+    .keanu-input-date-picker { --room: 445px; }
+    .keanu-input-time-picker:first-child { --room: 386px; }
+  }
+  @media (max-width: 560px) {
+    [data-family] .input-examples { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+
+.code-example:has(.retry-code) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 10px;
+  .keanu-input-otp-input, .keanu-input-field { display: contents; }
+  .keanu-ic-label, .keanu-control { grid-column: 1 / -1; }
+  .keanu-ic-label { color: var(--keanu-input-color-text); font-size: 0.875rem; line-height: 1.45; }
+  .keanu-ic-error-text { line-height: 1.45; }
+  .retry-code {
+    position: relative; border: 0; background: none; padding: 0;
+    color: var(--keanu-input-color-accent, var(--keanu-color-accent)); cursor: pointer;
+    justify-self: start; font: 500 0.8125rem/1.45 var(--keanu-font-sans);
+    &::after { content: ''; position: absolute; inset: -12px 0; }
+  }
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    .retry-code { min-height: 44px; }
+  }
+}

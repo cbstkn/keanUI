@@ -58,7 +58,7 @@ test('search, navigation, malformed URLs and 320 px reflow', async () => {
   await page.locator('[data-id=kpi]').first().click();
   await page.frameLocator('#preview').locator('.keanu-kpi-value').first().waitFor();
   await page.setViewportSize({ width: 320, height: 720 });
-  for (const view of ['overview', 'styles', 'screens', 'setup', 'assistant', 'desktop', 'inventory']) {
+  for (const view of ['overview', 'styles', 'inputs', 'setup', 'assistant', 'desktop', 'inventory']) {
     await page.goto(url + '#' + view);
     await page.locator('main[data-view="' + view + '"]').waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, view);
@@ -97,9 +97,10 @@ test('closing the drawer and leaving full screen restore interactive content', a
   assert.equal(await page.locator('#rail').getAttribute('inert'),null);
 });
 
-test('all inventory rows have a destination, including agent and home patterns', async () => {
+test('only available inventory rows offer live examples, including agent and home patterns', async () => {
   await page.goto(url + '#inventory?lang=en');
-  assert.equal(await page.locator('[data-inventory]:not(:has(a))').count(),0);
+  assert.equal(await page.locator('[data-inventory][data-coverage=shared]:not(:has(a,.destinations span))').count(),0);
+  assert.equal(await page.locator('[data-inventory][data-coverage=study] a').count(),0);
   for (const [pattern, selector] of [
     ['suggestions','keanu-agent-suggestions button'],
     ['reasoning','keanu-agent-reasoning summary'],
@@ -155,9 +156,9 @@ test('Mac is a reusable style beside Lucid, independently of framework, theme an
     }
   }
   await page.goto(url + '#screens?style=mac&variant=mac');
-  await page.locator('.studies img').first().waitFor();
-  assert.equal(await page.locator('[data-variant=quiet]').getAttribute('aria-current'),'true');
-  assert.equal(await page.locator('[data-variant=mac]').count(),0);
+  await page.locator('main[data-view=inputs] #preview').waitFor();
+  assert.match(await page.locator('#preview').getAttribute('src'), /style=mac/);
+  assert.equal(await page.locator('[href$=".png"]').count(),0);
 });
 
 test('Tide and Studio compare the same live examples on a phone', async () => {
@@ -545,8 +546,8 @@ test('the 12 foundations use real, windowed examples and the same route as the d
   }
   await page.goto(url + '#overview');
   await page.locator('[data-sample=button] iframe').waitFor();
-  assert.equal(await page.locator('[data-sample]').count(), 42);
-  assert.ok(await page.locator('[data-sample] iframe').count() < 42);
+  assert.equal(await page.locator('[data-sample]').count(), 55);
+  assert.ok(await page.locator('[data-sample] iframe').count() < 55);
   const last = page.locator('[data-sample]').last();
   await last.scrollIntoViewIfNeeded();
   await last.locator('iframe').waitFor();
@@ -650,4 +651,117 @@ test('HTML snippets use the documented subset and keep disabled controls disable
   await page.locator('main[data-view=dialog]').waitFor();
   assert.equal(await page.locator('[data-mode=html]').count(),0);
   assert.equal(await page.locator('#preview').count(),1);
+});
+
+test('the Inputs study is a working form gallery with links to the very same controls', async () => {
+  for (const framework of ['angular','react']) {
+    await page.setViewportSize({width:1550, height:950});
+    await page.goto(url + '#screens?study=catalogue-inputs&lang=en&framework=' + framework);
+    assert.equal(await page.locator('a[href$=".png"]').count(), 0);
+    const preview = page.frameLocator('#preview');
+    await preview.locator('.keanu-input-select').first().waitFor({timeout:5000});
+    assert.equal(await preview.locator('[data-family]').count(), 11);
+    const select = preview.locator('.keanu-input-select');
+    await select.getByRole('option', {name:/Old mill conversion/}).click();
+    assert.equal(await select.getByRole('combobox').inputValue(), 'Old mill conversion');
+    const multi = preview.locator('.keanu-input-multiselect');
+    await multi.getByRole('combobox').click();
+    await multi.getByRole('option', {name:/Gio Conti/}).click();
+    assert.equal(await multi.locator('[role=option][aria-selected=true]').count(),3);
+    await preview.locator('[data-family=multiselect] h2 a').click();
+    await page.locator('main[data-view=multiselect]').waitFor();
+    assert.match(await page.locator('#preview').getAttribute('src'), new RegExp('examples/' + framework + '/en/'));
+    await page.frameLocator('#preview').locator('.keanu-input-multiselect').waitFor();
+    await page.locator('[data-mode=code]').click();
+    assert.match(await page.locator('main pre').innerText(),/Multiselect/);
+    await page.locator('[data-mode=api]').click();
+    const api = await page.locator('.api').innerText();
+    assert.match(api, /placeholder/);
+    assert.match(api, framework === 'angular' ? /valueChange/ : /onValueChange/);
+  }
+});
+
+test('live input geometry follows the original Northwind controls in both frameworks', async () => {
+  const view = await browser.newPage({viewport:{width:1440,height:950}, reducedMotion:'reduce'});
+  const metrics = async live => {
+    await view.locator(live ? '.keanu-input-select' : '.states').waitFor();
+    await view.evaluate(() => document.fonts.ready);
+    return view.evaluate(live => {
+      const fields = [...document.querySelectorAll(live ? '[data-family]' : '.state')].slice(0,11);
+      const box = node => {
+        const rect = node.getBoundingClientRect();
+        const css = getComputedStyle(node);
+        return [rect.width,rect.height,css.fontSize,css.borderRadius,css.backgroundColor,css.borderTopColor];
+      };
+      const parts = ['input','layer','item','multi','token','stepper','cell','range-input','range-layer',
+        'day','cal-layer','time-layer','track-wrap','segmented','toggle','layer-foot','label','group-label','check'];
+      return {
+        parts: Object.fromEntries(parts.map(part => [part,box(fields[0].parentElement.querySelector((live ? '.keanu-ic-' : '.')+part))])),
+        rows: fields.map(field => Math.round(field.getBoundingClientRect().height)),
+      };
+    },live);
+  };
+  try {
+    await view.goto(new URL('../../../docs/research/2026-12/ui-2026/mockups/catalogue-inputs.html',import.meta.url).href);
+    const expected = await metrics(false);
+    const errors = [];
+    view.on('pageerror', error => errors.push(error.message));
+    let first;
+    for (const framework of ['angular','react']) {
+      await view.goto(url + 'examples/' + framework + '/en/?embed=inputs&style=quiet&theme=light');
+      const actual = await metrics(true);
+      const rendering = await view.screenshot({fullPage:true, animations:'disabled'});
+      // The reference shows this particular field focused. Move real focus after measuring open popovers.
+      const number = view.locator('.keanu-ic-stepper').first();
+      await number.locator('input').focus();
+      actual.parts.stepper = await number.evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        const css = getComputedStyle(node);
+        return [rect.width,rect.height,css.fontSize,css.borderRadius,css.backgroundColor,css.borderTopColor];
+      });
+      assert.deepEqual(actual.parts,expected.parts,framework);
+      assert.deepEqual(actual.rows,expected.rows,framework);
+      if (first) assert.ok(first.equals(rendering),'Angular and React must agree in the same browser');
+      first = rendering;
+      await view.setViewportSize({width:320,height:760});
+      await view.goto(url + 'examples/' + framework + '/it/?embed=inputs&style=quiet&theme=dark');
+      await view.locator('.keanu-input-otp-input').first().waitFor();
+      assert.equal(await view.evaluate(()=>document.documentElement.scrollWidth),320);
+      await view.setViewportSize({width:1440,height:950});
+    }
+    assert.deepEqual(errors,[]);
+  } finally { await view.close(); }
+});
+
+test('choosing a date in the gallery does not move the target under the pointer',async()=>{
+  await page.setViewportSize({width:1440,height:950});
+  await page.goto(url + 'examples/react/en/?embed=inputs&style=quiet&theme=light');
+  const day = page.locator('.keanu-input-date-picker button[value="2026-12-17"]');
+  await day.click({timeout:4000});
+  assert.match(await page.locator('.keanu-input-date-picker [role=combobox]').innerText(),/17 Dec/);
+});
+
+test('the mobile inputs route exposes all 13 code examples without scrolling a second page', async () => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(url + '#inputs?lang=it');
+  const preview = page.frameLocator('#preview');
+  await preview.locator('.keanu-input-select').first().waitFor();
+  const links = await preview.locator('[data-family] h2 a').evaluateAll(nodes=>nodes.map(node=>node.hash.split('?')[0]));
+  assert.equal(new Set(links).size,13);
+  await page.waitForFunction(()=>document.querySelector('#preview').offsetHeight > 2000, null, {timeout:2000});
+  assert.equal(await preview.locator('body').evaluate(node=>node.scrollHeight <= window.innerHeight+1),true);
+});
+
+test('the gallery updates the shift and allows another attempt after an expired code',async()=>{
+  for (const framework of ['angular','react']) {
+    await page.setViewportSize({width:1440,height:950});
+    await page.goto(url + 'examples/'+framework+'/en/?embed=inputs&style=quiet&theme=light');
+    const shift = page.locator('[data-family=time-picker]');
+    await shift.getByRole('option',{name:'08:15'}).click();
+    await shift.getByText(/8 h 45 min/).waitFor({timeout:2000});
+    const retry = page.getByRole('button',{name:'Send a new code'});
+    await retry.click({timeout:2000});
+    await page.getByText(/Local demo/).waitFor({timeout:2000});
+    assert.equal(await page.locator('.keanu-input-otp-input input').last().inputValue(),'');
+  }
 });

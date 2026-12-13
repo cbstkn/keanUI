@@ -149,6 +149,10 @@ input::placeholder {color:var(--subtle)}
 .specimen iframe {width:calc(100% / var(--scale)); height:calc(100% / var(--scale)); min-width:0; min-height:0; border:none; transform-origin:top left; transform:scale(var(--scale))}
 :is([data-sample=card],[data-sample=notice],[data-sample=choices],[data-sample=field-error],[data-sample=segmented-control],[data-sample=pager]) {--scale:.82}
 :is([data-sample=kpi],[data-sample=empty-state]) {--scale:.68}
+[data-sample=select],[data-sample=multiselect],[data-sample=combobox],[data-sample=time-picker] {--scale:.49}
+[data-sample=date-picker] {--scale:.40}
+[data-sample=date-range-picker] {--scale:.29}
+[data-sample=otp-input],[data-sample=tag-input],[data-sample=number-input],[data-sample=toggle-group] {--scale:.76}
 [data-sample=field] {--scale:.52}
 :is([data-sample=page-header],[data-sample=carousel],[data-sample=consent]) {--scale:.34}
 :is([data-sample=sidebar],[data-sample=table],[data-sample=assistant]) {--scale:.29}
@@ -156,7 +160,6 @@ input::placeholder {color:var(--subtle)}
 [data-sample=courtesy-page] {--scale:.21}
 .style-example {position:relative}
 .preset {position:absolute; inset:0}
-.studies .caption {padding:14px 16px}
 
 
 .crumb {color:var(--muted); margin-bottom:12px}
@@ -189,10 +192,6 @@ pre:focus-visible {outline-offset:-3px}
 .style-comparisons strong {margin-right:4px}
 .style-comparisons a {display:flex; align-items:center; gap:6px; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:12px}
 .style-comparisons a:hover {background:var(--wash); color:var(--accent)}
-.studies {grid-template-columns:repeat(2,minmax(0,1fr))}
-.studies.phone {grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr))}
-.studies.single {grid-template-columns:1fr}
-.studies.phone.single {max-width:390px}
 .tile img {width:100%; display:block; object-fit:contain; object-position:top; background:var(--soft)}
 .comparison {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr)); gap:14px}
 .comparison .stage a {justify-content:center; min-width:44px}
@@ -243,7 +242,7 @@ main[data-view=assistant] iframe:not(.phone) {height:clamp(600px,75dvh,760px)}
 @media(max-width:1110px) {
   #bar nav {display:none}
   #rail nav {display:block; padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid var(--line)}
-  .grid:not(.studies,.catalogue-list) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid:not(.catalogue-list) {grid-template-columns:repeat(2,minmax(0,1fr))}
   .filters {justify-content:flex-start}
   .destinations {width:auto}
 }
@@ -301,7 +300,6 @@ main[data-view=assistant] iframe:not(.phone) {height:clamp(600px,75dvh,760px)}
   .comparison .stage {border-radius:0; border-inline:none}
   main[data-view] > .stage {margin-inline:calc(-1 * var(--pad)); border-radius:0; border-inline:none}
   .stage>.tools .actions {gap:0}
-  .studies {grid-template-columns:1fr}
   .stage>.tools,.code>.tools {padding:5px 8px}
   .stage>.tools .toggle {background:none; gap:0; padding:0}
   .stage>.tools .toggle a {padding:0 6px}
@@ -312,7 +310,7 @@ main[data-view=assistant] iframe:not(.phone) {height:clamp(600px,75dvh,760px)}
   .inventory-tools select {max-width:100%}
 }
 @media(max-width:560px) {
-  .grid:not(.studies,.catalogue-list) {grid-template-columns:1fr}
+  .grid:not(.catalogue-list) {grid-template-columns:1fr}
   pre {padding:12px}
   #bar .toggle a {font-size:0; gap:0; padding:0; width:44px}
   #bar .toggle .symbol {width:20px; height:20px}

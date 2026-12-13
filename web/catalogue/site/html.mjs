@@ -1,5 +1,15 @@
 // Each fragment is loaded with the same two assets as the optional example.
+import { inputs } from './inputs.mjs';
+
+function attribute(value) {
+  const text = typeof value === 'string' ? value : JSON.stringify(value);
+  return text.replaceAll('&', '&amp;').replaceAll("'", '&#39;').replaceAll('<', '&lt;');
+}
+
 export const html = {
+  ...Object.fromEntries(Object.values(inputs).map(({id, label, value, config}) => [id, `<keanu-web-${id} label="${label}" name="${id}" value='${attribute(value)}'
+  config='${attribute(config)}'></keanu-web-${id}>`
+  ])),
   field: '<keanu-web-field label="Email" name="email" type="email" required></keanu-web-field>',
   choice: '<keanu-web-choice name="updates" label="Notification on the phone" checked></keanu-web-choice>',
   switch: '<keanu-web-switch name="sound" label="Read the answers aloud" checked></keanu-web-switch>',

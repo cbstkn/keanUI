@@ -39,6 +39,7 @@ import { COMMANDS, RESULTS } from '../screens/sheets.tsx';
 import { TILES } from '../screens/status.tsx';
 import { t } from '../texts.ts';
 import { AssistantDemo } from './assistant.tsx';
+import { InputsDemo } from './inputs.tsx';
 import { NavigationDemo } from './navigation.tsx';
 import { PagesDemo } from './pages.tsx';
 
@@ -111,6 +112,21 @@ export function Catalogue(): ReactNode {
 
   function preview(): ReactNode {
     switch (example.name) {
+      case 'inputs':
+      case 'select':
+      case 'combobox':
+      case 'multiselect':
+      case 'tag-input':
+      case 'number-input':
+      case 'otp-input':
+      case 'date-picker':
+      case 'date-range-picker':
+      case 'time-picker':
+      case 'slider':
+      case 'range-slider':
+      case 'toggle':
+      case 'toggle-group':
+        return <InputsDemo />;
       case 'assistant':
         return <AssistantDemo layout={example.layout} />;
       case 'login-page':

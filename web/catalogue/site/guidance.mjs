@@ -2,6 +2,20 @@
 // the application responsibilities and matching recipe live in bindings.mjs.
 const choose = (related, it, en) => ({ related, when: [it, en] });
 export const guidance = {
+  'select': choose('combobox', 'Usalo con opzioni note. Se sono molte, offri una ricerca.', 'Use for a known set of options. Offer search for longer lists.'),
+  'combobox': choose('select', 'Usala per cercare tra nomi o codici digitando.', 'Use when people can type part of a name or code.'),
+  'multiselect': choose('tag-input', 'Usala per più valori da un insieme di opzioni note.', 'Use for several choices from a known set.'),
+  'tag-input': choose('multiselect', 'Usalo quando è possibile inserire nuovi valori liberi.', 'Use for new labels that people enter themselves.'),
+  'number-input': choose('slider', 'Usalo per un numero preciso o per piccoli incrementi.', 'Use for exact amounts or small increments.'),
+  'otp-input': choose('password-field', 'Usalo per codici numerici temporanei. Verifica il codice sul server.', 'Use for temporary numeric codes. Verify the code on the server.'),
+  'date-picker': choose('date-range-picker', 'Usalo per una sola data senza orario.', 'Use for a single calendar date without a time.'),
+  'date-range-picker': choose('date-picker', 'Usalo quando la data finale dipende da quella iniziale.', 'Use when the end depends on the start date.'),
+  'time-picker': choose('date-picker', 'Usalo per un orario locale. Gestisci il fuso orario nella tua app.', 'Use for local times. Resolve time zones in the application.'),
+  'slider': choose('number-input', 'Usalo per esplorare valori tra due limiti.', 'Use to explore values between two bounds.'),
+  'range-slider': choose('slider', 'Usalo per filtrare un intervallo con due estremi mobili.', 'Use to filter a range with two moving limits.'),
+  'toggle': choose('switch', 'Usalo per un comando che resta premuto finché è attivo.', 'Use for a command that stays pressed while active.'),
+  'toggle-group': choose('segmented-control', 'Usalo per azioni correlate, anche a selezione multipla.', 'Use for related actions, including multiple selection.'),
+
   'login-page': choose('password-field',
     'Sceglila per l’autenticazione con password. Per un singolo campo in un modulo esistente usa Campo password.',
     'Use this page for password authentication. For one control in an existing form choose Password field.'),
@@ -131,7 +145,9 @@ export const guidance = {
 };
 
 // A tag exists only when the optional HTML adapter implements this task.
+import { inputs } from './inputs.mjs';
 export const tags = {
+  ...Object.fromEntries(Object.keys(inputs).map(id => [id, id])),
   field: 'field', choice: 'choice', switch: 'switch', 'segmented-control': 'segments',
   button: 'button', 'page-header': 'header', kpi: 'kpi', notice: 'notice',
   'status-chip': 'status', progress: 'progress', 'empty-state': 'empty',

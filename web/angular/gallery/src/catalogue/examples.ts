@@ -39,6 +39,7 @@ import { COMMANDS, RESULTS } from '../screens/sheets';
 import { TILES } from '../screens/status';
 import { AssistantDemo } from './assistant';
 import { languageHref, readExample } from './example';
+import { InputsDemo } from './inputs';
 import { NavigationDemo } from './navigation';
 import { PagesDemo } from './pages';
 
@@ -51,7 +52,7 @@ type Project = (typeof PROJECTS)[number];
     AssistantDemo, KeanuButton, KeanuCard, KeanuCell, KeanuCommandsTrigger, KeanuCopyFeedback, KeanuCountdown, KeanuDensity, KeanuFieldError,
     KeanuFlag, KeanuIcon, KeanuKpi, KeanuLanguageMenu, KeanuMessages, KeanuPasswordField, KeanuPhoneFold, KeanuProgress, KeanuScrollRow,
     KeanuSegmentedControl, KeanuSkeleton, KeanuStatusChip, KeanuSupportCode, KeanuTable, KeanuTooltip,
-    NavigationDemo, PagesDemo, PlaygroundPreview,
+    InputsDemo, NavigationDemo, PagesDemo, PlaygroundPreview,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -61,6 +62,20 @@ type Project = (typeof PROJECTS)[number];
     <main class="gallery-example" [attr.data-example]="example.name" [keanuDensity]="example.density">
       <fieldset class="gallery-example-content" [disabled]="example.disabled">
         @switch (example.name) {
+          @case ('inputs')
+          @case ('select')
+          @case ('combobox')
+          @case ('multiselect')
+          @case ('tag-input')
+          @case ('number-input')
+          @case ('otp-input')
+          @case ('date-picker')
+          @case ('date-range-picker')
+          @case ('time-picker')
+          @case ('slider')
+          @case ('range-slider')
+          @case ('toggle')
+          @case ('toggle-group') { <gallery-inputs /> }
           @case ('assistant') {
             <gallery-assistant [layout]="example.layout" />
           }

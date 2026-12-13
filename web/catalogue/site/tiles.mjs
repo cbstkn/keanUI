@@ -3,6 +3,20 @@ export function icon(name) {
 }
 
 const symbols = {
+  'select': 'chevron-down',
+  'combobox': 'search',
+  'multiselect': 'person',
+  'tag-input': 'add',
+  'number-input': 'add',
+  'otp-input': 'lock',
+  'date-picker': 'calendar',
+  'date-range-picker': 'calendar',
+  'time-picker': 'time',
+  'slider': 'tune',
+  'range-slider': 'tune',
+  'toggle': 'filter',
+  'toggle-group': 'settings',
+
   'login-page': 'lock', 'courtesy-page': 'error', carousel: 'image', consent: 'tune',
   button: 'add', tooltip: 'help', icon: 'image', confirmation: 'check-circle', 'copy-feedback': 'copy',
   'command-palette': 'keyboard', 'page-header': 'document', 'scroll-row': 'more-horizontal', sidebar: 'menu',

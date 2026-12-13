@@ -1,7 +1,7 @@
 /* global location, URLSearchParams, clearTimeout, setTimeout */
 import data from './data.mjs';
 import { components, setup, courtesyExample } from './components.mjs';
-import { copy, screenNames, styleNotes } from './messages.mjs';
+import { copy, styleNotes } from './messages.mjs';
 import { icon, observeSamples, specimen } from './tiles.mjs';
 import { canDisable, configuredExample, exampleUrl } from './example.mjs';
 import { addToList, bindList, listCount, listView, watchList } from './list.mjs';
@@ -12,9 +12,10 @@ import { guidance, tags } from './guidance.mjs';
 import { bindings } from './bindings.mjs';
 import { recipes } from './recipes.mjs';
 import { inventoryEntry } from './inventory.mjs';
+import { inputs } from './inputs.mjs';
 
 const $ = selector => document.querySelector(selector);
-const pages = ['overview', 'assistant', 'styles', 'screens', 'desktop'];
+const pages = ['overview', 'inputs', 'assistant', 'styles', 'desktop'];
 const groups = ['pages', 'actions', 'forms', 'data', 'layout', 'feedback', 'assistant'];
 const essentials = ['button','switch','card','field','choice','notice','status-chip','page-header','dialog','skeleton','field-error','empty-state'];
 const manifest = Object.fromEntries(data.manifest.map(item=>[item.name,item]));
@@ -39,8 +40,8 @@ const options = {
   display: ['grid','list'], stacked:['false','true'], collapsed:['false','true'],
   availability:['all',...new Set(rows.map(row=>row.status))],
   category:['all',...new Set(rows.map(row=>row.group))], find:[''],
-  device: ['wide','phone'], disabled: ['false','true'], study: ['all', ...Object.keys(screenNames)],
-  variant: ['quiet','lucid'], group: ['all','essentials',...groups],
+  device: ['wide','phone'], disabled: ['false','true'],
+  group: ['all','essentials',...groups],
 };
 const patterns = new Map(data.inventory.flatMap(([group,name])=>{
   const {it,pattern} = inventoryEntry(group,name);
@@ -60,8 +61,12 @@ const t = key => {
 
 // Parse only known names and values. Links contain all preferences without storing visitor data.
 function readRoute() {
-  const [id, search] = location.hash.slice(1).split('?');
+  const [route, search] = location.hash.slice(1).split('?');
   const params = new URLSearchParams(search);
+  // Preserve old bookmarks without offering an image as a live example.
+  const id = route === 'screens'
+    ? params.has('study') && params.get('study') !== 'catalogue-inputs' ? 'inventory' : 'inputs'
+    : route;
   state = {};
   for (const [key, values] of Object.entries(options)) {
     state[key] = values.includes(params.get(key)) ? params.get(key) : values[0];
@@ -134,6 +139,7 @@ function catalogue() {
     </div>
     <div class="tools filters">${saved ? link('overview',icon('arrow-back') + t('overview')) : toggles('group')}${display}</div>
     <div class="tools view-options">${picker('style')} ${picker('density')}
+      <a href="${url('inputs')}">${t('inputs')}${icon('arrow-forward')}</a>
       <a href="${url('styles')}">${local(['Confronta stili','Compare styles'])}${icon('arrow-forward')}</a>
     </div>
     ${!tiles.length?`<p>${t('savedEmpty')}</p>`:''}
@@ -227,6 +233,15 @@ function integration() {
 function api() {
   const entry = manifest[view];
   const tags = values => values.map(value=>`<code>${escape(String(value))}</code>`).join(' ');
+  if (inputs[view]) {
+    const angular = state.framework === 'angular';
+    const binding = angular ? ['valueChange'] : ['defaultValue','onValueChange'];
+    const config = ['hint','error',...Object.keys(inputs[view].config)];
+    const fields = [...new Set(config)].map(key => angular ? 'config.' + key : key);
+    return `<section class="api"><h2>${t('options')}</h2>
+      <p>${tags(['label','name','disabled','value',...binding])}</p>
+      <p>${tags(fields)}</p></section>`;
+  }
   return entry ? `<section class="api"><h2>${t('options')}</h2>
     ${Object.entries(entry.options).map(([name, option])=>`<p>${name}&emsp;${tags(option.values)}</p>`).join('') || t('noOptions')}
     <h2>${t('part')}</h2>${tags(entry.parts)}</section>` : `<p>${t('noOptions')}</p>`;
@@ -327,21 +342,16 @@ function styles() {
     <div class="grid styles">${options.style.map(styleTile).join('')}</div>`;
 }
 
-function screens() {
-  const {study, variant, theme, device} = state;
-  const list = Object.entries(screenNames).flatMap(([name, label]) => {
-    const file = name + (variant === 'lucid' ? '-lucid' : '') + '-' + (device === 'wide' ? 'desktop':'phone') + '-' + theme + '.png';
-    if (!data.screens.includes(file) || (study !== 'all' && study !== name)) return [];
-    return [`<a class="tile" target="_blank" rel="noopener" href="screens/${file}">
-      <img loading="lazy" src="screens/${file}" alt="${local(label)}"><div class="caption">${local(label)}${icon('open-in-new')}</div></a>`];
-  });
-  return `${heading(t('screens'),t('screensLead'))}<div class="tools">${toggles('variant')}${toggles('device')}
-    ${study !== 'all' ? `<a href="${url('screens',{study:'all'})}">${t('all')}${icon('close')}</a>` : ''}</div>
-    <div class="grid studies ${device} ${study !== 'all'?'single':''}">${list.join('') || t('empty')}</div>`;
+function inputGallery() {
+  return `${heading(t('inputs'),t('inputsLead'))}
+    <div class="tools settings">
+      <a href="${url('overview',{group:'forms'})}">${t('inputCards')}${icon('arrow-forward')}</a>
+    </div>
+    ${frame(exampleUrl('inputs',state))}`;
 }
 
 const routes = {
-  overview: catalogue, saved: catalogue, styles, screens,
+  overview: catalogue, saved: catalogue, styles, inputs: inputGallery,
   list: () => listView({state,url,codeFor}),
   inventory: () => inventory({t,url,local,escape,state}),
   setup: () => heading(t('setup'),t('setupLead')) + integration(),
@@ -367,6 +377,7 @@ function updateListCount() {
   for (const badge of document.querySelectorAll('#list-count,[data-count]')) badge.textContent = listCount();
 }
 
+let gallerySize;
 function render() {
   const previous = view;
   const focus = document.activeElement.id;
@@ -379,6 +390,28 @@ function render() {
   $('#content').innerHTML = component ? detail() : patterns.has(view) ? patternDemo() : routes[view]();
   $('#content').dataset.view = view;
   observeSamples();
+  gallerySize?.disconnect();
+  if (view === 'inputs') {
+    const preview = $('#preview');
+    preview.addEventListener('load', () => {
+      const doc = preview.contentDocument;
+      if (!doc || !preview.isConnected) return;
+      // The framework can mount after the iframe load event. Observe the document from the start.
+      gallerySize = new window.ResizeObserver(([entry]) => {
+        const content = doc.querySelector('.gallery-example-content');
+        if (!content) return;
+        if (entry.target === doc.body) {
+          gallerySize.unobserve(doc.body);
+          gallerySize.observe(content);
+        }
+        // Updating the iframe during resize delivery can trigger a loop in WebKit.
+        window.requestAnimationFrame(() => {
+          if (preview.isConnected) preview.style.height = Math.ceil(content.getBoundingClientRect().height + 52) + 'px';
+        });
+      });
+      gallerySize.observe(doc.body);
+    });
+  }
   updateListCount();
   if (view === 'list') bindList({state,url,codeFor,refresh:render,notify});
   // Keep the selected tab within the horizontal scroller on narrow screens.

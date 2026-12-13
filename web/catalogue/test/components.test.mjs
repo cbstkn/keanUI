@@ -77,7 +77,7 @@ test('inventory translations and links resolve for every row of the design study
     count++;
   }
   assert.equal(count, 116);
-  assert.equal(inventoryEntry('Inputs', 'Combobox / autocomplete').component, null);
+  assert.equal(inventoryEntry('Inputs', 'Combobox / autocomplete').component, 'combobox');
   assert.equal(inventoryEntry('Overlays', 'Bottom sheet').component, 'bottom-sheet');
   assert.equal(inventoryEntry('Screens', 'MFA').screen, 'screen-auth');
 });

@@ -1,6 +1,6 @@
 # keanUI
 
-![How the two localized galleries, studies and catalogue become a tested Pages artifact](docs/overview.svg)
+![How the two localized galleries and catalogue become a tested Pages artifact](docs/overview.svg)
 
 ## Run the catalogue
 
@@ -22,13 +22,15 @@ Open [the local catalogue](http://127.0.0.1:4173/). After changing just the stat
 
 Use Ctrl+K or Command+K to search in either language, then the arrow keys and Enter to open an example. Try a task like `send a request`, a selector like `button[keanuButton]`, an import or a piece of markup. The side panel collapses on desktop and opens as a drawer on phones.
 
-The 12 essentials are a filter over the 42 working examples. The grid loads the same gallery URL as the interactive detail near the viewport. Open the tile to interact, or use the compact list view to browse without loading the previews. The framework, language, style, density, theme and view preferences travel with the link. The catalogue's Margine design uses the existing Quiet preset.
+The 12 essentials are a filter over the 55 working examples. The grid loads the same gallery URL as the interactive detail near the viewport. Open the tile to interact, or use the compact list view to browse without loading the previews. The framework, language, style, density, theme and view preferences travel with the link. The catalogue's Margine design uses the existing Quiet preset.
+
+Open [Inputs](http://127.0.0.1:4173/#inputs?lang=en) to try 13 controls together with synthetic data. Filter clients, remove an invalid tag or select a date range and choose **Apply**. Use the [form cards](http://127.0.0.1:4173/#overview?group=forms&lang=en) for individual examples. See the [value types](../core/ui-inputs/README.md) before connecting your own data.
 
 ## Assemble a screen
 
 1. Choose **+** on a tile or a configured example, or open **My list** and choose one of nine tasks. Stars keep a separate set of favourite IDs.
 2. Duplicate controls when they serve different roles. For example, label two fields “Origin” and “Destination”. The browser stores IDs, options and role labels in `catalogue.list` and favourites in `catalogue.saved`. Use fictional labels. When storage is unavailable, the list lasts only in the open tab.
-3. Pick Angular, React or HTML. **By hand** shows the selected example and keeps the configured variant. Include the matching global setup once. HTML covers 14 standalone tags. The list flags missing examples and explains built-in field errors.
+3. Pick Angular, React or HTML. **By hand** shows the selected example and keeps the configured variant. Include the matching global setup once. HTML covers 27 standalone tags. The list flags missing examples and explains built-in field errors.
 4. **AI · New page** and **AI · Refactoring** produce editable instructions once copied to your agent. The catalogue makes no model requests. Review the roles and host responsibilities before applying changes.
 
 ## Explore an example
@@ -38,6 +40,8 @@ Select a framework and a component. Compare two presets, preview a phone, open t
 | Fragment | What opens |
 |---|---|
 | `#overview?group=essentials` | Browse the 12 foundations in the active framework. |
+| `#inputs` | Interact with selectors, tags, numbers, codes, calendars, time, sliders and toggles. |
+| `#overview?group=forms` | Browse form controls as cards and open their code. |
 | `#list?lang=en` | Add a task or review this browser's selection. |
 | `#button?mode=html&disabled=true` | Copy the disabled HTML button. |
 | `#login-page?framework=react&style=lucid` | Sign-in screen with local validation. Only use fictional credentials. |
@@ -64,7 +68,6 @@ Select a framework and a component. Compare two presets, preview a phone, open t
 | `#desktop` | Vista is a standalone file browser demo with its own styling and local SVG illustrations. Favourites last until reload. |
 | `#inventory` | The 116 [design inventory](../../docs/research/2026-12/ui-2026/inventory.md) entries and 74 additional patterns |
 | `#inventory?category=Agent&availability=shared` | Assistant tasks with Angular and React implementations |
-| `#screens` | 140 static images from 22 studies. Lucid covers a subset of the Quiet studies. |
 | `#setup` | Setup, [Web Components](../elements/README.md) in HTML and downloads for [UI components](../../skills/keanu-ui/SKILL.md) and [frontend refactoring](../../skills/keanu-refactor/SKILL.md) |
 | `#setup?recipe=validation` | Reactive Forms with linked validation errors. Switch to React for React Hook Form. |
 | `#setup?recipe=lookup` | Cancellable, debounced search with a native list of suggestions |
@@ -74,9 +77,9 @@ Select a framework and a component. Compare two presets, preview a phone, open t
 | `#setup?recipe=reorder` | Reorder by pointer or keyboard |
 | `#setup?recipe=agent` | Connected assistant using an application-provided AG-UI base URL |
 
-The [shared manifest](../core/ui-core/src/manifest.ts) has 42 entries, including native markup and compositions. Each has an interactive preview and a compiled example in both frameworks. The [coverage review](../../docs/research/2026-12/ui-gaps.md) classifies 190 tasks. There are 66 shared UI tasks, 9 Angular only, 21 with shared logic or CSS, 43 design studies and 51 proposed tasks. Several tasks can use one component. The external references describe the interaction. The status shows which local code implements it.
+The [shared manifest](../core/ui-core/src/manifest.ts) has 55 entries, including native markup and compositions. Each has an interactive preview and a compiled example in both frameworks. The broader inventory covers 190 tasks. Several tasks can use one component. Check each row's status for its current implementation. The [historical studies](../../docs/research/2026-12/ui-2026/) and their screenshots remain in the repository only.
 
-Use the CSV or JSON buttons in the inventory to download the matching rows. CSV uses a semicolon in Italian and a comma in English. JSON has the same fields, with null for missing references. Open an `example`, `integration`, `study` or `pattern` fragment relative to the catalogue root. Resolve `evidence` from the repository root. The export never contains the typed query or browser storage.
+Use the CSV or JSON buttons in the inventory to download the matching rows. CSV uses a semicolon in Italian and a comma in English. JSON has the same fields, with null for missing references. Open an `example`, `integration` or `pattern` fragment relative to the catalogue root. Resolve `evidence` from the repository root. The export never contains the typed query or browser storage.
 
 ### Choose a component by intent
 
@@ -108,7 +111,7 @@ The [design skill](../../skills/keanu-design/SKILL.md) builds a review board wit
 
 ## Deploy a static copy
 
-The local catalogue binds to the loopback interface by default. When you choose to deploy it, upload only `web/catalogue/dist/` to a static host. Review its example code, downloadable skills, screenshots and notices first. Keep the sources and Git history separate. There is no automatic deployment.
+The local catalogue binds to the loopback interface by default. When you choose to deploy it, upload only `web/catalogue/dist/` to a static host. Review its example code, downloadable skills and notices first. Keep the sources and Git history separate. There is no automatic deployment.
 
 ## Maintain the library
 
