@@ -35,6 +35,66 @@ after(async () => {
   assert.deepEqual(errors, []);
 });
 
+test('catalogue density changes real card, row and navigation spacing and follows the selected example',async()=>{
+  await page.setViewportSize({width:1360,height:840});
+  for (const display of ['grid','list']) {
+    await page.goto(url + '#overview?display=' + display);
+    await page.locator('.catalogue-' + display).waitFor();
+    const sizes = [];
+    for (const density of ['compact','standard','comfortable']) {
+      await page.locator('#density').selectOption(density);
+      await page.locator('.grid [data-id=button]' + (density === 'standard' ? ':not([href*="density="])' : '[href*="density='+density+'"]')).waitFor();
+      sizes.push(await page.evaluate(()=> {
+        const [first,second] = document.querySelectorAll('.tile');
+        return [first.offsetHeight,second.offsetLeft-first.offsetLeft-first.offsetWidth,
+          document.querySelector('#quick > a').offsetHeight];
+      }));
+    }
+    const [small,normal,large] = sizes;
+    assert.ok(small[0]<normal[0] && normal[0]<large[0] && large[0]-small[0]>=24,display+' '+JSON.stringify(sizes));
+    if (display==='grid') assert.ok(small[1]<normal[1] && normal[1]<large[1]);
+    assert.ok(small[2]>=44 && small[2]<large[2]);
+    await page.locator('.grid [data-id=button]').click();
+    await page.locator('#preview[src*="density=comfortable"]').waitFor();
+    const roomy = await page.locator('.stage').boundingBox();
+    await page.goto(url+'#button?density=compact');
+    await page.locator('#preview[src*="density=compact"]').waitFor();
+    const dense = await page.locator('.stage').boundingBox();
+    assert.ok(dense.y < roomy.y && dense.height < roomy.height);
+  }
+});
+
+test('browsing has one toolbar and separates live controls from appearance and developer settings',async()=>{
+  for (const [lang,width] of [['it',320],['en',1440]]) {
+    await page.setViewportSize({width,height:820});
+    await page.goto(url+'#overview?lang='+lang);
+    await page.locator('.grid').waitFor();
+    assert.equal(await page.locator('main .tools').count(),1);
+    assert.equal(await page.locator('#style,#brand,#against').count(),0);
+    await page.locator('#group').selectOption('forms');
+    await page.locator('.grid [data-id=select]').click();
+    await page.locator('main[data-view=select]').waitFor();
+    assert.deepEqual(await page.locator('main [data-mode]:visible').evaluateAll(as=>as.map(a=>a.dataset.mode)),['preview','code']);
+    assert.equal(await page.locator('main .tools').count(),1);
+    assert.equal(await page.locator('#style,#brand,#density').count(),0);
+    assert.equal(await page.locator('main [data-add]').innerText(),lang==='it' ? 'Aggiungi alla lista' : 'Add to list');
+    assert.ok((await page.locator('#preview').boundingBox()).y < 400);
+    await page.locator('[data-mode=code]').click();
+    await page.locator('main pre').waitFor();
+    for (const mode of ['html','api','setup']) assert.ok(await page.locator('[data-mode='+mode+']').isVisible());
+    if (width===320) await page.locator('#menu').click();
+    await page.locator('[data-id=styles]:visible').click();
+    await page.locator('main[data-view=styles]').waitFor();
+    await page.locator('#brand').selectOption('meadow');
+    await page.locator('#style').selectOption('mac');
+    await page.locator('.styles [data-src*="brand=meadow"]').first().waitFor({state:'attached'});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+    const home = page.locator('.wordmark');
+    await home.click();
+    await page.locator('[data-sample=button][data-src*="brand=meadow"][data-src*="style=mac"]').waitFor();
+  }
+});
+
 test('static project site serves both live adapters and every style under a subpath', async () => {
   for (const framework of ['angular', 'react']) {
     await page.goto(url + '#button?framework=' + framework + '&style=lucid&lang=en');
@@ -42,14 +102,37 @@ test('static project site serves both live adapters and every style under a subp
     await preview.locator('main button').first().waitFor();
     assert.equal(await preview.locator('html').getAttribute('data-keanu-style'), 'lucid');
     assert.equal(await preview.locator('html').getAttribute('lang'), 'en');
+    await page.locator('#bar [data-id=styles]').click();
+    await page.locator('#style').waitFor();
     assert.equal(await page.locator('#style option').count(), 18);
     await page.locator('#style').selectOption('orchard');
+    await page.locator('main .settings [href*="style=orchard"]').click();
+    await page.locator('.grid [data-id=button]').click();
     await preview.locator('html[data-keanu-style=orchard] main button').first().waitFor();
     await page.locator('[data-mode=code]').click();
     assert.match(await page.locator('pre').first().innerText(), /@keanui\/ui/);
     await page.reload();
     await page.locator('pre').first().waitFor();
   }
+});
+
+test('phone screens avoid redundant width controls and still expose the preview and resources',async()=>{
+  await page.setViewportSize({width:320,height:740});
+  await page.goto(url+'#button');
+  await page.locator('main[data-view=button] #preview').waitFor();
+  assert.equal(await page.locator('[data-device]:visible').count(),0);
+  assert.ok(await page.locator('#screen').isVisible());
+  await page.locator('#menu').click();
+  const resources = page.locator('.rail-end summary');
+  await resources.press('Enter');
+  await page.locator('.rail-end [data-id=inventory]').click();
+  await page.locator('main[data-view=inventory]').waitFor();
+  assert.ok(await page.locator('#rail').isHidden());
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto(url+'#button');
+  await page.locator('[data-device=phone]').click();
+  await page.locator('#preview.phone').waitFor();
+  assert.equal((await page.locator('#preview').boundingBox()).width,390);
 });
 
 test('search, navigation, malformed URLs and 320 px reflow', async () => {
@@ -146,7 +229,7 @@ test('Mac is a reusable style beside Lucid, independently of framework, theme an
   assert.deepEqual((await page.locator('.styles h2').allTextContents()).slice(0,3), ['Quiet','Lucid','Mac']);
   await page.locator('.styles .mac').click();
   await page.frameLocator('#preview').locator('html[data-keanu-style=mac] main').waitFor();
-  assert.equal(await page.locator('#style').inputValue(), 'mac');
+  assert.match(await page.locator('#bar [data-id=styles]').getAttribute('href'), /style=mac/);
   for (const [component, framework] of [['sidebar','angular'],['assistant','react']]) {
     await page.goto(url + '#styles?framework=' + framework + '&lang=en&theme=dark');
     await page.locator('.style-comparisons a[href*="style=mac"][href^="#' + component + '?"]').click();
@@ -187,7 +270,7 @@ test('style search opens real previews by design reference on any device', async
     assert.ok(await page.locator('#results a[href*="style=' + style + '"]').count());
     await page.locator('#search').press('Enter');
     await page.frameLocator('#preview').locator('html[data-keanu-style=' + style + '] main').waitFor();
-    assert.equal(await page.locator('#style').inputValue(), style);
+    assert.ok((await page.locator('#bar [data-id=styles]').getAttribute('href')).includes('style=' + style));
   }
 });
 
@@ -207,13 +290,16 @@ test('six directions compare matching live examples and preserve the AI-native s
   }
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   await page.locator('.tile:has(.preset.ai-native) a[href*="mode=compare"]').click();
+  await page.locator('main[data-view=assistant] #comparison').waitFor();
   assert.equal(await page.locator('#style').inputValue(), 'ai-native');
   assert.equal(await page.locator('#layout').inputValue(), 'sidecar');
   for (const [frame,style] of [['preview','ai-native'],['comparison','linear']]) {
     await page.frameLocator('#' + frame).locator('html[data-keanu-style="' + style + '"] .keanu-assistant').waitFor();
     assert.match(await page.locator('#' + frame).getAttribute('src'), /layout=sidecar/);
   }
+  await page.locator('[data-mode=code]').click();
   await page.locator('[data-mode=setup]').click();
+  await page.locator('[data-mode=setup][aria-current]').waitFor();
   assert.match(await page.locator('pre').first().innerText(), /data-keanu-style="ai-native"/);
 });
 
@@ -318,6 +404,7 @@ test('phone preview keeps the current tab and language label accessible', async 
     assert.ok((await language.getAttribute('aria-label')).includes(await language.innerText()));
     const frame = page.locator('#preview');
     assert.ok((await frame.boundingBox()).y < 520);
+    await page.locator('[data-mode=code]').click();
     await page.locator('[data-mode=setup]').click();
     const tab = page.locator('[data-mode=setup][aria-current]');
     const box = await tab.boundingBox();
@@ -643,9 +730,11 @@ test('back from a component restores the current tile at phone width', async () 
 test('HTML snippets use the documented subset and keep disabled controls disabled', async () => {
   await page.goto(url + '#button?lang=en&disabled=true');
   await page.locator('main[data-view=button]').waitFor();
+  await page.locator('[data-mode=code]').click();
+  await page.locator('main pre').waitFor();
   assert.equal(await page.locator('[data-mode=html]').count(),1);
   await page.locator('[data-mode=html]').click();
-  await page.locator('pre').waitFor();
+  await page.locator('[data-mode=html][aria-current]').waitFor();
   assert.match(await page.locator('pre').innerText(), /<keanu-web-button\b[^>]*disabled/);
   await page.goto(url+'#dialog?mode=html');
   await page.locator('main[data-view=dialog]').waitFor();

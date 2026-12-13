@@ -3,7 +3,7 @@ import { bindings } from './bindings.mjs';
 import { styleNotes } from './messages.mjs';
 import { recipes } from './recipes.mjs';
 import { components } from './components.mjs';
-import { componentIcon, icon } from './tiles.mjs';
+import { componentIcon } from './tiles.mjs';
 import { glyph } from './icons.mjs';
 
 const $ = selector => document.querySelector(selector);
@@ -201,9 +201,9 @@ function searchBox({groups,t,state,view,url,link,rows}) {
 }
 
 export function navigation(context) {
-  const {t,view,url,link,state,patterns,toggles,pages,rows} = context;
+  const {t,view,url,link,state,patterns,toggles,pages} = context;
   const logo = `<a class="wordmark" aria-label="keanUI" href="${url('overview')}"><img src="mark.svg" alt="" width="34" height="34"><span>kean<b>UI</b></span></a>`;
-  const nav = `<nav aria-label="${t('primary')}">${pages.map(name=>link(name,(name==='assistant'?glyph('spark'):'')+t(name))).join('')}</nav>`;
+  const nav = `<nav aria-label="${t('primary')}">${pages.map(name=>link(name,t(name))).join('')}</nav>`;
   const language = state.lang === 'it'?'en':'it';
   const theme = state.theme === 'light'?'dark':'light';
   const initials = `<a class="lang" id="language" title="${t('lang')}" aria-label="${language.toUpperCase()} · ${t('lang')}" href="${url(view,{lang:language})}">${glyph('globe')}${language.toUpperCase()}</a>`;
@@ -226,9 +226,13 @@ export function navigation(context) {
       ${link('overview',glyph('grid')+t('catalogueEntries')+`<small>${components.length}</small>`)}
       ${link('list',glyph('list')+t('myList')+'<small><span id="list-count">0</span></small>')}
       ${link('saved',glyph('star')+t('saved')+`<small id="saved-count">${saved.size}</small>`)}
-      ${link('inventory',glyph('inventory')+t('inventory')+`<small>${rows.length}</small>`)}
     </div><div id="results"></div></div>
-    <div class="rail-end">${link('setup',glyph('code')+t('setup')+icon('chevron-right'))}</div>`;
+    <details class="rail-end" ${['setup','inventory','desktop'].includes(view) ? 'open' : ''}>
+      <summary>${t('resources')}${glyph('chevron')}</summary>
+      ${link('setup',glyph('code')+t('setup'))}
+      ${link('inventory',glyph('inventory')+t('inventory'))}
+      ${link('desktop',glyph('panel')+t('desktop'))}
+    </details>`;
   $('#quick nav [data-id=overview]').remove();
   $('#menu').onclick = () => drawer($('#menu').getAttribute('aria-expanded')!=='true',narrow.matches);
   $('#shade').setAttribute('aria-label',t('close'));

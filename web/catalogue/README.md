@@ -22,7 +22,9 @@ Open [the local catalogue](http://127.0.0.1:4173/). After changing just the stat
 
 Use Ctrl+K or Command+K to search in either language, then the arrow keys and Enter to open an example. Try a task like `send a request`, a selector like `button[keanuButton]`, an import or a piece of markup. The side panel collapses on desktop and opens as a drawer on phones.
 
-The 12 essentials are a filter over the 55 working examples. The grid loads the same gallery URL as the interactive detail near the viewport. Open the tile to interact, or use the compact list view to browse without loading the previews. The framework, language, style, density, theme and view preferences travel with the link. The catalogue's Margine design uses the existing Quiet preset.
+Use **Category** to choose a group or the 12 essentials among the 55 working examples. The grid loads the same gallery URL as the interactive detail near the viewport. Open the tile to interact, or use the list view to browse without loading the previews. **Density** changes the catalogue's card height, gaps, rows, sidebar and preview space. It also reaches the examples. Individual controls can have fixed dimensions. The framework, language, style, density, theme and view preferences travel with the link.
+
+Open **Appearance** to choose a style and optional visual identity, then **View components**. The catalogue starts with Quiet and the default identity. Harbor and Meadow are fictional examples. **More resources** in the sidebar opens integration, development status and the desktop demo.
 
 Open [Inputs](http://127.0.0.1:4173/#inputs?lang=en) to try 13 controls together with synthetic data. Filter clients, remove an invalid tag or select a date range and choose **Apply**. Use the [form cards](http://127.0.0.1:4173/#overview?group=forms&lang=en) for individual examples. See the [value types](../core/ui-inputs/README.md) before connecting your own data.
 
@@ -35,11 +37,14 @@ Open [Inputs](http://127.0.0.1:4173/#inputs?lang=en) to try 13 controls together
 
 ## Explore an example
 
-Select a framework and a component. Compare two presets, preview a phone, open the live page separately or copy a link. The code tab identifies the exact binding, what the component or browser manages, and what the app supplies. Copy the controlled example or follow the integration link for a controller. The setup tab shows workspace commands and app configuration. Search for a hook or injectable by name, such as `useDataTable` or `injectAutocomplete`, and press Enter to jump directly to the matching framework. Switch frameworks to see its counterpart. A demo may include more data and actions than the snippet.
+Choose a component and try it under **Preview**. Use **Add to list** to keep its configuration. Open **Choosing and using** below the example for alternatives and **Compare styles**. The phone width switch appears above 440 px.
+
+Open **Code** for the exact binding, what the component or browser manages, and what the app supplies. This view also exposes **HTML** when supported, **Properties** and **Integration**. Search for a hook or injectable by name, such as `useDataTable` or `injectAutocomplete`, and press Enter to jump directly to the matching framework. Switch frameworks to see its counterpart. A demo may include more data and actions than the snippet.
 
 | Fragment | What opens |
 |---|---|
 | `#overview?group=essentials` | Browse the 12 foundations in the active framework. |
+| `#overview?density=compact` | Browse more cards in less space. Use `density=comfortable` for larger gaps and preview areas. |
 | `#inputs` | Interact with selectors, tags, numbers, codes, calendars, time, sliders and toggles. |
 | `#overview?group=forms` | Browse form controls as cards and open their code. |
 | `#list?lang=en` | Add a task or review this browser's selection. |
