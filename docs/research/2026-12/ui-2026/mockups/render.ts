@@ -179,7 +179,7 @@ const aisle: readonly (readonly (readonly [string, string])[])[] = [
 function site(current: string): string {
   const groups = aisle.map((group) =>
     group.map(([id, label]) => `<a href="#${id}"${id === current ? ' aria-current="page"' : ''}>${label}</a>`).join(''));
-  return `<header class="site-head"><span class="product">${mark()}Components</span><span class="version">0.4.0</span><span class="spacer"></span>
+  return `<header class="site-head"><span class="product">${mark()}Components</span><span class="version">Preview</span><span class="spacer"></span>
     <div class="command">${icon('search', 'small')}<span>Find a component</span><span class="key">/</span></div>
     <button class="button ghost square" type="button" aria-label="Dark theme">${icon('dark-mode')}</button>
     <button class="button ghost square" type="button" aria-label="Source repository">${icon('open-in-new')}</button></header>
