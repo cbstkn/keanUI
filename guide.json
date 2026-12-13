@@ -235,7 +235,7 @@
         },
         "html": {
           "binding": "keanu-web-button",
-          "code": "<keanu-web-button type=\"submit\" variant=\"primary\">Save</keanu-web-button>",
+          "code": "<keanu-web-button type=\"button\" variant=\"primary\">New project</keanu-web-button>",
           "demo": "elements/"
         }
       },
@@ -1489,17 +1489,17 @@
       "adapters": {
         "angular": {
           "binding": "[(value)]",
-          "code": "import { Component } from '@angular/core';\nimport { KeanuSegmentedControl } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuSegmentedControl],\n  template: `\n    <keanu-segmented-control label=\"View\"\n      [options]=\"views\" [(value)]=\"view\" />\n  `\n})\nexport class Example {\n  readonly views = [\n    { value: 'list', label: 'List' },\n    { value: 'grid', label: 'Grid' }\n  ];\n  view: string | undefined = 'list';\n}",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuSegmentedControl } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuSegmentedControl],\n  template: `\n    <keanu-segmented-control label=\"Period\"\n      [options]=\"periods\" [(value)]=\"period\" />\n  `\n})\nexport class Example {\n  readonly periods = [\n    { value: 'day', label: 'Day' },\n    { value: 'week', label: 'Week' },\n    { value: 'month', label: 'Month' },\n    { disabled: true, value: 'year', label: 'Year' }\n  ];\n  period: string | undefined = 'week';\n}",
           "preview": "#segmented-control?framework=angular"
         },
         "react": {
           "binding": "onValueChange",
-          "code": "import { useState } from 'react';\nimport { SegmentedControl } from '@keanui/ui-react';\n\nexport function Example() {\n  const views = [\n    { value: 'list', label: 'List' },\n    { value: 'grid', label: 'Grid' }\n  ];\n  const [view, setView] = useState('list');\n  return (\n    <SegmentedControl label=\"View\"\n      options={views} value={view} onValueChange={setView} />\n  );\n}",
+          "code": "import { useState } from 'react';\nimport { SegmentedControl } from '@keanui/ui-react';\n\nexport function Example() {\n  const periods = [\n    { value: 'day', label: 'Day' },\n    { value: 'week', label: 'Week' },\n    { value: 'month', label: 'Month' },\n    { disabled: true, value: 'year', label: 'Year' }\n  ];\n  const [period, setPeriod] = useState('week');\n  return (\n    <SegmentedControl label=\"Period\"\n      options={periods} value={period} onValueChange={setPeriod} />\n  );\n}",
           "preview": "#segmented-control?framework=react"
         },
         "html": {
           "binding": "keanu-web-segments",
-          "code": "<keanu-web-segments name=\"interval\" label=\"Interval\" show-label>\n  <label><input type=\"radio\" value=\"day\" checked><span>Day</span></label>\n  <label><input type=\"radio\" value=\"month\"><span>Month</span></label>\n</keanu-web-segments>",
+          "code": "<keanu-web-segments name=\"period\" label=\"Period\">\n  <label><input type=\"radio\" value=\"day\"><span>Day</span></label>\n  <label><input type=\"radio\" value=\"week\" checked><span>Week</span></label>\n  <label><input type=\"radio\" value=\"month\"><span>Month</span></label>\n  <label><input type=\"radio\" value=\"year\" disabled><span>Year</span></label>\n</keanu-web-segments>",
           "demo": "elements/"
         }
       },
@@ -1857,12 +1857,12 @@
       "adapters": {
         "angular": {
           "binding": "keanu-input",
-          "code": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-example',\n  template: `\n    <div>\n      <label class=\"keanu-field\">\n        <span class=\"keanu-field-label\">Project name</span>\n        <input class=\"keanu-input\" name=\"project\" aria-describedby=\"hint\" />\n        <span class=\"keanu-field-hint\" id=\"hint\">Use a short name.</span>\n      </label>\n      <label class=\"keanu-field\">\n        <span class=\"keanu-field-label\">Status</span>\n        <select class=\"keanu-select\" name=\"status\">\n          <option>Open</option>\n          <option>Closed</option>\n        </select>\n      </label>\n      <label class=\"keanu-field\">\n        <span class=\"keanu-field-label\">Notes</span>\n        <textarea class=\"keanu-textarea\" name=\"notes\"></textarea>\n      </label>\n    </div>\n  `\n})\nexport class Example {}",
+          "code": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-example',\n  template: `\n    <div>\n      <label class=\"keanu-field\">\n        <span class=\"keanu-field-label\">Project name</span>\n        <input class=\"keanu-input\" name=\"project\" aria-description=\"Use a short name.\" />\n        <span class=\"keanu-field-hint\" aria-hidden=\"true\">Use a short name.</span>\n      </label>\n      <label class=\"keanu-field\">\n        <span class=\"keanu-field-label\">Status</span>\n        <select class=\"keanu-select\" name=\"status\">\n          <option>Open</option>\n          <option>Closed</option>\n        </select>\n      </label>\n      <label class=\"keanu-field\">\n        <span class=\"keanu-field-label\">Notes</span>\n        <textarea class=\"keanu-textarea\" name=\"notes\"></textarea>\n      </label>\n    </div>\n  `\n})\nexport class Example {}",
           "preview": "#field?framework=angular"
         },
         "react": {
           "binding": "keanu-input",
-          "code": "export function Example() {\n  return (\n    <div>\n      <label className=\"keanu-field\">\n        <span className=\"keanu-field-label\">Project name</span>\n        <input className=\"keanu-input\" name=\"project\" aria-describedby=\"hint\" />\n        <span className=\"keanu-field-hint\" id=\"hint\">Use a short name.</span>\n      </label>\n      <label className=\"keanu-field\">\n        <span className=\"keanu-field-label\">Status</span>\n        <select className=\"keanu-select\" name=\"status\">\n          <option>Open</option>\n          <option>Closed</option>\n        </select>\n      </label>\n      <label className=\"keanu-field\">\n        <span className=\"keanu-field-label\">Notes</span>\n        <textarea className=\"keanu-textarea\" name=\"notes\"></textarea>\n      </label>\n    </div>\n  );\n}",
+          "code": "export function Example() {\n  return (\n    <div>\n      <label className=\"keanu-field\">\n        <span className=\"keanu-field-label\">Project name</span>\n        <input className=\"keanu-input\" name=\"project\" aria-description=\"Use a short name.\" />\n        <span className=\"keanu-field-hint\" aria-hidden=\"true\">Use a short name.</span>\n      </label>\n      <label className=\"keanu-field\">\n        <span className=\"keanu-field-label\">Status</span>\n        <select className=\"keanu-select\" name=\"status\">\n          <option>Open</option>\n          <option>Closed</option>\n        </select>\n      </label>\n      <label className=\"keanu-field\">\n        <span className=\"keanu-field-label\">Notes</span>\n        <textarea className=\"keanu-textarea\" name=\"notes\"></textarea>\n      </label>\n    </div>\n  );\n}",
           "preview": "#field?framework=react"
         },
         "html": {
@@ -1899,17 +1899,17 @@
       "adapters": {
         "angular": {
           "binding": "keanu-checkbox",
-          "code": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-example',\n  template: `\n    <label class=\"keanu-choice\">\n      <input type=\"checkbox\" class=\"keanu-checkbox\" name=\"updates\" />\n      <span>Email me weekly updates</span>\n    </label>\n  `\n})\nexport class Example {}",
+          "code": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-example',\n  template: `\n    <label class=\"keanu-choice\">\n      <input type=\"checkbox\" class=\"keanu-checkbox\" name=\"updates\" checked />\n      <span>Notification on the phone</span>\n    </label>\n  `\n})\nexport class Example {}",
           "preview": "#choice?framework=angular"
         },
         "react": {
           "binding": "keanu-checkbox",
-          "code": "export function Example() {\n  return (\n    <label className=\"keanu-choice\">\n      <input type=\"checkbox\" className=\"keanu-checkbox\" name=\"updates\" />\n      <span>Email me weekly updates</span>\n    </label>\n  );\n}",
+          "code": "export function Example() {\n  return (\n    <label className=\"keanu-choice\">\n      <input type=\"checkbox\" className=\"keanu-checkbox\" name=\"updates\" defaultChecked />\n      <span>Notification on the phone</span>\n    </label>\n  );\n}",
           "preview": "#choice?framework=react"
         },
         "html": {
           "binding": "keanu-web-choice",
-          "code": "<keanu-web-choice name=\"archive\" label=\"Attach CSV\"></keanu-web-choice>",
+          "code": "<keanu-web-choice name=\"updates\" label=\"Notification on the phone\" checked></keanu-web-choice>",
           "demo": "elements/"
         }
       },
@@ -1941,17 +1941,17 @@
       "adapters": {
         "angular": {
           "binding": "keanu-switch",
-          "code": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-example',\n  template: `\n    <label class=\"keanu-choice\">\n      <input type=\"checkbox\" role=\"switch\" class=\"keanu-switch\" name=\"sound\" />\n      <span>Notification sounds</span>\n    </label>\n  `\n})\nexport class Example {}",
+          "code": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-example',\n  template: `\n    <label class=\"keanu-choice\">\n      <input type=\"checkbox\" role=\"switch\" class=\"keanu-switch\" name=\"sound\" checked />\n      <span>Read the answers aloud</span>\n    </label>\n  `\n})\nexport class Example {}",
           "preview": "#switch?framework=angular"
         },
         "react": {
           "binding": "keanu-switch",
-          "code": "export function Example() {\n  return (\n    <label className=\"keanu-choice\">\n      <input type=\"checkbox\" role=\"switch\" className=\"keanu-switch\" name=\"sound\" />\n      <span>Notification sounds</span>\n    </label>\n  );\n}",
+          "code": "export function Example() {\n  return (\n    <label className=\"keanu-choice\">\n      <input type=\"checkbox\" role=\"switch\" className=\"keanu-switch\" name=\"sound\" defaultChecked />\n      <span>Read the answers aloud</span>\n    </label>\n  );\n}",
           "preview": "#switch?framework=react"
         },
         "html": {
           "binding": "keanu-web-switch",
-          "code": "<keanu-web-switch name=\"digest\" label=\"Send daily updates\"></keanu-web-switch>",
+          "code": "<keanu-web-switch name=\"sound\" label=\"Read the answers aloud\" checked></keanu-web-switch>",
           "demo": "elements/"
         }
       },
@@ -1983,12 +1983,12 @@
       "adapters": {
         "angular": {
           "binding": "keanu-radio",
-          "code": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-example',\n  template: `\n    <fieldset class=\"keanu-choices\">\n      <legend class=\"keanu-choices-legend\">Who can read this?</legend>\n      <label class=\"keanu-choice\">\n        <input class=\"keanu-radio\" type=\"radio\" name=\"access\" value=\"me\" />\n        <span>Only me</span>\n      </label>\n      <label class=\"keanu-choice\">\n        <input class=\"keanu-radio\" type=\"radio\" name=\"access\" value=\"team\" />\n        <span>My team</span>\n      </label>\n    </fieldset>\n  `\n})\nexport class Example {}",
+          "code": "import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-example',\n  template: `\n    <fieldset class=\"keanu-choices\">\n      <legend class=\"keanu-choices-legend\">Who can read the project</legend>\n      <label class=\"keanu-choice\">\n        <input class=\"keanu-radio\" type=\"radio\" name=\"access\" value=\"me\" checked />\n        <span>Only me</span>\n      </label>\n      <label class=\"keanu-choice\">\n        <input class=\"keanu-radio\" type=\"radio\" name=\"access\" value=\"team\" />\n        <span>My team</span>\n      </label>\n    </fieldset>\n  `\n})\nexport class Example {}",
           "preview": "#choices?framework=angular"
         },
         "react": {
           "binding": "keanu-radio",
-          "code": "export function Example() {\n  return (\n    <fieldset className=\"keanu-choices\">\n      <legend className=\"keanu-choices-legend\">Who can read this?</legend>\n      <label className=\"keanu-choice\">\n        <input className=\"keanu-radio\" type=\"radio\" name=\"access\" value=\"me\" />\n        <span>Only me</span>\n      </label>\n      <label className=\"keanu-choice\">\n        <input className=\"keanu-radio\" type=\"radio\" name=\"access\" value=\"team\" />\n        <span>My team</span>\n      </label>\n    </fieldset>\n  );\n}",
+          "code": "export function Example() {\n  return (\n    <fieldset className=\"keanu-choices\">\n      <legend className=\"keanu-choices-legend\">Who can read the project</legend>\n      <label className=\"keanu-choice\">\n        <input className=\"keanu-radio\" type=\"radio\" name=\"access\" value=\"me\" defaultChecked />\n        <span>Only me</span>\n      </label>\n      <label className=\"keanu-choice\">\n        <input className=\"keanu-radio\" type=\"radio\" name=\"access\" value=\"team\" />\n        <span>My team</span>\n      </label>\n    </fieldset>\n  );\n}",
           "preview": "#choices?framework=react"
         }
       },
@@ -2163,8 +2163,8 @@
         "Il controller sincronizza selezione, ordinamento e pagine. Sostituisci i dati con setRows. Usa setQuery per cercare nelle colonne.",
         "The controller keeps selection, sorting and pagination in sync. Replace data with setRows. Use setQuery to search across columns."
       ],
-      "angular": "import { Component } from '@angular/core';\nimport { injectDataTable, KeanuDataTable } from '@keanui/ui';\n\n@Component({\n  selector: 'app-cities',\n  imports: [KeanuDataTable],\n  template: `\n    <label>Search <input #query class=\"keanu-input\" (input)=\"table.setQuery(query.value)\" /></label>\n    <keanu-data-table label=\"Cities\" [controller]=\"table\" />\n  `\n})\nexport class Cities {\n  readonly table = injectDataTable({\n    rows: [{ id: 'a', name: 'Roma' }, { id: 'b', name: 'Torino' }],\n    key: row => row.id,\n    columns: [{ key: 'name', header: 'City', sortable: true }]\n  });\n}",
-      "react": "import { Table, useDataTable } from '@keanui/ui-react';\n\nexport function Cities() {\n  const table = useDataTable({\n    rows: [{ id: 'a', name: 'Roma' }, { id: 'b', name: 'Torino' }],\n    key: row => row.id,\n    columns: [{ key: 'name', header: 'City', sortable: true }]\n  });\n  return (\n    <>\n      <label>Search <input className=\"keanu-input\"\n        onChange={event => table.setQuery(event.target.value)} /></label>\n      <Table label=\"Cities\" {...table.props} />\n    </>\n  );\n}"
+      "angular": "import { Component } from '@angular/core';\nimport { injectDataTable, KeanuDataTable } from '@keanui/ui';\n\n@Component({\n  selector: 'app-cities',\n  imports: [KeanuDataTable],\n  template: `\n    <label>Search <input #query class=\"keanu-input\" (input)=\"table.setQuery(query.value)\" /></label>\n    <keanu-data-table label=\"Cities\" [controller]=\"table\" />\n  `\n})\nexport class Cities {\n  readonly table = injectDataTable({\n    rows: [{ id: 'a', name: 'Roma' }, { id: 'b', name: 'Torino' }],\n    key: row => row.id,\n    columns: [{ key: 'name', header: 'City', sortable: true, phone: 'title' }]\n  });\n}",
+      "react": "import { Table, useDataTable } from '@keanui/ui-react';\n\nexport function Cities() {\n  const table = useDataTable({\n    rows: [{ id: 'a', name: 'Roma' }, { id: 'b', name: 'Torino' }],\n    key: row => row.id,\n    columns: [{ key: 'name', header: 'City', sortable: true, phone: 'title' }]\n  });\n  return (\n    <>\n      <label>Search <input className=\"keanu-input\"\n        onChange={event => table.setQuery(event.target.value)} /></label>\n      <Table label=\"Cities\" {...table.props} />\n    </>\n  );\n}"
     },
     "upload": {
       "lead": [

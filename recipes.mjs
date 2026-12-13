@@ -161,7 +161,7 @@ export class Cities {
   readonly table = injectDataTable({
     rows: [{ id: 'a', name: 'Roma' }, { id: 'b', name: 'Torino' }],
     key: row => row.id,
-    columns: [{ key: 'name', header: 'City', sortable: true }]
+    columns: [{ key: 'name', header: 'City', sortable: true, phone: 'title' }]
   });
 }`,
     react: `import { Table, useDataTable } from '@keanui/ui-react';
@@ -170,7 +170,7 @@ export function Cities() {
   const table = useDataTable({
     rows: [{ id: 'a', name: 'Roma' }, { id: 'b', name: 'Torino' }],
     key: row => row.id,
-    columns: [{ key: 'name', header: 'City', sortable: true }]
+    columns: [{ key: 'name', header: 'City', sortable: true, phone: 'title' }]
   });
   return (
     <>

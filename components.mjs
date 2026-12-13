@@ -76,7 +76,7 @@ ${indent(jsx, 4)}
 
 // These four form controls are native elements styled with the shared classes in both adapters.
 function native(markup) {
-  return { angular: angular('', markup), react: react('', markup.replaceAll('class=', 'className=')) };
+  return { angular: angular('', markup), react: react('', markup.replaceAll('class=', 'className=').replaceAll(' checked', ' defaultChecked')) };
 }
 
 function sheet(method, title, content, options = '') {
@@ -122,11 +122,14 @@ const question = `{
   message: 'Open the latest version?',
   accept: 'Open', decline: 'Later'
 }`;
-const views = `[
-  { value: 'list', label: 'List' },
-  { value: 'grid', label: 'Grid' }
+const periods = `[
+  { value: 'day', label: 'Day' },
+  { value: 'week', label: 'Week' },
+  { value: 'month', label: 'Month' },
+  { disabled: true, value: 'year', label: 'Year' }
 ]`;
 const rows = `[{ id: 'a', name: 'North' }, { id: 'b', name: 'West' }]`;
+const projectHint = 'Use a short name.';
 const columns = `[
   { key: 'name', header: 'Project', sortable: true, phone: 'title' }
 ] as const`;
@@ -676,12 +679,12 @@ const [size, setSize] = useState(10);`),
     id: 'segmented-control', group: 'forms',
     it: ['Controllo segmentato', 'Scegli una sola opzione tra poche alternative sempre visibili.'],
     en: ['Segmented control', 'Pick one option from a short list of visible alternatives.'],
-    angular: angular('KeanuSegmentedControl', `<keanu-segmented-control label="View"
-  [options]="views" [(value)]="view" />`, `readonly views = ${views};
-view: string | undefined = 'list';`),
-    react: react('SegmentedControl', `<SegmentedControl label="View"
-  options={views} value={view} onValueChange={setView} />`, `const views = ${views};
-const [view, setView] = useState('list');`),
+    angular: angular('KeanuSegmentedControl', `<keanu-segmented-control label="Period"
+  [options]="periods" [(value)]="period" />`, `readonly periods = ${periods};
+period: string | undefined = 'week';`),
+    react: react('SegmentedControl', `<SegmentedControl label="Period"
+  options={periods} value={period} onValueChange={setPeriod} />`, `const periods = ${periods};
+const [period, setPeriod] = useState('week');`),
   },
   {
     id: 'card', group: 'data',
@@ -800,8 +803,8 @@ const [collapsed, setCollapsed] = useState(false);`),
     ...native(`<div>
   <label class="keanu-field">
     <span class="keanu-field-label">Project name</span>
-    <input class="keanu-input" name="project" aria-describedby="hint" />
-    <span class="keanu-field-hint" id="hint">Use a short name.</span>
+    <input class="keanu-input" name="project" aria-description="${projectHint}" />
+    <span class="keanu-field-hint" aria-hidden="true">${projectHint}</span>
   </label>
   <label class="keanu-field">
     <span class="keanu-field-label">Status</span>
@@ -821,8 +824,8 @@ const [collapsed, setCollapsed] = useState(false);`),
     it: ['Casella di controllo', 'Seleziona un’opzione toccando la casella o il testo.'],
     en: ['Checkbox', 'Select an option by tapping the box or its label.'],
     ...native(`<label class="keanu-choice">
-  <input type="checkbox" class="keanu-checkbox" name="updates" />
-  <span>Email me weekly updates</span>
+  <input type="checkbox" class="keanu-checkbox" name="updates" checked />
+  <span>Notification on the phone</span>
 </label>`),
   },
   {
@@ -830,8 +833,8 @@ const [collapsed, setCollapsed] = useState(false);`),
     it: ['Interruttore', 'Attiva o disattiva subito una preferenza.'],
     en: ['Switch', 'Turn a setting on or off immediately.'],
     ...native(`<label class="keanu-choice">
-  <input type="checkbox" role="switch" class="keanu-switch" name="sound" />
-  <span>Notification sounds</span>
+  <input type="checkbox" role="switch" class="keanu-switch" name="sound" checked />
+  <span>Read the answers aloud</span>
 </label>`),
   },
   {
@@ -839,9 +842,9 @@ const [collapsed, setCollapsed] = useState(false);`),
     it: ['Gruppo di opzioni', 'Raggruppa le possibili risposte a una domanda.'],
     en: ['Radio group', 'Group the possible answers to one question.'],
     ...native(`<fieldset class="keanu-choices">
-  <legend class="keanu-choices-legend">Who can read this?</legend>
+  <legend class="keanu-choices-legend">Who can read the project</legend>
   <label class="keanu-choice">
-    <input class="keanu-radio" type="radio" name="access" value="me" />
+    <input class="keanu-radio" type="radio" name="access" value="me" checked />
     <span>Only me</span>
   </label>
   <label class="keanu-choice">

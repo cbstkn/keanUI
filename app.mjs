@@ -2,11 +2,13 @@
 import data from './data.mjs';
 import { components, setup, courtesyExample } from './components.mjs';
 import { copy, screenNames, styleNotes } from './messages.mjs';
-import { icon, miniature, desktopArt, styleArt } from './tiles.mjs';
+import { icon, observeSamples, specimen } from './tiles.mjs';
+import { canDisable, configuredExample, exampleUrl } from './example.mjs';
+import { addToList, bindList, listCount, listView, watchList } from './list.mjs';
 import { rows, inventory, filterInventory } from './coverage.mjs';
 import { navigation, isSaved, saveButton, updateSaved } from './navigation.mjs';
 import { frameworkMark, glyph } from './icons.mjs';
-import { guidance } from './guidance.mjs';
+import { guidance, tags } from './guidance.mjs';
 import { bindings } from './bindings.mjs';
 import { recipes } from './recipes.mjs';
 import { inventoryEntry } from './inventory.mjs';
@@ -14,7 +16,7 @@ import { inventoryEntry } from './inventory.mjs';
 const $ = selector => document.querySelector(selector);
 const pages = ['overview', 'assistant', 'styles', 'screens', 'desktop'];
 const groups = ['pages', 'actions', 'forms', 'data', 'layout', 'feedback', 'assistant'];
-const featured = ['login-page','carousel','courtesy-page','consent','button','sidebar','kpi','page-header'];
+const essentials = ['button','switch','card','field','choice','notice','status-chip','page-header','dialog','skeleton','field-error','empty-state'];
 const manifest = Object.fromEntries(data.manifest.map(item=>[item.name,item]));
 const cardOptions = manifest.card.options;
 // The router uses the first value for links with no explicit choice.
@@ -32,13 +34,13 @@ const options = {
   style: [...preferredStyles, ...data.styles.filter(style => !preferredStyles.includes(style))],
   density: ['standard','compact','comfortable'], brand: ['default','harbor','meadow'],
   recipe: ['install', ...Object.keys(recipes)],
-  mode: ['preview','compare','code','api','setup'],
+  mode: ['preview','compare','code','html','api','setup'],
   against: ['lucid', ...data.styles.filter(style => style !== 'lucid')], layout: ['chat','inline','workbench','sidecar','floating'],
   display: ['grid','list'], stacked:['false','true'], collapsed:['false','true'],
   availability:['all',...new Set(rows.map(row=>row.status))],
   category:['all',...new Set(rows.map(row=>row.group))], find:[''],
   device: ['wide','phone'], disabled: ['false','true'], study: ['all', ...Object.keys(screenNames)],
-  variant: ['quiet','lucid'], group: ['all',...groups],
+  variant: ['quiet','lucid'], group: ['all','essentials',...groups],
 };
 const patterns = new Map(data.inventory.flatMap(([group,name])=>{
   const {it,pattern} = inventoryEntry(group,name);
@@ -48,9 +50,13 @@ const persistent = ['framework','lang','theme','brand','density','style','displa
 const styleNames = {'ai-native':'AI-native', editorial:'Editorial Luxury'};
 const title = name => styleNames[name] ?? name[0].toUpperCase() + name.slice(1);
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-let state, view, component, notification;
+let state, view, component, notification, returnTile;
 const local = pair => pair[Number(state.lang === 'en')];
-const t = key => copy[key] ? local(copy[key]) : title(key);
+const t = key => {
+  if (key === 'essentials') return local(['Essenziali','Essentials']);
+  if (key === 'html') return 'HTML';
+  return copy[key] ? local(copy[key]) : title(key);
+};
 
 // Parse only known names and values. Links contain all preferences without storing visitor data.
 function readRoute() {
@@ -62,7 +68,13 @@ function readRoute() {
   }
   if (id === 'inventory') state.find = (params.get('find') || '').slice(0,120);
   component = components.find(entry => entry.id === id);
-  view = component || patterns.has(id) || [...pages, 'inventory','saved','setup'].includes(id) ? id : 'overview';
+  view = component || patterns.has(id) || [...pages, 'inventory','saved','setup','list'].includes(id) ? id : 'overview';
+  if (!component) {
+    for (const key of ['disabled','layout','stacked','collapsed','surface','padding','status','pageLayout']) {
+      state[key] = options[key][0];
+    }
+  }
+  if (state.mode === 'html' && !tags[view]) state.mode = 'preview';
 }
 
 function url(id, changes = {}) {
@@ -91,40 +103,65 @@ function toggles(key, keys = options[key]) {
 function shell() {
   document.documentElement.lang = state.lang;
   document.documentElement.dataset.theme = state.theme;
-  document.title = (patterns.has(view) ? local(patterns.get(view)) : component?.[state.lang][0] || t(view)) + ' · keanUI';
+  document.title = (patterns.has(view) ? local(patterns.get(view)) : component?.[state.lang][0] || t(view === 'list' ? 'myList' : view)) + ' · keanUI';
   $('.skip').textContent = t('skip');
   navigation({t,state,view,url,link,patterns,toggles,pages,groups,rows});
 }
 
+function addButton(id, label) {
+  const action = local(['Aggiungi alla lista','Add to list']);
+  return `<button type="button" class="add" data-add="${id}" title="${action}" aria-label="${action} · ${label}">${icon('add')}</button>`;
+}
+
 function catalogue() {
   const saved = view === 'saved';
-  const ordered = [...featured, ...components.map(c=>c.id).filter(id=>!featured.includes(id))];
-  const tiles = ordered.map(id=>components.find(c=>c.id === id)).filter(item=>
-    saved ? isSaved(item.id) : state.group === 'all' || item.group === state.group);
-  const feature = `<a class="feature" href="${url('assistant',{layout:'sidecar'})}">
-      <div><small>${glyph('spark')}${t('assistantKicker')}</small><h2>${t('assistantTitle')}</h2>
-      <p>${t('assistantLead')}</p><span>${t('try')} ${icon('arrow-forward')}</span></div>
-      ${desktopArt(t)}
-    </a>`;
+  const ordered = [...essentials, ...components.map(c=>c.id).filter(id=>!essentials.includes(id))];
+  const tiles = ordered.map(id=>components.find(c=>c.id === id)).filter(item=>{
+    if (saved) return isSaved(item.id);
+    if (state.group === 'essentials') return essentials.includes(item.id);
+    return state.group === 'all' || item.group === state.group;
+  });
   const display = `<div class="toggle display">${options.display.map(id=>
     `<a data-display="${id}" aria-label="${t(id)}" title="${t(id)}" ${state.display===id?'aria-current="true"':''}
        href="${url(view,{display:id})}">${glyph(id)}</a>`).join('')}</div>`;
-  const preview = `<a href="anteprima/${state.lang==='en'?'?lang=en':''}">${local(['Prova i tre design e la lista della spesa','Try the three designs and the shopping list'])} ${icon('arrow-forward')}</a>`;
-  return `${heading(t(view), saved ? t('savedLead') : components.length+' '+t('intro')+' · '+preview)}
-    ${saved?'':feature}
+  const lead = saved ? t('savedLead') : local([
+    'Apri un esempio per provarlo. Usa il + per aggiungerlo alla lista.',
+    'Open an example to try it. Use + to add it to your list.',
+  ]);
+  return `<div class="overview-heading">
+      <div><h1>${t(view)} <span>${tiles.length}</span></h1><p class="lead">${lead}</p></div>
+      <a class="cta" href="${url('list')}">${glyph('list')}${t('myList')} <span data-count>${listCount()}</span></a>
+    </div>
     <div class="tools filters">${saved ? link('overview',icon('arrow-back') + t('overview')) : toggles('group')}${display}</div>
+    <div class="tools view-options">${picker('style')} ${picker('density')}
+      <a href="${url('styles')}">${local(['Confronta stili','Compare styles'])}${icon('arrow-forward')}</a>
+    </div>
     ${!tiles.length?`<p>${t('savedEmpty')}</p>`:''}
-    <div class="grid catalogue-${state.display}">${tiles.map(item=>`<article class="tile">
-      <a href="${url(item.id)}" data-id="${item.id}">
-        <div class="art" aria-hidden="true">${miniature(item.id,t)}</div>
-        <div class="caption"><strong>${item[state.lang][0]}</strong><p>${item[state.lang][1]}</p></div>
-      </a>${saveButton(item.id,t,item[state.lang][0])}
-    </article>`).join('')}</div>`;
+    <div class="grid catalogue-${state.display}">${tiles.map(item=>{
+      const [name, description] = item[state.lang];
+      const id = item.id;
+      return `<article class="tile">
+        ${state.display === 'grid' ? specimen(id,exampleUrl(id,state)) : ''}
+        <div class="caption">
+          <a href="${url(id)}" data-id="${id}"><strong>${name}</strong><p>${description}</p></a>
+          ${saveButton(id,t,name)}${addButton(id,name)}
+        </div>
+      </article>`;
+    }).join('')}</div>`;
+}
+
+function codeFor(id, selection) {
+  const item = components.find(entry=>entry.id === id);
+  if (!item) return '';
+  if (id === 'courtesy-page' && selection.framework !== 'html') {
+    return courtesyExample(selection.framework, selection.status);
+  }
+  return configuredExample(item, selection);
 }
 
 
-function codeBlock(text) {
-  return `<section class="code"><div class="tools"><strong>${title(state.framework)}</strong>
+function codeBlock(text, label = title(state.framework)) {
+  return `<section class="code"><div class="tools"><strong>${label}</strong>
     <button id="copy">${icon('copy')}${t('copy')}</button></div><pre tabindex="0"><code>${escape(text)}</code></pre></section>`;
 }
 function usage(snippet) {
@@ -150,7 +187,7 @@ function selectionGuide() {
     <p>${escape(local(binding.automatic))} ${escape(local(binding.host))}</p>
     <div><a data-related="${related}" href="${url(related)}">${t('alternative')} · ${alternative[state.lang][0]}${icon('arrow-forward')}</a>
       ${binding.recipe ? `<a href="${url(view,{mode:'setup',recipe:binding.recipe})}">${glyph('code')}${t(binding.recipe)}</a>` : ''}
-      ${(manifest[view].holds ?? []).filter(id=>bindings[id]).map(id=>link(id,bindings[id][state.framework])).join('')}
+      ${(manifest[view].holds ?? []).filter(id=>bindings[id] && id!==related).map(id=>link(id,components.find(entry=>entry.id===id)[state.lang][0])).join('')}
       ${guideFile()}</div>
   </details>`;
 }
@@ -228,15 +265,8 @@ function checkBox(key) {
 }
 
 function detail() {
-  const {style,brand,theme,layout,density,disabled,framework,lang,mode,stacked,collapsed} = state;
-  const query = new URLSearchParams({embed:view,style,brand,theme,layout,density,disabled,stacked,collapsed});
-  if (view === 'courtesy-page') query.set('status', state.status);
-  if (view === 'carousel') query.set('pageLayout', state.pageLayout);
-  if (view === 'card') {
-    query.set('surface', state.surface);
-    query.set('padding', state.padding);
-  }
-  const src = `examples/${framework}/${lang}/?` + query;
+  const {lang, mode} = state;
+  const src = exampleUrl(view, state);
   const controls = `<div class="tools settings">
     ${view === 'courtesy-page' ? picker('status', options.status, 'courtesy-status') : ''}
     ${view === 'carousel' ? picker('pageLayout') : ''}
@@ -245,25 +275,18 @@ function detail() {
     ${picker('style')}${mode === 'compare' ? picker('against') : ''}${picker('brand')}${picker('density')}
     ${view === 'sidebar' ? checkBox('collapsed') : ''}
     ${view === 'page-header' ? checkBox('stacked') : ''}
-    ${['button','switch','field','password-field','choices','choice','segmented-control'].includes(view) ? checkBox('disabled') : ''}</div>`;
-  let snippet = component[framework];
-  if (view === 'courtesy-page') snippet = courtesyExample(framework, state.status);
-  if (view === 'carousel') snippet = snippet.replace('layout="feature"', `layout="${state.pageLayout}"`);
-  if (view === 'card') snippet = snippet.replace('surface="panel"', `surface="${state.surface}"`)
-    .replace('padding="standard"', `padding="${state.padding}"`);
-  if (view === 'assistant') snippet = snippet.replace('layout="chat"', `layout="${layout}"`);
-  if (view === 'page-header' && stacked === 'true') snippet = snippet.replace('layout="inline"','layout="stacked"');
-  if (view === 'sidebar' && collapsed === 'true') {
-    snippet = snippet.replace('collapsed = false;', 'collapsed = true;')
-      .replace('setCollapsed] = useState(false)', 'setCollapsed] = useState(true)');
-  }
-  const body = mode === 'code' ? usage(snippet) : mode === 'setup' ? integration() :
+    ${canDisable.includes(view) ? checkBox('disabled') : ''}</div>`;
+  const modes = options.mode.filter(key=>key!=='html' || tags[view]);
+  const body = mode === 'code' ? usage(codeFor(view, state)) : mode === 'setup' ? integration() :
+    mode === 'html' ? `<p class="recipe-lead">${local(['Carica elements.css ed elements.mjs una sola volta.','Load elements.css and elements.mjs once.'])}
+      <a href="elements/?lang=${lang}">${t('elements')}${icon('arrow-forward')}</a></p>${codeBlock(codeFor(view,{...state,framework:'html'}),'HTML')}` :
     mode === 'api' ? api() : controls + (mode === 'compare' ? compare(src) : frame(src,view === 'bottom-sheet'));
   return `<div class="trail">
       <a href="${url('overview')}">${t('overview')}</a>${icon('chevron-right')}
       <a href="${url('overview',{group:component.group})}">${t(component.group)}</a>
-      <div class="actions">${saveButton(view,t,component[lang][0])}${tool('link','copy')}</div>
-    </div>${heading(...component[lang])}${selectionGuide()}<div class="tools mode">${toggles('mode')}</div>${body}`;
+      <div class="actions"><a class="open-list" href="${url('list')}" title="${t('myList')}">${glyph('list')}<span class="sr-only">${t('myList')}</span><span data-count>${listCount()}</span></a>
+        ${addButton(view,component[lang][0])}${saveButton(view,t,component[lang][0])}${tool('link','copy')}</div>
+    </div>${heading(...component[lang])}${selectionGuide()}<div class="tools mode">${toggles('mode',modes)}</div>${body}`;
 }
 
 
@@ -286,13 +309,14 @@ function styleTile(style) {
   const compareAssistant = assistant || against === 'ai-native';
   const compareUrl = !against ? '' : compareAssistant ? url('assistant',{...pair,layout:'sidecar'}) : url('sidebar',pair);
   return `<article class="tile">
-    <a class="art preset ${style}" aria-label="${t('preview')} ${title(style)} · ${t(preview)}" href="${url(preview,{style,layout})}">
-      ${styleArt(style,t)}
-    </a>
+    <div class="style-example">
+      ${specimen(preview,exampleUrl(preview,{...state,style,layout}))}
+      <a class="preset ${style}" aria-label="${t('preview')} ${title(style)} · ${t(preview)}" href="${url(preview,{style,layout})}"></a>
+    </div>
     <h2>${title(style)}</h2><p>${local(styleNotes[style])}</p>
     <div class="tools"><a href="${url('styles',{style})}" class="cta">${style === state.style ? icon('check')+t('selected') : t('select')}</a>
       <a href="${url('assistant',{style,layout})}">${t('assistant')} ${icon('arrow-forward')}</a>
-      ${against ? `<a class="style-pair" href="${compareUrl}" aria-label="${t('compare')} ${title(style)} / ${title(against)}">
+      ${against ? `<a class="style-pair" href="${compareUrl}" aria-label="${title(style)} · ${t('compare')} · ${title(against)}">
         ${glyph(compareAssistant ? 'spark' : 'panel')}${t('compare')} · ${title(against)}</a>` : ''}
     </div></article>`;
 }
@@ -318,20 +342,29 @@ function screens() {
 
 const routes = {
   overview: catalogue, saved: catalogue, styles, screens,
+  list: () => listView({state,url,codeFor}),
   inventory: () => inventory({t,url,local,escape,state}),
   setup: () => heading(t('setup'),t('setupLead')) + integration(),
   desktop: () => heading('Vista · '+t('desktop'),t('desktopLead')) + frame(`desktop/?lang=${state.lang}&theme=${state.theme}`),
 };
 
+function notify(text) {
+  clearTimeout(notification);
+  $('#status').textContent = text;
+  notification = setTimeout(()=>$('#status').textContent='',3500);
+}
+
 async function clipboard(text, isLink = false) {
   try {
     await navigator.clipboard.writeText(text);
-    $('#status').textContent = t('done');
+    notify(t('done'));
   } catch {
-    $('#status').textContent = isLink ? text : t('manual');
+    notify(isLink ? text : t('manual'));
   }
-  clearTimeout(notification);
-  notification = setTimeout(()=>$('#status').textContent='',3500);
+}
+
+function updateListCount() {
+  for (const badge of document.querySelectorAll('#list-count,[data-count]')) badge.textContent = listCount();
 }
 
 function render() {
@@ -345,6 +378,9 @@ function render() {
   shell();
   $('#content').innerHTML = component ? detail() : patterns.has(view) ? patternDemo() : routes[view]();
   $('#content').dataset.view = view;
+  observeSamples();
+  updateListCount();
+  if (view === 'list') bindList({state,url,codeFor,refresh:render,notify});
   // Keep the selected tab within the horizontal scroller on narrow screens.
   for (const active of document.querySelectorAll('.mode [aria-current], .filters>.toggle [aria-current]')) {
     const strip = active.parentElement;
@@ -359,8 +395,11 @@ function render() {
     if (current) current.scrollIntoView({block:'nearest'});
   }
   if (previous !== view) {
-    window.scrollTo(0,0);
-    if (previous) $('#content').focus({preventScroll:true});
+    const tile = returnTile?.route === url(view) && returnTile.id === previous
+      ? $(`.grid [data-id="${previous}"]`) : null;
+    window.scrollTo(0,tile ? returnTile.top : 0);
+    if (previous) (tile || $('#content')).focus({preventScroll:true});
+    if (!component) returnTile = undefined;
   } else if (selection) {
     $(`[data-${selection}][aria-current]`)?.focus({preventScroll:true});
   } else if (focus) document.getElementById(focus)?.focus({preventScroll:true});
@@ -376,6 +415,16 @@ function render() {
 }
 
 document.addEventListener('click', event=>{
+  const tile = event.target.closest('.grid [data-id]');
+  if (tile) returnTile = {route:url(view), id:tile.dataset.id, top:window.scrollY};
+  const add = event.target.closest('[data-add]');
+  if (add) {
+    const stored = addToList(add.dataset.add,state);
+    updateListCount();
+    notify(local(stored ? ['Aggiunto alla lista','Added to your list'] :
+      ['Aggiunto alla lista solo in questa scheda','Added to the list in this tab only']));
+    return;
+  }
   const button = event.target.closest('[data-save]');
   if (!button) return;
   const item = components.find(entry=>entry.id===button.dataset.save);
@@ -384,6 +433,7 @@ document.addEventListener('click', event=>{
     const buttons = [...document.querySelectorAll('main [data-save]')];
     const index = buttons.indexOf(button);
     $('#content').innerHTML = catalogue();
+    observeSamples();
     const next = document.querySelectorAll('main [data-save]');
     (next[index] || next[index-1] || $('main a')).focus();
   }
@@ -396,4 +446,5 @@ document.addEventListener('change', ({target}) => {
 });
 $('.skip').onclick = event => { event.preventDefault(); $('#content').focus(); };
 window.addEventListener('hashchange',render);
+watchList(() => view === 'list' ? render() : updateListCount());
 render();

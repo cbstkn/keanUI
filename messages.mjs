@@ -1,10 +1,12 @@
 // Each interface string has one translation in each language.
 export const copy = {
   projects: ['Progetti','Projects'],
+  myList: ['La mia lista','My list'],
+  catalogueEntries: ['Componenti e pagine','Components and pages'],
   saved: ['Preferiti','Favourites'],
   save: ['Aggiungi ai preferiti','Save to favourites'],
   unsave: ['Rimuovi dai preferiti','Remove from favourites'],
-  savedLead: ['Componenti salvati in questo browser.', 'Components saved in this browser.'],
+  savedLead: ['Esempi salvati con la stella in questo browser.', 'Examples starred in this browser.'],
   savedEmpty: ['Usa la stella su un componente per ritrovarlo qui.', 'Star a component to keep it here.'],
   storageBlocked: ['Preferiti disponibili solo in questa scheda.', 'Favourites available in this tab only.'],
   catalogue: ['Catalogo', 'Catalogue'],
@@ -27,7 +29,7 @@ export const copy = {
   historical: ['Design 2026','Design 2026'],
   entry: ['voce','entry'],
   items: ['voci','entries'],
-  indexIntro: ['Cerca tra le 116 voci di Design 2026 e le aggiunte del censimento. Più voci possono rimandare allo stesso esempio.', 'Explore the 116 Design 2026 entries and the expanded inventory. Several entries may share an example.'],
+  indexIntro: ['Verifica quali attività sono supportate, in studio o da implementare. Più attività possono rimandare allo stesso esempio.', 'Check which tasks are supported, under study or planned. Several tasks can share one example.'],
   auditHint: ['I collegamenti esterni aprono la documentazione di riferimento.', 'External links open the reference documentation.'],
   allEntries: ['Tutte le voci','All entries'],
   assistantKicker: ['Assistente AI', 'AI assistant'],
@@ -84,9 +86,10 @@ export const copy = {
   data: ['Dati', 'Data'],
   assistant: ['Assistente', 'Assistant'],
   sidebar: ['Barra laterale', 'Sidebar'],
-  search: ['Cerca nella libreria', 'Search the library'],
+  search: ['Attività o nome', 'Task or name'],
+  searchLabel: ['Cerca per attività, nome o selettore', 'Search by task, name or selector'],
   skip: ['Vai al contenuto', 'Skip to content'],
-  empty: ['Nessun risultato. Prova un altro nome.', 'No results. Try a different name.'],
+  empty: ['Nessun risultato. Prova un’attività o un selettore.', 'No results. Try a task or selector.'],
   clear: ['Cancella ricerca', 'Clear search'],
   menu: ['Menu', 'Menu'],
   theme: ['Cambia tema', 'Toggle theme'],
@@ -188,7 +191,7 @@ export const screenNames = {
 };
 
 export const styleNotes = {
-  quiet: ['Tipografia Geist, superfici neutre e un accento cobalto.', 'Geist typography, neutral surfaces and a cobalt accent.'],
+  quiet: ['Caratteri Geist, superfici neutre e un segno indaco sul margine della selezione.', 'Geist typography, neutral surfaces and an indigo line along the selected edge.'],
   lucid: ['Barre traslucide, controlli morbidi e blu luminoso.', 'Translucent bars, soft controls and bright blue.'],
   mac: ['Barra laterale satinata, barra degli strumenti compatta, selezione blu, controlli segmentati in rilievo e carattere di sistema.', 'Frosted sidebar, compact toolbar, blue selection, raised segmented controls and the system font.'],
   tide: ['Ispirato alle app per iPhone. Titoli grandi, pannelli traslucidi e comandi fluttuanti verde acqua su fondo menta o grafite.', 'Inspired by iPhone apps. Large system titles, grouped glass surfaces and floating controls in teal on mint or graphite.'],
