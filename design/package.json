@@ -19,9 +19,10 @@
     "./icons/*": "./dist/icons/*"
   },
   "bin": {
-    "keanu-design": "./dist/cli.js"
+    "keanu-design": "./bin/keanu-design.mjs"
   },
   "files": [
+    "bin",
     "dist",
     "THIRD_PARTY_NOTICES.md"
   ],
