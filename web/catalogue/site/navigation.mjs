@@ -56,28 +56,73 @@ function drawer(open, focus = false) {
   if (focus) $(open ? '#search' : '#menu').focus();
 }
 
+const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const tasks = {
+  'login-page': ['accesso con password', 'accedere con password', 'sign in with password'],
+  'password-field': ['mostrare la password', 'show password', 'hide password'],
+  field: ['modulo di contatto', 'inviare una richiesta', 'contact form', 'send a request', 'email', 'textarea'],
+  'field-error': ['errore di validazione', 'validation error'],
+  choice: ['salvare una preferenza', 'save a preference', 'scegliere servizi extra', 'select extra services'],
+  switch: ['attivare una preferenza', 'toggle a preference', 'applicare subito una preferenza', 'apply a setting immediately'],
+  table: ['cercare in un elenco', 'search a list', 'cercare tra le righe', 'search rows', 'ordinare righe', 'sort rows'],
+  card: ['confrontare offerte', 'compare offers'],
+  dialog: ['modificare in un dialogo', 'edit in a dialog'],
+  kpi: ['leggere indicatori', 'read key figures', 'mostrare una metrica', 'show a metric', 'dashboard'],
+  assistant: ['consultare un assistente', 'ask an assistant', 'chiedere aiuto', 'ask for help', 'chat'],
+  upload: ['allegare un file', 'attach a file'],
+};
+
+// Read the checked examples once. A binding can be an event or a property such as rowKey.
+function apiNames(source) {
+  const imports = [...source.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"]@keanui\//g)]
+    .flatMap(([,names]) => names.split(',').map(name => name.trim()));
+  const selectors = source.match(/\bkeanu(?:-[\w-]+|[A-Z]\w*)/g) ?? [];
+  return [...imports, ...selectors].map(normalize);
+}
+
+const componentIndex = components.map(item => {
+  const {id,it,en} = item;
+  const names = [id,it[0],en[0],bindings[id].angular,bindings[id].react,...(tasks[id] ?? [])].map(normalize);
+  if (tags[id]) names.push('keanu-web-' + tags[id]);
+  const apis = [...apiNames(item.angular), ...apiNames(item.react)];
+  // Login imports Carousel, but a search for KeanuCarousel should open Carousel itself.
+  names.push(...apis.filter(api => api.replace(/^keanu/,'').replaceAll('-','') === id.replaceAll('-','')));
+  const keywords = normalize([...names,...apis,it[1],en[1],...guidance[id].when].join(' '));
+  return {id,it,en,group:item.group,names,keywords};
+});
+
+const integrations = Object.entries(recipes).map(([recipe,sources]) => ({
+  recipe, lead:[...sources.lead,...(tasks[recipe] ?? [])].map(normalize),
+  angular:apiNames(sources.angular), react:apiNames(sources.react),
+}));
+
+// Treat pasted markup as text and keep attribute values out of the inventory URL.
+function searchTerm(input) {
+  const tag = input.match(/^<([\w-]+)\b([^>]*)/);
+  if (tag) {
+    if (/^keanu-|^[A-Z]/.test(tag[1])) return tag[1];
+    return tag[2].match(/\bkeanu[A-Z]\w*/)?.[0] ?? tag[2].match(/\bkeanu-[\w-]+/)?.[0] ?? tag[1];
+  }
+  return input.match(/^\w*\[(keanu\w+)\]$/i)?.[1] ??
+    input.match(/^import\s*\{\s*(\w+)/)?.[1] ?? input.replace(/\(\)$/,'');
+}
+
 function searchBox({groups,t,state,view,url,link,rows}) {
   const search = $('#search');
   const results = $('#results');
-  const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const art = {button:'button',sidebar:'panel',table:'table',switch:'switch',assistant:'spark'};
-  function keywords(item) {
-    const binding = bindings[item.id];
-    const tag = tags[item.id];
-    return normalize([item.id, ...item.en, ...item.it, ...guidance[item.id].when,
-      binding.angular, binding.react, tag ? 'keanu-web-' + tag : ''].join(' '));
-  }
   function filter() {
-    const term = normalize(search.value.trim());
+    const query = searchTerm(search.value.trim());
+    const term = normalize(query);
+    const words = term.split(/\s+/);
     $('#quick').hidden = Boolean(term);
     $('#rail-links').scrollTop = 0;
     // A neighbouring guide might mention this name. Keep Enter on the requested component.
-    const exact = term && components.find(item =>
-      [item.id, item.en[0], item.it[0]].some(name=>normalize(name) === term));
+    const exact = term && componentIndex.find(item => item.names.includes(term));
     const ordered = exact ? [exact.group, ...groups.filter(group=>group !== exact.group)] : groups;
     results.innerHTML = ordered.map(group=>{
-      const items = components.filter(item=>item.group === group &&
-        keywords(item).includes(term));
+      const items = componentIndex.filter(item=>item.group === group &&
+        words.every(word => item.keywords.includes(word)));
       if (!items.length) return '';
       if (exact && exact.group === group) items.unshift(...items.splice(items.indexOf(exact), 1));
       const open = term || !collapsed.has(group) || items.some(item=>item.id===view);
@@ -108,15 +153,17 @@ function searchBox({groups,t,state,view,url,link,rows}) {
         results.insertAdjacentHTML(exact ? 'beforeend' : 'afterbegin',`<a class="to-index" href="${destination}">
           ${glyph(assistant ? 'spark' : 'panel')}${t(style)}<small>${t('style')}</small></a>`);
       }
-      // Search the API names that actually appear in the compiled integrations.
-      for (const [recipe,sources] of Object.entries(recipes)) {
-        const match = [state.framework, state.framework==='react'?'angular':'react'].find(framework =>
-          [...sources[framework].matchAll(/import\s*\{([^}]+)\}\s*from '@keanui\//g)]
-            .some(([,apis])=>apis.split(',').some(api=>normalize(api.trim()).includes(term))));
-        if (!match && (term.length < 3 || !sources.lead.some(text=>normalize(text).includes(term)))) continue;
+      const frameworks = [state.framework, state.framework==='react'?'angular':'react'];
+      for (const sources of integrations) {
+        const {recipe} = sources;
+        const api = frameworks.find(framework => sources[framework].includes(term));
+        const match = api ?? frameworks.find(framework => sources[framework].some(name=>name.includes(term)));
+        if (!match && (term.length < 3 || !sources.lead.some(text=>text.includes(term)))) continue;
         const framework = match ?? state.framework;
         const href = url('setup',{framework,recipe});
-        results.insertAdjacentHTML('beforeend',`<a class="to-index" href="${href}">
+        // The MCP recipe also imports the assistant hooks. Prefer the general integration.
+        const first = api && !exact && recipe !== 'mcp';
+        results.insertAdjacentHTML(first ? 'afterbegin' : 'beforeend',`<a class="to-index" href="${href}">
           ${glyph('code')}${t(recipe)}<small>${t(framework)}</small></a>`);
       }
       if (term.length >= 3 && 'keanu-refactor refactoring frontend'.includes(term)) {
@@ -124,7 +171,7 @@ function searchBox({groups,t,state,view,url,link,rows}) {
       }
       const matches = rows.filter(row=>normalize(row.keywords).includes(term));
       if (matches.length) {
-        results.insertAdjacentHTML('beforeend',`<a class="to-index" href="${url('inventory',{find:search.value.trim().slice(0,120),category:'all',availability:'all'})}">${glyph('inventory')}${t('inventory')}<small>${matches.length}</small></a>`);
+        results.insertAdjacentHTML('beforeend',`<a class="to-index" href="${url('inventory',{find:query.slice(0,120),category:'all',availability:'all'})}">${glyph('inventory')}${t('inventory')}<small>${matches.length}</small></a>`);
       }
     }
     if (!results.childElementCount) results.textContent = t('empty');
@@ -172,11 +219,12 @@ export function navigation(context) {
     </div>`;
   $('#rail').setAttribute('aria-label',t('browse'));
   $('#rail').innerHTML = `<div class="search">${glyph('search')}
-    <input type="search" id="search" autocomplete="off" placeholder="${t('search')}" aria-label="${t('search')}" aria-controls="results" aria-keyshortcuts="Control+k Meta+k">
+    <input type="search" id="search" autocomplete="off" placeholder="${t('search')}" aria-label="${t('searchLabel')}" aria-controls="results" aria-keyshortcuts="Control+k Meta+k">
     <kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></div>
     <div id="rail-links"><div id="quick">
       ${nav}
-      ${link('overview',glyph('grid')+t('overview')+`<small>${components.length}</small>`)}
+      ${link('overview',glyph('grid')+t('catalogueEntries')+`<small>${components.length}</small>`)}
+      ${link('list',glyph('list')+t('myList')+'<small><span id="list-count">0</span></small>')}
       ${link('saved',glyph('star')+t('saved')+`<small id="saved-count">${saved.size}</small>`)}
       ${link('inventory',glyph('inventory')+t('inventory')+`<small>${rows.length}</small>`)}
     </div><div id="results"></div></div>

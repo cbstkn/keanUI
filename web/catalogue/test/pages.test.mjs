@@ -200,6 +200,7 @@ test('six directions compare matching live examples and preserve the AI-native s
     const tile = page.locator('.tile:has(.preset.' + style + ')');
     const compare = tile.locator('a[href*="mode=compare"]');
     assert.ok((await compare.boundingBox()).height >= 44);
+    assert.ok((await compare.getAttribute('aria-label')).includes((await compare.innerText()).trim()));
     assert.ok((await compare.getAttribute('href')).includes('style=' + style));
     assert.ok((await tile.locator('p').innerText()).length > 32);
   }
@@ -385,6 +386,7 @@ test('quick search resolves a named hook in the correct adapter and keeps a port
   assert.match(await page.locator('pre').innerText(), /useDataTable/);
   await page.reload();
   await page.locator('#bar [data-framework=angular]').click();
+  await page.locator('main[data-view=setup] pre', {hasText:'injectDataTable'}).waitFor();
   assert.match(await page.locator('pre').innerText(), /injectDataTable/);
   await page.goto(url + '#inventory?lang=en&find=validation');
   await page.locator('[data-inventory][data-coverage=shared] a[href*="recipe=validation"]:visible').first().click();
@@ -500,8 +502,10 @@ test('new page and component examples open from quick search with shareable vari
         assert.equal(await input.getAttribute('type'), 'password');
         await input.fill('fictional');
         await field.getByRole('button', { name: 'Show password' }).click();
+        await field.locator('input[type=text]').waitFor();
         assert.equal(await input.getAttribute('type'), 'text');
         await field.getByRole('button', { name: 'Hide password' }).click();
+        await field.locator('input[type=password]').waitFor();
         assert.equal(await input.getAttribute('type'), 'password');
         assert.equal(await input.inputValue(), 'fictional');
       }
@@ -519,4 +523,131 @@ test('new page and component examples open from quick search with shareable vari
       }
     }
   }
+});
+
+test('the 12 foundations use real, windowed examples and the same route as the detail', async () => {
+  await page.setViewportSize({width: 1330, height: 780});
+  for (const framework of ['angular','react']) {
+    await page.goto(url + '#overview?group=essentials&lang=en&framework='+framework+'&style=print&density=compact&theme=dark');
+    await page.locator('main[data-view=overview]').waitFor();
+    assert.equal(await page.locator('.grid .tile').count(), 12);
+    const sample = page.locator('[data-sample=button] iframe');
+    const control = sample.contentFrame().locator('main button');
+    await control.first().waitFor();
+    assert.equal(await control.count(), 1);
+    assert.match(await control.innerText(), /New project/);
+    const src = await sample.getAttribute('src');
+    assert.match(src, new RegExp('examples/' + framework + '/en/'));
+    for (const option of ['style=print','density=compact','theme=dark']) assert.ok(src.includes(option));
+    await page.locator('.grid [data-id=button]').click();
+    await page.locator('main[data-view=button] #preview').waitFor();
+    assert.equal(await page.locator('#preview').getAttribute('src'), src);
+  }
+  await page.goto(url + '#overview');
+  await page.locator('[data-sample=button] iframe').waitFor();
+  assert.equal(await page.locator('[data-sample]').count(), 42);
+  assert.ok(await page.locator('[data-sample] iframe').count() < 42);
+  const last = page.locator('[data-sample]').last();
+  await last.scrollIntoViewIfNeeded();
+  await last.locator('iframe').waitFor();
+  await page.locator('[data-sample=button] iframe').waitFor({state:'detached'});
+  await page.locator('[data-display=list]').click();
+  await page.locator('.catalogue-list').waitFor();
+  assert.equal(await page.locator('main iframe').count(), 0);
+});
+
+test('page thumbnails fit the non-scrolling sample window', async () => {
+  await page.setViewportSize({width:1440,height:940});
+  await page.goto(url + '#overview?group=pages');
+  for (const id of ['login-page','courtesy-page']) {
+    const example = page.frameLocator(`[data-sample="${id}"] iframe`).locator('main[data-example]');
+    await example.waitFor();
+    const overflow = await example.evaluate(async () => {
+      await document.fonts.ready;
+      const root = document.documentElement;
+      return Math.max(root.scrollHeight - root.clientHeight, root.scrollWidth - root.clientWidth);
+    });
+    assert.ok(overflow <= 2, id + ' overflows by ' + overflow + 'px');
+  }
+});
+
+test('disabled settings survive the code tab in both adapters', async () => {
+  for (const framework of ['angular','react']) {
+    for (const id of ['button','field','switch','password-field','choice','choices','segmented-control']) {
+      await page.goto(url + '#' + id + '?framework='+framework+'&mode=code&disabled=true');
+      const code = page.locator('main[data-view="'+id+'"] pre');
+      await code.waitFor();
+      assert.match(await code.innerText(), /\bdisabled\b/, framework + ' ' + id);
+    }
+  }
+});
+
+test('adding a configured example creates a list entry without saving a favourite', async () => {
+  await page.setViewportSize({width: 320,height: 800});
+  await page.goto(url + '#button?lang=en&disabled=true&framework=react');
+  await page.locator('main[data-view=button]').waitFor();
+  assert.equal(await page.locator('[data-add=button]').count(),1);
+  await page.locator('[data-add=button]').click();
+  assert.equal(await page.locator('#list-count').textContent(), '1');
+  assert.equal(await page.locator('main').getByRole('link', {name:/My list.*1/}).count(), 1);
+  assert.equal(await page.locator('[data-save=button]').getAttribute('aria-pressed'),'false');
+  await page.locator('main [href^="#list"]').first().click();
+  await page.locator('main[data-view=list]').waitFor();
+  await page.reload();
+  await page.locator('main[data-view=list]').waitFor();
+  assert.equal(await page.locator('#list-count').textContent(), '1');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth));
+  assert.match(await page.locator('main').innerText(),/Button/i);
+  assert.match(await page.locator('#list-output').innerText(), /<Button disabled/);
+});
+
+test('overview ignores detail-only controls when building samples and links', async () => {
+  await page.goto(url + '#overview?group=forms&disabled=true');
+  const src = await page.locator('[data-sample=switch]').getAttribute('data-src');
+  await page.locator('.grid [data-id=switch]').click();
+  assert.equal(await page.locator('#preview').getAttribute('src'), src);
+});
+
+test('compact header links keep 44px touch targets', async () => {
+  await page.goto(url + '#overview?display=list');
+  for (const width of [320,1111,1440]) {
+    await page.setViewportSize({width,height:800});
+    const sizes = await page.locator('#bar a:visible, #bar button:visible').evaluateAll(nodes =>
+      nodes.filter(node => node.offsetWidth < 44 || node.offsetHeight < 44).map(node => node.outerHTML.slice(0,90)));
+    assert.deepEqual(sizes, [], String(width));
+    assert.ok(await page.evaluate(() => document.querySelector('#bar').scrollWidth <= window.innerWidth));
+  }
+});
+
+test('back from a component restores the current tile at phone width', async () => {
+  await page.setViewportSize({width:320,height:740});
+  await page.goto(url + '#overview?group=actions');
+  const tile = page.locator('.grid [data-id=copy-feedback]');
+  await tile.scrollIntoViewIfNeeded();
+  const top = await page.evaluate(() => window.scrollY);
+  assert.ok(top > 0);
+  await tile.click();
+  await page.locator('main[data-view=copy-feedback]').waitFor();
+  await page.goBack();
+  await tile.waitFor();
+  assert.equal(await page.evaluate(() => window.scrollY), top);
+  assert.ok(await tile.evaluate(el => el === document.activeElement));
+  await tile.click();
+  await page.locator('.trail a[href^="#overview"]').first().click();
+  await page.locator('main[data-view=overview]').waitFor();
+  assert.equal(await page.evaluate(() => window.scrollY), 0);
+  assert.ok(await page.locator('main').evaluate(el => el === document.activeElement));
+});
+
+test('HTML snippets use the documented subset and keep disabled controls disabled', async () => {
+  await page.goto(url + '#button?lang=en&disabled=true');
+  await page.locator('main[data-view=button]').waitFor();
+  assert.equal(await page.locator('[data-mode=html]').count(),1);
+  await page.locator('[data-mode=html]').click();
+  await page.locator('pre').waitFor();
+  assert.match(await page.locator('pre').innerText(), /<keanu-web-button\b[^>]*disabled/);
+  await page.goto(url+'#dialog?mode=html');
+  await page.locator('main[data-view=dialog]').waitFor();
+  assert.equal(await page.locator('[data-mode=html]').count(),0);
+  assert.equal(await page.locator('#preview').count(),1);
 });
