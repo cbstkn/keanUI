@@ -55,6 +55,33 @@
         <keanu-web-progress label="Ore pianificate" data-en-label="Scheduled hours" value="72" percentage></keanu-web-progress>
       </section>
     </div>
+    <details data-inputs>
+      <summary data-en="Project scheduling">Pianificazione progetto</summary>
+      <div class="inputs">
+        <keanu-web-select label="Progetto" data-en-label="Project" value="ny"
+          config='{"options":[{"value":"ny","label":"North Yard","tone":"success","meta":"NY-12"},{"value":"hf","label":"Harbour","tone":"warning","meta":"HF-04"}]}'></keanu-web-select>
+        <keanu-web-combobox label="Cliente" data-en-label="Client" value="hc" allow-create
+          config='{"options":[{"value":"hc","label":"Harbour Council"},{"value":"he","label":"Harrow Estates"}]}'></keanu-web-combobox>
+        <keanu-web-multiselect label="Assegnatari" data-en-label="Assignees" value='["ar"]'
+          placeholder="Aggiungi persone" data-en-placeholder="Add people"
+          config='{"options":[{"value":"ar","label":"Ada Rossi","avatar":"AR"},{"value":"tl","label":"Teo Lind","avatar":"TL"}]}'></keanu-web-multiselect>
+        <keanu-web-tag-input label="Etichette" data-en-label="Labels" value='["fase 2"]' data-en-value='["phase 2"]'
+          placeholder="Aggiungi etichetta" data-en-placeholder="Add a label"></keanu-web-tag-input>
+        <keanu-web-number-input label="Dimensione squadra" data-en-label="Crew size" value="12" min="1" max="40"></keanu-web-number-input>
+        <keanu-web-otp-input label="Codice di accesso" data-en-label="Access code" length="6"></keanu-web-otp-input>
+        <keanu-web-date-picker label="Scadenza" data-en-label="Due date" value="2026-12-14"></keanu-web-date-picker>
+        <keanu-web-date-range-picker label="Periodo" data-en-label="Period" value='["2026-11-24","2026-12-09"]'></keanu-web-date-range-picker>
+        <keanu-web-time-picker label="Orario di arrivo" data-en-label="Arrival time" value="08:30"></keanu-web-time-picker>
+        <keanu-web-slider label="Margine" data-en-label="Contingency" unit="%" min="0" max="20" value="7.5" step="0.5"
+          config='{"marks":[0,5,10,15,20]}'></keanu-web-slider>
+        <keanu-web-range-slider label="Budget" value="[30,90]" min="0" max="200" unit="€k"
+          config='{"marks":[0,100,200]}'></keanu-web-range-slider>
+        <keanu-web-toggle label="Condividi con la squadra" data-en-label="Share with crew" value="true"></keanu-web-toggle>
+        <keanu-web-toggle-group label="Vista" data-en-label="View" value='["list"]'
+          config='{"options":[{"value":"list","label":"Elenco"},{"value":"board","label":"Bacheca"}]}'
+          data-en-config='{"options":[{"value":"list","label":"List"},{"value":"board","label":"Board"}]}'></keanu-web-toggle-group>
+      </div>
+    </details>
     <details>
       <summary data-en="Use in plain HTML">Usa in HTML</summary>
       <p data-en="Copy elements.css and elements.mjs next to your HTML file.">Copia elements.css ed elements.mjs accanto al tuo file HTML.</p>

@@ -34,6 +34,14 @@ node -e 'const g=require("./web/catalogue/dist/guide.json"), c=g.components.fiel
 
 Check `automatic` and `host` before wiring callbacks. Copy `adapters[framework].code` with its imports and use `setup[framework]` once. Open `preview` relative to the catalogue. For HTML require an explicit `adapters.html` entry, use its tag with both assets and check native attributes in the HTML guide. For validated fields inspect `recipes.validation` for required, minimum length, custom and async rules. Check server validation too.
 
+### Shared inputs
+
+Open `#inputs` to try the 13 interactive controls together. Use `#overview?group=forms` for individual form cards. The catalogue has 55 live examples, 12 essentials and 27 HTML tags. Historical screenshots remain in the repository as design references.
+
+- Use `Select` for one known value, `Combobox` for local search and optional creation, `Multiselect` for a set of known values and `TagInput` for free entry. Keep option IDs stable and translate labels.
+- Use `NumberInput` for precise entry, `Slider` for one bounded number and `RangeSlider` for a pair. Keep `OtpInput` values as digit strings. Use `DatePicker`, `DateRangePicker` and `TimePicker` for calendar dates, a date pair and local time. `Toggle` takes a boolean and `ToggleGroup` takes an array even in single-selection mode.
+- Check `web/core/ui-inputs/README.md` for value shapes. Angular uses `<keanu-select label="Project" [config]="config" [(value)]="project" />` with `KeanuSelect` and `config = { options }`. React uses `<Select label="Project" options={options} value={project} onValueChange={setProject} />` under `UiProvider`. HTML uses `keanu-web-select` with JSON `config` and a bubbling `change` carrying the value in `event.detail`.
+
 ## Start with the smallest API
 
 Use the native control or ready component for simple content. For interactions read `web/controllers.md` and the checked examples in `web/catalogue/site/recipes.mjs`. Mount a controller at the feature owner. Keep its configuration stable, change data through its methods and let the framework unsubscribe on teardown.

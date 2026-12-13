@@ -4,7 +4,14 @@ const sheet = (automatic, host) => entry('inject(KeanuSheets)', 'useSheets()', a
 const feedback = (automatic, host) => entry('inject(KeanuFeedback)', 'useFeedback()', automatic, host);
 const input = (kind, automatic, host) => entry(kind, kind, automatic, host, 'validation');
 
+import { names } from './inputs.mjs';
+
 export const bindings = {
+  ...Object.fromEntries(Object.entries(names).map(([id, name]) => [id, entry('keanu-' + id, name,
+    ['Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.', 'Updates the value by keyboard or pointer and reports the selection to the form.'],
+    ['Collega il valore al modulo e convalidalo prima di salvarlo.', 'Bind the value to the form and validate it before saving.'],
+    id === 'combobox' ? 'lookup' : 'validation')])),
+
   'login-page': entry('keanu-login-page', 'LoginPage',
     ['Segnala i campi obbligatori, mostra o nasconde la password e la cancella dopo l’invio.', 'Validates required fields, toggles password visibility and clears the password on submit.'],
     ['Collega authenticate al servizio di accesso. Non salvare le credenziali. Mostra un errore generico se l’accesso fallisce.', 'Connect authenticate to your sign-in service. Never store credentials. Show a generic error if sign-in fails.']),

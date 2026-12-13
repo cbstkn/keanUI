@@ -287,7 +287,41 @@ ${collection ? 'readonly slides = ' + slides + ';\n' : ''}recover() { ${command}
 
 }
 
+import { inputs, names } from './inputs.mjs';
+
+function inputExample(id, it, en) {
+  const {label, value, config} = inputs[id];
+  const type = Array.isArray(value)
+    ? id === 'date-range-picker' ? 'readonly [string, string]' : id === 'range-slider' ? 'readonly [number, number]' : 'readonly string[]'
+    : id === 'number-input' ? 'number | null' : typeof value;
+  const name = names[id];
+  const options = JSON.stringify(config, null, 2).replace(/"([a-zA-Z]+)":/g, '$1:');
+  const initial = JSON.stringify(value);
+  return {
+    id, group:'forms', it, en,
+    angular: angular('Keanu' + name,
+      `<keanu-${id} label="${label}" name="${id}" [config]="config" [(value)]="value" />`,
+      `value: ${type} = ${initial};\nreadonly config = ${options} as const;`),
+    react: react(name, `<${name} label="${label}" name="${id}" {...config} value={value} onValueChange={setValue} />`,
+      `const [value, setValue] = useState<${type}>(${initial});\nconst config = ${options} as const;`),
+  };
+}
+
 export const components = [
+  inputExample('select', ['Elenco a discesa', 'Scegli un progetto da un elenco raggruppato.'], ['Select', 'Choose a project from a grouped list.']),
+  inputExample('combobox', ['Ricerca con suggerimenti', 'Cerca un cliente e aggiungilo se manca.'], ['Combobox', 'Find a client and add a missing name.']),
+  inputExample('multiselect', ['Selezione multipla', 'Assegna più persone e rimuovile singolarmente.'], ['Multiselect', 'Assign several people and remove them individually.']),
+  inputExample('tag-input', ['Campo etichette', 'Crea, convalida e rimuovi etichette.'], ['Tag input', 'Create, validate and remove tags.']),
+  inputExample('number-input', ['Campo numerico', 'Regola una quantità con unità e limiti.'], ['Number input', 'Adjust a quantity with units and bounds.']),
+  inputExample('otp-input', ['Codice monouso', 'Digita o incolla le cifre di un codice.'], ['OTP input', 'Type or paste a one-time code.']),
+  inputExample('date-picker', ['Selettore di data', 'Scegli un giorno dal calendario.'], ['Date picker', 'Pick a single day on a calendar.']),
+  inputExample('date-range-picker', ['Intervallo di date', 'Confronta due mesi e conferma un periodo.'], ['Date range picker', 'Compare two months and confirm a period.']),
+  inputExample('time-picker', ['Selettore di orario', 'Scegli un orario a intervalli regolari.'], ['Time picker', 'Choose a time at regular intervals.']),
+  inputExample('slider', ['Cursore', 'Trascina un valore lungo una scala graduata.'], ['Slider', 'Drag a value along a graduated scale.']),
+  inputExample('range-slider', ['Cursore per intervalli', 'Imposta un budget minimo e massimo.'], ['Range slider', 'Set a minimum and maximum budget.']),
+  inputExample('toggle', ['Pulsante a due stati', 'Attiva o disattiva un filtro.'], ['Toggle', 'Turn a filter on or off.']),
+  inputExample('toggle-group', ['Gruppo di pulsanti', 'Cambia vista o densità in una barra di pulsanti.'], ['Toggle group', 'Change view or density in a row of buttons.']),
+
   {
     id: 'login-page', group: 'pages',
     it: ['Pagina di accesso', 'Accedi con nome utente e password. Nella demo usa solo dati inventati.'],

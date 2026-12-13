@@ -12,6 +12,552 @@
     "html": "<link rel=\"stylesheet\" href=\"./elements.css\">\n<script type=\"module\" src=\"./elements.mjs\"></script>"
   },
   "components": {
+    "select": {
+      "group": "forms",
+      "it": {
+        "name": "Elenco a discesa",
+        "purpose": "Scegli un progetto da un elenco raggruppato.",
+        "when": "Usalo con opzioni note. Se sono molte, offri una ricerca.",
+        "automatic": "Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.",
+        "host": "Collega il valore al modulo e convalidalo prima di salvarlo."
+      },
+      "en": {
+        "name": "Select",
+        "purpose": "Choose a project from a grouped list.",
+        "when": "Use for a known set of options. Offer search for longer lists.",
+        "automatic": "Updates the value by keyboard or pointer and reports the selection to the form.",
+        "host": "Bind the value to the form and validate it before saving."
+      },
+      "related": "combobox",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-select",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuSelect } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuSelect],\n  template: `\n    <keanu-select label=\"Project\" name=\"select\" [config]=\"config\" [(value)]=\"value\" />\n  `\n})\nexport class Example {\n  value: string = \"HF-04\";\n  readonly config = {\n    open: true,\n    activeIndex: 2,\n    options: [\n      {\n        label: \"North yard extension\",\n        value: \"NY-12\",\n        meta: \"NY-12\",\n        group: \"Active\",\n        tone: \"success\"\n      },\n      {\n        label: \"Harbour front offices\",\n        value: \"HF-04\",\n        meta: \"HF-04\",\n        group: \"Active\",\n        tone: \"success\"\n      },\n      {\n        label: \"Old mill conversion\",\n        value: \"OM-07\",\n        meta: \"OM-07\",\n        group: \"Active\",\n        tone: \"warning\"\n      },\n      {\n        label: \"West school annex\",\n        value: \"WS-02\",\n        meta: \"WS-02\",\n        group: \"Closed\",\n        tone: \"muted\",\n        disabled: true\n      }\n    ]\n  } as const;\n}",
+          "preview": "#select?framework=angular"
+        },
+        "react": {
+          "binding": "Select",
+          "code": "import { useState } from 'react';\nimport { Select } from '@keanui/ui-react';\n\nexport function Example() {\n  const [value, setValue] = useState<string>(\"HF-04\");\n  const config = {\n    open: true,\n    activeIndex: 2,\n    options: [\n      {\n        label: \"North yard extension\",\n        value: \"NY-12\",\n        meta: \"NY-12\",\n        group: \"Active\",\n        tone: \"success\"\n      },\n      {\n        label: \"Harbour front offices\",\n        value: \"HF-04\",\n        meta: \"HF-04\",\n        group: \"Active\",\n        tone: \"success\"\n      },\n      {\n        label: \"Old mill conversion\",\n        value: \"OM-07\",\n        meta: \"OM-07\",\n        group: \"Active\",\n        tone: \"warning\"\n      },\n      {\n        label: \"West school annex\",\n        value: \"WS-02\",\n        meta: \"WS-02\",\n        group: \"Closed\",\n        tone: \"muted\",\n        disabled: true\n      }\n    ]\n  } as const;\n  return (\n    <Select label=\"Project\" name=\"select\" {...config} value={value} onValueChange={setValue} />\n  );\n}",
+          "preview": "#select?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-select",
+          "code": "<keanu-web-select label=\"Project\" name=\"select\" value='HF-04'\n  config='{\"open\":true,\"activeIndex\":2,\"options\":[{\"label\":\"North yard extension\",\"value\":\"NY-12\",\"meta\":\"NY-12\",\"group\":\"Active\",\"tone\":\"success\"},{\"label\":\"Harbour front offices\",\"value\":\"HF-04\",\"meta\":\"HF-04\",\"group\":\"Active\",\"tone\":\"success\"},{\"label\":\"Old mill conversion\",\"value\":\"OM-07\",\"meta\":\"OM-07\",\"group\":\"Active\",\"tone\":\"warning\"},{\"label\":\"West school annex\",\"value\":\"WS-02\",\"meta\":\"WS-02\",\"group\":\"Closed\",\"tone\":\"muted\",\"disabled\":true}]}'></keanu-web-select>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "combobox": {
+      "group": "forms",
+      "it": {
+        "name": "Ricerca con suggerimenti",
+        "purpose": "Cerca un cliente e aggiungilo se manca.",
+        "when": "Usala per cercare tra nomi o codici digitando.",
+        "automatic": "Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.",
+        "host": "Collega il valore al modulo e convalidalo prima di salvarlo."
+      },
+      "en": {
+        "name": "Combobox",
+        "purpose": "Find a client and add a missing name.",
+        "when": "Use when people can type part of a name or code.",
+        "automatic": "Updates the value by keyboard or pointer and reports the selection to the form.",
+        "host": "Bind the value to the form and validate it before saving."
+      },
+      "related": "select",
+      "recipe": "lookup",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-combobox",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuCombobox } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuCombobox],\n  template: `\n    <keanu-combobox label=\"Client\" name=\"combobox\" [config]=\"config\" [(value)]=\"value\" />\n  `\n})\nexport class Example {\n  value: string = \"\";\n  readonly config = {\n    open: true,\n    query: \"Har\",\n    allowCreate: true,\n    optionName: \"clients\",\n    options: [\n      {\n        value: \"hc\",\n        label: \"Harbour Council\",\n        meta: \"12\"\n      },\n      {\n        value: \"he\",\n        label: \"Harrow Estates\",\n        meta: \"3\"\n      },\n      {\n        value: \"lh\",\n        label: \"Lakehart Housing\",\n        meta: \"1\"\n      },\n      {\n        value: \"nw\",\n        label: \"Northwind\"\n      },\n      {\n        value: \"wm\",\n        label: \"West Mill\"\n      },\n      {\n        value: \"Abbey-Studios\",\n        label: \"Abbey Studios\"\n      },\n      {\n        value: \"Abbey-Group\",\n        label: \"Abbey Group\"\n      },\n      {\n        value: \"Abbey-Works\",\n        label: \"Abbey Works\"\n      },\n      {\n        value: \"Brookfield-Studios\",\n        label: \"Brookfield Studios\"\n      },\n      {\n        value: \"Brookfield-Group\",\n        label: \"Brookfield Group\"\n      },\n      {\n        value: \"Brookfield-Works\",\n        label: \"Brookfield Works\"\n      },\n      {\n        value: \"Cedar-Studios\",\n        label: \"Cedar Studios\"\n      },\n      {\n        value: \"Cedar-Group\",\n        label: \"Cedar Group\"\n      },\n      {\n        value: \"Cedar-Works\",\n        label: \"Cedar Works\"\n      },\n      {\n        value: \"Dale-Studios\",\n        label: \"Dale Studios\"\n      },\n      {\n        value: \"Dale-Group\",\n        label: \"Dale Group\"\n      },\n      {\n        value: \"Dale-Works\",\n        label: \"Dale Works\"\n      },\n      {\n        value: \"Eastgate-Studios\",\n        label: \"Eastgate Studios\"\n      },\n      {\n        value: \"Eastgate-Group\",\n        label: \"Eastgate Group\"\n      },\n      {\n        value: \"Eastgate-Works\",\n        label: \"Eastgate Works\"\n      },\n      {\n        value: \"Elm-Studios\",\n        label: \"Elm Studios\"\n      },\n      {\n        value: \"Elm-Group\",\n        label: \"Elm Group\"\n      },\n      {\n        value: \"Elm-Works\",\n        label: \"Elm Works\"\n      },\n      {\n        value: \"Fox-Studios\",\n        label: \"Fox Studios\"\n      },\n      {\n        value: \"Fox-Group\",\n        label: \"Fox Group\"\n      },\n      {\n        value: \"Fox-Works\",\n        label: \"Fox Works\"\n      },\n      {\n        value: \"Grove-Studios\",\n        label: \"Grove Studios\"\n      },\n      {\n        value: \"Grove-Group\",\n        label: \"Grove Group\"\n      },\n      {\n        value: \"Grove-Works\",\n        label: \"Grove Works\"\n      },\n      {\n        value: \"Haven-Studios\",\n        label: \"Haven Studios\"\n      },\n      {\n        value: \"Haven-Group\",\n        label: \"Haven Group\"\n      },\n      {\n        value: \"Haven-Works\",\n        label: \"Haven Works\"\n      },\n      {\n        value: \"Hill-Studios\",\n        label: \"Hill Studios\"\n      },\n      {\n        value: \"Hill-Group\",\n        label: \"Hill Group\"\n      },\n      {\n        value: \"Hill-Works\",\n        label: \"Hill Works\"\n      },\n      {\n        value: \"Ivy-Studios\",\n        label: \"Ivy Studios\"\n      },\n      {\n        value: \"Ivy-Group\",\n        label: \"Ivy Group\"\n      },\n      {\n        value: \"Ivy-Works\",\n        label: \"Ivy Works\"\n      },\n      {\n        value: \"Juniper-Studios\",\n        label: \"Juniper Studios\"\n      },\n      {\n        value: \"Juniper-Group\",\n        label: \"Juniper Group\"\n      },\n      {\n        value: \"Juniper-Works\",\n        label: \"Juniper Works\"\n      }\n    ]\n  } as const;\n}",
+          "preview": "#combobox?framework=angular"
+        },
+        "react": {
+          "binding": "Combobox",
+          "code": "import { useState } from 'react';\nimport { Combobox } from '@keanui/ui-react';\n\nexport function Example() {\n  const [value, setValue] = useState<string>(\"\");\n  const config = {\n    open: true,\n    query: \"Har\",\n    allowCreate: true,\n    optionName: \"clients\",\n    options: [\n      {\n        value: \"hc\",\n        label: \"Harbour Council\",\n        meta: \"12\"\n      },\n      {\n        value: \"he\",\n        label: \"Harrow Estates\",\n        meta: \"3\"\n      },\n      {\n        value: \"lh\",\n        label: \"Lakehart Housing\",\n        meta: \"1\"\n      },\n      {\n        value: \"nw\",\n        label: \"Northwind\"\n      },\n      {\n        value: \"wm\",\n        label: \"West Mill\"\n      },\n      {\n        value: \"Abbey-Studios\",\n        label: \"Abbey Studios\"\n      },\n      {\n        value: \"Abbey-Group\",\n        label: \"Abbey Group\"\n      },\n      {\n        value: \"Abbey-Works\",\n        label: \"Abbey Works\"\n      },\n      {\n        value: \"Brookfield-Studios\",\n        label: \"Brookfield Studios\"\n      },\n      {\n        value: \"Brookfield-Group\",\n        label: \"Brookfield Group\"\n      },\n      {\n        value: \"Brookfield-Works\",\n        label: \"Brookfield Works\"\n      },\n      {\n        value: \"Cedar-Studios\",\n        label: \"Cedar Studios\"\n      },\n      {\n        value: \"Cedar-Group\",\n        label: \"Cedar Group\"\n      },\n      {\n        value: \"Cedar-Works\",\n        label: \"Cedar Works\"\n      },\n      {\n        value: \"Dale-Studios\",\n        label: \"Dale Studios\"\n      },\n      {\n        value: \"Dale-Group\",\n        label: \"Dale Group\"\n      },\n      {\n        value: \"Dale-Works\",\n        label: \"Dale Works\"\n      },\n      {\n        value: \"Eastgate-Studios\",\n        label: \"Eastgate Studios\"\n      },\n      {\n        value: \"Eastgate-Group\",\n        label: \"Eastgate Group\"\n      },\n      {\n        value: \"Eastgate-Works\",\n        label: \"Eastgate Works\"\n      },\n      {\n        value: \"Elm-Studios\",\n        label: \"Elm Studios\"\n      },\n      {\n        value: \"Elm-Group\",\n        label: \"Elm Group\"\n      },\n      {\n        value: \"Elm-Works\",\n        label: \"Elm Works\"\n      },\n      {\n        value: \"Fox-Studios\",\n        label: \"Fox Studios\"\n      },\n      {\n        value: \"Fox-Group\",\n        label: \"Fox Group\"\n      },\n      {\n        value: \"Fox-Works\",\n        label: \"Fox Works\"\n      },\n      {\n        value: \"Grove-Studios\",\n        label: \"Grove Studios\"\n      },\n      {\n        value: \"Grove-Group\",\n        label: \"Grove Group\"\n      },\n      {\n        value: \"Grove-Works\",\n        label: \"Grove Works\"\n      },\n      {\n        value: \"Haven-Studios\",\n        label: \"Haven Studios\"\n      },\n      {\n        value: \"Haven-Group\",\n        label: \"Haven Group\"\n      },\n      {\n        value: \"Haven-Works\",\n        label: \"Haven Works\"\n      },\n      {\n        value: \"Hill-Studios\",\n        label: \"Hill Studios\"\n      },\n      {\n        value: \"Hill-Group\",\n        label: \"Hill Group\"\n      },\n      {\n        value: \"Hill-Works\",\n        label: \"Hill Works\"\n      },\n      {\n        value: \"Ivy-Studios\",\n        label: \"Ivy Studios\"\n      },\n      {\n        value: \"Ivy-Group\",\n        label: \"Ivy Group\"\n      },\n      {\n        value: \"Ivy-Works\",\n        label: \"Ivy Works\"\n      },\n      {\n        value: \"Juniper-Studios\",\n        label: \"Juniper Studios\"\n      },\n      {\n        value: \"Juniper-Group\",\n        label: \"Juniper Group\"\n      },\n      {\n        value: \"Juniper-Works\",\n        label: \"Juniper Works\"\n      }\n    ]\n  } as const;\n  return (\n    <Combobox label=\"Client\" name=\"combobox\" {...config} value={value} onValueChange={setValue} />\n  );\n}",
+          "preview": "#combobox?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-combobox",
+          "code": "<keanu-web-combobox label=\"Client\" name=\"combobox\" value=''\n  config='{\"open\":true,\"query\":\"Har\",\"allowCreate\":true,\"optionName\":\"clients\",\"options\":[{\"value\":\"hc\",\"label\":\"Harbour Council\",\"meta\":\"12\"},{\"value\":\"he\",\"label\":\"Harrow Estates\",\"meta\":\"3\"},{\"value\":\"lh\",\"label\":\"Lakehart Housing\",\"meta\":\"1\"},{\"value\":\"nw\",\"label\":\"Northwind\"},{\"value\":\"wm\",\"label\":\"West Mill\"},{\"value\":\"Abbey-Studios\",\"label\":\"Abbey Studios\"},{\"value\":\"Abbey-Group\",\"label\":\"Abbey Group\"},{\"value\":\"Abbey-Works\",\"label\":\"Abbey Works\"},{\"value\":\"Brookfield-Studios\",\"label\":\"Brookfield Studios\"},{\"value\":\"Brookfield-Group\",\"label\":\"Brookfield Group\"},{\"value\":\"Brookfield-Works\",\"label\":\"Brookfield Works\"},{\"value\":\"Cedar-Studios\",\"label\":\"Cedar Studios\"},{\"value\":\"Cedar-Group\",\"label\":\"Cedar Group\"},{\"value\":\"Cedar-Works\",\"label\":\"Cedar Works\"},{\"value\":\"Dale-Studios\",\"label\":\"Dale Studios\"},{\"value\":\"Dale-Group\",\"label\":\"Dale Group\"},{\"value\":\"Dale-Works\",\"label\":\"Dale Works\"},{\"value\":\"Eastgate-Studios\",\"label\":\"Eastgate Studios\"},{\"value\":\"Eastgate-Group\",\"label\":\"Eastgate Group\"},{\"value\":\"Eastgate-Works\",\"label\":\"Eastgate Works\"},{\"value\":\"Elm-Studios\",\"label\":\"Elm Studios\"},{\"value\":\"Elm-Group\",\"label\":\"Elm Group\"},{\"value\":\"Elm-Works\",\"label\":\"Elm Works\"},{\"value\":\"Fox-Studios\",\"label\":\"Fox Studios\"},{\"value\":\"Fox-Group\",\"label\":\"Fox Group\"},{\"value\":\"Fox-Works\",\"label\":\"Fox Works\"},{\"value\":\"Grove-Studios\",\"label\":\"Grove Studios\"},{\"value\":\"Grove-Group\",\"label\":\"Grove Group\"},{\"value\":\"Grove-Works\",\"label\":\"Grove Works\"},{\"value\":\"Haven-Studios\",\"label\":\"Haven Studios\"},{\"value\":\"Haven-Group\",\"label\":\"Haven Group\"},{\"value\":\"Haven-Works\",\"label\":\"Haven Works\"},{\"value\":\"Hill-Studios\",\"label\":\"Hill Studios\"},{\"value\":\"Hill-Group\",\"label\":\"Hill Group\"},{\"value\":\"Hill-Works\",\"label\":\"Hill Works\"},{\"value\":\"Ivy-Studios\",\"label\":\"Ivy Studios\"},{\"value\":\"Ivy-Group\",\"label\":\"Ivy Group\"},{\"value\":\"Ivy-Works\",\"label\":\"Ivy Works\"},{\"value\":\"Juniper-Studios\",\"label\":\"Juniper Studios\"},{\"value\":\"Juniper-Group\",\"label\":\"Juniper Group\"},{\"value\":\"Juniper-Works\",\"label\":\"Juniper Works\"}]}'></keanu-web-combobox>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "multiselect": {
+      "group": "forms",
+      "it": {
+        "name": "Selezione multipla",
+        "purpose": "Assegna più persone e rimuovile singolarmente.",
+        "when": "Usala per più valori da un insieme di opzioni note.",
+        "automatic": "Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.",
+        "host": "Collega il valore al modulo e convalidalo prima di salvarlo."
+      },
+      "en": {
+        "name": "Multiselect",
+        "purpose": "Assign several people and remove them individually.",
+        "when": "Use for several choices from a known set.",
+        "automatic": "Updates the value by keyboard or pointer and reports the selection to the form.",
+        "host": "Bind the value to the form and validate it before saving."
+      },
+      "related": "tag-input",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-multiselect",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuMultiselect } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuMultiselect],\n  template: `\n    <keanu-multiselect label=\"Assignees\" name=\"multiselect\" [config]=\"config\" [(value)]=\"value\" />\n  `\n})\nexport class Example {\n  value: readonly string[] = [\"AR\",\"TL\"];\n  readonly config = {\n    open: true,\n    activeIndex: 1,\n    placeholder: \"Add people\",\n    options: [\n      {\n        value: \"AR\",\n        label: \"Ada Rossi\",\n        avatar: \"AR\",\n        meta: \"Site manager\"\n      },\n      {\n        value: \"GC\",\n        label: \"Gio Conti\",\n        avatar: \"GC\",\n        meta: \"Surveyor\"\n      },\n      {\n        value: \"LB\",\n        label: \"Lia Bassi\",\n        avatar: \"LB\",\n        meta: \"Architect\"\n      },\n      {\n        value: \"ML\",\n        label: \"Mara Lind\",\n        avatar: \"ML\",\n        meta: \"Buyer\"\n      },\n      {\n        value: \"TL\",\n        label: \"Teo Lind\",\n        avatar: \"TL\",\n        meta: \"Foreman\"\n      }\n    ]\n  } as const;\n}",
+          "preview": "#multiselect?framework=angular"
+        },
+        "react": {
+          "binding": "Multiselect",
+          "code": "import { useState } from 'react';\nimport { Multiselect } from '@keanui/ui-react';\n\nexport function Example() {\n  const [value, setValue] = useState<readonly string[]>([\"AR\",\"TL\"]);\n  const config = {\n    open: true,\n    activeIndex: 1,\n    placeholder: \"Add people\",\n    options: [\n      {\n        value: \"AR\",\n        label: \"Ada Rossi\",\n        avatar: \"AR\",\n        meta: \"Site manager\"\n      },\n      {\n        value: \"GC\",\n        label: \"Gio Conti\",\n        avatar: \"GC\",\n        meta: \"Surveyor\"\n      },\n      {\n        value: \"LB\",\n        label: \"Lia Bassi\",\n        avatar: \"LB\",\n        meta: \"Architect\"\n      },\n      {\n        value: \"ML\",\n        label: \"Mara Lind\",\n        avatar: \"ML\",\n        meta: \"Buyer\"\n      },\n      {\n        value: \"TL\",\n        label: \"Teo Lind\",\n        avatar: \"TL\",\n        meta: \"Foreman\"\n      }\n    ]\n  } as const;\n  return (\n    <Multiselect label=\"Assignees\" name=\"multiselect\" {...config} value={value} onValueChange={setValue} />\n  );\n}",
+          "preview": "#multiselect?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-multiselect",
+          "code": "<keanu-web-multiselect label=\"Assignees\" name=\"multiselect\" value='[\"AR\",\"TL\"]'\n  config='{\"open\":true,\"activeIndex\":1,\"placeholder\":\"Add people\",\"options\":[{\"value\":\"AR\",\"label\":\"Ada Rossi\",\"avatar\":\"AR\",\"meta\":\"Site manager\"},{\"value\":\"GC\",\"label\":\"Gio Conti\",\"avatar\":\"GC\",\"meta\":\"Surveyor\"},{\"value\":\"LB\",\"label\":\"Lia Bassi\",\"avatar\":\"LB\",\"meta\":\"Architect\"},{\"value\":\"ML\",\"label\":\"Mara Lind\",\"avatar\":\"ML\",\"meta\":\"Buyer\"},{\"value\":\"TL\",\"label\":\"Teo Lind\",\"avatar\":\"TL\",\"meta\":\"Foreman\"}]}'></keanu-web-multiselect>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "tag-input": {
+      "group": "forms",
+      "it": {
+        "name": "Campo etichette",
+        "purpose": "Crea, convalida e rimuovi etichette.",
+        "when": "Usalo quando è possibile inserire nuovi valori liberi.",
+        "automatic": "Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.",
+        "host": "Collega il valore al modulo e convalidalo prima di salvarlo."
+      },
+      "en": {
+        "name": "Tag input",
+        "purpose": "Create, validate and remove tags.",
+        "when": "Use for new labels that people enter themselves.",
+        "automatic": "Updates the value by keyboard or pointer and reports the selection to the form.",
+        "host": "Bind the value to the form and validate it before saving."
+      },
+      "related": "multiselect",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-tag-input",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuTagInput } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuTagInput],\n  template: `\n    <keanu-tag-input label=\"Labels\" name=\"tag-input\" [config]=\"config\" [(value)]=\"value\" />\n  `\n})\nexport class Example {\n  value: readonly string[] = [\"concrete\",\"permits\",\"phase 2\",\"night#shift\"];\n  readonly config = {\n    query: \"scaff\",\n    hint: \"Press ↵ or comma to add a label, ⌫ to remove the last one\"\n  } as const;\n}",
+          "preview": "#tag-input?framework=angular"
+        },
+        "react": {
+          "binding": "TagInput",
+          "code": "import { useState } from 'react';\nimport { TagInput } from '@keanui/ui-react';\n\nexport function Example() {\n  const [value, setValue] = useState<readonly string[]>([\"concrete\",\"permits\",\"phase 2\",\"night#shift\"]);\n  const config = {\n    query: \"scaff\",\n    hint: \"Press ↵ or comma to add a label, ⌫ to remove the last one\"\n  } as const;\n  return (\n    <TagInput label=\"Labels\" name=\"tag-input\" {...config} value={value} onValueChange={setValue} />\n  );\n}",
+          "preview": "#tag-input?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-tag-input",
+          "code": "<keanu-web-tag-input label=\"Labels\" name=\"tag-input\" value='[\"concrete\",\"permits\",\"phase 2\",\"night#shift\"]'\n  config='{\"query\":\"scaff\",\"hint\":\"Press ↵ or comma to add a label, ⌫ to remove the last one\"}'></keanu-web-tag-input>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "number-input": {
+      "group": "forms",
+      "it": {
+        "name": "Campo numerico",
+        "purpose": "Regola una quantità con unità e limiti.",
+        "when": "Usalo per un numero preciso o per piccoli incrementi.",
+        "automatic": "Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.",
+        "host": "Collega il valore al modulo e convalidalo prima di salvarlo."
+      },
+      "en": {
+        "name": "Number input",
+        "purpose": "Adjust a quantity with units and bounds.",
+        "when": "Use for exact amounts or small increments.",
+        "automatic": "Updates the value by keyboard or pointer and reports the selection to the form.",
+        "host": "Bind the value to the form and validate it before saving."
+      },
+      "related": "slider",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-number-input",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuNumberInput } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuNumberInput],\n  template: `\n    <keanu-number-input label=\"Crew size\" name=\"number-input\" [config]=\"config\" [(value)]=\"value\" />\n  `\n})\nexport class Example {\n  value: number | null = 12;\n  readonly config = {\n    min: 1,\n    max: 40,\n    unit: \"people\",\n    hint: \"Between 1 and 40\"\n  } as const;\n}",
+          "preview": "#number-input?framework=angular"
+        },
+        "react": {
+          "binding": "NumberInput",
+          "code": "import { useState } from 'react';\nimport { NumberInput } from '@keanui/ui-react';\n\nexport function Example() {\n  const [value, setValue] = useState<number | null>(12);\n  const config = {\n    min: 1,\n    max: 40,\n    unit: \"people\",\n    hint: \"Between 1 and 40\"\n  } as const;\n  return (\n    <NumberInput label=\"Crew size\" name=\"number-input\" {...config} value={value} onValueChange={setValue} />\n  );\n}",
+          "preview": "#number-input?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-number-input",
+          "code": "<keanu-web-number-input label=\"Crew size\" name=\"number-input\" value='12'\n  config='{\"min\":1,\"max\":40,\"unit\":\"people\",\"hint\":\"Between 1 and 40\"}'></keanu-web-number-input>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "otp-input": {
+      "group": "forms",
+      "it": {
+        "name": "Codice monouso",
+        "purpose": "Digita o incolla le cifre di un codice.",
+        "when": "Usalo per codici numerici temporanei. Verifica il codice sul server.",
+        "automatic": "Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.",
+        "host": "Collega il valore al modulo e convalidalo prima di salvarlo."
+      },
+      "en": {
+        "name": "OTP input",
+        "purpose": "Type or paste a one-time code.",
+        "when": "Use for temporary numeric codes. Verify the code on the server.",
+        "automatic": "Updates the value by keyboard or pointer and reports the selection to the form.",
+        "host": "Bind the value to the form and validate it before saving."
+      },
+      "related": "password-field",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-otp-input",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuOtpInput } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuOtpInput],\n  template: `\n    <keanu-otp-input label=\"Sign-in code\" name=\"otp-input\" [config]=\"config\" [(value)]=\"value\" />\n  `\n})\nexport class Example {\n  value: string = \"481\";\n  readonly config = {\n    length: 6,\n    hint: \"We sent it to a••••@northwind.example\"\n  } as const;\n}",
+          "preview": "#otp-input?framework=angular"
+        },
+        "react": {
+          "binding": "OtpInput",
+          "code": "import { useState } from 'react';\nimport { OtpInput } from '@keanui/ui-react';\n\nexport function Example() {\n  const [value, setValue] = useState<string>(\"481\");\n  const config = {\n    length: 6,\n    hint: \"We sent it to a••••@northwind.example\"\n  } as const;\n  return (\n    <OtpInput label=\"Sign-in code\" name=\"otp-input\" {...config} value={value} onValueChange={setValue} />\n  );\n}",
+          "preview": "#otp-input?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-otp-input",
+          "code": "<keanu-web-otp-input label=\"Sign-in code\" name=\"otp-input\" value='481'\n  config='{\"length\":6,\"hint\":\"We sent it to a••••@northwind.example\"}'></keanu-web-otp-input>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "date-picker": {
+      "group": "forms",
+      "it": {
+        "name": "Selettore di data",
+        "purpose": "Scegli un giorno dal calendario.",
+        "when": "Usalo per una sola data senza orario.",
+        "automatic": "Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.",
+        "host": "Collega il valore al modulo e convalidalo prima di salvarlo."
+      },
+      "en": {
+        "name": "Date picker",
+        "purpose": "Pick a single day on a calendar.",
+        "when": "Use for a single calendar date without a time.",
+        "automatic": "Updates the value by keyboard or pointer and reports the selection to the form.",
+        "host": "Bind the value to the form and validate it before saving."
+      },
+      "related": "date-range-picker",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-date-picker",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuDatePicker } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuDatePicker],\n  template: `\n    <keanu-date-picker label=\"Start date\" name=\"date-picker\" [config]=\"config\" [(value)]=\"value\" />\n  `\n})\nexport class Example {\n  value: string = \"2026-12-14\";\n  readonly config = {\n    today: \"2026-12-11\",\n    open: true,\n    activeIndex: 16\n  } as const;\n}",
+          "preview": "#date-picker?framework=angular"
+        },
+        "react": {
+          "binding": "DatePicker",
+          "code": "import { useState } from 'react';\nimport { DatePicker } from '@keanui/ui-react';\n\nexport function Example() {\n  const [value, setValue] = useState<string>(\"2026-12-14\");\n  const config = {\n    today: \"2026-12-11\",\n    open: true,\n    activeIndex: 16\n  } as const;\n  return (\n    <DatePicker label=\"Start date\" name=\"date-picker\" {...config} value={value} onValueChange={setValue} />\n  );\n}",
+          "preview": "#date-picker?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-date-picker",
+          "code": "<keanu-web-date-picker label=\"Start date\" name=\"date-picker\" value='2026-12-14'\n  config='{\"today\":\"2026-12-11\",\"open\":true,\"activeIndex\":16}'></keanu-web-date-picker>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "date-range-picker": {
+      "group": "forms",
+      "it": {
+        "name": "Intervallo di date",
+        "purpose": "Confronta due mesi e conferma un periodo.",
+        "when": "Usalo quando la data finale dipende da quella iniziale.",
+        "automatic": "Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.",
+        "host": "Collega il valore al modulo e convalidalo prima di salvarlo."
+      },
+      "en": {
+        "name": "Date range picker",
+        "purpose": "Compare two months and confirm a period.",
+        "when": "Use when the end depends on the start date.",
+        "automatic": "Updates the value by keyboard or pointer and reports the selection to the form.",
+        "host": "Bind the value to the form and validate it before saving."
+      },
+      "related": "date-picker",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-date-range-picker",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuDateRangePicker } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuDateRangePicker],\n  template: `\n    <keanu-date-range-picker label=\"Period\" name=\"date-range-picker\" [config]=\"config\" [(value)]=\"value\" />\n  `\n})\nexport class Example {\n  value: readonly [string, string] = [\"2026-11-24\",\"2026-12-09\"];\n  readonly config = {\n    today: \"2026-12-11\",\n    open: true\n  } as const;\n}",
+          "preview": "#date-range-picker?framework=angular"
+        },
+        "react": {
+          "binding": "DateRangePicker",
+          "code": "import { useState } from 'react';\nimport { DateRangePicker } from '@keanui/ui-react';\n\nexport function Example() {\n  const [value, setValue] = useState<readonly [string, string]>([\"2026-11-24\",\"2026-12-09\"]);\n  const config = {\n    today: \"2026-12-11\",\n    open: true\n  } as const;\n  return (\n    <DateRangePicker label=\"Period\" name=\"date-range-picker\" {...config} value={value} onValueChange={setValue} />\n  );\n}",
+          "preview": "#date-range-picker?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-date-range-picker",
+          "code": "<keanu-web-date-range-picker label=\"Period\" name=\"date-range-picker\" value='[\"2026-11-24\",\"2026-12-09\"]'\n  config='{\"today\":\"2026-12-11\",\"open\":true}'></keanu-web-date-range-picker>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "time-picker": {
+      "group": "forms",
+      "it": {
+        "name": "Selettore di orario",
+        "purpose": "Scegli un orario a intervalli regolari.",
+        "when": "Usalo per un orario locale. Gestisci il fuso orario nella tua app.",
+        "automatic": "Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.",
+        "host": "Collega il valore al modulo e convalidalo prima di salvarlo."
+      },
+      "en": {
+        "name": "Time picker",
+        "purpose": "Choose a time at regular intervals.",
+        "when": "Use for local times. Resolve time zones in the application.",
+        "automatic": "Updates the value by keyboard or pointer and reports the selection to the form.",
+        "host": "Bind the value to the form and validate it before saving."
+      },
+      "related": "date-picker",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-time-picker",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuTimePicker } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuTimePicker],\n  template: `\n    <keanu-time-picker label=\"Arrival on site\" name=\"time-picker\" [config]=\"config\" [(value)]=\"value\" />\n  `\n})\nexport class Example {\n  value: string = \"08:30\";\n  readonly config = {\n    open: true,\n    activeIndex: 33,\n    step: 15\n  } as const;\n}",
+          "preview": "#time-picker?framework=angular"
+        },
+        "react": {
+          "binding": "TimePicker",
+          "code": "import { useState } from 'react';\nimport { TimePicker } from '@keanui/ui-react';\n\nexport function Example() {\n  const [value, setValue] = useState<string>(\"08:30\");\n  const config = {\n    open: true,\n    activeIndex: 33,\n    step: 15\n  } as const;\n  return (\n    <TimePicker label=\"Arrival on site\" name=\"time-picker\" {...config} value={value} onValueChange={setValue} />\n  );\n}",
+          "preview": "#time-picker?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-time-picker",
+          "code": "<keanu-web-time-picker label=\"Arrival on site\" name=\"time-picker\" value='08:30'\n  config='{\"open\":true,\"activeIndex\":33,\"step\":15}'></keanu-web-time-picker>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "slider": {
+      "group": "forms",
+      "it": {
+        "name": "Cursore",
+        "purpose": "Trascina un valore lungo una scala graduata.",
+        "when": "Usalo per esplorare valori tra due limiti.",
+        "automatic": "Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.",
+        "host": "Collega il valore al modulo e convalidalo prima di salvarlo."
+      },
+      "en": {
+        "name": "Slider",
+        "purpose": "Drag a value along a graduated scale.",
+        "when": "Use to explore values between two bounds.",
+        "automatic": "Updates the value by keyboard or pointer and reports the selection to the form.",
+        "host": "Bind the value to the form and validate it before saving."
+      },
+      "related": "number-input",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-slider",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuSlider } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuSlider],\n  template: `\n    <keanu-slider label=\"Contingency\" name=\"slider\" [config]=\"config\" [(value)]=\"value\" />\n  `\n})\nexport class Example {\n  value: number = 8;\n  readonly config = {\n    min: 0,\n    max: 20,\n    unit: \"%\",\n    marks: [\n      0,\n      5,\n      10,\n      15,\n      20\n    ]\n  } as const;\n}",
+          "preview": "#slider?framework=angular"
+        },
+        "react": {
+          "binding": "Slider",
+          "code": "import { useState } from 'react';\nimport { Slider } from '@keanui/ui-react';\n\nexport function Example() {\n  const [value, setValue] = useState<number>(8);\n  const config = {\n    min: 0,\n    max: 20,\n    unit: \"%\",\n    marks: [\n      0,\n      5,\n      10,\n      15,\n      20\n    ]\n  } as const;\n  return (\n    <Slider label=\"Contingency\" name=\"slider\" {...config} value={value} onValueChange={setValue} />\n  );\n}",
+          "preview": "#slider?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-slider",
+          "code": "<keanu-web-slider label=\"Contingency\" name=\"slider\" value='8'\n  config='{\"min\":0,\"max\":20,\"unit\":\"%\",\"marks\":[0,5,10,15,20]}'></keanu-web-slider>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "range-slider": {
+      "group": "forms",
+      "it": {
+        "name": "Cursore per intervalli",
+        "purpose": "Imposta un budget minimo e massimo.",
+        "when": "Usalo per filtrare un intervallo con due estremi mobili.",
+        "automatic": "Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.",
+        "host": "Collega il valore al modulo e convalidalo prima di salvarlo."
+      },
+      "en": {
+        "name": "Range slider",
+        "purpose": "Set a minimum and maximum budget.",
+        "when": "Use to filter a range with two moving limits.",
+        "automatic": "Updates the value by keyboard or pointer and reports the selection to the form.",
+        "host": "Bind the value to the form and validate it before saving."
+      },
+      "related": "slider",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-range-slider",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuRangeSlider } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuRangeSlider],\n  template: `\n    <keanu-range-slider label=\"Budget band\" name=\"range-slider\" [config]=\"config\" [(value)]=\"value\" />\n  `\n})\nexport class Example {\n  value: readonly [number, number] = [40,120];\n  readonly config = {\n    min: 0,\n    max: 200,\n    unit: \"€k\",\n    marks: [\n      0,\n      100,\n      200\n    ]\n  } as const;\n}",
+          "preview": "#range-slider?framework=angular"
+        },
+        "react": {
+          "binding": "RangeSlider",
+          "code": "import { useState } from 'react';\nimport { RangeSlider } from '@keanui/ui-react';\n\nexport function Example() {\n  const [value, setValue] = useState<readonly [number, number]>([40,120]);\n  const config = {\n    min: 0,\n    max: 200,\n    unit: \"€k\",\n    marks: [\n      0,\n      100,\n      200\n    ]\n  } as const;\n  return (\n    <RangeSlider label=\"Budget band\" name=\"range-slider\" {...config} value={value} onValueChange={setValue} />\n  );\n}",
+          "preview": "#range-slider?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-range-slider",
+          "code": "<keanu-web-range-slider label=\"Budget band\" name=\"range-slider\" value='[40,120]'\n  config='{\"min\":0,\"max\":200,\"unit\":\"€k\",\"marks\":[0,100,200]}'></keanu-web-range-slider>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "toggle": {
+      "group": "forms",
+      "it": {
+        "name": "Pulsante a due stati",
+        "purpose": "Attiva o disattiva un filtro.",
+        "when": "Usalo per un comando che resta premuto finché è attivo.",
+        "automatic": "Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.",
+        "host": "Collega il valore al modulo e convalidalo prima di salvarlo."
+      },
+      "en": {
+        "name": "Toggle",
+        "purpose": "Turn a filter on or off.",
+        "when": "Use for a command that stays pressed while active.",
+        "automatic": "Updates the value by keyboard or pointer and reports the selection to the form.",
+        "host": "Bind the value to the form and validate it before saving."
+      },
+      "related": "switch",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-toggle",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuToggle } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuToggle],\n  template: `\n    <keanu-toggle label=\"Filters\" name=\"toggle\" [config]=\"config\" [(value)]=\"value\" />\n  `\n})\nexport class Example {\n  value: boolean = true;\n  readonly config = {\n    icon: \"filter\",\n    count: 3\n  } as const;\n}",
+          "preview": "#toggle?framework=angular"
+        },
+        "react": {
+          "binding": "Toggle",
+          "code": "import { useState } from 'react';\nimport { Toggle } from '@keanui/ui-react';\n\nexport function Example() {\n  const [value, setValue] = useState<boolean>(true);\n  const config = {\n    icon: \"filter\",\n    count: 3\n  } as const;\n  return (\n    <Toggle label=\"Filters\" name=\"toggle\" {...config} value={value} onValueChange={setValue} />\n  );\n}",
+          "preview": "#toggle?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-toggle",
+          "code": "<keanu-web-toggle label=\"Filters\" name=\"toggle\" value='true'\n  config='{\"icon\":\"filter\",\"count\":3}'></keanu-web-toggle>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
+    "toggle-group": {
+      "group": "forms",
+      "it": {
+        "name": "Gruppo di pulsanti",
+        "purpose": "Cambia vista o densità in una barra di pulsanti.",
+        "when": "Usalo per azioni correlate, anche a selezione multipla.",
+        "automatic": "Aggiorna il valore via tastiera e puntatore e comunica la scelta al modulo.",
+        "host": "Collega il valore al modulo e convalidalo prima di salvarlo."
+      },
+      "en": {
+        "name": "Toggle group",
+        "purpose": "Change view or density in a row of buttons.",
+        "when": "Use for related actions, including multiple selection.",
+        "automatic": "Updates the value by keyboard or pointer and reports the selection to the form.",
+        "host": "Bind the value to the form and validate it before saving."
+      },
+      "related": "segmented-control",
+      "recipe": "validation",
+      "adapters": {
+        "angular": {
+          "binding": "keanu-toggle-group",
+          "code": "import { Component } from '@angular/core';\nimport { KeanuToggleGroup } from '@keanui/ui';\n\n@Component({\n  selector: 'app-example',\n  imports: [KeanuToggleGroup],\n  template: `\n    <keanu-toggle-group label=\"Density\" name=\"toggle-group\" [config]=\"config\" [(value)]=\"value\" />\n  `\n})\nexport class Example {\n  value: readonly string[] = [\"default\"];\n  readonly config = {\n    options: [\n      {\n        value: \"compact\",\n        label: \"Compact\"\n      },\n      {\n        value: \"default\",\n        label: \"Default\"\n      },\n      {\n        value: \"roomy\",\n        label: \"Roomy\"\n      }\n    ]\n  } as const;\n}",
+          "preview": "#toggle-group?framework=angular"
+        },
+        "react": {
+          "binding": "ToggleGroup",
+          "code": "import { useState } from 'react';\nimport { ToggleGroup } from '@keanui/ui-react';\n\nexport function Example() {\n  const [value, setValue] = useState<readonly string[]>([\"default\"]);\n  const config = {\n    options: [\n      {\n        value: \"compact\",\n        label: \"Compact\"\n      },\n      {\n        value: \"default\",\n        label: \"Default\"\n      },\n      {\n        value: \"roomy\",\n        label: \"Roomy\"\n      }\n    ]\n  } as const;\n  return (\n    <ToggleGroup label=\"Density\" name=\"toggle-group\" {...config} value={value} onValueChange={setValue} />\n  );\n}",
+          "preview": "#toggle-group?framework=react"
+        },
+        "html": {
+          "binding": "keanu-web-toggle-group",
+          "code": "<keanu-web-toggle-group label=\"Density\" name=\"toggle-group\" value='[\"default\"]'\n  config='{\"options\":[{\"value\":\"compact\",\"label\":\"Compact\"},{\"value\":\"default\",\"label\":\"Default\"},{\"value\":\"roomy\",\"label\":\"Roomy\"}]}'></keanu-web-toggle-group>",
+          "demo": "elements/"
+        }
+      },
+      "options": {},
+      "status": {
+        "angular": "stable",
+        "react": "stable"
+      },
+      "holds": []
+    },
     "login-page": {
       "group": "pages",
       "it": {

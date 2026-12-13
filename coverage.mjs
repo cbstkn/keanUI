@@ -27,14 +27,14 @@ const labels = {all:'allEntries',angular:'angularOnly',react:'reactOnly',planned
 const layouts = {'assistant-sidecar':'sidecar','assistant-launcher':'floating','activity-summary':'workbench'};
 
 // Export canonical fragments, never the visitor's preferences, query or storage.
-function record({group,it,en,status,id,component,screen,pattern,source,evidence,recipe}) {
+function record({group,it,en,status,id,component,pattern,source,evidence,recipe}) {
   const layout = layouts[id];
   return {
     group, it, en, status, id:id ?? null, component:component ?? null,
     example:component ? '#' + component + (layout ? '?layout=' + layout : '') : null,
     pattern:pattern ? '#' + pattern : null,
     integration:recipe ? '#setup?recipe=' + recipe : null,
-    study:screen ? '#screens?study=' + screen : null,
+    study:null,
     source:source ?? null, evidence:evidence ?? null,
   };
 }
@@ -67,17 +67,17 @@ export function inventory({t,url,local,escape,state}) {
   const groups = Object.entries(categories).map(([group,names])=>
     `<option value="${group}" ${state.category===group?'selected':''}>${local(names)}</option>`).join('');
   const content = rows.map(row=>{
-    const {pattern,component,status,screen,source,group,id,recipe} = row;
+    const {pattern,component,status,source,group,id,recipe} = row;
     const link = component ? url(component, layouts[id] ? {layout:layouts[id]} : {}) : null;
     return `<article ${id?`data-extension="${id}"`:'data-inventory'} data-coverage="${status}">
       <div><small>${local(categories[group])} · ${t(id?'extra':'historical')}</small>
       <h2>${escape(row[state.lang])}</h2></div>
       <span class="availability">${t(labels[status]||status)}</span>
       <div class="destinations">
+        ${!pattern && !link && !recipe && !source && (status==='shared'||status==='core') ? `<span>${t('planned')}</span>` : ''}
         ${pattern?`<a data-pattern="${pattern}" href="${url(pattern,{framework:'angular'})}">${component?'Angular':t('live')}${icon('arrow-forward')}</a>`:''}
         ${link?`<a href="${link}">${t('live')}${icon('arrow-forward')}</a>`:''}
         ${recipe?`<a href="${url('setup',{recipe})}">${t('code')}${icon('arrow-forward')}</a>`:''}
-        ${screen?`<a href="${url('screens',{study:screen})}">${t('study')}${icon('image')}</a>`:''}
         ${source?`<a rel="noopener noreferrer" target="_blank" href="${escape(source)}">${t('source')}${icon('open-in-new')}</a>`:''}
       </div>
     </article>`;

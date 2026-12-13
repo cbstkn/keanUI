@@ -4,7 +4,7 @@ main {
   padding: clamp(var(--keanu-space-3), 4vw, var(--keanu-space-12));
 }
 #style { width: auto; }
-.summary, .panels, form, section {
+.summary, .panels, .inputs, form, section {
   display: grid;
   align-content: start;
   gap: var(--keanu-space-4);
@@ -16,6 +16,12 @@ main {
 }
 .panels {
   grid-template-columns: minmax(0, 1fr);
+}
+.inputs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: var(--keanu-space-6);
+  margin-block-start: var(--keanu-space-4);
 }
 @media (min-width: 62rem) {
   .panels { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); }

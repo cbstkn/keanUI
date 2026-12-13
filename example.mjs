@@ -2,7 +2,8 @@
 import { html } from './html.mjs';
 import { tags } from './guidance.mjs';
 
-export const canDisable = ['button','switch','field','password-field','choices','choice','segmented-control'];
+import { inputs, names } from './inputs.mjs';
+export const canDisable = [...Object.keys(inputs),'button','switch','field','password-field','choices','choice','segmented-control'];
 
 export function exampleUrl(id, state) {
   const {style,brand,theme,layout,density,disabled,stacked,collapsed,framework,lang} = state;
@@ -19,6 +20,10 @@ export function exampleUrl(id, state) {
 // The Angular segmented control accepts disabled on its options, the React one also on the group.
 function disable(code, id, framework) {
   if (framework === 'html') return code.replace(/<keanu-web-[\w-]+/, '$& disabled');
+  if (Object.hasOwn(inputs, id)) {
+    const tag = framework === 'angular' ? 'keanu-' + id : names[id];
+    return code.replace('<' + tag + ' ', '<' + tag + ' disabled ');
+  }
   if (id === 'segmented-control') {
     return framework === 'angular'
       ? code.replaceAll('{ value:', '{ disabled: true, value:')
