@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="../mark.svg">
+<title>keanUI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;background:#f8f9fc;color:#12213a;max-width:1380px;padding:32px;font:15px/1.45 system-ui,sans-serif}
+header{margin-bottom:20px}button{float:right;min-height:44px;background:white;border:1px solid #6c7484;color:inherit;padding:0 12px;border-radius:6px;font:inherit;cursor:pointer}
+a{color:#2449b8;text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid #2449b8;outline-offset:3px}
+h1,h2,p{margin:0}
+#back{display:inline-flex;align-items:center;min-height:44px;margin-right:20px} header strong{font-size:18px;letter-spacing:-.7px}h1{font-size:36px;font-weight:650;letter-spacing:-1.6px;margin:6px 0}
+#intro,footer{color:#485674}
+#pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}
+section{display:grid;border-top:2px solid #132342;padding-top:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;grid-template-rows:auto auto 1fr auto auto}
+h2,.apply{grid-column:1/-1}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.8px;font-weight:660}
+.ref{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+.ref p{font-size:14px;color:#42516d;margin-bottom:12px}
+.ref a{display:flex;align-items:center;font-size:17px;font-weight:620;min-height:44px;width:fit-content}
+.sketch{display:grid;align-content:center;min-height:130px;padding:10px 16px;background:#e8edf5;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}
+.line,.hdr,.prices{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 9px}
+.line + .line{border-top:1px solid #ccd5e2}
+.line span:last-child{font-size:13px;font-weight:500}
+.pick{color:#2449b8;background:#d7e2ff;box-shadow:inset 4px 0 currentColor}
+small{display:block;color:#40526a;margin:0 0 4px;font-size:13px;line-height:18px}
+.group{background:#fff;border-radius:10px}
+.hdr{border-bottom:1px solid #8593a9;font-size:13px;font-weight:570}
+.big{font-size:24px;line-height:32px;letter-spacing:-.96px;font-weight:600}
+.type{font-size:16px;line-height:20px;margin-block:6px}
+.prices{padding-bottom:0;font-size:23px;color:#572784}.prices b+b{color:#006655}
+.tag,.bar{display:inline-block;background:white;margin:3px 1px 5px 0;padding:5px 8px;border-radius:7px;font-size:13px}
+.bar{display:block;border:1px solid #74839b}
+.cap{color:white;background:#0c4943;padding:6px 9px;font-weight:650}
+.tabs{font-weight:550;margin-bottom:12px;color:#455676}.tabs u{text-underline-offset:5px;color:#2449b8;text-decoration-thickness:2px}
+.apply{padding-top:12px;font-weight:525;letter-spacing:-.22px;font-size:15px}
+footer{padding-top:20px;border-top:1px solid #bbc3d2;margin-top:24px;font-size:14px}footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:1120px){#pairs{grid-template-columns:1fr}}
+@media(max-width:560px){body{padding:18px}h1{font-size:28px;line-height:32px;clear:both;padding-top:8px}section{display:block}.ref{display:block}.ref+.ref{margin-top:8px}}
+</style>
+<header><a id="back" href="./"></a><button type="button">English</button><strong>keanUI</strong><h1></h1><p id="intro"></p></header>
+<main id="pairs"></main><footer></footer>
+<script>const sources=["https://linear.app/now/how-we-redesigned-the-linear-ui","https://developers.raycast.com/api-reference/user-interface/list","https://developer.apple.com/design/human-interface-guidelines/lists-and-tables?changes=_5","https://vercel.com/geist/typography","https://www.airbnb.com/help/article/479","https://www.spotify.com/us/premium/","https://docs.stripe.com/dashboard/basics","https://www.notion.com/help/views-filters-and-sorts","https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-table-layout","https://slack.com/help/articles/202528808-Search-in-Slack","https://help.figma.com/hc/en-us/articles/360038662654-Guide-to-components-in-Figma","https://help.openai.com/en/articles/10169521-projects-in-chatgpt"]
+const names=['Linear','Raycast','Apple','Vercel','Airbnb','Spotify','Stripe','Notion','GitHub','Slack','Figma','ChatGPT']
+const button=document.querySelector('button')
+const t=(i,e)=>document.documentElement.lang==='it'?i:e
+const col=(...cells)=>'<div class="col">'+cells.join('')+'</div>'
+const line=(a,b,h=false)=>'<div class="line '+(h?'pick':'')+'"><strong>'+a+'</strong><span>'+b+'</span></div>'
+const data=(n)=>n+' '+t('posti','places')
+const small=w=>'<small>'+w+'</small>'
+const title=w=>'<strong class="big">'+w+'</strong>'
+const caption=w=>'<div class="cap">'+w+'</div>'
+const bar=w=>'<div class="bar">'+w+'</div>'
+const tag=w=>'<span class="tag">'+w+'</span>'
+const text=(...xs)=>'<div>'+xs.join(' ')+'</div>'
+function draw(){
+ const it=document.documentElement.lang==='it'
+ const back=document.querySelector('#back')
+ back.href=it?'./':'./?lang=en'
+ back.textContent=t('← Tre proposte','← Three studies')
+ button.textContent=it?'English':'Italiano'
+ const day=t('Sabato 19','Saturday 19'), time=t('Orario','Time'),seats=t('Posti','Seats'),full=t('Completo','Full'), className=t('Stampa a due colori','Two-colour printing'), printing=t('Stampa','Printing')
+ document.title=t('keanUI · Sei confronti','keanUI · Six comparisons')
+ document.querySelector('h1').textContent=t('Dove cade lo sguardo','Where attention goes')
+ document.querySelector('#intro').textContent=t('Dodici fonti primarie applicate a Officina Carta. Sono schemi originali di lettura. I nomi aprono le guide e le pagine di prodotto.','Twelve primary sources applied to Officina Carta. Original reading diagrams. The names link to the documentation and product pages.')
+ const cases=[
+ [t('Individuare una riga','Find a row'),0,1,
+ t('Nella barra laterale, icone, testi e comandi condividono assi precisi.','The sidebar aligns icons, labels and actions along consistent axes.'),
+ t('Un dato a destra completa il titolo. Se esiste già nel dettaglio, si può togliere dalla riga.','Right-hand details supplement titles. The same information can be omitted when a detail pane is visible.'),
+ col(line('○　09:30',printing),line('◉　11:30',printing,true)),
+ col(line('09:30',data(6)),line('11:30',data(2),true)),
+ t('A allinea gli orari a sinistra e i posti a destra. Basta scorrere una colonna per capire quale turno ha più spazio.','A aligns times on the left and places on the right. Scan one column to see which session has more places.')],
+ [t('Raggruppare o confrontare','Group or compare'),2,8,
+ t('Una lista può esprimere la gerarchia attraverso sezioni. I margini interni distinguono il gruppo.','List sections can convey hierarchy. Inset edges distinguish the group.'),
+ t('I campi sono colonne della vista. Un menu sulla testata permette di intervenire sul singolo campo.','View fields are columns. A header menu acts on the relevant field.'),
+ col(small(day),'<div class="group">'+line('09:30',data(6))+line('11:30',data(2))+'</div>'),
+ col('<div class="hdr">'+time+' <span>'+seats+' ▾</span></div>',line('09:30','6'),line('11:30','2')),
+ t('C delimita un solo gruppo. Se i giorni diventano molti, prova A con intestazioni allineate e mantieni le unità a 320 px.','C outlines one group. For many dates, try A with aligned headings and retain units at 320 px.')],
+ [t('Distinguere titolo e dettagli','Separate headings from details'),3,5,
+ t('Geist separa titolo, etichetta e corpo. Nei campioni a 16 px la riga misura 20 px per le etichette e 24 per il testo.','Geist separates heading, label and body. Its 16 px samples use 20 px line height for labels and 24 px for copy.'),
+ t('I benefici comuni precedono le offerte. I nomi dei piani hanno la stessa dimensione e colori distinti.','Shared benefits precede offers. Plan names have the same size and distinct colours.'),
+ col(title(className),'<div class="type">'+day+'</div>',small(t('Durata 45 minuti','Duration 45 minutes'))),
+ col(small(t('Tutti i turni durano 45 minuti','All visits last 45 minutes')),'<div class="prices"><b>09:30</b><b>11:30</b></div>',line(data(6),data(2))),
+ t('B riserva il carattere più grande al titolo e scrive la durata una sola volta. Il colore identifica solo il turno scelto.','B reserves the largest type for the title and gives duration once. Colour identifies the selected time.')],
+ [t('Restringere una ricerca','Narrow a search'),4,9,
+ t('Si parte anche esplorando. Tra i filtri può comparire una riga di criteri suggeriti.','Browsing can be a starting point. The filter area may suggest a row of criteria.'),
+ t('Una ricerca testuale può includere modificatori. Altri filtri si aprono dai risultati, anche su telefono.','Text queries accept modifiers. Further filters are available from results, including on mobile.'),
+ col(small(t('Giorni disponibili','Available dates')),text(tag(day),tag(t('Domenica 20','Sunday 20'))),line('11:30',data(2))),
+ col(small(t('Ricerca','Search')),bar(printing+'　'+t('sabato','Saturday')),line('11:30',data(2))),
+ t('A mostra entrambi i giorni e aggiorna i posti nelle righe. Con più laboratori vale la pena provare anche la ricerca.','A has only two dates. Show both and update availability in place. Search earns its space with a larger programme.')],
+ [t('Vedere lo stato nel contesto','See status in context'),6,11,
+ t('Nella dashboard l’elenco delle transazioni mostra lo stato. I dettagli del cliente si aprono a parte.','The dashboard lists transaction states. Customer details open separately.'),
+ t('Un progetto raggruppa conversazioni, file e istruzioni. Nome, icona e colore aiutano a identificarlo.','A project groups chats, files and instructions. Name, icon and colour help identify it.'),
+ col(line('11:30',data(2)),line('<s>14:30</s>',full)),
+ col(caption('Officina Carta'),line(day,'11:30'),small(t('Un posto selezionato','One place selected'))),
+ t('Lascia “Completo” accanto alle 14:30. In C il riepilogo deve cambiare con la data prima che la persona possa confermare.','Keep “Full” next to 14:30. In C the summary must reflect the new date before confirmation.')],
+ [t('Cambiare vista, conservare i dati','Change view, keep the data'),7,10,
+ t('Più viste possono mostrare gli stessi dati. Le schede ammettono nome, icona o entrambi.','One dataset can have multiple views. Tabs can show names, icons or both.'),
+ t('Le istanze restano legate al componente principale e ne ricevono gli aggiornamenti.','Instances stay connected to their main component and receive its updates.'),
+ col('<div class="tabs"><u>'+t('Elenco','List')+'</u>　'+t('Griglia','Grid')+'</div>',line('11:30',data(2),true)),
+ col(small(t('Anteprima e prova','Preview and demo')),line('11:30',data(2),true),line('11:30',data(2),true)),
+ t('La prova decisiva è passare da 2 a 3 posti. In tutte le varianti l’anteprima deve riflettere la stessa sorgente.','Switch from two to three places. The preview should reflect the same source in every variant.')]
+ ]
+ const ref=(n,copy,sample)=>'<div class="ref"><a href="'+sources[n]+'" rel="noreferrer" target="_blank">'+names[n]+'</a><p>'+copy+'</p><div class="sketch">'+sample+'</div></div>'
+ document.querySelector('#pairs').innerHTML=cases.map(([heading,l,r,a,b,m,n,out])=>'<section><h2>'+heading+'</h2>'+ref(l,a,m)+ref(r,b,n)+'<p class="apply">'+out+'</p></section>').join('')
+ document.querySelector('footer').innerHTML=t('Letture progettuali, senza riproduzioni dei prodotti. Le misure si riferiscono ai campioni consultati e possono variare. ','Design interpretations without product reproductions. Measurements describe the samples inspected and may vary. ')+('<a href="'+back.getAttribute('href')+'">'+t('Apri le tre prove','Open the three studies')+'</a>')
+}
+button.onclick=()=>{document.documentElement.lang=t('en','it');draw()}
+if(new URLSearchParams(location.search).get('lang')==='en') document.documentElement.lang='en'
+draw()
+</script>
+</html>

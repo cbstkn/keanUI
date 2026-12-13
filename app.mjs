@@ -109,7 +109,8 @@ function catalogue() {
   const display = `<div class="toggle display">${options.display.map(id=>
     `<a data-display="${id}" aria-label="${t(id)}" title="${t(id)}" ${state.display===id?'aria-current="true"':''}
        href="${url(view,{display:id})}">${glyph(id)}</a>`).join('')}</div>`;
-  return `${heading(t(view), saved ? t('savedLead') : components.length+' '+t('intro'))}
+  const preview = `<a href="anteprima/${state.lang==='en'?'?lang=en':''}">${local(['Prova i tre design e la lista della spesa','Try the three designs and the shopping list'])} ${icon('arrow-forward')}</a>`;
+  return `${heading(t(view), saved ? t('savedLead') : components.length+' '+t('intro')+' · '+preview)}
     ${saved?'':feature}
     <div class="tools filters">${saved ? link('overview',icon('arrow-back') + t('overview')) : toggles('group')}${display}</div>
     ${!tiles.length?`<p>${t('savedEmpty')}</p>`:''}

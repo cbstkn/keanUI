@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="it" data-keanu-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="../mark.svg">
+<title>keanUI · Tre proposte</title>
+<link rel="stylesheet" href="../elements/elements.css">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+*{box-sizing:border-box}
+:root{--width:416px;--paper:light-dark(#eef0f3,#131419);--ink:light-dark(#181e27,#fafbfe);--soft:light-dark(#515a68,#bdc4d2);--rule:light-dark(#cdd2d9,#454957)}
+body{margin:0;background:var(--paper);font:15px/1.45 Inter,sans-serif;color:var(--ink)}
+h1,h2,h3,p{margin:0}
+main{width:min(calc(100% - 72px),calc(3 * var(--width) + 48px));margin:auto;padding:28px 0}
+.intro{display:flex;gap:20px;align-items:end;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:22px}
+.project{font:680 18px/22px Geist,sans-serif;letter-spacing:-.7px;display:flex;align-items:baseline;gap:14px}
+#study{color:var(--soft);font:480 14px/20px Inter,sans-serif;letter-spacing:normal}
+h1{font:590 32px/1.14 Geist,sans-serif;letter-spacing:-1.3px;margin:10px 0 7px}
+#task,.notes,.caption p{color:var(--soft)}
+#task{font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px 10px}
+.tools label{display:grid;gap:4px;font-size:13px;font-weight:560}
+.tools select{min-height:44px;background:light-dark(#fff,#22252d);border:1px solid light-dark(#7d8390,#848a99);border-radius:8px;color:inherit;padding:0 12px;font:510 14px Inter,sans-serif}
+#boards{display:flex;flex-wrap:wrap;gap:32px 24px;justify-content:center;margin:24px 0}
+.panel{width:min(100%,var(--width));container-type:inline-size}
+.caption{margin:0 0 14px}
+.caption h2{display:flex;align-items:center;font:610 21px/26px Geist,sans-serif;letter-spacing:-.6px;gap:9px}
+.caption h2 span{background:var(--ink);color:var(--paper);border-radius:5px;width:24px;height:24px;text-align:center;font:650 15px/24px Geist,sans-serif}
+.caption p{margin-top:5px;font-size:14px}
+.notes{border-top:1px solid var(--rule);padding:16px 0 0;font:400 14px/1.6 Inter,sans-serif}
+.notes strong{color:var(--ink)}
+.sample[data-keanu-style]{color-scheme:inherit;--pad:24px;--keanu-font-sans:Geist,sans-serif;--keanu-color-border-control:light-dark(#747e8c,#8996a9);--keanu-color-focus:var(--keanu-color-accent);--keanu-color-border:light-dark(#dce0e7,#383d49);--keanu-shadow-button:none;--keanu-control-height:48px;--keanu-hover-lift:none;--keanu-segment-shadow:none;--keanu-radius-medium:10px;--keanu-radius-small:7px;--keanu-radius-control:8px;--keanu-row-height:56px;display:flex;flex-direction:column;background:var(--keanu-color-surface);color:var(--keanu-color-text);font:450 16px/1.4 var(--keanu-font-sans);border-radius:12px;box-shadow:0 0 0 1px var(--rule);font-variant-numeric:tabular-nums}
+.mast{position:relative;padding:var(--pad) var(--pad) 0}
+.brand{font:660 16px/24px var(--keanu-font-sans);letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+.logo{color:var(--keanu-color-accent)}
+.mast h3{margin:24px 0 6px;font:655 32px/36px var(--keanu-font-sans);letter-spacing:-1.35px}
+.mast p,.availability,.result span{font-size:14px;line-height:20px;color:var(--keanu-color-text-muted)}
+.values{padding:24px var(--pad) 0;display:grid;gap:20px}
+.key.keanu-choices-legend,.key{font-size:15px;font-weight:600;line-height:20px;margin:0 0 8px;padding:0}
+keanu-web-segments,keanu-web-button{display:block}
+.sample .keanu-segmented-control-option{font-size:15px;font-weight:510;padding-inline:6px}
+.sample .keanu-segmented-control-option:has(:checked){color:var(--keanu-color-accent);font-weight:645;border-color:var(--keanu-color-accent)}
+.sample .keanu-choice{inline-size:100%;gap:12px;min-height:var(--keanu-row-height);padding:6px 12px;border-top:1px solid var(--keanu-color-border)}
+.keanu-choice strong{font-size:16px;font-weight:560;letter-spacing:-.25px}
+.visit .keanu-choice strong{font-size:18px}
+.availability{margin-inline-start:auto;text-align:right}
+.sample .keanu-choice:has(:checked){background:var(--keanu-color-surface-accent);color:var(--keanu-color-accent)}
+.sample .keanu-choice:has(:checked) strong{font-weight:700}
+.sample .keanu-choice:has(:checked) .availability{color:inherit;font-weight:570}
+.sample .keanu-choice:has(:disabled) strong{text-decoration:line-through}
+.sample .keanu-choice:has(input:enabled):hover{background:color-mix(in srgb,var(--keanu-color-accent) 9%,var(--keanu-color-surface))}
+.receipt{margin:16px var(--pad) var(--pad);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.result{display:flex;flex-direction:column;gap:2px;line-height:22px}
+.result strong{font-weight:650}
+.sample button{width:100%;padding-inline:18px;white-space:normal}
+.confirmation{margin:0 var(--pad) var(--pad)}
+.A .sample{--keanu-color-surface:light-dark(#fff,#191c26);--keanu-color-text:light-dark(#14213a,#f3f6ff);--keanu-color-text-muted:light-dark(#525d73,#b5bfd5);--keanu-color-surface-subtle:light-dark(#f3f6fb,#202739);--keanu-color-surface-accent:light-dark(#eaf0ff,#25355a);--keanu-color-accent:light-dark(#2449c7,#a9c2ff);--keanu-color-on-accent:light-dark(#fff,#132051);--keanu-row-height:52px}
+.A .keanu-choice{position:relative;padding-inline:0}
+.A .keanu-choice:has(:checked){box-shadow:calc(-1 * var(--pad)) 0 var(--keanu-color-surface-accent),var(--pad) 0 var(--keanu-color-surface-accent)}
+.A .keanu-choice:has(:checked)::before{position:absolute;content:"";inset:-1px auto 0 calc(-1 * var(--pad));width:5px;background:currentColor}
+.A .receipt{border-top:1px solid var(--keanu-color-border);margin-top:0;padding-top:20px}
+.A.visit .result strong{font-size:21px}
+.B .sample{--keanu-font-sans:Inter,sans-serif;--keanu-color-surface:light-dark(#fffafd,#211b2a);--keanu-color-text:light-dark(#352045,#fcf1ff);--keanu-color-text-muted:light-dark(#67566f,#d5c6e0);--keanu-color-surface-subtle:light-dark(#f5effa,#352646);--keanu-color-surface-accent:light-dark(#f1e7ff,#42265d);--keanu-color-accent:light-dark(#59278d,#dbbaff);--keanu-color-on-accent:light-dark(#fff,#271041);--keanu-color-border:light-dark(#e1d7e6,#4a365b);--keanu-radius-control:24px;--keanu-row-height:52px;--keanu-radius-small:99px;--keanu-radius-medium:99px}
+.B .mast{background:light-dark(#ede2fc,#3c2659);padding-bottom:20px;border-radius:12px 12px 0 0;overflow:hidden}
+.B .mast h3{font:400 44px/.99 Georgia,"Liberation Serif",serif;letter-spacing:-1.7px;margin:20px 0 10px;max-width:11ch;text-wrap:balance}
+.B.visit .mast h3{max-width:min(65%,11ch)}
+.art{position:absolute;inset:auto -12px 14px auto;width:38%;transform:rotate(-12deg)}
+.B .values{padding-top:20px;gap:16px}
+.B .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.B .keanu-choice{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:2px 12px;min-height:76px;border:1px solid var(--keanu-color-border-control);padding:10px 14px;border-radius:12px}
+.B .keanu-choice:has(:checked){border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.B .keanu-radio{grid-row:span 2}
+.B .availability{margin:0;text-align:left;align-self:start}
+.B .keanu-choice strong{align-self:end}
+.B .receipt{display:block;margin-top:20px}
+.B .result{flex-direction:row;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.B.visit .result strong{font:500 26px/28px Georgia,"Liberation Serif",serif}
+.C .sample{--keanu-font-sans:Inter,sans-serif;--keanu-color-surface:light-dark(#fff,#162727);--keanu-color-text:light-dark(#123c3b,#f0fffb);--keanu-color-text-muted:light-dark(#405e5e,#b3ceca);--keanu-color-surface-subtle:light-dark(#e7efec,#233b38);--keanu-color-surface-accent:light-dark(#cdf4e8,#164e48);--keanu-color-accent:light-dark(#006456,#80e9c6);--keanu-color-on-accent:light-dark(#fff,#0e332d);--keanu-color-border:light-dark(#dae4df,#38504d);--keanu-radius-medium:14px;--keanu-radius-small:10px;--keanu-radius-control:10px;--keanu-row-height:52px;background:light-dark(#edf5f2,#10201e)}
+.C .mast h3{font:670 27px/32px Inter,sans-serif;letter-spacing:-1px;margin:20px 0 4px}
+.C .slots{border-radius:14px;background:var(--keanu-color-surface)}
+.C .keanu-choice:first-child{border-top:none;border-radius:14px 14px 0 0}
+.C .keanu-choice:last-child{border-radius:0 0 14px 14px}
+.C .keanu-choice input{order:2}
+.C .availability{margin-inline-start:auto}
+.C .values{padding-top:20px;gap:16px}
+.C .receipt{padding:20px var(--pad);margin:20px 0 0;background:light-dark(#0c4943,#063c37);color:#fff;border-radius:0 0 12px 12px;position:relative;--keanu-color-accent:#a3f2d5;--keanu-color-on-accent:#092f2b;--keanu-color-focus:white;--keanu-color-text-muted:#c6eee3}
+.C .receipt::before{content:"";position:absolute;left:0;right:0;top:-3px;height:6px;background:radial-gradient(circle,#749e97 1.5px,transparent 1.6px) 50% / 10px 6px}
+.C.visit .result strong{font:580 39px/42px Geist,sans-serif;letter-spacing:-1.5px}
+.C .confirmation{margin-top:16px}
+@container(max-width:375px){
+ .sample[data-keanu-style]{--pad:16px}
+ .mast h3{font-size:27px;line-height:32px;letter-spacing:-1px;margin-top:18px}
+ .C .mast h3{font-size:26px;line-height:30px}
+ .B .mast h3{font-size:36px;line-height:1}
+ .art{width:36%;inset:auto -8px 20px auto}
+ .values{gap:16px;padding-top:20px}
+ .sample .keanu-choice{gap:8px}
+ .sample .keanu-segmented-control-option{font-size:14px;padding-inline:4px}
+ .B .keanu-choice{padding:10px;gap:0 7px}
+ .B.settings .slots{grid-template-columns:1fr}
+ .B.settings .keanu-choice{min-height:58px}
+ .receipt{display:grid;grid-template-columns:1fr;gap:12px}
+ .result{flex-direction:row;justify-content:space-between;align-items:baseline}
+ .A .receipt{padding-top:14px}
+ .C .receipt{padding-block:14px}
+ .C.visit .result strong{font-size:32px;line-height:34px}
+}
+@container(min-width:620px){
+ .sample[data-keanu-style]{--pad:32px}
+ .values{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px}
+ .B .mast h3,.B.visit .mast h3{max-width:70%}
+ .B .art{width:28%;bottom:-10px;right:12px}
+ .B .receipt{display:flex;gap:28px}
+ .B .result{gap:16px;margin:0}
+ .A .receipt{margin-top:24px}
+ .A .keanu-choice:has(:checked){box-shadow:-12px 0 var(--keanu-color-surface-accent),var(--pad) 0 var(--keanu-color-surface-accent)}
+ .A .keanu-choice:has(:checked)::before{left:-12px}
+}
+@media(max-width:790px){main{width:calc(100% - 32px)}.intro{align-items:start}.tools{display:grid;grid-template-columns:1fr 1fr;width:100%}h1{font-size:28px}}
+@media(max-width:351px){main{width:100%}.intro,.notes,.caption{padding-inline:16px}.sample[data-keanu-style]{border-radius:0;box-shadow:none}.intro{gap:12px}.tools select{width:100%}.project{flex-wrap:wrap;gap:8px}}
+#links{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--rule)}
+#links a{display:inline-flex;align-items:center;min-height:44px;color:light-dark(#2448b7,#acc4ff);font:550 14px/20px Inter,sans-serif;text-underline-offset:4px}
+#links a:first-child{margin-inline-end:auto;color:var(--ink)}
+#links a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:520px){#links{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}}
+@media(max-width:351px){#links{margin-inline:16px}}
+</style>
+<body>
+<main>
+<nav id="links"><a id="catalogue"></a><a id="list"></a><a id="refs"></a><a href="preset.png" id="compare"></a></nav>
+<header class="intro">
+<div><p class="project">keanUI <span id="study"></span></p><h1></h1><p id="task"></p></div>
+<div class="tools">
+<label><span id="topic-label"></span><select id="topic"><option value="visit"></option><option value="settings"></option></select></label>
+<label><span id="size-label"></span><select id="size"><option value="416">416 px</option><option value="320">320 px</option><option value="720">720 px</option></select></label>
+<label><span id="theme-label"></span><select id="theme"><option value="light"></option><option value="dark"></option></select></label>
+<label><span id="lang-label"></span><select id="lang"><option value="it">Italiano</option><option value="en">English</option></select></label>
+</div>
+</header>
+<div id="boards"></div>
+<footer class="notes"><strong id="scope"></strong> <span id="limits"></span><p id="controls"></p></footer>
+</main>
+<script type="module" src="../elements/elements.mjs"></script>
+<script type="module">const $=s=>document.querySelector(s)
+const strings={
+ it:{
+  study:"Studi visivi da valutare",title:"Tre modi di leggere una scelta",tools:["Scenario","Larghezza","Tema","Lingua"],scenario:["Visita","Preferenze"],themes:["Chiaro","Scuro"],
+  tasks:["Prenota un posto per sabato 19 giugno alle 11:30. Verifica prima quanti ne restano.","Imposta un report settimanale in PDF. Verifica il giorno di invio prima di salvare."],
+  names:["Margine","Copertina","Ricevuta"],details:["La riga selezionata guida la lettura.","Il titolo spiega cosa stai scegliendo.","Il riepilogo anticipa la conferma."],
+  scope:"Prototipo.",limits:"Dati di fantasia. Nessuna prenotazione, email o preferenza viene registrata. Le tre prove sono indipendenti. Lingua e scenario ripristinano i valori iniziali.",
+  controls:"Controlli HTML di keanUI su base Quiet. Composizione, caratteri e colori sono proposte. Usa Tab per spostarti e le frecce per scegliere.",
+  visit:{h:"Stampa a due colori",meta:"Torino, 45 minuti",group:"Giugno 2027",options:["Sabato 19","Domenica 20"],dates:["Sab 19 giugno","Dom 20 giugno"],legend:"Orario",labels:["09:30","11:30","14:30","16:30"],avail:[["6 posti","2 posti","Completo","5 posti"],["4 posti","3 posti","Completo","7 posti"]],action:"Prenota un posto",success:"Simulazione riuscita. Un posto per "},
+  settings:{h:"Report di attività",meta:"Preferenze email",group:"Formato del file",options:["PDF","CSV"],dates:["PDF","CSV"],legend:"Frequenza",labels:["Ogni giorno","Ogni settimana","Ogni mese","Mai"],avail:[["Ore 09:00","Lunedì","Primo giorno","Nessun invio"]],action:"Salva preferenze",success:"Preferenze simulate. "}
+ },
+ en:{
+  study:"Visual studies for review",title:"Three ways to read a choice",tools:["Scenario","Width","Theme","Language"],scenario:["Visit","Settings"],themes:["Light","Dark"],
+  tasks:["Book one place for Saturday 19 June at 11:30. Check availability first.","Set up a weekly PDF report. Check the delivery day before saving."],
+  names:["Margin","Cover","Receipt"],details:["The selected row guides the eye.","The title introduces the experience.","Review the result before confirming."],
+  scope:"Prototype.",limits:"Fictional data. No bookings, emails or settings are recorded. Each study works independently. Switching language or scenario resets all selections.",
+  controls:"Real keanUI HTML controls built on Quiet. Layouts, fonts and colours are proposals. Use Tab to move and arrow keys to select.",
+  visit:{h:"Two-colour printing",meta:"Turin, 45 minutes",group:"June 2027",options:["Saturday 19","Sunday 20"],dates:["Sat 19 June","Sun 20 June"],legend:"Time",labels:["09:30","11:30","14:30","16:30"],avail:[["6 places","2 places","Full","5 places"],["4 places","3 places","Full","7 places"]],action:"Book one place",success:"Simulation complete. One place for "},
+  settings:{h:"Activity reports",meta:"Email settings",group:"File format",options:["PDF","CSV"],dates:["PDF","CSV"],legend:"Frequency",labels:["Every day","Every week","Every month","Never"],avail:[["09:00","Monday","First day","Paused"]],action:"Save settings",success:"Settings simulated. "}
+ }
+}
+const logo='<svg class="logo" width="25" height="24" viewBox="0 0 25 24" fill="currentColor" aria-hidden="true"><path d="M1 7 12 1v15L1 22zm13 0 10-6v15l-10 6z"/><path d="M1 7 12 1l12 15-10 6z" opacity=".38"/></svg>'
+const print=`<svg viewBox="0 0 154 168" class="art" aria-hidden="true">
+<defs><pattern id="ink" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(28)"><path d="M0 0V4" stroke="#432390" stroke-width="2.8"/></pattern></defs>
+<path fill="#fa6346" d="M0 78A76 76 0 0 1 76 2v75h76a76 76 0 0 1-76 76V78Z"/>
+<g fill="url(#ink)"><path d="M19 97A76 76 0 0 1 95 21v76z"/><path d="M19 97h76v70a76 76 0 0 1-76-70Z"/><circle cx="125" cy="38" r="26"/></g>
+<path fill="#442396" d="M0 78h76v75A76 76 0 0 1 0 78" opacity=".9"/></svg>`
+const topic=$('#topic'),lang=$('#lang'),theme=$('#theme'),size=$('#size')
+theme.onchange=()=>document.documentElement.dataset.keanuTheme=theme.value
+size.onchange=()=>document.documentElement.style.setProperty('--width',size.value+'px')
+if(new URLSearchParams(location.search).get('lang')==='en')lang.value='en'
+function render(){
+  const en=lang.value==='en', suffix=en?'?lang=en':''
+  $('#catalogue').href='../#overview'+suffix
+  $('#catalogue').textContent=en?'← Catalogue':'← Catalogo'
+  $('#list').href='lista.html'+suffix
+  $('#list').textContent=en?'Shopping list':'Lista della spesa'
+  $('#refs').href='riferimenti.html'+suffix
+  $('#refs').textContent=en?'12 references':'12 riferimenti'
+  $('#compare').textContent=en?'Tiles and demos (IT)':'Miniature e demo'
+  const t=strings[lang.value], v=t[topic.value], visit=topic.value==='visit'
+  document.documentElement.lang=lang.value
+  document.title='keanUI · '+t.title
+  for(const id of ['study','limits','scope','controls'])$('#'+id).textContent=t[id]
+  $('h1').textContent=t.title
+  $('#task').textContent=t.tasks[topic.selectedIndex]
+  ;[topic,size,theme,lang].forEach((el,i)=>$('#'+el.id+'-label').textContent=t.tools[i])
+  for(const [el,options] of [[topic,t.scenario],[theme,t.themes]])options.forEach((s,i)=>el.options[i].text=s)
+  $('#boards').replaceChildren()
+  for (const [i,id] of ['A','B','C'].entries()){
+    const section=document.createElement('section')
+    section.className='panel '+id+' '+topic.value
+    section.innerHTML=`<div class="caption"><h2><span>${id}</span> ${t.names[i]}</h2><p>${t.details[i]}</p></div>
+    <form class="sample" data-keanu-style="quiet" data-keanu-density="standard" aria-label="${t.names[i]}">
+    <header class="mast"><div class="brand">${logo}Officina Carta</div>
+    <h3>${v.h}</h3><p>${v.meta}</p>${id==='B' && visit?print:''}</header>
+    <div class="values">
+    <div class="when"><p class="key">${v.group}</p>
+    <keanu-web-segments name="day" label="${v.group}" fill>
+    ${v.options.map((o,n)=>`<label><input type="radio" value="${n}" ${n?'':'checked'}><span>${o}</span></label>`).join('')}
+    </keanu-web-segments></div>
+    <fieldset class="keanu-choices"><legend class="keanu-choices-legend key">${v.legend}</legend>
+    <div class="slots">${v.labels.map((o,n)=>`<label class="keanu-choice">
+    <input type="radio" class="keanu-radio" name="slot" value="${n}" ${n===1?'checked':''} ${n===2&&visit?'disabled':''}>
+    <strong>${o}</strong><span class="availability"></span></label>`).join('')}</div>
+    </fieldset></div>
+    <div class="receipt"><div class="result"><span></span><strong></strong></div>
+    <keanu-web-button type="submit" variant="primary">${v.action}</keanu-web-button></div>
+    <div class="confirmation" hidden><keanu-web-notice tone="success"></keanu-web-notice></div>
+    </form>`
+    $('#boards').append(section)
+    const form=section.querySelector('form'), note=form.querySelector('.confirmation')
+    function update(){
+      const day=Number(form.elements.day.value),slot=Number(form.elements.slot.value)
+      const hints=v.avail[day]||v.avail[0]
+      form.querySelectorAll('.availability').forEach((s,n)=>s.textContent=hints[n])
+      form.querySelector('.result span').textContent=v.dates[day]
+      form.querySelector('.result strong').textContent=v.labels[slot]
+      note.hidden=true
+      return v.dates[day]+', '+v.labels[slot]+'.'
+    }
+    form.onchange=update
+    form.onsubmit=e=>{
+      e.preventDefault()
+      const summary=update()
+      note.hidden=false
+      note.querySelector('keanu-web-notice').setAttribute('message',v.success+summary)
+    }
+    update()
+  }
+}
+lang.onchange=topic.onchange=render
+render()
+</script>
+</body></html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+<title>keanUI · Lista della spesa</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--paper:light-dark(#fff,#1a1e27);--line:light-dark(#cdd2d9,#454957);--accent:light-dark(#2344bb,#b0c6ff);--muted:light-dark(#515a68,#bdc4d2)}
+body{font:15px/1.5 Inter,system-ui,sans-serif;color:light-dark(#181e27,#fafbfe);background:light-dark(#eef0f3,#131419);margin:0 auto;width:min(1040px,100% - 32px);padding:16px 0 42px}
+a{color:var(--accent);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+nav,.tools,.row{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;justify-content:space-between}
+nav{border-bottom:1px solid var(--line);padding-bottom:12px}
+h1,h2,h3{font-family:Geist,system-ui,sans-serif;line-height:1.2;font-weight:600;letter-spacing:-.03em}
+h1{font-size:clamp(28px,4vw,36px);margin:24px 0 8px}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0;color:var(--muted);max-width:72ch}
+.tools{justify-content:flex-start;margin:22px 0}
+.tools label,nav label{display:flex;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap}
+select{font:inherit;min-height:44px;border:1px solid light-dark(#7d8390,#848a99);background:var(--paper);color:inherit;border-radius:8px;padding:0 10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main{display:grid;grid-template-columns:4fr 5fr;gap:clamp(22px,6vw,76px);align-items:start}
+section{min-width:0}
+#options label,.row{border-bottom:1px solid var(--line);min-height:48px;padding:10px 0}
+#options label{display:flex;gap:12px;align-items:center;padding-inline:12px;cursor:pointer}
+#options label:has(:checked){background:light-dark(#e0e8ff,#253353);box-shadow:inset 4px 0 var(--accent);color:var(--accent);font-weight:550}
+input{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:none}
+.summary{background:var(--paper);padding:clamp(16px,3vw,26px);border:1px solid var(--line);border-radius:12px}
+code{font:14px "Geist Mono",monospace;overflow-wrap:anywhere;color:var(--accent)}
+.row small{font-size:14px;color:var(--muted)}
+#kb-prompt{user-select:all;overflow-wrap:anywhere}
+@media(max-width:760px){main{grid-template-columns:1fr}.tools label{flex:1;display:grid;gap:4px}.tools select{width:100%;font-size:16px}.tools{align-items:flex-end}}
+</style>
+</head>
+<body>
+<nav><a id="back" href="./"></a><label><span id="language"></span><select id="lang"><option value="it">Italiano</option><option value="en">English</option></select></label></nav>
+<h1></h1>
+<p id="intro"></p>
+<div class="tools">
+<label><span id="technology"></span><select id="kb-fw"><option value="angular">Angular</option><option value="react">React</option><option value="html">HTML</option></select></label>
+<label><span id="usage"></span><select id="kb-mode"><option value="hand"></option><option value="new"></option><option value="refactor"></option></select></label>
+</div>
+<main>
+<section><h2 id="question"></h2><div id="options"></div></section>
+<section class="summary"><h2 id="list"></h2><p id="count" role="status"></p><div id="groups"></div></section>
+</main>
+<script type="module">
+const $ = selector => document.querySelector(selector)
+const lang = $('#lang'), fw = $('#kb-fw'), mode = $('#kb-mode')
+if (new URLSearchParams(location.search).get('lang') === 'en') lang.value = 'en'
+const t = (it, en) => lang.value === 'it' ? it : en
+// The prototype lists distinct component types across the selected tasks.
+const parts = {
+  "page-header": {"it":"Intestazione","en":"Page header","angular":"keanu-page-header","react":"PageHeader","html":"keanu-web-header"},
+  "card": {"it":"Scheda","en":"Card","angular":"keanuCard","react":"Card"},
+  "field": {"it":"Campo","en":"Form field","angular":".keanu-input","react":".keanu-input","html":"keanu-web-field"},
+  "field-error": {"it":"Errore sul campo","en":"Field error","angular":"keanuFieldError","react":"FieldError"},
+  "choice": {"it":"Casella di scelta","en":"Checkbox","angular":".keanu-checkbox","react":".keanu-checkbox","html":"keanu-web-choice"},
+  "switch": {"it":"Interruttore","en":"Switch","angular":".keanu-switch","react":".keanu-switch","html":"keanu-web-switch"},
+  "button": {"it":"Pulsante","en":"Button","angular":"keanuButton","react":"Button","html":"keanu-web-button"},
+  "dialog": {"it":"Dialogo","en":"Dialog","angular":"KeanuSheets","react":"useSheets"},
+  "status-chip": {"it":"Stato","en":"Status chip","angular":"keanu-status-chip","react":"StatusChip","html":"keanu-web-status"},
+  "skeleton": {"it":"Caricamento","en":"Skeleton","angular":"keanu-skeleton","react":"Skeleton","html":"keanu-web-skeleton"},
+  "empty-state": {"it":"Stato vuoto","en":"Empty state","angular":"keanu-empty-state","react":"EmptyState","html":"keanu-web-empty"},
+  "notice": {"it":"Avviso","en":"Notice","angular":"keanu-notice","react":"Notice","html":"keanu-web-notice"},
+  "table": {"it":"Tabella","en":"Table","angular":"keanu-table","react":"Table","html":"keanu-web-table"},
+  "kpi": {"it":"Indicatore","en":"KPI","angular":"keanu-kpi","react":"Kpi","html":"keanu-web-kpi"},
+  "progress": {"it":"Avanzamento","en":"Progress","angular":"keanu-progress","react":"Progress","html":"keanu-web-progress"},
+  "assistant": {"it":"Assistente","en":"Assistant","angular":"keanu-assistant","react":"Assistant"},
+}
+const tasks = {
+  offers: {"it":["Scegliere fra offerte","offerte e prezzi"],"en":["Choose between offers","offers and prices"],"parts":["card","status-chip","button"]},
+  contact: {"it":["Inviare una richiesta","invio e validazione"],"en":["Send a request","submission and validation"],"parts":["field","field-error","button","notice"]},
+  options: {"it":["Selezionare servizi extra","regole di selezione"],"en":["Select extra services","selection rules"],"parts":["choice","button"]},
+  browse: {"it":["Cercare in un elenco","dati e ricerca"],"en":["Search a list","data and search"],"parts":["page-header","field","table","empty-state","skeleton","notice"]},
+  edit: {"it":["Modificare in un dialogo","salvataggio e permessi"],"en":["Edit in a dialog","saving and permissions"],"parts":["dialog","field","field-error","button","notice"]},
+  reports: {"it":["Leggere indicatori","valori e periodo"],"en":["Read key figures","values and time period"],"parts":["page-header","kpi","skeleton","notice"]},
+  upload: {"it":["Allegare un file","scelta e invio del file"],"en":["Attach a file","file selection and upload"],"parts":["button","progress","notice"]},
+  settings: {"it":["Attivare una preferenza","persistenza e ripristino"],"en":["Toggle a preference","persistence and recovery"],"parts":["switch","notice"]},
+  chat: {"it":["Consultare un assistente","connessione e cronologia"],"en":["Ask an assistant","connection and history"],"parts":["assistant"]},
+}
+const extra = ['table','kpi','progress','assistant']
+function add(parent, tag, text) {
+  const node = document.createElement(tag)
+  if (text) node.textContent = text
+  parent.append(node)
+  return node
+}
+const inputs = Object.keys(tasks).map(id => {
+  const label = add($('#options'),'label')
+  const input = add(label,'input')
+  input.type = 'checkbox'
+  input.value = id
+  input.checked = ['contact','upload'].includes(id)
+  add(label,'span')
+  return input
+})
+function render() {
+  const en = lang.value === 'en'
+  document.documentElement.lang = lang.value
+  $('#back').href = en ? './?lang=en' : './'
+  $('#back').textContent = t('← Tre proposte','← Three studies')
+  $('#language').textContent = t('Lingua','Language')
+  $('h1').textContent = t('Lista della spesa','Shopping list')
+  document.title = 'keanUI · ' + $('h1').textContent
+  $('#intro').textContent = t('Simulazione del catalogo. Scegli le attività e confronta i selettori. Ogni tipo di componente appare una volta, anche quando serve in più punti.','Catalogue prototype. Choose tasks and compare selectors. Each component type appears once, even when used in several places.')
+  $('#technology').textContent = t('Tecnologia','Technology')
+  $('#usage').textContent = t('Uso','Use')
+  const modes = t(['A mano','AI · Da zero','AI · Refactoring'],['By hand','AI · New page','AI · Refactor'])
+  modes.forEach((name,i) => mode.options[i].textContent = name)
+  $('#question').textContent = t('Cosa deve poter fare l’utente?','What should people be able to do?')
+  $('#list').textContent = t('La mia lista','My list')
+  for (const input of inputs) input.nextElementSibling.textContent = tasks[input.value][lang.value][0]
+  const needs = inputs.filter(i => i.checked).map(i => tasks[i.value])
+  const ids = [...new Set(needs.flatMap(task => task.parts))]
+  const available = ids.filter(id => parts[id][fw.value])
+  const missing = ids.filter(id => !parts[id][fw.value])
+  $('#count').textContent = ids.length ? t('Disponibili','Available') + ' ' + available.length + ' / ' + ids.length : t('Scegli un’attività per iniziare.','Choose a task to begin.')
+  const groups = $('#groups')
+  groups.replaceChildren()
+  if (!ids.length) return
+  const fallback = {
+    'field-error':t('Incluso nel campo','Included in the field'),
+    card:t('HTML con classe CSS','HTML with a CSS class'),
+    dialog:t('Dialogo nativo','Native dialog'),
+    assistant:t('Richiede un adattatore','Requires an adapter')
+  }
+  function group(title, entries) {
+    if (!entries.length) return
+    add(groups,'h3',title)
+    for (const id of entries) {
+      const row = add(groups,'div')
+      row.className = 'row'
+      row.dataset.part = id
+      add(row,'span',parts[id][lang.value])
+      const selector = parts[id][fw.value]
+      add(row,selector ? 'code' : 'small',selector || fallback[id])
+    }
+  }
+  group(t('Dal nucleo proposto','Proposed foundations'),available.filter(id => !extra.includes(id)))
+  group(t('Per questa funzione','Task-specific components'),available.filter(id => extra.includes(id)))
+  group(t('Senza tag dedicato','No dedicated HTML tag'),missing)
+  const host = needs.map(task => task[lang.value][1]).join(', ')
+  if (mode.value === 'hand') {
+    add(groups,'h3',t('A carico dell’app','Handled by the app'))
+    add(groups,'p',host.charAt(0).toUpperCase()+host.slice(1)+'.')
+    return
+  }
+  const tech = fw.selectedOptions[0].text
+  const target = new Intl.ListFormat(lang.value).format(needs.map(task => task[lang.value][0].toLowerCase()))
+  const intro = mode.value === 'refactor'
+    ? t('Analizza il frontend '+tech+' esistente. Conserva flussi, dati, permessi, eventi e selettori usati dai test. Mostra il confronto prima e dopo.', 'Review the existing '+tech+' frontend. Preserve flows, data, permissions, events and test selectors. Show a before and after comparison.')
+    : t('Prepara una pagina in '+tech+' con gli stili condivisi di keanUI.', 'Build a '+tech+' page with the shared keanUI styles.')
+  const limits = missing.length ? t(' Verifica alternative per i tag HTML mancanti',' Check alternatives for missing HTML tags')+' ('+missing.join(', ')+').' : ''
+  const choices = available.join(', ') || t('le alternative disponibili','available alternatives')
+  add(groups,'h3',t('Richiesta per l’AI','Prompt for AI'))
+  add(groups,'p',intro+t(' Chi usa la pagina deve poter '+target+'. Consulta guide.json per ', ' People should be able to '+target+'. Check guide.json for ')+choices+'.'+limits+
+    t(' Usa le API degli esempi. Lascia all’app la gestione di '+host+'. Prova tastiera, 320 px e i due temi.', ' Use the example APIs. Keep '+host+' in the app. Test keyboard operation, 320 px layouts and both themes.')).id = 'kb-prompt'
+}
+document.addEventListener('change',render)
+render()
+</script>
+</body>
+</html>
