@@ -46,6 +46,11 @@
       overflow: auto;
       // A control the keyboard brings into view stops clear of the edge, its focus ring whole.
       scroll-padding-block: var(--keanu-space-4);
+
+      // Firefox may leave the last few pixels of a focused link below the scrollport.
+      :is(.keanu-sidebar-item, .keanu-link-button):focus-visible {
+        scroll-margin-block: var(--keanu-space-4);
+      }
     }
   }
 
@@ -226,6 +231,10 @@
     gap: var(--keanu-space-1);
     border-block-end: 1px solid var(--keanu-color-border);
   }
+  .gallery-tabs:focus-visible {
+    outline: 2px solid var(--keanu-color-focus);
+    outline-offset: -2px;
+  }
 
   .gallery-terms {
     @include ui.term-list();
@@ -344,7 +353,7 @@
     // Three columns on a phone, so the whole set fits its budget of phone screens; never wider than the screen: at
     // twice the root text size 7rem is wider than a third of a 320 px phone.
     grid-template-columns: repeat(auto-fill, minmax(min(7rem, 100%), 1fr));
-    gap: var(--keanu-space-2);
+    gap: var(--keanu-space-1) var(--keanu-space-2);
     margin: 0;
     padding: 0;
     list-style: none;
