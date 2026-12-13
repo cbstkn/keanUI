@@ -29,7 +29,8 @@
     "@base-ui/react": "1.9.0",
     "@keanui/design": "workspace:^",
     "@keanui/ui-core": "workspace:^",
-    "@keanui/ui-css": "workspace:^"
+    "@keanui/ui-css": "workspace:^",
+    "@keanui/ui-inputs": "workspace:^"
   },
   "peerDependencies": {
     "@testing-library/react": "^16.3.0",

@@ -9,6 +9,19 @@ import { MANIFEST, partClass } from '@keanui/ui-core/manifest';
 
 /** The sources of each component of the manifest in the adapter. */
 const SOURCES: Record<string, string[]> = {
+  'select': ['forms/inputs.ts'],
+  'combobox': ['forms/inputs.ts'],
+  'multiselect': ['forms/inputs.ts'],
+  'tag-input': ['forms/inputs.ts'],
+  'number-input': ['forms/inputs.ts'],
+  'otp-input': ['forms/inputs.ts'],
+  'date-picker': ['forms/inputs.ts'],
+  'date-range-picker': ['forms/inputs.ts'],
+  'time-picker': ['forms/inputs.ts'],
+  'slider': ['forms/inputs.ts'],
+  'range-slider': ['forms/inputs.ts'],
+  'toggle': ['forms/inputs.ts'],
+  'toggle-group': ['forms/inputs.ts'],
   assistant: ['assistant/assistant.ts'],
   button: ['button/button.ts'],
   carousel: ['carousel/carousel.ts'],

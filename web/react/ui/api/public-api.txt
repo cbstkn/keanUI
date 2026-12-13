@@ -1,8 +1,34 @@
 # @keanui/ui-react
 
+const Combobox: ({ value, defaultValue, onValueChange, ...options }: InputProps<string>) => Element
+
+const DatePicker: ({ value, defaultValue, onValueChange, ...options }: InputProps<string>) => Element
+
+const DateRangePicker: ({ value, defaultValue, onValueChange, ...options }: InputProps<readonly [string, string]>) => Element
+
 const ICONS: readonly ['none', 'leading', 'only']
 
 const KEANU_LANGUAGES: ReadonlyArray<Language>
+
+const Multiselect: ({ value, defaultValue, onValueChange, ...options }: InputProps<ReadonlyArray<string>>) => Element
+
+const NumberInput: ({ value, defaultValue, onValueChange, ...options }: InputProps<number | null>) => Element
+
+const OtpInput: ({ value, defaultValue, onValueChange, ...options }: InputProps<string>) => Element
+
+const RangeSlider: ({ value, defaultValue, onValueChange, ...options }: InputProps<readonly [number, number]>) => Element
+
+const Select: ({ value, defaultValue, onValueChange, ...options }: InputProps<string>) => Element
+
+const Slider: ({ value, defaultValue, onValueChange, ...options }: InputProps<number>) => Element
+
+const TagInput: ({ value, defaultValue, onValueChange, ...options }: InputProps<ReadonlyArray<string>>) => Element
+
+const TimePicker: ({ value, defaultValue, onValueChange, ...options }: InputProps<string>) => Element
+
+const Toggle: ({ value, defaultValue, onValueChange, ...options }: InputProps<boolean>) => Element
+
+const ToggleGroup: ({ value, defaultValue, onValueChange, ...options }: InputProps<ReadonlyArray<string>>) => Element
 
 const WIDTHS: readonly ['narrow', 'regular', 'wide']
 
@@ -364,6 +390,66 @@ interface IconProps
   className?: string | undefined
   label?: string | undefined
   name: 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'error' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'info' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'lock' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'offline' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'search-off' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'sort' | 'stock' | 'stop' | 'time' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | 'warning'
+
+interface InputOption
+  avatar?: string | undefined
+  count?: number | undefined
+  disabled?: boolean | undefined
+  group?: string | undefined
+  icon?: string | undefined
+  invalid?: boolean | undefined
+  label: string
+  meta?: string | undefined
+  tone?: 'warning' | 'success' | 'muted' | undefined
+  value: string
+
+interface InputOptions
+  activeIndex?: number | undefined
+  allowCreate?: boolean | undefined
+  count?: number | undefined
+  detail?: string | undefined
+  disabled?: boolean | undefined
+  error?: string | undefined
+  hint?: string | undefined
+  icon?: string | undefined
+  label: string
+  length?: number | undefined
+  loading?: boolean | undefined
+  locale?: string | undefined
+  marks?: ReadonlyArray<number> | undefined
+  max?: string | number | undefined
+  min?: string | number | undefined
+  multiple?: boolean | undefined
+  name?: string | undefined
+  open?: boolean | undefined
+  optionName?: string | undefined
+  options?: ReadonlyArray<InputOption> | undefined
+  placeholder?: string | undefined
+  query?: string | undefined
+  step?: number | undefined
+  today?: string | undefined
+  total?: number | undefined
+  unit?: string | undefined
+
+interface InputProps extends InputOptions
+  defaultValue?: T | undefined
+  onValueChange?: ((value: T) => void) | undefined
+  value?: T | undefined
+
+interface InputValues
+  combobox: string
+  date-picker: string
+  date-range-picker: readonly [string, string]
+  multiselect: ReadonlyArray<string>
+  number-input: number | null
+  otp-input: string
+  range-slider: readonly [number, number]
+  select: string
+  slider: number
+  tag-input: ReadonlyArray<string>
+  time-picker: string
+  toggle-group: ReadonlyArray<string>
+  toggle: boolean
 
 interface KnownPerson
   id: string

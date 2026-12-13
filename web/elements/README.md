@@ -10,7 +10,7 @@
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm --filter @keanui/design --filter @keanui/ui-core build
+pnpm --filter @keanui/ui-inputs... --filter @keanui/ui-core build
 node web/elements/build.mjs
 pnpm --filter ./web/guards exec playwright install chromium
 node --test web/elements/test/*.test.mjs
@@ -55,6 +55,29 @@ The module registers the elements when the browser loads it. Its exported `defin
 </keanu-web-segments>
 ```
 
+### Shared inputs
+
+Open **Project scheduling** in the [standalone example](http://127.0.0.1:3000/?lang=en&style=quiet) to try the thirteen controls with synthetic data.
+
+Supply a translated `label` for every input. Use `name` for form submission and `value` for the reset default. String values use plain text, including leading zeros in a one-time code. Numbers, booleans and arrays use JSON. Set `lang="it"` or `lang="en"` on the document or a parent for built-in messages.
+
+```html
+<form id="schedule">
+  <keanu-web-select name="project" label="Project" value="ny"
+    config='{"options":[{"value":"ny","label":"North yard","group":"Active","meta":"NY-12","tone":"success"},{"value":"ws","label":"West school","group":"Closed","disabled":true}]}'>
+  </keanu-web-select>
+  <keanu-web-tag-input name="tags" label="Labels" value='["permits","phase 2"]'
+    placeholder="Add a label"></keanu-web-tag-input>
+  <keanu-web-number-input name="size" label="Crew size" min="1" max="40" value="12" unit="people">
+  </keanu-web-number-input>
+  <button type="reset">Reset</button>
+</form>
+```
+
+Use the `config` JSON object for additional [input options](../core/ui-inputs/src/shared.ts), including `options` for choices, `allowCreate` for a combobox, `multiple` for a toggle group and `marks` for a slider. Option labels and values are strings. Set `hint`, `placeholder`, `error` and `disabled` directly on the element. Escape dynamic attribute text or use `setAttribute('config', JSON.stringify(options))`.
+
+Read or assign `.value` with its JavaScript type. A user edit emits a bubbling `change` with that value in `event.detail`. Assignment and reset are silent. `new FormData(form).getAll(name)` returns one string per array item in order. Disabled controls, unchecked toggles and empty numeric values add no entries.
+
 ### Data
 
 Assign the table options from a module after importing the adapter. Supply a translated search label in the optional `search` attribute for local filtering across the declared columns. A new search resets the page. The table retains its store when detached and subscribes again on connection. Wide columns show a semantic table. Narrow columns switch to cards that use the same sort and page. The `tablechange` event carries the updated snapshot in `detail`. A standalone pager emits `pagechange` with a zero-based `detail.page`.
@@ -93,6 +116,13 @@ This optional browser adapter covers a subset of the component manifest. The Ang
 | Tag after `keanu-web-` | Input |
 |---|---|
 | `field`, `choice`, `switch`, `segments` | Native field semantics and labels as above |
+| `select`, `combobox` | One option value as a string |
+| `multiselect`, `tag-input`, `toggle-group` | Array of strings |
+| `number-input`, `slider` | Number, or `null` for an empty number input |
+| `otp-input` | Digit string, six digits by default |
+| `date-picker`, `time-picker` | Date in YYYY-MM-DD or time in HH:mm |
+| `date-range-picker`, `range-slider` | Pair of date strings or pair of numbers |
+| `toggle` | Boolean |
 | `button` | Button contents, type, disabled, variant primary or danger |
 | `header` | Heading, context, description, layout, child actions |
 | `kpi` | Label, numeric value, format number, compact or percent |

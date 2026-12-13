@@ -89,6 +89,27 @@ feedback.report('GET /items', { kind: 'unavailable', code: 'S-D', message: 'The 
 feedback.success('Draft saved.');
 ```
 
+### Shared inputs
+
+Render the input under `UiProvider`. Pass options directly as props. Keep the project's ID in state and receive the selected value in `onValueChange`.
+
+```tsx
+import { useState } from 'react';
+import { Select } from '@keanui/ui-react';
+
+const options = [
+  { value: 'ny', label: 'North Yard' },
+  { value: 'hf', label: 'Harbour' },
+];
+
+export function ProjectPicker() {
+  const [project, setProject] = useState('ny');
+  return <Select label="Project" name="project" options={options} value={project} onValueChange={setProject} />;
+}
+```
+
+The [13 shared inputs](../../core/ui-inputs/README.md) render in the browser. Pass `defaultValue` for an initial selection managed by the control, or keep `value` in the application for external updates and resets. Supply translated `label`, `hint` and `error` props. With React Hook Form, map the field's `value` and `onChange` to `value` and `onValueChange`.
+
 ### Validate a form
 
 Install the `react-hook-form` peer (`^7.90.0`). Render this component under `UiProvider`. Supply the application's localized validation messages.

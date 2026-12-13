@@ -200,6 +200,9 @@ importers:
       '@keanui/ui-css':
         specifier: workspace:^
         version: link:../../core/ui-css
+      '@keanui/ui-inputs':
+        specifier: workspace:^
+        version: link:../../core/ui-inputs
       tslib:
         specifier: ^2.9.1
         version: 2.9.1
@@ -332,6 +335,16 @@ importers:
       sass:
         specifier: 1.108.2
         version: 1.108.2
+
+  web/core/ui-inputs:
+    dependencies:
+      '@keanui/design':
+        specifier: workspace:^
+        version: link:../../../design
+    devDependencies:
+      jsdom:
+        specifier: ~31.0.1
+        version: 31.0.1
 
   web/guards:
     dependencies:
@@ -472,6 +485,9 @@ importers:
       '@keanui/ui-css':
         specifier: workspace:^
         version: link:../../core/ui-css
+      '@keanui/ui-inputs':
+        specifier: workspace:^
+        version: link:../../core/ui-inputs
     devDependencies:
       '@testing-library/dom':
         specifier: 10.4.2

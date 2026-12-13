@@ -102,3 +102,5 @@ export { useForm, useSegmentedField, type FieldBinding, type Form } from './form
 export { useAutocomplete, useDataTable, useDragDrop, useFilters, useHotkeys, usePreferences, useTheme, useUpload } from './bindings/controllers.ts';
 export { useOnline } from './bindings/online.ts';
 export { usePhone } from './bindings/media.ts';
+export { type InputProps, Select, Combobox, Multiselect, TagInput, NumberInput, OtpInput, DatePicker, DateRangePicker, TimePicker, Slider, RangeSlider, Toggle, ToggleGroup } from './forms/inputs.tsx';
+export type { InputOption, InputOptions, InputValues } from '@keanui/ui-inputs';

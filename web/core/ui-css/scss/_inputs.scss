@@ -1,0 +1,172 @@
+@use 'components/input-calendar';
+@use 'components/input-choices';
+@use 'components/input-values';
+
+// The compact controls use the Northwind input palette. A brand can replace any role via --keanu-input-*.
+@mixin styles() {
+  :where(:root) {
+    --keanu-input-font-size-caption: 0.75rem;
+    --keanu-input-font-size-small: 0.8125rem;
+    --keanu-input-font-size-body: 0.875rem;
+    --keanu-input-radius-small: 6px;
+    --keanu-input-radius-medium: 10px;
+    --keanu-input-easing: cubic-bezier(0.22, 1, 0.36, 1);
+    --keanu-input-duration-short: 150ms;
+    --keanu-input-control-height: 36px;
+    --keanu-input-button-surface: var(--keanu-input-color-surface-raised, var(--keanu-color-surface));
+    --keanu-input-target-size: 44px;
+  }
+  .keanu-input-select,
+  .keanu-input-combobox,
+  .keanu-input-multiselect,
+  .keanu-input-tag-input,
+  .keanu-input-number-input,
+  .keanu-input-otp-input,
+  .keanu-input-date-picker,
+  .keanu-input-date-range-picker,
+  .keanu-input-time-picker,
+  .keanu-input-slider,
+  .keanu-input-range-slider,
+  .keanu-input-toggle,
+  .keanu-input-toggle-group {
+    display: block;
+    --keanu-ic-color-background: var(--keanu-input-color-background, var(--keanu-color-background));
+    --keanu-ic-color-surface: var(--keanu-input-color-surface, var(--keanu-color-surface));
+    --keanu-ic-color-surface-subtle: var(--keanu-input-color-surface-subtle, var(--keanu-color-surface-subtle));
+    --keanu-ic-color-surface-raised: var(--keanu-input-color-surface-raised, var(--keanu-color-surface));
+    --keanu-ic-color-surface-accent: var(--keanu-input-color-surface-accent, var(--keanu-color-surface-accent));
+    --keanu-ic-color-text: var(--keanu-input-color-text, var(--keanu-color-text));
+    --keanu-ic-color-text-secondary: var(--keanu-input-color-text-secondary, var(--keanu-color-text-muted));
+    --keanu-ic-color-text-muted: var(--keanu-input-color-text-muted, var(--keanu-color-text-muted));
+    --keanu-ic-color-border: var(--keanu-input-color-border, var(--keanu-color-border));
+    --keanu-ic-color-border-strong: var(--keanu-input-color-border-strong, var(--keanu-color-border));
+    --keanu-ic-color-border-control: var(--keanu-input-color-border-control, var(--keanu-color-border-control));
+    --keanu-ic-color-accent: var(--keanu-input-color-accent, var(--keanu-color-accent));
+    --keanu-ic-color-accent-soft: var(--keanu-input-color-accent-soft, var(--keanu-color-surface-accent));
+    --keanu-ic-color-on-accent: var(--keanu-input-color-on-accent, var(--keanu-color-on-accent));
+    --keanu-ic-color-focus: var(--keanu-input-color-focus, var(--keanu-color-focus));
+    --keanu-ic-color-success: var(--keanu-input-color-success, var(--keanu-color-success));
+    --keanu-ic-color-warning: var(--keanu-input-color-warning, var(--keanu-color-warning));
+    --keanu-ic-color-danger: var(--keanu-input-color-danger, var(--keanu-color-danger));
+    min-width: 0;
+  }
+  .keanu-input-field {
+    --keanu-color-background: var(--keanu-ic-color-background);
+    --keanu-color-surface: var(--keanu-ic-color-surface);
+    --keanu-color-surface-subtle: var(--keanu-ic-color-surface-subtle);
+    --keanu-color-surface-raised: var(--keanu-ic-color-surface-raised);
+    --keanu-color-surface-accent: var(--keanu-ic-color-surface-accent);
+    --keanu-color-text: var(--keanu-ic-color-text);
+    --keanu-color-text-secondary: var(--keanu-ic-color-text-secondary);
+    --keanu-color-text-muted: var(--keanu-ic-color-text-muted);
+    --keanu-color-border: var(--keanu-ic-color-border);
+    --keanu-color-border-strong: var(--keanu-ic-color-border-strong);
+    --keanu-color-border-control: var(--keanu-ic-color-border-control);
+    --keanu-color-accent: var(--keanu-ic-color-accent);
+    --keanu-color-accent-soft: var(--keanu-ic-color-accent-soft);
+    --keanu-color-on-accent: var(--keanu-ic-color-on-accent);
+    --keanu-color-focus: var(--keanu-ic-color-focus);
+    --keanu-color-success: var(--keanu-ic-color-success);
+    --keanu-color-warning: var(--keanu-ic-color-warning);
+    --keanu-color-danger: var(--keanu-ic-color-danger);
+    --keanu-font-size-caption: var(--keanu-input-font-size-caption);
+    --keanu-font-size-small: var(--keanu-input-font-size-small);
+    --keanu-font-size-body: var(--keanu-input-font-size-body);
+    --keanu-radius-small: var(--keanu-input-radius-small);
+    --keanu-radius-medium: var(--keanu-input-radius-medium);
+    --keanu-easing: var(--keanu-input-easing);
+    --keanu-duration-short: var(--keanu-input-duration-short);
+    --keanu-control-height: var(--keanu-input-control-height);
+    --keanu-button-surface: var(--keanu-input-button-surface);
+    --keanu-target-size: var(--keanu-input-target-size);
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    font: 400 var(--keanu-font-size-body) / 1.45 var(--keanu-font-sans);
+    font-variant-numeric: tabular-nums;
+    color: var(--keanu-color-text);
+    &, *, *::before, *::after { box-sizing: border-box; }
+    button, input { font: inherit; color: inherit; margin: 0; min-width: 0; }
+    button:enabled { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--keanu-color-focus); outline-offset: 2px; }
+    .keanu-control { container-type: inline-size; min-width: 0; position: relative; }
+    .keanu-control.keanu-ic-expanded { z-index: 4; }
+    .keanu-ic-error-text:empty, .keanu-ic-hint:empty, .keanu-ic-muted:empty, [hidden] { display: none !important; }
+    .keanu-ic-label { overflow-wrap: anywhere; }
+    .keanu-ic-input { min-width: 0; width: 100%; text-align: start; }
+    .keanu-ic-input:focus-within, .keanu-ic-expanded > .keanu-ic-input { outline-color: var(--keanu-color-focus); border-color: var(--keanu-color-focus); }
+    .keanu-ic-input.keanu-ic-invalid:focus-within { outline-color: var(--keanu-color-danger); }
+    .keanu-ic-layer { text-align: start; }
+    .keanu-ic-layer hr { border: 0; border-top: 1px solid var(--keanu-color-border); margin: 4px -4px; }
+    .keanu-ic-icon { width: 18px; height: 18px; flex: none; fill: currentColor; }
+    .keanu-ic-icon.keanu-ic-small { width: 16px; height: 16px; }
+    .keanu-ic-muted { color: var(--keanu-color-text-muted); }
+    .keanu-ic-key {
+      display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px;
+      border: 1px solid var(--keanu-color-border-strong); border-radius: 5px; background: var(--keanu-color-surface-subtle);
+      font: 500 0.6875rem/1 var(--keanu-font-mono); color: var(--keanu-color-text-secondary);
+    }
+    .keanu-ic-button {
+      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: var(--keanu-control-height); padding: 0 14px; border-radius: var(--keanu-radius-medium);
+      border: 1px solid var(--keanu-color-border-strong); background: var(--keanu-button-surface);
+      box-shadow: var(--keanu-shadow-1), var(--keanu-input-highlight, none); font-weight: 500; white-space: nowrap; cursor: pointer;
+      transition: background-color var(--keanu-duration-short) var(--keanu-easing), border-color var(--keanu-duration-short) var(--keanu-easing), transform var(--keanu-duration-short) var(--keanu-easing);
+    }
+    .keanu-ic-button::after { content: ''; position: absolute; inset: -4px -2px; }
+    @media (hover: hover) {
+      .keanu-ic-button:hover { background: var(--keanu-color-surface-subtle); }
+      .keanu-ic-button.keanu-ic-ghost:hover { background: var(--keanu-color-surface-subtle); color: var(--keanu-color-text); }
+    }
+    .keanu-ic-button:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+    .keanu-ic-button:active { transform: scale(0.98); }
+    .keanu-ic-button .keanu-ic-icon { color: var(--keanu-color-text-muted); }
+    .keanu-ic-button.keanu-ic-primary { background: var(--keanu-color-text); color: var(--keanu-color-background); border-color: transparent; }
+    .keanu-ic-button.keanu-ic-ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--keanu-color-text-secondary); }
+    .keanu-ic-button.keanu-ic-small { height: 30px; padding: 0 10px; font-size: var(--keanu-font-size-small); }
+    .keanu-ic-button.keanu-ic-small::after { inset: -7px -4px; }
+    .keanu-ic-spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
+    .keanu-ic-label { font-weight: 500; display: flex; justify-content: space-between; gap: 8px; }
+    .keanu-ic-label .keanu-ic-muted { font-weight: 400; }
+    .keanu-ic-hint .keanu-ic-spinner { display: inline-block; vertical-align: middle; width: 12px; height: 12px; margin-inline-end: 8px; border-width: 1.5px; }
+    .keanu-ic-hint { font-size: var(--keanu-font-size-small); color: var(--keanu-color-text-muted); }
+    .keanu-ic-error-text { display: flex; gap: 6px; align-items: center; font-size: var(--keanu-font-size-small); color: var(--keanu-color-danger); }
+    .keanu-ic-input {
+      display: flex; align-items: center; gap: 8px; height: var(--keanu-control-height); padding: 0 10px;
+      border: 1px solid var(--keanu-color-border-control); border-radius: var(--keanu-radius-medium);
+      background: var(--keanu-color-surface); color: var(--keanu-color-text); outline: 2px solid transparent; outline-offset: -1px;
+      box-shadow: var(--keanu-shadow-1);
+    }
+    .keanu-ic-input .keanu-ic-placeholder { color: var(--keanu-color-text-muted); flex: 1; }
+    .keanu-ic-input .keanu-ic-value { flex: 1; }
+    .keanu-ic-input .keanu-ic-icon { color: var(--keanu-color-text-muted); }
+    .keanu-ic-input.keanu-ic-invalid { border-color: var(--keanu-color-danger); }
+    .keanu-ic-input.keanu-ic-invalid .keanu-ic-icon { color: var(--keanu-color-danger); }
+    .keanu-ic-input.keanu-ic-disabled { opacity: 0.55; box-shadow: none; }
+    .keanu-ic-layer {
+      position: absolute; z-index: 1; inset-inline: 0; top: calc(100% + 6px);
+      padding: 4px; border-radius: 12px; background: var(--keanu-color-surface-raised);
+      border: 1px solid var(--keanu-color-border); box-shadow: var(--keanu-input-shadow, var(--keanu-shadow-3));
+    }
+    .keanu-ic-layer-foot { margin: 4px -4px -4px; padding: 8px 12px; border-top: 1px solid var(--keanu-color-border); font-size: var(--keanu-font-size-caption); color: var(--keanu-color-text-muted); }
+    .keanu-ic-split-foot { display: flex; align-items: center; justify-content: space-between; }
+    .keanu-ic-link-button { border: 0; padding: 0; background: none; color: var(--keanu-color-accent); font-weight: 500; cursor: pointer; }
+  }
+  .keanu-input-toggle .keanu-input-field {
+    > .keanu-ic-label { display: none; }
+    .keanu-control { container-type: normal; }
+  }
+  .keanu-input-toggle-group .keanu-input-field {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    > .keanu-control { container-type: normal; }
+  }
+  @media (max-width: 640px), (pointer: coarse) {
+    .keanu-input-field {
+      --keanu-control-height: 44px;
+      .keanu-ic-button { min-height: 44px; }
+    }
+  }
+  @include input-choices.input-choices();
+  @include input-calendar.input-calendar();
+  @include input-values.input-values();
+}

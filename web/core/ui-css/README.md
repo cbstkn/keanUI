@@ -13,11 +13,16 @@ Every style of the UI components, for every framework: one stylesheet by class a
 | `scss/_buttons.scss`, `_fields.scss`, `_overlays.scss`, `_layout.scss` | What every component shares: the buttons (`keanu-button`, `-primary`, `-plain` for a lower emphasis action, `-danger`, `keanu-icon-button`, `keanu-link-button`), the field styles and the choices (`keanu-choice` with `keanu-checkbox`, `keanu-radio` or `keanu-switch`, grouped in `keanu-choices`), the panes of dialogs and sheets (`keanu-sheet`, `keanu-sheet-container`, `keanu-backdrop`), the layout utilities, and the Sass mixins an application uses in its own styles (`app-shell`, `page-content`, `scroll-row`, …). |
 | `scss/_surfaces.scss` | The frame and list surfaces every style draws through the tokens of `@keanui/design`: `keanu-shell-header`, `keanu-list-panel` (rows tinted by their status in a style that asks for it), the choice and filter chips (`keanu-chip` with `keanu-button`, `keanu-chip-count`, `keanu-chip-remove`), `keanu-segmented`, and the `glass()` mixin. `_layout.scss` adds `tabs($slide)` and `page-transitions()`. Every value has the classic one as its fallback. |
 | `scss/components/_card.scss` | `.keanu-card` reads `data-surface` (panel, raised or glass) and `data-padding` (standard or none). Glass keeps its opaque panel when blur is unavailable or the reader prefers reduced transparency. |
+| [`scss/_inputs.scss`](scss/_inputs.scss) | The [13 shared inputs](../ui-inputs/README.md) use the same field frame and the `input-choices`, `input-calendar` and `input-values` partials in Angular, React and HTML. |
 | `scss/components/_<name>.scss` | One partial per component of the [manifest](../ui-core/README.md): the root class `keanu-<name>`, the parts `keanu-<name>-<part>`, the state attributes (`data-tone`, `data-surface`, `data-layout`, `data-icons`, `data-width`, `data-keanu-density`, ARIA). |
 | `scss/_index.scss` | `styles($layered: false)`: the shared rules, then the components; unlayered by default, or (`$layered: true`) after the order `keanu.base, keanu.components, keanu.utilities`, with the components in `keanu.components`, the layout utilities in `keanu.utilities` and the overlay rules unlayered. |
 | `dist/` | `all.css` (every rule, unlayered), `layered.css` (`styles($layered: true)`), `components/<name>.css`. |
 
 ## Main flows
+
+### Shared inputs
+
+Include `ui.styles()` once after the brand tokens. The adapters supply the host and field markup. The input family reads `--keanu-input-*` properties such as `--keanu-input-color-focus` and `--keanu-input-control-height`. Check [Inputs](http://127.0.0.1:4173/#inputs?lang=en) in both themes and verify that expanded menus and calendars fit the available width.
 
 ### An application workspace
 

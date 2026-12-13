@@ -12,6 +12,7 @@ const root = new URL('../../../../', import.meta.url);
 const PACKAGES: readonly (readonly [string, string])[] = [
   ['design', 'design/dist/index.js'],
   ['web/core/ui-core', 'web/core/ui-core/dist/src/index.js'],
+  ['web/core/ui-inputs', 'web/core/ui-inputs/dist/index.js'],
   ['web/core/ui-css', 'web/core/ui-css/dist/all.css'],
 ];
 

@@ -19,6 +19,7 @@ import { type ReactElement, useEffect } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  Select, Combobox, Multiselect, TagInput, NumberInput, OtpInput, DatePicker, DateRangePicker, TimePicker, Slider, RangeSlider, Toggle, ToggleGroup,
   PasswordField,
   Assistant,
   Button,
@@ -173,6 +174,19 @@ const KINDS: Record<string, EmptyStateKind> = { add: 'first-use', 'search-off': 
 
 /** The components built so far, each with how the contract renders and reads it. */
 const IMPLEMENTED: Record<string, Contract> = {
+  'select': { render: props => <Select label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'combobox': { render: props => <Combobox label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'multiselect': { render: props => <Multiselect label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'tag-input': { render: props => <TagInput label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'number-input': { render: props => <NumberInput label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'otp-input': { render: props => <OtpInput label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'date-picker': { render: props => <DatePicker label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'date-range-picker': { render: props => <DateRangePicker label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'time-picker': { render: props => <TimePicker label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'slider': { render: props => <Slider label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'range-slider': { render: props => <RangeSlider label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'toggle': { render: props => <Toggle label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'toggle-group': { render: props => <ToggleGroup label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
   carousel: {
     render: (props) => <Carousel label="Projects" slides={[{ title: 'North', description: 'First', image: 'north.svg', alt: 'Mountains' }, { title: 'West' }]} {...props} />,
     sources: ['carousel/carousel.tsx'],

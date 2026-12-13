@@ -38,6 +38,8 @@ The framework-free part of the UI components: what `@keanui/ui` (Angular) and `@
 
 ### The manifest checks an adapter
 
+The manifest includes the 13 [shared inputs](../ui-inputs/README.md). Their DOM and keyboard handling live in `@keanui/ui-inputs`. For local option filtering use `Combobox`. For asynchronous lookups use [`createAutocomplete`](docs/data.md) in the application and supply a loader that respects cancellation.
+
 1. A component enters `MANIFEST` with its parts, options and states before either adapter builds it.
 2. `@keanui/ui`'s tests render each component, set each option to each value and read the attribute the manifest names (`src/manifest.spec.ts`), and read its sources for every part class, state class, state attribute and text (`test/manifest.test.ts`).
 3. `@keanui/ui-css`'s tests hold the stylesheet to the manifest both ways: every class it styles is a part, a state class, a look or a shared class, and each of those has a rule (but the `unstyled` parts); every attribute it reads is ARIA, an option's or a state's; every token is declared.

@@ -14,7 +14,7 @@ appearance.connect(root);
 const template = document.querySelector('template').content;
 if (english) {
   for (const element of template.querySelectorAll('[data-en]')) element.textContent = element.dataset.en;
-  for (const attribute of ['label','hint','error','heading','search']) {
+  for (const attribute of ['label','hint','error','heading','search','value','config','placeholder']) {
     const key = 'data-en-' + attribute;
     for (const element of template.querySelectorAll('[' + key + ']')) element.setAttribute(attribute, element.getAttribute(key));
   }

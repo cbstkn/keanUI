@@ -20,6 +20,7 @@
 @use 'assistant';
 @use 'buttons';
 @use 'fields';
+@use 'inputs';
 @use 'layout';
 @use 'overlays';
 @use 'surfaces';
@@ -77,6 +78,7 @@ $layers: 'keanu.base, keanu.components, keanu.utilities';
 
 // Every component, after what they share: on equal weight a component's own rule wins.
 @mixin components() {
+  @include inputs.styles();
   @include surfaces.surfaces();
   @include card.card();
   @include carousel.carousel();

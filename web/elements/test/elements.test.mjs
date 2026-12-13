@@ -229,3 +229,110 @@ test('native disabled controls and preconnection property assignment work', asyn
   });
   assert.deepEqual(values, ['queued', true, false]);
 });
+
+test('HTML inputs expose typed live values, defaults and repeated form entries', async () => {
+  await page.goto(url + '?lang=en&style=quiet');
+  const defaults = {
+    select: 'a', combobox: 'b', multiselect: ['a', 'b'], 'tag-input': ['north'],
+    'number-input': 12, 'otp-input': '012345', 'date-picker': '2026-11-24',
+    'date-range-picker': ['2026-11-24', '2026-12-09'], 'time-picker': '08:30',
+    slider: 30, 'range-slider': [10, 80], toggle: true, 'toggle-group': ['b'],
+  };
+  const rendered = await page.evaluate(values => {
+    const form = document.createElement('form');
+    form.id = 'inputs';
+    const options = [{ label: 'Alpha', value: 'a' }, { label: 'Beta', value: 'b' }];
+    for (const [kind, value] of Object.entries(values)) {
+      const field = document.createElement('keanu-web-' + kind);
+      field.setAttribute('label', kind);
+      field.setAttribute('name', kind);
+      field.setAttribute('config', JSON.stringify({ options, label: 'ignored' }));
+      field.setAttribute('value', typeof value === 'string' ? value : JSON.stringify(value));
+      form.append(field);
+    }
+    document.body.append(form);
+    return Object.fromEntries([...form.children].map(field => [field.getAttribute('name'), field.value]));
+  }, defaults);
+  assert.deepEqual(rendered, defaults);
+  const form = page.locator('#inputs');
+  const select = form.getByRole('combobox', { name: 'select', exact: true });
+  const number = form.getByRole('spinbutton');
+  await form.evaluate(el => {
+    el.changes = [];
+    el.addEventListener('change', event => el.changes.push([event.target.localName, event.detail]));
+  });
+  await select.click();
+  await select.press('ArrowDown');
+  await select.press('Enter');
+  await number.fill('15');
+  await number.press('Tab');
+  const tags = form.locator('keanu-web-tag-input input:not([type=hidden])');
+  await tags.fill('concrete');
+  await tags.press('Enter');
+  const result = await form.evaluate(async el => {
+    const tags = el.querySelector('keanu-web-tag-input');
+    const data = new window.FormData(el);
+    tags.disabled = true;
+    const omitted = !new window.FormData(el).has('tag-input');
+    tags.disabled = false;
+    tags.value = ['custom'];
+    const second = document.createElement('form');
+    document.body.append(second);
+    second.append(tags);
+    el.reset();
+    await Promise.resolve();
+    const moved = new window.FormData(second).getAll('tag-input');
+    second.reset();
+    await Promise.resolve();
+    return {
+      changes: el.changes, select: data.get('select'), tags: data.getAll('tag-input'), omitted, moved,
+      restored: tags.value, multiple: data.getAll('multiselect'), dates: data.getAll('date-range-picker'),
+    };
+  });
+  assert.deepEqual(result, {
+    changes: [['keanu-web-select', 'b'], ['keanu-web-number-input', 15], ['keanu-web-tag-input', ['north', 'concrete']]],
+    select: 'b', tags: ['north', 'concrete'], omitted: true, moved: ['custom'], restored: ['north'],
+    multiple: ['a', 'b'], dates: ['2026-11-24', '2026-12-09'],
+  });
+  assert.equal(await select.inputValue(), 'Alpha');
+  assert.equal(await number.inputValue(), '12');
+});
+
+test('Web inputs accept assignments before connection and recover from invalid declarative data', async () => {
+  await page.goto(url + '?lang=it');
+  const result = await page.evaluate(() => {
+    const tags = document.createElement('keanu-web-tag-input');
+    tags.setAttribute('label', 'Etichette');
+    tags.setAttribute('config', '{bad');
+    tags.value = ['sud'];
+    const select = document.createElement('keanu-web-select');
+    select.setAttribute('config', '{"options":[null,{"value":7}]}');
+    document.body.append(tags, select);
+    const assigned = tags.value;
+    tags.setAttribute('value', 'false');
+    return [assigned, tags.value, select.value];
+  });
+  assert.deepEqual(result, [['sud'], [], '']);
+});
+
+test('the standalone scheduling controls are localized, keyboard accessible and fit at 320px', async () => {
+  await page.setViewportSize({ width: 320, height: 840 });
+  await page.route(url + 'axe.js', route => route.fulfill({ path: require.resolve('axe-core/axe.min.js') }));
+  for (const [lang, theme, label] of [['it', 'dark', 'Progetto'], ['en', 'light', 'Project']]) {
+    await page.goto(url + '?lang=' + lang + '&theme=' + theme + '&style=quiet');
+    const demo = page.locator('details[data-inputs]');
+    assert.equal(await demo.count(), 1);
+    await demo.locator('summary').press('Enter');
+    assert.equal(await demo.locator('.keanu-input-field:visible').count(), 13);
+    const project = demo.getByRole('combobox', { name: label, exact: true });
+    await project.press('ArrowDown');
+    await project.press('End');
+    await project.press('Enter');
+    assert.equal(await project.inputValue(), 'Harbour');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, lang);
+    await page.addScriptTag({ url: url + 'axe.js' });
+    const violations = await demo.evaluate(async section => (await window.axe.run(section)).violations
+      .filter(v => ['serious', 'critical'].includes(v.impact)).map(v => [v.id, v.nodes.map(n => n.target)]));
+    assert.deepEqual(violations, []);
+  }
+});

@@ -168,6 +168,61 @@ function injectTheme: (initial?: Appearance | undefined, target?: HTMLElement | 
 
 function injectUpload: <T>(options: UploadOptions<T>) => { state: Signal<UploadState<T>>; upload(file: File): Promise<void>; retry(): Promise<void>; cancel(): void; reset(): void; get(): UploadState<T>; subscribe(listener: () => void): () => void; }
 
+interface InputOption
+  avatar?: string | undefined
+  count?: number | undefined
+  disabled?: boolean | undefined
+  group?: string | undefined
+  icon?: string | undefined
+  invalid?: boolean | undefined
+  label: string
+  meta?: string | undefined
+  tone?: 'warning' | 'success' | 'muted' | undefined
+  value: string
+
+interface InputOptions
+  activeIndex?: number | undefined
+  allowCreate?: boolean | undefined
+  count?: number | undefined
+  detail?: string | undefined
+  disabled?: boolean | undefined
+  error?: string | undefined
+  hint?: string | undefined
+  icon?: string | undefined
+  label: string
+  length?: number | undefined
+  loading?: boolean | undefined
+  locale?: string | undefined
+  marks?: ReadonlyArray<number> | undefined
+  max?: string | number | undefined
+  min?: string | number | undefined
+  multiple?: boolean | undefined
+  name?: string | undefined
+  open?: boolean | undefined
+  optionName?: string | undefined
+  options?: ReadonlyArray<InputOption> | undefined
+  placeholder?: string | undefined
+  query?: string | undefined
+  step?: number | undefined
+  today?: string | undefined
+  total?: number | undefined
+  unit?: string | undefined
+
+interface InputValues
+  combobox: string
+  date-picker: string
+  date-range-picker: readonly [string, string]
+  multiselect: ReadonlyArray<string>
+  number-input: number | null
+  otp-input: string
+  range-slider: readonly [number, number]
+  select: string
+  slider: number
+  tag-input: ReadonlyArray<string>
+  time-picker: string
+  toggle-group: ReadonlyArray<string>
+  toggle: boolean
+
 function isPhone: () => boolean
 
 function isUuid: (value: string) => boolean
@@ -256,6 +311,9 @@ class KeanuCell
   key: InputSignal<string>
   template: TemplateRef<{ $implicit: unknown; }>
 
+class KeanuCombobox
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuCombobox, "keanu-combobox", never, {}, {}, never, never, true, never>
+
 class KeanuCommandPalette
   static ɵcmp: i0.ɵɵComponentDeclaration<KeanuCommandPalette, "keanu-command-palette", never, {}, {}, never, never, true, never>
   protected activeId: Signal<string | null>
@@ -330,9 +388,15 @@ class KeanuDataTable
   controller: InputSignal<DataTable<T> & { readonly state: Signal<DataTableState<T>>; }>
   label: InputSignal<string>
 
+class KeanuDatePicker
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuDatePicker, "keanu-date-picker", never, {}, {}, never, never, true, never>
+
 class KeanuDatePipe
   static ɵpipe: i0.ɵɵPipeDeclaration<KeanuDatePipe, "keanuDate", true>
   transform: (value: string | null | undefined, withTime?: boolean | undefined, timeZone?: string | undefined) => string
+
+class KeanuDateRangePicker
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuDateRangePicker, "keanu-date-range-picker", never, {}, {}, never, never, true, never>
 
 class KeanuDensity
   static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuDensity, "[keanuDensity]", never, { "density": { "alias": "keanuDensity"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
@@ -489,6 +553,9 @@ class KeanuMessages
   protected urgent: WritableSignal<string>
   width: InputSignal<'narrow' | 'regular' | 'wide' | undefined>
 
+class KeanuMultiselect
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuMultiselect, "keanu-multiselect", never, {}, {}, never, never, true, never>
+
 class KeanuNotice
   static ɵcmp: i0.ɵɵComponentDeclaration<KeanuNotice, "keanu-notice", never, { "tone": { "alias": "tone"; "required": false; "isSignal": true; }; "surface": { "alias": "surface"; "required": false; "isSignal": true; }; "message": { "alias": "message"; "required": true; "isSignal": true; }; "announce": { "alias": "announce"; "required": false; "isSignal": true; }; "messageId": { "alias": "messageId"; "required": false; "isSignal": true; }; "code": { "alias": "code"; "required": false; "isSignal": true; }; "dismissible": { "alias": "dismissible"; "required": false; "isSignal": true; }; "heading": { "alias": "heading"; "required": false; "isSignal": true; }; "icons": { "alias": "icons"; "required": false; "isSignal": true; }; }, { "dismissed": "dismissed"; }, never, ["*"], true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }]>
   announce: InputSignalWithTransform<boolean, unknown>
@@ -506,6 +573,12 @@ class KeanuNotice
   protected shownIcons: Signal<'none' | 'leading' | 'only'>
   surface: InputSignal<NoticeSurface>
   tone: InputSignal<NoticeTone>
+
+class KeanuNumberInput
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuNumberInput, "keanu-number-input", never, {}, {}, never, never, true, never>
+
+class KeanuOtpInput
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuOtpInput, "keanu-otp-input", never, {}, {}, never, never, true, never>
 
 class KeanuPageHeader
   static ɵcmp: i0.ɵɵComponentDeclaration<KeanuPageHeader, "keanu-page-header", never, { "title": { "alias": "title"; "required": true; "isSignal": true; }; "context": { "alias": "context"; "required": false; "isSignal": true; }; "description": { "alias": "description"; "required": false; "isSignal": true; }; "layout": { "alias": "layout"; "required": false; "isSignal": true; }; "phoneDetails": { "alias": "phoneDetails"; "required": false; "isSignal": true; }; "icons": { "alias": "icons"; "required": false; "isSignal": true; }; }, {}, never, ["*"], true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }]>
@@ -573,6 +646,9 @@ class KeanuQuestion
   protected feedback: KeanuFeedback
   protected reply: (question: FeedbackQuestion, accepted: boolean) => void
 
+class KeanuRangeSlider
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuRangeSlider, "keanu-range-slider", never, {}, {}, never, never, true, never>
+
 class KeanuReferencePipe
   static ɵpipe: i0.ɵɵPipeDeclaration<KeanuReferencePipe, "keanuReference", true>
   transform: (value: string | null | undefined, person?: KnownPerson | null | undefined) => string
@@ -607,6 +683,9 @@ class KeanuSegmentedControl
   value: ModelSignal<string | undefined>
   writeValue: (value: string | null | undefined) => void
 
+class KeanuSelect
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuSelect, "keanu-select", never, {}, {}, never, never, true, never>
+
 class KeanuSheets
   static ɵprov: i0.ɵɵInjectableDeclaration<any>
   confirm: (options: ConfirmationOptions) => DialogRef<boolean, KeanuConfirmation>
@@ -633,6 +712,9 @@ class KeanuSkeleton
   label: InputSignal<string>
   protected placeholders: Signal<Array<unknown>>
   rows: InputSignalWithTransform<number, unknown>
+
+class KeanuSlider
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuSlider, "keanu-slider", never, {}, {}, never, never, true, never>
 
 class KeanuStatusChip
   static ɵcmp: i0.ɵɵComponentDeclaration<KeanuStatusChip, "keanu-status-chip", never, { "tone": { "alias": "tone"; "required": true; "isSignal": true; }; "icons": { "alias": "icons"; "required": false; "isSignal": true; }; "icon": { "alias": "icon"; "required": false; "isSignal": true; }; }, {}, never, ["*"], true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }, { directive: typeof KeanuTooltip; inputs: {}; outputs: {}; }]>
@@ -691,6 +773,18 @@ class KeanuTable
   sizes: InputSignal<ReadonlyArray<number>>
   sort: ModelSignal<TableSort | null>
   state: InputSignal<TableState>
+
+class KeanuTagInput
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuTagInput, "keanu-tag-input", never, {}, {}, never, never, true, never>
+
+class KeanuTimePicker
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuTimePicker, "keanu-time-picker", never, {}, {}, never, never, true, never>
+
+class KeanuToggle
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuToggle, "keanu-toggle", never, {}, {}, never, never, true, never>
+
+class KeanuToggleGroup
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuToggleGroup, "keanu-toggle-group", never, {}, {}, never, never, true, never>
 
 class KeanuTooltip
   static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuTooltip, "[keanuTooltip]", never, { "text": { "alias": "keanuTooltip"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>

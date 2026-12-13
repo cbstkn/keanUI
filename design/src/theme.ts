@@ -33,6 +33,38 @@ function fontSize({ rem, maxRem }: FontSize): string {
 const same = (name: string, value: string): Token => ({ name, light: value, dark: value, css: value });
 const url = (address: string): string => `url("${address}")`;
 
+// The compact input family has its own surface steps and original Quiet palette.
+// Other styles and custom brands inherit the nearest equivalent brand roles.
+const inputs = [
+  ['background', '#f7f7f8', '#121214', 'background'],
+  ['surface', '#ffffff', '#18181b', 'surface'],
+  ['surface-subtle', '#f4f4f5', '#1e1e21', 'surface-subtle'],
+  ['surface-raised', '#ffffff', '#222226', 'surface'],
+  ['surface-accent', '#eef3ff', '#1b2236', 'surface-accent'],
+  ['text', '#18181b', '#ededef', 'text'],
+  ['text-secondary', '#52525b', '#a8a8b2', 'text-muted'],
+  ['text-muted', '#6b6b74', '#8d8d97', 'text-muted'],
+  ['border', '#18181b14', '#ffffff12', 'border'],
+  ['border-strong', '#18181b24', '#ffffff1f', 'border'],
+  ['border-control', '#8a8a93', '#6e6e78', 'border-control'],
+  ['accent', '#2457d6', '#7ea4ff', 'accent'],
+  ['accent-soft', '#2457d61f', '#7ea4ff24', 'surface-accent'],
+  ['on-accent', '#ffffff', '#0b1633', 'on-accent'],
+  ['focus', '#2457d6', '#7ea4ff', 'focus'],
+  ['success', '#13753a', '#4cc38a', 'success'],
+  ['warning', '#a65a06', '#e9b25a', 'warning'],
+  ['danger', '#d22c2c', '#f07070', 'danger'],
+] as const;
+
+function inputTokens(brand: Brand): Token[] {
+  if (brand.style !== 'quiet') return [];
+  return inputs.map(([name, day, night, role]) => {
+    const light = brand.id === 'default' ? day : brand.colours.light[role];
+    const dark = brand.id === 'default' ? night : brand.colours.dark[role];
+    return { name: 'input-color-' + name, light, dark, css: `light-dark(${light}, ${dark})` };
+  });
+}
+
 /** Every token of a brand, in the order the CSS declares them. */
 export function brandTokens(brand: Brand): readonly Token[] {
   const { light, dark } = brand.colours;
@@ -47,6 +79,7 @@ export function brandTokens(brand: Brand): readonly Token[] {
       dark: dark[role],
       css: `light-dark(${light[role]}, ${dark[role]})`,
     })),
+    ...inputTokens(brand),
     same('font-sans', brand.type.sans),
     same('font-display', brand.type.display),
     same('font-mono', brand.type.mono),
@@ -77,6 +110,10 @@ export function brandTokens(brand: Brand): readonly Token[] {
       same('tracking-display', preset.tracking),
       same('font-size-display-phone', `${preset.title.rem}rem`),
       ...effectTokens(brand, preset.effects),
+      ...(style === 'quiet' ? [
+        same('input-highlight', 'inset 0 1px 0 light-dark(#ffffff, #ffffff0f)'),
+        same('input-shadow', '0 2px 4px light-dark(#18181b0f, #ffffff14), 0 24px 48px light-dark(#18181b24, #00000080)'),
+      ] : []),
       ...(style === 'haze' ? [
         same('accent-gradient', `linear-gradient(115deg in srgb, var(--keanu-color-accent), color-mix(in srgb, var(--keanu-color-accent) ${GRADIENT_ACCENT_PERCENT}%, var(--keanu-color-text)))`),
       ] : []),

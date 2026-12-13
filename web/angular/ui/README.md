@@ -297,6 +297,32 @@ A support code moves to the next line whole where it does not fit beside its lab
 
 **Icon** ([spec](src/icon/icon.spec.ts)): `<keanu-icon name="close" />`, or `<keanu-icon name="close" label="Close" />` when it is the only label.
 
+### Shared inputs
+
+Import the standalone component and bind its typed value. This example keeps the project's ID in a signal.
+
+```ts
+import { Component, signal } from '@angular/core';
+import { KeanuSelect } from '@keanui/ui';
+
+@Component({
+  selector: 'app-project-picker',
+  imports: [KeanuSelect],
+  template: `<keanu-select label="Project" name="project" [config]="config" [(value)]="project" />`,
+})
+export class ProjectPicker {
+  readonly project = signal('ny');
+  readonly config = {
+    options: [
+      { value: 'ny', label: 'North Yard' },
+      { value: 'hf', label: 'Harbour' },
+    ],
+  };
+}
+```
+
+Pass `label`, `name` and `disabled` directly. Put options such as `hint`, `error` and `min` in `[config]`. The [13 shared inputs](../../core/ui-inputs/README.md) render in the browser and expose `[(value)]`. For a reactive form, pass the control's current value to `[value]` and update it from `(valueChange)`. These components have no built-in `ControlValueAccessor`.
+
 ### Validate a form
 
 Add `@angular/forms` at the same Angular 22 version as the application. Import `ReactiveFormsModule`, `KeanuField` and `KeanuSegmentedControl` into the standalone component. Keep the form and submit handler in the application.
