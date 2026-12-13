@@ -9,6 +9,7 @@ import ts from 'typescript';
 import { MANIFEST, partClass } from '../../core/ui-core/src/manifest.ts';
 import { components, setup, courtesyExample } from '../components.mjs';
 import { bindings } from '../site/bindings.mjs';
+import { canDisable, configuredExample } from '../site/example.mjs';
 import { recipes } from '../site/recipes.mjs';
 import { inventoryEntry } from '../site/inventory.mjs';
 
@@ -81,6 +82,21 @@ test('inventory translations and links resolve for every row of the design study
   assert.equal(inventoryEntry('Screens', 'MFA').screen, 'screen-auth');
 });
 
+test('copying a control keeps the example selections and disabled year', () => {
+  for (const framework of ['angular', 'react', 'html']) {
+    const example = id => configuredExample(components.find(item => item.id === id), {framework});
+    for (const id of ['choice','switch', ...framework === 'html' ? [] : ['choices']]) {
+      assert.match(example(id), framework === 'react' ? /defaultChecked/ : /\bchecked\b/);
+    }
+    assert.match(example('choice'), /Notification on the phone/);
+    assert.match(example('switch'), /Read the answers aloud/);
+    const period = example('segmented-control');
+    assert.match(period, /Day[\s\S]*Week[\s\S]*Month[\s\S]*Year/);
+    assert.match(period, framework === 'html' ? /"week" checked/ : /(?:= |useState\()'week'/);
+    assert.match(period, /year.*disabled|disabled.*year/);
+  }
+});
+
 for (const framework of ['angular', 'react']) {
   const snippet = id => components.find(entry => entry.id === id)[framework];
 
@@ -143,6 +159,10 @@ for (const framework of ['angular', 'react']) {
     const sources = new Map(components.map((entry) => [
       join(gallery, 'src', `example-${entry.id}.${angular ? 'ts' : 'tsx'}`), entry[framework],
     ]));
+    for (const item of components.filter(item => canDisable.includes(item.id))) {
+      sources.set(join(gallery, 'src', `disabled-${item.id}.${angular ? 'ts' : 'tsx'}`),
+        configuredExample(item, {framework, disabled: 'true'}));
+    }
     for (const [id, recipe] of Object.entries(recipes)) {
       sources.set(join(gallery, 'src', `recipe-${id}.${angular ? 'ts' : 'tsx'}`), recipe[framework]);
     }
