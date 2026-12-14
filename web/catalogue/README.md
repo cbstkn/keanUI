@@ -18,19 +18,32 @@ pnpm catalogue:serve
 
 Open [the local catalogue](http://127.0.0.1:4173/). After changing just the static shell, examples in the code tab, desktop or skill, use `node web/catalogue/build.mjs --assemble-only` if the gallery and library builds still exist. The HTML demo is rebuilt during assembly. Rebuild fully for library or gallery changes.
 
+## Choose a destination
+
+The header on desktop and the menu on phones offer the same four destinations.
+
+| Destination | Start here |
+|---|---|
+| [Getting started](http://127.0.0.1:4173/#setup?lang=en) | Install local packages, configure the provider and styles, customize appearance or try Web Components. |
+| [Components](http://127.0.0.1:4173/#overview?lang=en) | Try a working example, configure it and copy its code or add it to your list. |
+| [Practical guides](http://127.0.0.1:4173/#guides?lang=en) | Choose a task such as validation, async search or table pagination. Each guide has its own title, code and link. |
+| [AI resources](http://127.0.0.1:4173/#ai?lang=en) | Download the UI skill, frontend refactoring instructions or the JSON guide. |
+
+Old bookmarks such as `#button?recipe=records&mode=setup` and `#setup?recipe=records` open `#guides?recipe=records` in the same history entry. A component link with `mode=setup` and no recipe opens Getting started. Shared preferences travel with these links. List contents stay in the browser.
+
 ## Find a working example
 
-Use Ctrl+K or Command+K to search in either language, then the arrow keys and Enter to open an example. Try a task like `send a request`, a selector like `button[keanuButton]`, an import or a piece of markup. The side panel collapses on desktop and opens as a drawer on phones.
+Use Ctrl+K or Command+K to search in either language, then the arrow keys and Enter to open an example. Try a task like `send a request`, a selector like `button[kButton]` or `div[kTable]`, an import or a piece of markup. Earlier spellings such as `button[keanuButton]` and `<keanu-table>` still find the corresponding example. The side panel collapses on desktop and opens as a drawer on phones.
 
 Use **Category** to choose a group or the 12 essentials among the 55 working examples. The grid loads the same gallery URL as the interactive detail near the viewport. Open the tile to interact, or use the list view to browse without loading the previews. **Density** changes the catalogue's card height, gaps, rows, sidebar and preview space. It also reaches the examples. Individual controls can have fixed dimensions. The framework, language, style, density, theme and view preferences travel with the link.
 
-Open **Appearance** to choose a style and optional visual identity, then **View components**. The catalogue starts with Quiet and the default identity. Harbor and Meadow are fictional examples. **More resources** in the sidebar opens integration, development status and the desktop demo.
+Open **Customize appearance** in Getting started or **Appearance** in the sidebar to choose a style and optional visual identity, then **View components**. The catalogue starts with Quiet and the default identity. Harbor and Meadow are fictional examples. **More resources** in the sidebar opens development status, the desktop demo and the privacy notice.
 
 Open [Inputs](http://127.0.0.1:4173/#inputs?lang=en) to try 13 controls together with synthetic data. Filter clients, remove an invalid tag or select a date range and choose **Apply**. Use the [form cards](http://127.0.0.1:4173/#overview?group=forms&lang=en) for individual examples. See the [value types](../core/ui-inputs/README.md) before connecting your own data.
 
 ## Assemble a screen
 
-1. Choose **+** on a tile or a configured example, or open **My list** and choose one of nine tasks. Stars keep a separate set of favourite IDs.
+1. Choose **+** on a tile or a configured example, or open **My list** and choose one of nine tasks. The list icon in the header shows the count and opens the list from any section. Stars keep a separate set of favourite IDs.
 2. Duplicate controls when they serve different roles. For example, label two fields “Origin” and “Destination”. The browser stores IDs, options and role labels in `catalogue.list` and favourites in `catalogue.saved`. Use fictional labels. When storage is unavailable, the list lasts only in the open tab.
 3. Pick Angular, React or HTML. **By hand** shows the selected example and keeps the configured variant. Include the matching global setup once. HTML covers 27 standalone tags. The list flags missing examples and explains built-in field errors.
 4. **AI · New page** and **AI · Refactoring** produce editable instructions once copied to your agent. The catalogue makes no model requests. Review the roles and host responsibilities before applying changes.
@@ -39,7 +52,13 @@ Open [Inputs](http://127.0.0.1:4173/#inputs?lang=en) to try 13 controls together
 
 Choose a component and try it under **Preview**. Use **Add to list** to keep its configuration. Open **Choosing and using** below the example for alternatives and **Compare styles**. The phone width switch appears above 440 px.
 
-Open **Code** for the exact binding, what the component or browser manages, and what the app supplies. This view also exposes **HTML** when supported, **Properties** and **Integration**. Search for a hook or injectable by name, such as `useDataTable` or `injectAutocomplete`, and press Enter to jump directly to the matching framework. Switch frameworks to see its counterpart. A demo may include more data and actions than the snippet.
+Open **Code** for the exact binding, what the component or browser manages, and what the app supplies. Use **Properties** to inspect the available options. A relevant task such as **Data table** opens its own guide. Use Back to return to the configured example.
+
+- **Angular** shows the template in `example.html` and its matching component in `example.ts`. Copy the two files into the same folder or choose **Copy full example** for one TypeScript file with an inline template. Practical guides support the same actions.
+- **React · TSX** shows a single component including its imports.
+- **Web Components** shows plain HTML for the [27 supported custom elements](../elements/README.md). Load `elements.css` and `elements.mjs` once. Select Angular or React in the header to return to framework code.
+
+Search for a hook or injectable by name, such as `useDataTable` or `injectAutocomplete`, and press Enter to jump directly to the matching framework. Switch frameworks to see its counterpart. A demo may include more data and actions than the snippet.
 
 | Fragment | What opens |
 |---|---|
@@ -73,14 +92,16 @@ Open **Code** for the exact binding, what the component or browser manages, and 
 | `#desktop` | Vista is a standalone file browser demo with its own styling and local SVG illustrations. Favourites last until reload. |
 | `#inventory` | The 116 [design inventory](../../docs/research/2026-12/ui-2026/inventory.md) entries and 74 additional patterns |
 | `#inventory?category=Agent&availability=shared` | Assistant tasks with Angular and React implementations |
-| `#setup` | Setup, [Web Components](../elements/README.md) in HTML and downloads for [UI components](../../skills/keanu-ui/SKILL.md) and [frontend refactoring](../../skills/keanu-refactor/SKILL.md) |
-| `#setup?recipe=validation` | Reactive Forms with linked validation errors. Switch to React for React Hook Form. |
-| `#setup?recipe=lookup` | Cancellable, debounced search with a native list of suggestions |
-| `#setup?recipe=records&framework=react` | Searchable data table with synchronised selection, pagination and sorting |
-| `#setup?recipe=upload` | File selection and a caller-supplied upload handler |
-| `#setup?recipe=appearance` | Local preferences with a theme toggle and keyboard shortcut |
-| `#setup?recipe=reorder` | Reorder by pointer or keyboard |
-| `#setup?recipe=agent` | Connected assistant using an application-provided AG-UI base URL |
+| `#setup` | Installation, framework configuration, appearance and the standalone HTML demo |
+| `#ai` | JSON guide and downloads for [UI components](../../skills/keanu-ui/SKILL.md) and [frontend refactoring](../../skills/keanu-refactor/SKILL.md) |
+| `#guides?recipe=validation` | Reactive Forms with linked validation errors. Switch to React for React Hook Form. |
+| `#guides?recipe=lookup` | Cancellable, debounced search with a native list of suggestions |
+| `#guides?recipe=records&framework=react` | Searchable data table with synchronised selection, pagination and sorting |
+| `#guides?recipe=upload` | File selection and a caller-supplied upload handler |
+| `#guides?recipe=appearance` | Local preferences with a theme toggle and keyboard shortcut |
+| `#guides?recipe=reorder` | Reorder by pointer or keyboard |
+| `#guides?recipe=mcp` | MCP Apps and elicitation with an application-supplied host |
+| `#guides?recipe=agent` | Connected assistant using an application-provided AG-UI base URL |
 
 The [shared manifest](../core/ui-core/src/manifest.ts) has 55 entries, including native markup and compositions. Each has an interactive preview and a compiled example in both frameworks. The broader inventory covers 190 tasks. Several tasks can use one component. Check each row's status for its current implementation. The [historical studies](../../docs/research/2026-12/ui-2026/) and their screenshots remain in the repository only.
 
@@ -88,9 +109,9 @@ Use the CSV or JSON buttons in the inventory to download the matching rows. CSV 
 
 ### Choose a component by intent
 
-Open **Choosing and using** below the component title for a selection rule, an alternative, the active framework binding and the responsibilities of the host. Search by use case, import, native binding or HTML tag. Try “custom validator” and “elicitation” to jump to the checked integrations. Use **AI guide · JSON** there or on the setup page for a portable index of live examples. The [builder](guide.mjs) combines the shared manifest, [selection advice](site/guidance.mjs), [bindings](site/bindings.mjs) and the very same examples and recipes used by the catalogue.
+Open **Choosing and using** below the component title for a selection rule, an alternative, the active framework binding and the responsibilities of the host. Search by use case, import, native binding or HTML tag. Try “custom validator” and “elicitation” to jump to the checked integrations. Use **AI resources → AI guide · JSON** for a portable index of live examples. The [builder](guide.mjs) combines the shared manifest, [selection advice](site/guidance.mjs), [bindings](site/bindings.mjs) and the very same examples and recipes used by the catalogue.
 
-In `dist/guide.json` version 1, each key under `components` is a manifest ID. Both `it` and `en` contain the name, purpose, decision rule (`when`), automatic behaviour and application work. Follow `related` to an alternative and `recipe` to a complete integration when present. For example, `components.choice` points to `switch` for immediately applied preferences and to `recipes.validation` for form submission. Read `setup[framework]` once, then `adapters[framework].code` for each example. Angular and React have a relative `preview` fragment. The optional HTML subset has a `demo` URL and its own snippets. Options, status and the list of components each example contains (`holds`) come from the framework manifest. Check HTML attributes separately in the [Web Components guide](../elements/README.md). The broader inventory includes studies and proposed work and stays separate.
+In `dist/guide.json` version 1, each key under `components` is a manifest ID. Both `it` and `en` contain the name, purpose, decision rule (`when`), automatic behaviour and application work. Follow `related` to an alternative and `recipe` to a complete integration when present. For example, `components.choice` points to `switch` for immediately applied preferences and to `recipes.validation` for form submission. Read `setup[framework]` once, then `adapters[framework].code` for each example. Use `adapters.angular.files.html` and `adapters.angular.files.ts` for separate files. The `aliases` array, when present, lists older Angular search terms. Angular and React have a relative `preview` fragment. The optional HTML subset has a `demo` URL and its own snippets. Options, status and the list of components each example contains (`holds`) come from the framework manifest. Check HTML attributes separately in the [Web Components guide](../elements/README.md). The broader inventory includes studies and proposed work and stays separate.
 
 ### Build a page from shared components
 
@@ -100,11 +121,11 @@ For optional analytics and media, mount a single consent controller at applicati
 
 ### Connect a real app
 
-1. Start with **Integration → Setup**. Configure the provider, global styles and local packages for your framework. The optional [HTML example](../elements/demo/index.html) loads the separate custom element bundle without either framework.
-2. Pick a [recipe](site/recipes.mjs) and copy its component. For an assistant include `@keanui/agent-css/all.css` and provide an AG-UI server. Application code supplies authentication, a per-conversation ID, attachment storage when needed, and history persistence. Never expose private traces or secrets through the visible summary.
+1. Start with **Getting started**. Configure the provider, global styles and local packages for your framework. The optional [HTML example](../elements/demo/index.html) loads the separate custom element bundle without either framework.
+2. Open **Practical guides**, pick a [recipe](site/recipes.mjs) and copy its component. For an assistant include `@keanui/agent-css/all.css` and provide an AG-UI server. Application code supplies authentication, a per-conversation ID, attachment storage when needed, and history persistence. Never expose private traces or secrets through the visible summary.
 3. For finer control, open a component’s **Code** tab and use its public events directly. Both approaches use the same local build. Recipes are compiled examples, and the previews use local data even when a recipe mentions a server.
 
-For an existing frontend, search for `keanu-refactor` to open the setup page. Use the [refactoring skill](../../skills/keanu-refactor/SKILL.md) in a local keanUI checkout. The catalogue download contains its instructions. Keep the scripts under `skills/keanu-refactor/` available. Compare the original with the proposed revision before applying changes. For an assistant, open **Choosing and using** and follow the Card and Button links to see how the same design tokens affect each part. Compare `#assistant?mode=compare&style=quiet&against=lucid` to see the whole composition.
+For an existing frontend, search for `keanu-refactor` to open **AI resources**. Use the [refactoring skill](../../skills/keanu-refactor/SKILL.md) in a local keanUI checkout. The catalogue download contains its instructions. Keep the scripts under `skills/keanu-refactor/` available. Compare the original with the proposed revision before applying changes. For an assistant, open **Choosing and using** and follow the Card and Button links to see how the same design tokens affect each part. Compare `#assistant?mode=compare&style=quiet&against=lucid` to see the whole composition.
 
 The [design skill](../../skills/keanu-design/SKILL.md) builds a review board with real gallery examples from this catalogue. Make a separate revision for each round of feedback. The [MCP guide](../core/agent-core/README.md) explains how to supply an authenticated client and an isolated app proxy.
 

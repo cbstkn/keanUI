@@ -170,6 +170,9 @@ select {cursor:pointer; color:var(--text)}
 .settings input {width:20px; margin:0}
 .stage,.code,.api {border:1px solid var(--line); border-radius:12px; overflow:hidden}
 .stage,.code {background:var(--soft)}
+.source-heading {margin-block:12px}
+.code + .code {margin-top:16px}
+.source-heading + pre {background:var(--soft); margin-block:16px; border-radius:12px}
 .stage>.tools,.code>.tools {margin:0; padding:10px 14px; border-bottom:1px solid var(--line); background:var(--bg)}
 .overview-heading + .stage {margin-top:calc(10px + var(--space))}
 .stage>.tools {justify-content:flex-end; padding-block:6px}
@@ -311,7 +314,9 @@ main[data-view=assistant] iframe:not(.phone) {height:clamp(600px,75dvh,760px)}
 }
 @media(max-width:560px) {
   .grid:not(.catalogue-list) {grid-template-columns:1fr}
-  pre {padding:12px}
+  pre {padding:12px; white-space:pre-wrap; overflow-wrap:anywhere}
+  .reference .mode:has([data-mode=html]) {width:100%}
+  .reference .mode:has([data-mode=html]) .toggle {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
   #bar .toggle a {font-size:0; gap:0; padding:0; width:44px}
   #bar .toggle .symbol {width:20px; height:20px}
   .tools.filters {gap:4px}

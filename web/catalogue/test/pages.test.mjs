@@ -39,9 +39,11 @@ test('old setup bookmarks open the named guide in place and keep only shared pre
   await page.goto(url + '#button?mode=code');
   await page.locator('main[data-view=button]').waitFor();
   await page.goto(url + '#button?recipe=records&mode=setup&disabled=true');
-  await page.locator('main pre').first().waitFor();
+  await page.locator('main pre:visible').first().waitFor();
   assert.equal(await page.locator('h1').innerText(), 'Tabella dati');
   assert.equal(await page.title(), 'Tabella dati · keanUI');
+  assert.equal(await page.locator('main .trail a[aria-current]').count(), 0);
+  assert.ok(await page.locator('#bar nav [data-id=guides][aria-current]').isVisible());
   assert.equal(new URL(page.url()).hash, '#guides?recipe=records');
   assert.match(await page.locator('main').innerText(), /injectDataTable/);
   assert.equal(await page.locator('main [data-add]').count(), 0);
@@ -75,6 +77,7 @@ test('a component shows its own example and only its relevant guide', async () =
   await page.goto(url + '#button?mode=code&recipe=records');
   await page.locator('main[data-view=button]').waitFor();
   assert.equal(await page.locator('main [data-mode=setup],main [download],main [href*="recipe="]').count(), 0);
+  assert.ok(await page.locator('#bar nav [data-id=overview][aria-current]').isVisible());
   assert.doesNotMatch(await page.locator('main').innerText(), /injectDataTable|pnpm install/);
   await page.goto(url + '#table?mode=code&framework=react&lang=en');
   await page.locator('main [data-connect=records]').waitFor();
@@ -85,6 +88,85 @@ test('a component shows its own example and only its relevant guide', async () =
   assert.match(await page.locator('pre').innerText(), /useDataTable/);
   await page.goBack();
   await page.locator('main[data-view=table] [data-mode=code][aria-current]').waitFor();
+});
+
+test('Angular copies a configured template, its TypeScript file or the complete inline example', async t => {
+  const view = await browser.newPage({viewport:{width:320,height:780}});
+  t.after(() => view.close());
+  view.setDefaultTimeout(5000);
+  await view.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText(text) { window.copied = text; } } });
+  });
+  const copied = async name => {
+    await view.getByRole('button', {name,exact:true}).press('Enter');
+    return view.evaluate(()=>window.copied);
+  };
+  for (const [lang,verb,all] of [['it','Copia','Copia esempio completo'],['en','Copy','Copy full example']]) {
+    await view.goto(url + '#button?mode=code&disabled=true&lang=' + lang);
+    await view.locator('html[lang=' + lang + '] main[data-view=button]').waitFor();
+    assert.equal(await view.locator('pre:visible').count(), 2);
+    const html = await copied(verb + ' example.html');
+    assert.match(html, /<button [^>]*disabled[^>]*kButton/);
+    assert.doesNotMatch(html, /@Component|keanu-web-/);
+    const ts = await copied(verb + ' example.ts');
+    assert.match(ts, /templateUrl: '\.\/example\.html'/);
+    assert.match(ts, /KeanuButton/);
+    assert.doesNotMatch(ts, /<button/);
+    assert.deepEqual(await view.locator('pre:visible').allTextContents(), [html,ts]);
+    const inline = await copied(all);
+    assert.ok(inline.includes(html));
+    assert.match(inline, /@Component[\s\S]*template:/);
+    assert.doesNotMatch(inline, /templateUrl/);
+    assert.equal(await view.evaluate(()=>document.documentElement.scrollWidth),320);
+  }
+  await view.goto(url + '#guides?recipe=records&lang=en');
+  await view.locator('main[data-view=guides]').waitFor();
+  assert.match(await copied('Copy example.html'), /kDataTable/);
+  assert.match(await copied('Copy example.ts'), /injectDataTable/);
+  await view.evaluate(()=>{ navigator.clipboard.writeText = () => Promise.reject(new Error('blocked')); });
+  await view.getByRole('button',{name:'Copy full example'}).click();
+  await view.locator('#status', {hasText:'Select'}).waitFor();
+  assert.match(await view.evaluate(()=>window.getSelection().toString()), /template:[\s\S]*kDataTable[\s\S]*injectDataTable/);
+});
+
+test('React TSX and Web Components have distinct labels, code and clipboard targets', async t => {
+  const view = await browser.newPage({viewport:{width:1360,height:840}});
+  t.after(() => view.close());
+  view.setDefaultTimeout(5000);
+  await view.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText(text) { window.copied = text; } } });
+  });
+  await view.goto(url + '#button?mode=code&disabled=true&lang=en&framework=react&style=mac&theme=dark');
+  await view.locator('main[data-view=button]').waitFor();
+  assert.match(await view.locator('.code').innerText(), /React · TSX/);
+  await view.locator('#copy').click();
+  assert.match(await view.evaluate(()=>window.copied), /<Button disabled/);
+  const html = view.locator('[data-mode=html]');
+  assert.equal(await html.innerText(),'Web Components');
+  await html.click();
+  await view.locator('[data-mode=html][aria-current]').waitFor();
+  assert.match(await view.locator('.code').innerText(), /Web Components · HTML/);
+  assert.match(await view.locator('main [href^="elements/"]').getAttribute('href'), /lang=en&style=mac&theme=dark/);
+  await view.locator('#copy').click();
+  assert.match(await view.evaluate(()=>window.copied), /<keanu-web-button disabled/);
+  await view.locator('#bar [data-framework=angular]').click();
+  await view.locator('[data-mode=code][aria-current]').waitFor();
+  assert.match(await view.locator('pre:visible').first().innerText(), /kButton/);
+  assert.equal(await view.locator('[data-mode=setup]').count(),0);
+});
+
+test('phone code is readable without horizontal panning and Web Components show the HTML tag', async () => {
+  await page.setViewportSize({width:320,height:780});
+  for (const [lang,framework] of [['it','angular'],['en','react']]) {
+    await page.goto(url + '#table?mode=code&lang=' + lang + '&framework=' + framework);
+    await page.locator('html[lang=' + lang + '] main[data-view=table] [data-mode=code][aria-current]').waitFor();
+    assert.ok(await page.locator('main pre:visible').evaluateAll(nodes=>nodes.length && nodes.every(el=>el.scrollWidth <= el.clientWidth)));
+    await page.locator('[data-mode=html]').click();
+    await page.locator('[data-mode=html][aria-current]').waitFor();
+    assert.equal(await page.locator('[data-guide] summary code').innerText(),'keanu-web-table');
+    assert.equal(await page.locator('#bar [data-framework][aria-current]').count(),0);
+    assert.ok(await page.locator('main pre').evaluate(el=>el.scrollWidth <= el.clientWidth));
+  }
 });
 
 test('catalogue density changes real card, row and navigation spacing and follows the selected example',async()=>{
@@ -132,7 +214,7 @@ test('browsing has one toolbar and separates live controls from appearance and d
     assert.equal(await page.locator('main [data-add]').innerText(),lang==='it' ? 'Aggiungi alla lista' : 'Add to list');
     assert.ok((await page.locator('#preview').boundingBox()).y < 400);
     await page.locator('[data-mode=code]').click();
-    await page.locator('main pre').waitFor();
+    await page.locator('main pre:visible').first().waitFor();
     for (const mode of ['html','api']) assert.ok(await page.locator('[data-mode='+mode+']').isVisible());
     if (width===320) await page.locator('#menu').click();
     await page.locator('#rail [data-id=styles]').click();
@@ -162,9 +244,9 @@ test('static project site serves both live adapters and every style under a subp
     await page.locator('.grid [data-id=button]').click();
     await preview.locator('html[data-keanu-style=orchard] main button').first().waitFor();
     await page.locator('[data-mode=code]').click();
-    assert.match(await page.locator('pre').first().innerText(), /@keanui\/ui/);
+    assert.match(await page.locator('pre:visible').last().innerText(), /@keanui\/ui/);
     await page.reload();
-    await page.locator('pre').first().waitFor();
+    await page.locator('pre:visible').first().waitFor();
   }
 });
 
@@ -208,8 +290,8 @@ test('assistant deep links, setup and keyboard navigation reflect the selected p
     await page.frameLocator('#preview').locator('[data-layout=inline]').first().waitFor();
     await page.locator('[data-mode=code]').focus();
     await page.keyboard.press('Enter');
-    await page.locator('pre').waitFor();
-    assert.match(await page.locator('pre').innerText(),/layout="inline"/);
+    await page.locator('pre:visible').first().waitFor();
+    assert.match(await page.locator('pre:visible').first().innerText(),/layout="inline"/);
     assert.equal(await page.locator('[data-mode=code]').evaluate(el => document.activeElement === el),true);
     await page.locator('#bar [data-id=setup]').click();
     await page.getByText('data-keanu-brand="meadow"', {exact:false}).first().waitFor();
@@ -508,12 +590,12 @@ test('integration explains ownership and preserves the selected recipe across ad
   await page.locator('#bar [data-framework=angular]').click();
   await page.locator('#language').click();
   await page.locator('html[lang=en] main[data-view=guides]').waitFor();
-  assert.match(await page.locator('pre').innerText(), /provideAssistant/);
+  assert.match(await page.locator('pre:visible').last().innerText(), /provideAssistant/);
   assert.equal(await page.title(),'AG-UI assistant · keanUI');
   for (const recipe of ['validation','lookup','agent','mcp','records','upload','appearance','reorder']) {
     await page.locator('main [href^="#guides"]').first().click();
     await page.locator('[data-recipe='+recipe+']').click();
-    await page.locator('main pre').first().waitFor();
+    await page.locator('main pre:visible').first().waitFor();
     assert.ok(page.url().includes('recipe='+recipe));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, recipe);
   }
@@ -538,11 +620,11 @@ test('quick search resolves a named hook in the correct adapter and keeps a port
   assert.match(await page.locator('pre').innerText(), /useDataTable/);
   await page.reload();
   await page.locator('#bar [data-framework=angular]').click();
-  await page.locator('main[data-view=guides] pre', {hasText:'injectDataTable'}).waitFor();
-  assert.match(await page.locator('pre').innerText(), /injectDataTable/);
+  await page.locator('main[data-view=guides] pre:visible', {hasText:'injectDataTable'}).waitFor();
+  assert.match(await page.locator('pre:visible').last().innerText(), /injectDataTable/);
   await page.goto(url + '#inventory?lang=en&find=validation');
   await page.locator('[data-inventory][data-coverage=shared] a[href*="recipe=validation"]:visible').first().click();
-  assert.match(await page.locator('pre').innerText(), /ReactiveFormsModule/);
+  assert.match(await page.locator('pre:visible').last().innerText(), /ReactiveFormsModule/);
 });
 
 test('guide selection advice is bilingual, linked and downloadable under a prefix', async () => {
@@ -626,8 +708,8 @@ test('Card search, live appearance and copied code agree in each adapter', async
     await page.locator('#padding').selectOption('none');
     await page.frameLocator('#preview').locator('.keanu-card[data-surface=raised][data-padding=none]').first().waitFor();
     await page.locator('[data-mode=code]').click();
-    await page.locator('pre').waitFor();
-    assert.match(await page.locator('pre').first().innerText(), /surface="raised" padding="none"/);
+    await page.locator('pre:visible').first().waitFor();
+    assert.match(await page.locator('pre:visible').first().innerText(), /surface="raised" padding="none"/);
   }
 });
 
@@ -677,8 +759,8 @@ test('new page and component examples open from quick search with shareable vari
         await page.locator('select[data-option="' + key + '"]').selectOption(value);
         await page.locator('#preview[src*="' + key + '=' + value + '"]').waitFor();
         await page.locator('[data-mode=code]').click();
-        await page.locator('pre').waitFor();
-        assert.ok((await page.locator('pre').innerText()).includes(value));
+        await page.locator('pre:visible').first().waitFor();
+        assert.ok((await page.locator('pre:visible').allInnerTexts()).some(text=>text.includes(value)));
       }
     }
   }
@@ -734,9 +816,9 @@ test('disabled settings survive the code tab in both adapters', async () => {
   for (const framework of ['angular','react']) {
     for (const id of ['button','field','switch','password-field','choice','choices','segmented-control']) {
       await page.goto(url + '#' + id + '?framework='+framework+'&mode=code&disabled=true');
-      const code = page.locator('main[data-view="'+id+'"] pre');
-      await code.waitFor();
-      assert.match(await code.innerText(), /\bdisabled\b/, framework + ' ' + id);
+      const code = page.locator('main[data-view="'+id+'"] pre:visible');
+      await code.first().waitFor();
+      assert.match((await code.allInnerTexts()).join('\n'), /\bdisabled\b/, framework + ' ' + id);
     }
   }
 });
@@ -803,7 +885,7 @@ test('HTML snippets use the documented subset and keep disabled controls disable
   await page.goto(url + '#button?lang=en&disabled=true');
   await page.locator('main[data-view=button]').waitFor();
   await page.locator('[data-mode=code]').click();
-  await page.locator('main pre').waitFor();
+  await page.locator('main pre:visible').first().waitFor();
   assert.equal(await page.locator('[data-mode=html]').count(),1);
   await page.locator('[data-mode=html]').click();
   await page.locator('[data-mode=html][aria-current]').waitFor();
@@ -834,7 +916,7 @@ test('the Inputs study is a working form gallery with links to the very same con
     assert.match(await page.locator('#preview').getAttribute('src'), new RegExp('examples/' + framework + '/en/'));
     await page.frameLocator('#preview').locator('.keanu-input-multiselect').waitFor();
     await page.locator('[data-mode=code]').click();
-    assert.match(await page.locator('main pre').innerText(),/Multiselect/);
+    assert.match(await page.locator('main pre:visible').first().innerText(),/Multiselect/);
     await page.locator('[data-mode=api]').click();
     const api = await page.locator('.api').innerText();
     assert.match(api, /placeholder/);

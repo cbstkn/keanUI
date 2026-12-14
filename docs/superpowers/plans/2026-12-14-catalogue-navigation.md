@@ -23,10 +23,12 @@
 
 ### Task 2: Show and copy configured examples
 
-- [ ] Add failing browser checks in web/catalogue/test/pages.test.mjs for separate source files, clipboard content, variants and adapter switching.
-- [ ] Use angularFiles(source) in site/app.mjs for example.html and example.ts with an inline copy action. Keep React TSX and the supported Web Components separate.
-- [ ] Update web/catalogue/README.md. Assemble again, run pnpm catalogue:test and lint, inspect desktop and mobile, then commit by path and review.
+- [x] Add failing browser checks in web/catalogue/test/pages.test.mjs for separate source files, clipboard content, variants and adapter switching.
+- [x] Use angularFiles(source) in site/app.mjs for example.html and example.ts with an inline copy action. Keep React TSX and the supported Web Components separate.
+- [x] Update web/catalogue/README.md. Assemble again, run pnpm catalogue:test and lint, inspect desktop and mobile, then commit by path and review.
 
 ## Verification log
 
 - TDD: pages.test.mjs and navigation.test.mjs failed (button title above table code, unavailable shortcuts, global downloads on components and missing selector searches) -> passes. The two suites passed 54 tests in Chromium, including the new aliases from the Angular adapter.
+
+- TDD: pages.test.mjs failed (one mixed Angular block, an ambiguous React label, narrow screens requiring horizontal scrolling and a demo link dropping appearance) -> passes. The catalogue suite passed 118 tests with two test workers. Additional browser checks covered the active section and the HTML demo URL, both languages, light and dark themes, keyboard input, touch targets and contrast.

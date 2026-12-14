@@ -3,7 +3,7 @@ import data from './data.mjs';
 import { components, setup, courtesyExample } from './components.mjs';
 import { copy, styleNotes } from './messages.mjs';
 import { icon, observeSamples, specimen } from './tiles.mjs';
-import { canDisable, configuredExample, exampleUrl } from './example.mjs';
+import { angularFiles, canDisable, configuredExample, exampleUrl } from './example.mjs';
 import { addToList, bindList, listCount, listView, watchList } from './list.mjs';
 import { rows, inventory, filterInventory } from './coverage.mjs';
 import { navigation, isSaved, saveButton, updateSaved } from './navigation.mjs';
@@ -34,7 +34,7 @@ const options = {
   framework: ['angular','react'], lang: ['it','en'], theme: ['light','dark'],
   style: [...preferredStyles, ...data.styles.filter(style => !preferredStyles.includes(style))],
   density: ['standard','compact','comfortable'], brand: ['default','harbor','meadow'],
-  recipe: ['install', ...Object.keys(recipes)],
+  recipe: ['', ...Object.keys(recipes)],
   mode: ['preview','compare','code','html','api'],
   against: ['lucid', ...data.styles.filter(style => style !== 'lucid')], layout: ['chat','inline','workbench','sidecar','floating'],
   display: ['grid','list'], stacked:['false','true'], collapsed:['false','true'],
@@ -55,7 +55,7 @@ let state, view, component, notification, returnTile;
 const local = pair => pair[Number(state.lang === 'en')];
 const t = key => {
   if (key === 'essentials') return local(['Essenziali','Essentials']);
-  if (key === 'html') return 'HTML';
+  if (key === 'html') return 'Web Components';
   return copy[key] ? local(copy[key]) : title(key);
 };
 
@@ -77,12 +77,12 @@ function readRoute() {
   const legacy = (component && params.get('mode') === 'setup') || (id === 'setup' && params.has('recipe'));
   if (legacy) {
     component = undefined;
-    view = state.recipe === 'install' ? 'setup' : 'guides';
+    view = state.recipe ? 'guides' : 'setup';
     window.history.replaceState(null, '', url(view));
   } else {
     view = component || patterns.has(id) || [...pages,'styles','inputs','desktop','inventory','saved','list'].includes(id) ? id : 'overview';
   }
-  if (view !== 'guides') state.recipe = 'install';
+  if (view !== 'guides') state.recipe = '';
   if (!component) {
     for (const key of ['disabled','layout','stacked','collapsed','surface','padding','status','pageLayout']) {
       state[key] = options[key][0];
@@ -93,19 +93,20 @@ function readRoute() {
 
 function url(id, changes = {}) {
   // List and inventory entries also use the historical setup + recipe contract.
-  if (id === 'setup' && recipes[changes.recipe]) id = 'guides';
+  if (id === 'setup' && Object.hasOwn(recipes, changes.recipe)) id = 'guides';
   const globalPage = ['guides','setup','ai'].includes(id);
   const values = id === view ? state : Object.fromEntries(persistent.map(key => [key, state[key]]));
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries({ ...values, ...changes })) {
-    if (globalPage && key !== 'recipe' && !persistent.includes(key)) continue;
+    if (globalPage && !persistent.includes(key) && !(id === 'guides' && key === 'recipe')) continue;
     if (value !== options[key][0]) params.set(key, value);
   }
   return '#' + id + (params.size ? '?' + params : '');
 }
-function link(id, text) {
-  const href = url(id, id === 'guides' ? {recipe:'install'} : {});
-  return `<a href="${href}" data-id="${id}" ${id === view ? 'aria-current="page"' : ''}>${text}</a>`;
+function link(id, text, section) {
+  const href = url(id, id === 'guides' ? {recipe:''} : {});
+  const current = id === view && !state.recipe ? 'page' : id === section ? 'true' : '';
+  return `<a href="${href}" data-id="${id}" ${current ? `aria-current="${current}"` : ''}>${text}</a>`;
 }
 const tool = (action, symbol, label = action) => `<button type="button" id="${action}" title="${t(label)}" aria-label="${t(label)}">${icon(symbol)}</button>`;
 const heading = (name, description) => `<h1>${name}</h1><p class="lead">${description}</p>`;
@@ -115,9 +116,13 @@ function picker(key, keys = options[key], id = key) {
 }
 
 function toggles(key, keys = options[key]) {
+  const fromHtml = key === 'framework' && state.mode === 'html';
   return `<div class="toggle">${keys.map(value => {
     const symbol = key === 'framework' ? frameworkMark(value) : '';
-    return `<a data-${key}="${value}" ${symbol ? `aria-label="${t(value)}" title="${t(value)}"` : ''} href="${url(view, value==='compare' && state.style===state.against ? {mode:'compare',against:state.style==='quiet'?'lucid':'quiet'} : { [key]:value })}"  ${value === state[key] ? 'aria-current="true"' : ''}>${symbol}${t(value)}</a>`;
+    const changes = {[key]:value};
+    if (fromHtml) changes.mode = 'code';
+    if (value === 'compare' && state.style === state.against) changes.against = state.style === 'quiet' ? 'lucid' : 'quiet';
+    return `<a data-${key}="${value}" ${symbol ? `aria-label="${t(value)}" title="${t(value)}"` : ''} href="${url(view,changes)}"  ${value === state[key] && !fromHtml ? 'aria-current="true"' : ''}>${symbol}${t(value)}</a>`;
   }).join('')}</div>`;
 }
 
@@ -125,10 +130,11 @@ function shell() {
   document.documentElement.lang = state.lang;
   document.documentElement.dataset.theme = state.theme;
   document.documentElement.dataset.density = state.density;
-  const name = view === 'guides' && recipes[state.recipe] ? state.recipe : view === 'list' ? 'myList' : view;
+  const name = state.recipe || (view === 'list' ? 'myList' : view);
   document.title = (patterns.has(view) ? local(patterns.get(view)) : component?.[state.lang][0] || t(name)) + ' · keanUI';
   $('.skip').textContent = t('skip');
-  navigation({t,state,view,url,link,patterns,toggles,pages,groups,rows});
+  const section = component || view === 'inputs' ? 'overview' : view === 'styles' ? 'setup' : view;
+  navigation({t,state,view,url,link,section,patterns,toggles,pages,groups,rows});
 }
 
 function addButton(id, label, full = false) {
@@ -182,11 +188,26 @@ function codeFor(id, selection) {
   return configuredExample(item, selection);
 }
 
-
-function codeBlock(text, label = title(state.framework)) {
+function codeBlock(text, label, file = '') {
+  const output = file || 'source';
+  const action = file ? t('copyFile') : t('copy');
   return `<section class="code"><div class="tools"><strong>${label}</strong>
-    <button id="copy">${icon('copy')}${t('copy')}</button></div><pre tabindex="0"><code>${escape(text)}</code></pre></section>`;
+    <button type="button" ${file ? `aria-label="${action} ${file}"` : 'id="copy"'} data-copy aria-controls="${output}">${icon('copy')}${action}</button>
+    </div><pre id="${output}" tabindex="0"><code>${escape(text)}</code></pre></section>`;
 }
+
+function exampleCode(source) {
+  if (state.framework === 'react') return codeBlock(source, 'React · TSX');
+  const files = angularFiles(source);
+  if (!files) return codeBlock(source, 'Angular');
+  return `<div class="tools source-heading"><strong>Angular</strong>
+      <button type="button" id="copy" data-copy aria-controls="source">${icon('copy')}${t('copyExample')}</button>
+    </div>
+    <pre id="source" tabindex="0" hidden>${escape(source)}</pre>
+    ${codeBlock(files.html,'example.html','example.html')}
+    ${codeBlock(files.ts,'example.ts · TypeScript','example.ts')}`;
+}
+
 function usage(snippet) {
   const row = bindings[view];
   const recipe = row.recipe;
@@ -196,15 +217,16 @@ function usage(snippet) {
       <div><dt>${icon('check')}${t('automatic')}</dt><dd>${escape(local(row.automatic))}</dd></div>
       <div><dt>${glyph('code')}${t('host')}<code>${escape(row[state.framework])}</code></dt>
         <dd>${escape(local(row.host))}</dd></div>
-    </dl>${next ? `<div class="connect">${next}</div>` : ''}${codeBlock(snippet)}`;
+    </dl>${next ? `<div class="connect">${next}</div>` : ''}${exampleCode(snippet)}`;
 }
 
 function selectionGuide() {
   const {related, when} = guidance[view];
   const alternative = components.find(item=>item.id === related);
   const binding = bindings[view];
+  const selector = state.mode === 'html' ? 'keanu-web-' + tags[view] : binding[state.framework];
   return `<details data-guide>
-    <summary>${t('chooseGuide')} <code>${escape(binding[state.framework])}</code></summary>
+    <summary>${t('chooseGuide')} <code>${escape(selector)}</code></summary>
     <p>${escape(local(when))}</p>
     <p>${escape(local(binding.automatic))} ${escape(local(binding.host))}</p>
     <div><a data-related="${related}" href="${url(related)}">${t('alternative')} · ${alternative[state.lang][0]}${icon('arrow-forward')}</a>
@@ -213,6 +235,10 @@ function selectionGuide() {
       <a href="${url(view,{mode:'compare',against:state.style==='lucid'?'quiet':'lucid'})}">${t('compare')}</a>
     </div>
   </details>`;
+}
+
+function elementsUrl() {
+  return `elements/?lang=${state.lang}&amp;style=${state.style}&amp;theme=${state.theme}`;
 }
 
 function gettingStarted() {
@@ -235,7 +261,7 @@ function gettingStarted() {
   return `${heading(t('setup'), t('setupLead'))}
     <div class="tools downloads">
       <a href="${url('styles')}">${glyph('panel')}${t('customize')}${icon('arrow-forward')}</a>
-      <a data-elements href="elements/?lang=${lang}&amp;style=${style}&amp;theme=${theme}" target="_blank" rel="noopener">
+      <a data-elements href="${elementsUrl()}" target="_blank" rel="noopener">
         ${glyph('code')}${t('elements')}${icon('open-in-new')}
       </a>
     </div>
@@ -263,7 +289,7 @@ function guides() {
   }
   return `<div class="trail">${link('guides', icon('arrow-back') + t('guides'))}</div>
     ${heading(t(state.recipe),escape(local(example.lead)))}
-    ${codeBlock(example[state.framework])}`;
+    ${exampleCode(example[state.framework])}`;
 }
 
 function api() {
@@ -336,7 +362,7 @@ function detail() {
     `<div class="tools reference">${tabs}</div>` + (
     mode === 'code' ? usage(codeFor(view, state)) :
     mode === 'html' ? `<p class="recipe-lead">${local(['Carica elements.css ed elements.mjs una sola volta.','Load elements.css and elements.mjs once.'])}
-      <a href="elements/?lang=${lang}">${t('elements')}${icon('arrow-forward')}</a></p>${codeBlock(codeFor(view,{...state,framework:'html'}),'HTML')}` :
+      <a href="${elementsUrl()}">${t('elements')}${icon('arrow-forward')}</a></p>${codeBlock(codeFor(view,{...state,framework:'html'}),'Web Components · HTML')}` :
     mode === 'api' ? api() : compare(src));
   return `<div class="trail">
       <a href="${url('overview')}">${t('overview')}</a>${icon('chevron-right')}
@@ -411,12 +437,17 @@ function notify(text) {
   notification = setTimeout(()=>$('#status').textContent='',3500);
 }
 
-async function clipboard(text, isLink = false) {
+async function clipboard(text, output) {
   try {
     await navigator.clipboard.writeText(text);
     notify(t('done'));
   } catch {
-    notify(isLink ? text : t('manual'));
+    if (!output) return notify(text);
+    if (!output.isConnected) return;
+    output.hidden = false;
+    output.focus();
+    window.getSelection().selectAllChildren(output);
+    notify(t('manual'));
   }
 }
 
@@ -477,8 +508,11 @@ function render() {
   } else if (selection) {
     $(`[data-${selection}][aria-current]`)?.focus({preventScroll:true});
   } else if (focus) document.getElementById(focus)?.focus({preventScroll:true});
-  if ($('#copy')) $('#copy').onclick = () => clipboard($('pre').textContent);
-  if ($('#link')) $('#link').onclick = () => clipboard(location.origin + location.pathname + url(view), true);
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    const output = document.getElementById(button.getAttribute('aria-controls'));
+    button.onclick = () => clipboard(output.textContent, output);
+  }
+  if ($('#link')) $('#link').onclick = () => clipboard(location.origin + location.pathname + url(view));
   if ($('#screen')) $('#screen').onclick = () => {
     const full = document.body.classList.toggle('full');
     $('#screen').title = t(full?'leave':'screen');

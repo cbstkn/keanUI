@@ -104,6 +104,8 @@ export const copy = {
   theme: ['Cambia tema', 'Toggle theme'],
   lang: ['English', 'Italiano'],
   copy: ['Copia codice', 'Copy code'],
+  copyFile: ['Copia', 'Copy'],
+  copyExample: ['Copia esempio completo', 'Copy full example'],
   done: ['Copiato', 'Copied'],
   manual: ['Seleziona il codice e copialo.', 'Select the code to copy it.'],
   open: ['Apri in una nuova scheda', 'Open in a new tab'],

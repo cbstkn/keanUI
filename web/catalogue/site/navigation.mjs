@@ -213,9 +213,9 @@ function searchBox({groups,t,state,view,url,link,rows}) {
 }
 
 export function navigation(context) {
-  const {t,view,url,link,state,patterns,toggles,pages} = context;
+  const {t,view,url,link,section,state,patterns,toggles,pages} = context;
   const logo = `<a class="wordmark" aria-label="keanUI" href="${url('overview')}"><img src="mark.svg" alt="" width="34" height="34"><span>kean<b>UI</b></span></a>`;
-  const nav = `<nav aria-label="${t('primary')}">${pages.map(name=>link(name,t(name))).join('')}</nav>`;
+  const nav = `<nav aria-label="${t('primary')}">${pages.map(name=>link(name,t(name),section)).join('')}</nav>`;
   const language = state.lang === 'it'?'en':'it';
   const theme = state.theme === 'light'?'dark':'light';
   const initials = `<a class="lang" id="language" title="${t('lang')}" aria-label="${language.toUpperCase()} · ${t('lang')}" href="${url(view,{lang:language})}">${glyph('globe')}${language.toUpperCase()}</a>`;

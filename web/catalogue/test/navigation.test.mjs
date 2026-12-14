@@ -79,9 +79,9 @@ test('a pasted hook call selects its framework and still allows switching back',
   const page = await overview(t);
   await page.locator('#search').fill('useDataTable()');
   await page.locator('#search').press('Enter');
-  await page.locator('main[data-view=guides] pre', {hasText:'useDataTable'}).waitFor();
+  await page.locator('main[data-view=guides] pre:visible', {hasText:'useDataTable'}).waitFor();
   await page.locator('#bar [data-framework=angular]').click();
-  await page.locator('main[data-view=guides] pre', {hasText:'injectDataTable'}).waitFor();
+  await page.locator('main[data-view=guides] pre:visible', {hasText:'injectDataTable'}).waitFor();
   assert.match(page.url(), /recipe=records/);
 });
 
@@ -128,7 +128,7 @@ test('primary destinations and list stay within reach on phones and desktop', as
     await page.locator('main[data-view=guides]').waitFor();
     assert.equal(await page.locator('main pre').count(), 0);
     await page.locator('main [data-recipe=records]').press('Enter');
-    await page.locator('main pre').first().waitFor();
+    await page.locator('main pre:visible').first().waitFor();
     assert.equal(await page.locator('main h1').innerText(), lang === 'it' ? 'Tabella dati' : 'Data table');
     assert.ok(await page.locator('main').evaluate(el=>document.activeElement===el));
     assert.equal(await list.locator('[data-count]').innerText(), '1');
