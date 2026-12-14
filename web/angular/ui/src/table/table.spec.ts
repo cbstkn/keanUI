@@ -172,3 +172,31 @@ describe('KeanuTable', () => {
     expect(host.retried).toBe(1);
   });
 });
+
+@Component({
+  imports: [KeanuTable, KeanuCell],
+  template: `
+    <div kTable label="Projects" [rows]="rows" [columns]="columns" [rowKey]="key">
+      <ng-template kCell="status" let-row><strong>{{ row.status }}</strong></ng-template>
+      <button type="button" kTableActions>Archive</button>
+    </div>
+  `,
+})
+class ShortHost {
+  readonly rows = ROWS;
+  readonly columns = COLUMNS;
+  readonly key = (row: Project) => row.id;
+}
+
+it('keeps a single named grid, projects kCell into cards and cells, and shows kTableActions on selection', async () => {
+  const fixture = TestBed.createComponent(ShortHost);
+  await fixture.whenStable();
+  const host = (fixture.nativeElement as HTMLElement).querySelector('div[kTable]')!;
+  expect(host.querySelectorAll('table')).toHaveLength(1);
+  expect(host.querySelector('table > caption')?.textContent).toBe('Projects');
+  expect(host.querySelector('td strong')?.textContent).toBe('Active');
+  expect(host.querySelector('dd strong')?.textContent).toBe('Active');
+  host.querySelector<HTMLInputElement>('tbody input')!.click();
+  await fixture.whenStable();
+  expect(host.querySelector('.keanu-table-selection button[kTableActions]')?.textContent).toBe('Archive');
+});

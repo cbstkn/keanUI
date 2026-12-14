@@ -23,7 +23,7 @@ const sass = readdirSync(`${styles}/scss`, { recursive: true, encoding: 'utf8' }
   .filter((file) => file.endsWith('.scss'))
   .map((file) => readFileSync(`${styles}/scss/${file}`, 'utf8'))
   .join('\n');
-/** The components of the adapter, whose styles are all in @keanui/ui-css. */
+/** The components of the adapter, whose visual styles are shared through @keanui/ui-css. */
 const components = readdirSync(here('../src'), { recursive: true, encoding: 'utf8' })
   .filter((file) => file.endsWith('.ts') && !file.endsWith('.spec.ts') && !file.startsWith('testing'))
   .map((file) => ({ file, text: readFileSync(here(`../src/${file}`), 'utf8') }));
@@ -39,9 +39,14 @@ test('the global styles compile and draw every colour from a token', () => {
   assert.equal(sass.match(COLOUR)?.[0], undefined);
 });
 
-test('no component carries styles of its own: every rule is in @keanui/ui-css, by class and state attribute', () => {
+test('Angular styles are scoped layout rules and leave visual design to @keanui/ui-css', () => {
   for (const { file, text } of components) {
-    assert.doesNotMatch(text, /\bstyles\s*:|\bstyleUrls?\s*:/, file);
+    assert.doesNotMatch(text, /\bstyles\s*:|\bstyleUrls\s*:/, file);
+    if (text.includes('styleUrl:')) {
+      const css = readFileSync(here(`../src/${file.replace(/\.ts$/, '.scss')}`), 'utf8');
+      assert.doesNotMatch(css, COLOUR, file);
+      assert.doesNotMatch(css, /::ng-deep|@include|!important|\b(?:background|color|border|font|box-shadow)\s*:/, file);
+    }
     assert.doesNotMatch(text, /ViewEncapsulation/, file);
   }
 });

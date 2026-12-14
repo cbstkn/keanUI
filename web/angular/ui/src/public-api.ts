@@ -73,7 +73,7 @@ export { KEANU_LANGUAGES, languageOf, type Language } from './i18n/languages';
 export { KeanuIcon } from './icon/icon';
 
 // Variants: the options of every component, a button with an icon, the tooltip of an icon-only control
-export { KeanuButton } from './button/button';
+export { KeanuButton, type ButtonVariant } from './button/button';
 export { applyDensity, KeanuDensity } from './variants/density';
 export { KeanuTooltip, KeanuTooltipPane } from './variants/tooltip';
 export {

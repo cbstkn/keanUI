@@ -1,0 +1,4 @@
+// Allow the projected label to shrink beside its icon on narrow screens.
+.keanu-button-label {
+  min-inline-size: 0;
+}

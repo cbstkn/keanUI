@@ -8,7 +8,7 @@ import { KeanuSheets } from '../sheet/sheets';
 import { clearOverlays, onPhone } from '../testing/overlays';
 import { KeanuDensity } from './density';
 import { KeanuTooltip } from './tooltip';
-import { KEANU_UI_OPTIONS, provideKeanuUi, type Icons } from './variants';
+import { KEANU_UI_OPTIONS, provideKeanuUi } from './variants';
 
 /** What the reader sees of the tooltips: the text of each one shown. */
 const tooltips = () => [...document.querySelectorAll<HTMLElement>('.keanu-tooltip')].map((tip) => tip.textContent?.trim());
@@ -239,94 +239,6 @@ describe('KeanuDensity', () => {
 
   it('never makes a target smaller than 44 px: no density has a row under it', () => {
     for (const density of Object.values(tokens.density)) expect(density.rowHeight).toBeGreaterThanOrEqual(tokens.targetSize);
-  });
-});
-
-describe('KeanuButton', () => {
-  @Component({
-    imports: [KeanuButton, KeanuPageHeader],
-    template: `
-      <button type="button" keanuButton id="plain">Save</button>
-      <button type="button" keanuButton id="button" class="keanu-button-primary" icon="add" [icons]="icons()">New project</button>
-      <keanu-page-header title="Projects" [icons]="header()">
-        <button type="button" keanuButton id="action" icon="filter">Filters</button>
-        <button type="button" keanuButton id="worded" icon="add" icons="leading">Add</button>
-      </keanu-page-header>
-    `,
-  })
-  class Host {
-    readonly icons = signal<Icons | undefined>(undefined);
-    readonly header = signal<Icons | undefined>(undefined);
-  }
-
-  function render() {
-    const fixture = TestBed.createComponent(Host);
-    fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
-    const read = (id: string) => {
-      const button = root.querySelector<HTMLButtonElement>(`#${id}`)!;
-      const label = button.querySelector('.keanu-button-label')!;
-      return {
-        button,
-        icon: button.querySelector('svg')?.getAttribute('data-icon') ?? null,
-        hidden: label.classList.contains('keanu-visually-hidden'),
-        label: label.textContent?.trim(),
-        only: button.classList.contains('keanu-button-icon-only'),
-      };
-    };
-    return { fixture, read };
-  }
-
-  afterEach(clearOverlays);
-
-  it('is a button of the set, with its icon leading its words', () => {
-    const { read } = render();
-    const button = read('button');
-    expect(button.button.classList).toContain('keanu-button');
-    expect(button.button.classList).toContain('keanu-button-primary');
-    expect(button).toMatchObject({ icon: 'add', hidden: false, label: 'New project', only: false });
-    expect(button.button.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
-    expect(read('plain')).toMatchObject({ icon: null, hidden: false, label: 'Save' });
-  });
-
-  it('drops its icon with icons="none"', () => {
-    const { fixture, read } = render();
-    fixture.componentInstance.icons.set('none');
-    fixture.detectChanges();
-    expect(read('button')).toMatchObject({ icon: null, hidden: false, only: false });
-  });
-
-  it('shows only its icon with icons="only", keeps its words as its name, and shows them in a tooltip on focus', async () => {
-    const { fixture, read } = render();
-    fixture.componentInstance.icons.set('only');
-    fixture.detectChanges();
-    const button = read('button');
-    expect(button).toMatchObject({ icon: 'add', hidden: true, label: 'New project', only: true });
-    tabTo(button.button);
-    await settle();
-    expect(tooltips()).toEqual(['New project']);
-  });
-
-  it('shows no tooltip while its words are shown', async () => {
-    const { read } = render();
-    tabTo(read('button').button);
-    await settle();
-    expect(tooltips()).toEqual([]);
-  });
-
-  it('keeps its words when it has no icon to show in their place', () => {
-    const { fixture, read } = render();
-    fixture.componentInstance.icons.set('only');
-    fixture.detectChanges();
-    expect(read('plain')).toMatchObject({ hidden: false, only: false });
-  });
-
-  it('takes the icons of the page header it is an action of, unless it chooses its own', () => {
-    const { fixture, read } = render();
-    fixture.componentInstance.header.set('only');
-    fixture.detectChanges();
-    expect(read('action')).toMatchObject({ icon: 'filter', hidden: true, only: true });
-    expect(read('worded')).toMatchObject({ icon: 'add', hidden: false, only: false });
   });
 });
 

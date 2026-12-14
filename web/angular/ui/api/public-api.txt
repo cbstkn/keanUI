@@ -40,6 +40,8 @@ interface AssistantTool
   label: string
   status: 'done' | 'running' | 'failed'
 
+type ButtonVariant = 'secondary' | 'primary' | 'danger' | 'plain'
+
 type CardPadding = 'standard' | 'none'
 
 type CardSurface = 'panel' | 'raised' | 'glass'
@@ -279,10 +281,11 @@ class KeanuAssistant
   suggestions: InputSignal<ReadonlyArray<string>>
 
 class KeanuButton
-  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuButton, "button[keanuButton], a[keanuButton]", never, { "icon": { "alias": "icon"; "required": false; "isSignal": true; }; "icons": { "alias": "icons"; "required": false; "isSignal": true; }; }, {}, never, ["*"], true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }, { directive: typeof KeanuTooltip; inputs: {}; outputs: {}; }]>
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuButton, "button[kButton], a[kButton], button[keanuButton], a[keanuButton]", never, { "variant": { "alias": "variant"; "required": false; "isSignal": true; }; "icon": { "alias": "icon"; "required": false; "isSignal": true; }; "icons": { "alias": "icons"; "required": false; "isSignal": true; }; }, {}, never, ["*"], true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }, { directive: typeof KeanuTooltip; inputs: {}; outputs: {}; }]>
   icon: InputSignal<'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | undefined>
   icons: InputSignal<'none' | 'leading' | 'only' | undefined>
   protected shown: Signal<'none' | 'leading' | 'only'>
+  variant: InputSignal<ButtonVariant>
 
 class KeanuCard
   static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuCard, "[keanuCard]", never, { "surface": { "alias": "surface"; "required": false; "isSignal": true; }; "padding": { "alias": "padding"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
@@ -307,8 +310,10 @@ class KeanuCarousel
   slides: InputSignal<ReadonlyArray<CarouselSlide>>
 
 class KeanuCell
-  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuCell, "ng-template[keanuCell]", never, { "key": { "alias": "keanuCell"; "required": true; "isSignal": true; }; }, {}, never, never, true, never>
-  key: InputSignal<string>
+  static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuCell, "ng-template[kCell], ng-template[keanuCell]", never, { "kCell": { "alias": "kCell"; "required": false; "isSignal": true; }; "keanuCell": { "alias": "keanuCell"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
+  kCell: InputSignal<string | undefined>
+  keanuCell: InputSignal<string | undefined>
+  key: Signal<string>
   template: TemplateRef<{ $implicit: unknown; }>
 
 class KeanuCombobox
@@ -730,7 +735,7 @@ class KeanuSupportCode
   protected shortCode: Signal<string | null>
 
 class KeanuTable
-  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuTable<any>, "keanu-table", never, { "label": { "alias": "label"; "required": true; "isSignal": true; }; "rows": { "alias": "rows"; "required": true; "isSignal": true; }; "columns": { "alias": "columns"; "required": true; "isSignal": true; }; "rowKey": { "alias": "rowKey"; "required": true; "isSignal": true; }; "rowTitle": { "alias": "rowTitle"; "required": false; "isSignal": true; }; "sort": { "alias": "sort"; "required": false; "isSignal": true; }; "selected": { "alias": "selected"; "required": false; "isSignal": true; }; "page": { "alias": "page"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "sizes": { "alias": "sizes"; "required": false; "isSignal": true; }; "selectable": { "alias": "selectable"; "required": false; "isSignal": true; }; "state": { "alias": "state"; "required": false; "isSignal": true; }; "emptyKind": { "alias": "emptyKind"; "required": false; "isSignal": true; }; "headingLevel": { "alias": "headingLevel"; "required": false; "isSignal": true; }; "code": { "alias": "code"; "required": false; "isSignal": true; }; }, { "sort": "sortChange"; "selected": "selectedChange"; "page": "pageChange"; "size": "sizeChange"; "retry": "retry"; }, ["cells"], ["[keanuTableActions]"], true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }]>
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuTable<any>, "div[kTable], keanu-table", never, { "label": { "alias": "label"; "required": true; "isSignal": true; }; "rows": { "alias": "rows"; "required": true; "isSignal": true; }; "columns": { "alias": "columns"; "required": true; "isSignal": true; }; "rowKey": { "alias": "rowKey"; "required": true; "isSignal": true; }; "rowTitle": { "alias": "rowTitle"; "required": false; "isSignal": true; }; "sort": { "alias": "sort"; "required": false; "isSignal": true; }; "selected": { "alias": "selected"; "required": false; "isSignal": true; }; "page": { "alias": "page"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "sizes": { "alias": "sizes"; "required": false; "isSignal": true; }; "selectable": { "alias": "selectable"; "required": false; "isSignal": true; }; "state": { "alias": "state"; "required": false; "isSignal": true; }; "emptyKind": { "alias": "emptyKind"; "required": false; "isSignal": true; }; "headingLevel": { "alias": "headingLevel"; "required": false; "isSignal": true; }; "code": { "alias": "code"; "required": false; "isSignal": true; }; }, { "sort": "sortChange"; "selected": "selectedChange"; "page": "pageChange"; "size": "sizeChange"; "retry": "retry"; }, ["cells"], ["[kTableActions], [keanuTableActions]"], true, [{ directive: typeof KeanuDensity; inputs: { "keanuDensity": "density"; }; outputs: {}; }]>
   Row: any
   code: InputSignal<string | null | undefined>
   columns: InputSignal<ReadonlyArray<TableColumn>>

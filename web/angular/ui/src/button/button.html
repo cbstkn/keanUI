@@ -1,0 +1,4 @@
+@if (shown() !== 'none') {
+  <keanu-icon [name]="icon()!" />
+}
+<span class="keanu-button-label" [class.keanu-visually-hidden]="shown() === 'only'"><ng-content /></span>

@@ -1,0 +1,4 @@
+// The responsive grid and cards share a single container inside the Angular host.
+:host {
+  display: contents;
+}

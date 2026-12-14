@@ -2,7 +2,7 @@
 // is a class its code writes, every text is a message of its code, every option an input (or the density of its host
 // directive). The defaults and the values are held by src/manifest.spec.ts, which renders each component.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { MANIFEST, partClass } from '@keanui/ui-core/manifest';
@@ -66,7 +66,11 @@ const SOURCES: Record<string, string[]> = {
   choices: [],
 };
 const source = (name: string): string =>
-  (SOURCES[name] ?? []).map((file) => readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8')).join('\n');
+  (SOURCES[name] ?? []).map((file) => {
+    const source = new URL(`../src/${file}`, import.meta.url);
+    const template = new URL(file.split('/').pop()!.replace(/\.ts$/, '.html'), source);
+    return readFileSync(source, 'utf8') + (existsSync(template) ? '\n' + readFileSync(template, 'utf8') : '');
+  }).join('\n');
 
 test('every component of the manifest is in the adapter', () => {
   assert.deepEqual(MANIFEST.map((entry) => entry.name).filter((name) => !SOURCES[name]), []);
