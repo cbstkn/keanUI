@@ -139,11 +139,12 @@ function instructions(state, code) {
       : t('Usa $keanu-ui per creare una pagina con questi componenti.', 'Use $keanu-ui to build a page with these components.'),
     t('Destinazione', 'Target') + ' · ' + labels[framework] + '. ' +
       t('Verifica gli export e leggi setup e components[id].adapters.', 'Check exports and read setup and components[id].adapters.') +
-      framework + t('.code in web/catalogue/dist/guide.json. Carica lo stile globale una sola volta.', '.code in web/catalogue/dist/guide.json. Load global styles once.'),
+      framework + (framework === 'angular' ? '.files' : '.code') +
+      t(' in web/catalogue/dist/guide.json. Carica lo stile globale una sola volta.', ' in web/catalogue/dist/guide.json. Load global styles once.'),
     t('Mantieni ogni ruolo separato. I testi tra virgolette sono etichette. Evita di duplicare i controlli già inclusi nelle pagine.',
       'Keep each role separate. Quoted text is a label. Avoid duplicating controls already included in pages.'),
-    framework === 'angular' && t('Usa i file html e ts in adapters.angular.files per ogni esempio. Conserva gli import Keanu e usa gli attributi kButton e kTable.',
-      'Use the html and ts files in adapters.angular.files for each example. Keep the Keanu imports and use kButton and kTable attributes.'),
+    framework === 'angular' && t('Per ogni esempio separa il template HTML dal TypeScript. Mantieni gli import Keanu e gli attributi indicati nella lista.',
+      'Keep each HTML template separate from its TypeScript. Preserve the Keanu imports and the attributes listed below.'),
     framework === 'html' && t('Usa solo i tag documentati. Segnala le lacune HTML e includi elements.css ed elements.mjs una sola volta.',
       'Use only documented tags. Flag HTML gaps and include elements.css and elements.mjs once.'),
     rows.some(row => row.id === 'table') && t('Filtra localmente solo dati completi. Per pagine remote mantieni ricerca e totale sul server.',

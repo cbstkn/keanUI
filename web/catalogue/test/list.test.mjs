@@ -238,5 +238,8 @@ test('the Angular list copies the configured template and the matching component
   }
   await page.locator('#list-use').selectOption('new');
   await page.locator('#list-copy').click();
-  assert.match(await page.evaluate(() => window.copied), /kButton/);
+  const prompt = await page.evaluate(() => window.copied);
+  assert.match(prompt, /kButton/);
+  assert.match(prompt, /adapters\.angular\.files/);
+  assert.doesNotMatch(prompt, /kTable/);
 });
