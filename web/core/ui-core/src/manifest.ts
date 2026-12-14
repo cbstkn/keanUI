@@ -195,7 +195,7 @@ const playground = (...names: string[]): string[] => names.map((name) => `playgr
 function inputControl(name: string, apg?: string): ComponentManifest {
   return {
     name, parts: ['root'], partClasses: { root: 'keanu-input-' + name },
-    options: {}, states: [name], tokens: [], messages: [],
+    options: {}, states: ['catalogue'], tokens: [], messages: [],
     ...(apg ? { apg } : {}), status: { angular: 'stable', react: 'stable' },
   };
 }
