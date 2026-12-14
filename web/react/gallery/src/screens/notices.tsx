@@ -1,5 +1,5 @@
 /** Every tone of a notice on every surface, on the page when it loads: not the outcome of something the reader did, so not announced. */
-import { Notice, PageHeader, type NoticeSurface, type NoticeTone } from '@keanui/ui-react';
+import { Button, Notice, PageHeader, type NoticeSurface, type NoticeTone } from '@keanui/ui-react';
 import type { ReactNode } from 'react';
 
 import { element } from '../element.ts';
@@ -40,9 +40,9 @@ export function NoticesScreen(): ReactNode {
               code={item.tone === 'error' && surface.id !== 'inline' ? 'GA-3C7E19A0B5D2F846' : undefined}
             >
               {item.tone === 'error' && surface.id !== 'inline' ? (
-                <button type="button" className="keanu-button">
+                <Button type="button">
                   {t('gallery.retry')}
-                </button>
+                </Button>
               ) : null}
             </Notice>
           ))}

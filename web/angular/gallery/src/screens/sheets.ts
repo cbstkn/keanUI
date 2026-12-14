@@ -9,7 +9,6 @@ import {
   KeanuDialogContent,
   KeanuDialogHeader,
   KeanuDialogTitle,
-  KeanuIcon,
   KeanuPageHeader,
   KeanuSheets,
 } from '@keanui/ui';
@@ -110,7 +109,7 @@ const COMMANDS: readonly Command[] = [
  */
 @Component({
   selector: 'gallery-sheets',
-  imports: [KeanuButton, KeanuPageHeader, KeanuCommandsTrigger, KeanuIcon],
+  imports: [KeanuButton, KeanuPageHeader, KeanuCommandsTrigger],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div kPageHeader
@@ -163,8 +162,7 @@ const COMMANDS: readonly Command[] = [
     <section class="gallery-section" aria-labelledby="commands-heading">
       <h2 id="commands-heading" i18n="@@gallery.sheets.commands">Command palette</h2>
       <p class="gallery-note" i18n="@@gallery.sheets.commands.note">Opens from its button or with Ctrl+K (⌘K on a Mac); type to filter, the arrows to move, Enter to choose.</p>
-      <button type="button" kButton kCommands data-gallery-open="commands" [commands]="commands" (chosen)="chosen($event)">
-        <span kIcon name="search"></span>
+      <button type="button" kButton icon="search" kCommands data-gallery-open="commands" [commands]="commands" (chosen)="chosen($event)">
         <span i18n="@@gallery.sheets.commands.open">Search the commands</span>
       </button>
     </section>

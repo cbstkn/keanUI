@@ -264,7 +264,7 @@
     padding-block: var(--keanu-space-2);
     border-block-end: 1px solid var(--keanu-color-border);
   }
-  .gallery-rows keanu-status-chip {
+  .gallery-rows .keanu-status-chip {
     justify-self: start;
   }
   .gallery-row-name {
@@ -344,7 +344,7 @@
     gap: var(--keanu-space-2) var(--keanu-space-3);
     margin: 0;
   }
-  .gallery-copy > span:first-child {
+  .gallery-copy > span:has(+ .keanu-copy-feedback) {
     font-family: var(--keanu-font-mono);
   }
 
@@ -416,10 +416,10 @@
     border-radius: var(--keanu-radius-medium);
   }
   // What spans the preview: a header, a notice, an empty state, a pager.
-  .gallery-playground-preview > gallery-preview > :is(keanu-page-header, keanu-notice, keanu-empty-state, keanu-pager) {
+  .gallery-playground-preview > gallery-preview > :is(.keanu-page-header, .keanu-notice, .keanu-empty-state, .keanu-pager) {
     justify-self: stretch;
   }
-  .gallery-playground-preview keanu-page-header {
+  .gallery-playground-preview .keanu-page-header {
     margin-block-end: 0;
   }
   .gallery-playground-code pre {

@@ -2,7 +2,7 @@
  * The floating messages of the application (`Messages`, in the frame of the gallery): each button reports one kind,
  * "Every message" all of them at once.
  */
-import { PageHeader, useFeedback } from '@keanui/ui-react';
+import { Button, PageHeader, useFeedback } from '@keanui/ui-react';
 import { type ReactNode, useState } from 'react';
 
 import { element } from '../element.ts';
@@ -41,9 +41,9 @@ export function MessagesScreen(): ReactNode {
     'gallery-messages',
     null,
     <PageHeader data-first-view="status" title={t('gallery.messages.heading')} context={lookName(LOOK)} description={t('gallery.messages.description')}>
-      <button type="button" className="keanu-button keanu-button-primary" data-first-view="action" data-gallery-message="all" onClick={all}>
+      <Button type="button" className="keanu-button-primary" data-first-view="action" data-gallery-message="all" onClick={all}>
         {t('gallery.messages.all')}
-      </button>
+      </Button>
     </PageHeader>,
     <p className="gallery-result" role="status">
       {answer}
@@ -51,36 +51,36 @@ export function MessagesScreen(): ReactNode {
     <section className="gallery-section" aria-labelledby="outcome-heading">
       <h2 id="outcome-heading">{t('gallery.messages.outcomes')}</h2>
       <div className="gallery-row">
-        <button type="button" className="keanu-button" data-gallery-message="success" onClick={success}>
+        <Button type="button" data-gallery-message="success" onClick={success}>
           {t('gallery.messages.success')}
-        </button>
-        <button type="button" className="keanu-button" data-gallery-message="undo" onClick={undoable}>
+        </Button>
+        <Button type="button" data-gallery-message="undo" onClick={undoable}>
           {t('gallery.messages.undoable')}
-        </button>
+        </Button>
       </div>
     </section>,
     <section className="gallery-section" aria-labelledby="incident-heading">
       <h2 id="incident-heading">{t('gallery.messages.incidents')}</h2>
       <div className="gallery-row">
-        <button type="button" className="keanu-button" data-gallery-message="warning" onClick={warning}>
+        <Button type="button" data-gallery-message="warning" onClick={warning}>
           {t('gallery.messages.warning')}
-        </button>
-        <button type="button" className="keanu-button" data-gallery-message="error" onClick={error}>
+        </Button>
+        <Button type="button" data-gallery-message="error" onClick={error}>
           {t('gallery.messages.error')}
-        </button>
+        </Button>
       </div>
     </section>,
     <section className="gallery-section" aria-labelledby="question-heading">
       <h2 id="question-heading">{t('gallery.messages.questions')}</h2>
-      <button type="button" className="keanu-button" data-gallery-message="question" onClick={question}>
+      <Button type="button" data-gallery-message="question" onClick={question}>
         {t('gallery.messages.ask')}
-      </button>
+      </Button>
     </section>,
     <section className="gallery-section" aria-labelledby="clear-heading">
       <h2 id="clear-heading">{t('gallery.messages.clearing')}</h2>
-      <button type="button" className="keanu-button" data-gallery-message="clear" onClick={() => feedback.clear()}>
+      <Button type="button" data-gallery-message="clear" onClick={() => feedback.clear()}>
         {t('gallery.messages.clear')}
-      </button>
+      </Button>
     </section>,
   );
 }

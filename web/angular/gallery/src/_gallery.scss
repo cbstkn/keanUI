@@ -344,7 +344,7 @@
     gap: var(--keanu-space-2) var(--keanu-space-3);
     margin: 0;
   }
-  .gallery-copy > span:first-child {
+  .gallery-copy > span:has(+ .keanu-copy-feedback) {
     font-family: var(--keanu-font-mono);
   }
 
