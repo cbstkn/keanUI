@@ -35,6 +35,58 @@ after(async () => {
   assert.deepEqual(errors, []);
 });
 
+test('old setup bookmarks open the named guide in place and keep only shared preferences', async () => {
+  await page.goto(url + '#button?mode=code');
+  await page.locator('main[data-view=button]').waitFor();
+  await page.goto(url + '#button?recipe=records&mode=setup&disabled=true');
+  await page.locator('main pre').first().waitFor();
+  assert.equal(await page.locator('h1').innerText(), 'Tabella dati');
+  assert.equal(await page.title(), 'Tabella dati · keanUI');
+  assert.equal(new URL(page.url()).hash, '#guides?recipe=records');
+  assert.match(await page.locator('main').innerText(), /injectDataTable/);
+  assert.equal(await page.locator('main [data-add]').count(), 0);
+  await page.goBack();
+  await page.locator('main[data-view=button] [data-mode=code][aria-current]').waitFor();
+  await page.goto(url + '#setup?recipe=records&framework=react&lang=en&style=mac&theme=dark&brand=meadow&density=compact&display=list');
+  await page.locator('pre', {hasText:'useDataTable'}).waitFor();
+  assert.equal(await page.title(), 'Data table · keanUI');
+  assert.match(page.url(), /#guides\?/);
+  await page.reload();
+  await page.locator('main [href^="#guides"]').first().click();
+  await page.locator('main [data-recipe=validation]').waitFor();
+  assert.equal(await page.locator('main pre').count(), 0);
+  for (const value of ['framework=react','lang=en','style=mac','theme=dark','brand=meadow','density=compact','display=list']) {
+    assert.ok(page.url().includes(value), value);
+  }
+  await page.goto(url + '#button?mode=setup&lang=en');
+  await page.locator('main[data-view=setup]').waitFor();
+  assert.equal(new URL(page.url()).hash, '#setup?lang=en');
+  await page.goto(url + '#button?mode=setup&recipe=lookup&device=phone&group=forms&disabled=true');
+  await page.locator('main[data-view=guides]').waitFor();
+  await page.locator('#theme').click();
+  await page.locator('html[data-theme=dark]').waitFor();
+  assert.equal(new URL(page.url()).hash, '#guides?theme=dark&recipe=lookup');
+  await page.goto(url + '#guides?recipe=unknown');
+  await page.locator('main[data-view=guides]').waitFor();
+  assert.equal(await page.locator('main pre').count(), 0);
+});
+
+test('a component shows its own example and only its relevant guide', async () => {
+  await page.goto(url + '#button?mode=code&recipe=records');
+  await page.locator('main[data-view=button]').waitFor();
+  assert.equal(await page.locator('main [data-mode=setup],main [download],main [href*="recipe="]').count(), 0);
+  assert.doesNotMatch(await page.locator('main').innerText(), /injectDataTable|pnpm install/);
+  await page.goto(url + '#table?mode=code&framework=react&lang=en');
+  await page.locator('main [data-connect=records]').waitFor();
+  assert.equal(await page.locator('main [href*="recipe="]:not([href*="recipe=records"])').count(), 0);
+  await page.locator('main [data-connect=records]').click();
+  await page.locator('main[data-view=guides]').waitFor();
+  assert.equal(await page.locator('main h1').innerText(), 'Data table');
+  assert.match(await page.locator('pre').innerText(), /useDataTable/);
+  await page.goBack();
+  await page.locator('main[data-view=table] [data-mode=code][aria-current]').waitFor();
+});
+
 test('catalogue density changes real card, row and navigation spacing and follows the selected example',async()=>{
   await page.setViewportSize({width:1360,height:840});
   for (const display of ['grid','list']) {
@@ -81,14 +133,14 @@ test('browsing has one toolbar and separates live controls from appearance and d
     assert.ok((await page.locator('#preview').boundingBox()).y < 400);
     await page.locator('[data-mode=code]').click();
     await page.locator('main pre').waitFor();
-    for (const mode of ['html','api','setup']) assert.ok(await page.locator('[data-mode='+mode+']').isVisible());
+    for (const mode of ['html','api']) assert.ok(await page.locator('[data-mode='+mode+']').isVisible());
     if (width===320) await page.locator('#menu').click();
-    await page.locator('[data-id=styles]:visible').click();
+    await page.locator('#rail [data-id=styles]').click();
     await page.locator('main[data-view=styles]').waitFor();
     await page.locator('#brand').selectOption('meadow');
     await page.locator('#style').selectOption('mac');
     await page.locator('.styles [data-src*="brand=meadow"]').first().waitFor({state:'attached'});
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth));
     const home = page.locator('.wordmark');
     await home.click();
     await page.locator('[data-sample=button][data-src*="brand=meadow"][data-src*="style=mac"]').waitFor();
@@ -102,7 +154,7 @@ test('static project site serves both live adapters and every style under a subp
     await preview.locator('main button').first().waitFor();
     assert.equal(await preview.locator('html').getAttribute('data-keanu-style'), 'lucid');
     assert.equal(await preview.locator('html').getAttribute('lang'), 'en');
-    await page.locator('#bar [data-id=styles]').click();
+    await page.locator('#rail [data-id=styles]').click();
     await page.locator('#style').waitFor();
     assert.equal(await page.locator('#style option').count(), 18);
     await page.locator('#style').selectOption('orchard');
@@ -141,7 +193,7 @@ test('search, navigation, malformed URLs and 320 px reflow', async () => {
   await page.locator('[data-id=kpi]').first().click();
   await page.frameLocator('#preview').locator('.keanu-kpi-value').first().waitFor();
   await page.setViewportSize({ width: 320, height: 720 });
-  for (const view of ['overview', 'styles', 'inputs', 'setup', 'assistant', 'desktop', 'inventory']) {
+  for (const view of ['overview', 'styles', 'inputs', 'setup', 'guides', 'ai', 'assistant', 'desktop', 'inventory']) {
     await page.goto(url + '#' + view);
     await page.locator('main[data-view="' + view + '"]').waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, view);
@@ -159,7 +211,7 @@ test('assistant deep links, setup and keyboard navigation reflect the selected p
     await page.locator('pre').waitFor();
     assert.match(await page.locator('pre').innerText(),/layout="inline"/);
     assert.equal(await page.locator('[data-mode=code]').evaluate(el => document.activeElement === el),true);
-    await page.locator('[data-mode=setup]').click();
+    await page.locator('#bar [data-id=setup]').click();
     await page.getByText('data-keanu-brand="meadow"', {exact:false}).first().waitFor();
     assert.match(await page.locator('pre').innerText(),/data-keanu-theme="dark"/);
     assert.match(await page.locator('pre').innerText(),/compact/);
@@ -171,6 +223,8 @@ test('assistant deep links, setup and keyboard navigation reflect the selected p
 test('closing the drawer and leaving full screen restore interactive content', async () => {
   await page.setViewportSize({width: 360,height: 740});
   await page.goto(url + '#button');
+  await page.locator('main[data-view=button] #preview').waitFor();
+  await page.locator('#menu[aria-expanded=false]').waitFor();
   await page.keyboard.press('Control+k');
   await page.locator('#search').waitFor();
   await page.setViewportSize({width: 1250,height: 800});
@@ -229,7 +283,7 @@ test('Mac is a reusable style beside Lucid, independently of framework, theme an
   assert.deepEqual((await page.locator('.styles h2').allTextContents()).slice(0,3), ['Quiet','Lucid','Mac']);
   await page.locator('.styles .mac').click();
   await page.frameLocator('#preview').locator('html[data-keanu-style=mac] main').waitFor();
-  assert.match(await page.locator('#bar [data-id=styles]').getAttribute('href'), /style=mac/);
+  assert.match(await page.locator('#rail [data-id=styles]').getAttribute('href'), /style=mac/);
   for (const [component, framework] of [['sidebar','angular'],['assistant','react']]) {
     await page.goto(url + '#styles?framework=' + framework + '&lang=en&theme=dark');
     await page.locator('.style-comparisons a[href*="style=mac"][href^="#' + component + '?"]').click();
@@ -270,7 +324,7 @@ test('style search opens real previews by design reference on any device', async
     assert.ok(await page.locator('#results a[href*="style=' + style + '"]').count());
     await page.locator('#search').press('Enter');
     await page.frameLocator('#preview').locator('html[data-keanu-style=' + style + '] main').waitFor();
-    assert.ok((await page.locator('#bar [data-id=styles]').getAttribute('href')).includes('style=' + style));
+    assert.ok((await page.locator('#rail [data-id=styles]').getAttribute('href')).includes('style=' + style));
   }
 });
 
@@ -298,8 +352,9 @@ test('six directions compare matching live examples and preserve the AI-native s
     assert.match(await page.locator('#' + frame).getAttribute('src'), /layout=sidecar/);
   }
   await page.locator('[data-mode=code]').click();
-  await page.locator('[data-mode=setup]').click();
-  await page.locator('[data-mode=setup][aria-current]').waitFor();
+  await page.locator('#menu').click();
+  await page.locator('#rail [data-id=setup]').click();
+  await page.locator('main[data-view=setup]').waitFor();
   assert.match(await page.locator('pre').first().innerText(), /data-keanu-style="ai-native"/);
 });
 
@@ -333,7 +388,7 @@ test('desktop rail groups, shortcut and saved examples survive navigation', asyn
   await page.locator('[data-save=kpi]').click();
   assert.equal(await page.locator('main [data-id=kpi]').count(),0);
   assert.equal(await page.evaluate(() => window.localStorage.getItem('catalogue.saved')), null);
-  await page.locator('#rail [data-id=overview]').click();
+  await page.locator('#bar [data-id=overview]').click();
   await page.locator('[data-display=list]').click();
   await page.locator('.catalogue-list').waitFor();
   await page.locator('#results details').first().locator('summary').click();
@@ -405,8 +460,8 @@ test('phone preview keeps the current tab and language label accessible', async 
     const frame = page.locator('#preview');
     assert.ok((await frame.boundingBox()).y < 520);
     await page.locator('[data-mode=code]').click();
-    await page.locator('[data-mode=setup]').click();
-    const tab = page.locator('[data-mode=setup][aria-current]');
+    await page.locator('[data-mode=api]').click();
+    const tab = page.locator('[data-mode=api][aria-current]');
     const box = await tab.boundingBox();
     assert.ok(box.x>=0 && box.x+box.width<=320);
   }
@@ -448,16 +503,25 @@ test('integration explains ownership and preserves the selected recipe across ad
   assert.match(await page.locator('.ownership').innerText(), /useSheets/);
   await page.goto(url + '#assistant?mode=code&framework=react&style=lucid');
   await page.locator('[data-connect=agent]').click();
-  await page.locator('[data-recipe=agent][aria-current]').waitFor();
+  await page.locator('main[data-view=guides] h1', {hasText:'Assistente AG-UI'}).waitFor();
   assert.match(await page.locator('pre').innerText(), /useAssistant/);
   await page.locator('#bar [data-framework=angular]').click();
   await page.locator('#language').click();
+  await page.locator('html[lang=en] main[data-view=guides]').waitFor();
   assert.match(await page.locator('pre').innerText(), /provideAssistant/);
-  for (const recipe of ['validation','lookup','agent','mcp','install','records','upload','appearance','reorder']) {
+  assert.equal(await page.title(),'AG-UI assistant · keanUI');
+  for (const recipe of ['validation','lookup','agent','mcp','records','upload','appearance','reorder']) {
+    await page.locator('main [href^="#guides"]').first().click();
     await page.locator('[data-recipe='+recipe+']').click();
-    await page.locator('[data-recipe='+recipe+'][aria-current]').waitFor();
+    await page.locator('main pre').first().waitFor();
+    assert.ok(page.url().includes('recipe='+recipe));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, recipe);
   }
+  await page.locator('#menu').click();
+  await page.locator('#rail [data-id=setup]').click();
+  await page.locator('main[data-view=setup]').waitFor();
+  assert.equal(await page.locator('main [download], main [data-recipe]').count(), 0);
+  assert.ok(await page.locator('main [href^="#styles"]').isVisible());
   const link = page.locator('a[data-elements]');
   assert.match(await link.getAttribute('href'), /elements\/\?lang=en.*style=lucid/);
   const response = await page.request.get(new URL(await link.getAttribute('href'), url).href);
@@ -470,11 +534,11 @@ test('quick search resolves a named hook in the correct adapter and keeps a port
   await page.goto(url + '#overview?lang=en');
   await page.locator('#search').fill('useDataTable');
   await page.locator('#search').press('Enter');
-  await page.locator('main[data-view=setup] [data-recipe=records][aria-current]').waitFor();
+  await page.locator('main[data-view=guides] h1', {hasText:'Data table'}).waitFor();
   assert.match(await page.locator('pre').innerText(), /useDataTable/);
   await page.reload();
   await page.locator('#bar [data-framework=angular]').click();
-  await page.locator('main[data-view=setup] pre', {hasText:'injectDataTable'}).waitFor();
+  await page.locator('main[data-view=guides] pre', {hasText:'injectDataTable'}).waitFor();
   assert.match(await page.locator('pre').innerText(), /injectDataTable/);
   await page.goto(url + '#inventory?lang=en&find=validation');
   await page.locator('[data-inventory][data-coverage=shared] a[href*="recipe=validation"]:visible').first().click();
@@ -491,11 +555,15 @@ test('guide selection advice is bilingual, linked and downloadable under a prefi
   assert.match(page.url(), /#switch\?.*framework=react.*style=lucid/);
   await page.locator('#language').click();
   await page.locator('[data-guide] summary').click();
+  const advice = await page.locator('[data-guide]').innerText();
+  await page.locator('#menu').click();
+  await page.locator('#rail [data-id=ai]').click();
+  await page.locator('main[data-view=ai]').waitFor();
   const started = page.waitForEvent('download');
-  await page.locator('[data-guide] [download]').click();
+  await page.locator('main [href="guide.json"][download]').click();
   const download = await started;
   const guide = JSON.parse(readFileSync(await download.path(), 'utf8'));
-  assert.ok((await page.locator('[data-guide]').innerText()).includes(guide.components.switch.it.when));
+  assert.ok(advice.includes(guide.components.switch.it.when));
   await page.setViewportSize({width:1250,height:840});
   await page.locator('#search').fill('keanu-web-segments');
   await page.locator('#search').press('Enter');
@@ -541,7 +609,7 @@ test('search discovers integrations by protocol or validation task in either lan
   }
   await page.locator('#search').fill('elicitation');
   await page.locator('#search').press('Enter');
-  await page.locator('main[data-view=setup] [data-recipe=mcp][aria-current]').waitFor();
+  await page.locator('main[data-view=guides] h1', {hasText:'MCP Apps'}).waitFor();
   assert.match(await page.locator('pre').innerText(), /useAssistant/);
 });
 
@@ -563,12 +631,15 @@ test('Card search, live appearance and copied code agree in each adapter', async
   }
 });
 
-test('setup offers the frontend refactoring skill separately from component guidance', async () => {
+test('AI resources group the skills and JSON guide separately from installation', async () => {
   await page.goto(url + '#overview?lang=en');
   await page.locator('#search').fill('keanu-refactor');
   await page.locator('#search').press('Enter');
   const skill = page.locator('a[download][href="skills/keanu-refactor/SKILL.md"]');
   await skill.waitFor();
+  assert.equal(await page.locator('main h1').innerText(), 'AI resources');
+  assert.equal(await page.locator('main [download]').count(), 3);
+  assert.equal(await page.locator('main pre').count(), 0);
   assert.match(await page.locator('.recipe-lead').innerText(), /local repository checkout/);
   const instructions = await page.request.get(await skill.evaluate(el => el.href));
   assert.equal(await instructions.text(),
@@ -696,11 +767,12 @@ test('overview ignores detail-only controls when building samples and links', as
   assert.equal(await page.locator('#preview').getAttribute('src'), src);
 });
 
-test('compact header links keep 44px touch targets', async () => {
-  await page.goto(url + '#overview?display=list');
-  for (const width of [320,1111,1440]) {
+test('compact header and breadcrumb links keep 44px touch targets', async () => {
+  await page.goto(url + '#table?lang=en');
+  await page.locator('main[data-view=table] .trail').waitFor();
+  for (const width of [320,375,561,1111,1440]) {
     await page.setViewportSize({width,height:800});
-    const sizes = await page.locator('#bar a:visible, #bar button:visible').evaluateAll(nodes =>
+    const sizes = await page.locator('#bar a:visible, #bar button:visible, .trail a:visible').evaluateAll(nodes =>
       nodes.filter(node => node.offsetWidth < 44 || node.offsetHeight < 44).map(node => node.outerHTML.slice(0,90)));
     assert.deepEqual(sizes, [], String(width));
     assert.ok(await page.evaluate(() => document.querySelector('#bar').scrollWidth <= window.innerWidth));
@@ -779,7 +851,7 @@ test('live input geometry follows the original Northwind controls in both framew
       const fields = [...document.querySelectorAll(live ? '[data-family]' : '.state')].slice(0,11);
       const box = node => {
         const rect = node.getBoundingClientRect();
-        const css = getComputedStyle(node);
+        const css = window.getComputedStyle(node);
         return [rect.width,rect.height,css.fontSize,css.borderRadius,css.backgroundColor,css.borderTopColor];
       };
       const parts = ['input','layer','item','multi','token','stepper','cell','range-input','range-layer',
@@ -805,7 +877,7 @@ test('live input geometry follows the original Northwind controls in both framew
       await number.locator('input').focus();
       actual.parts.stepper = await number.evaluate(node => {
         const rect = node.getBoundingClientRect();
-        const css = getComputedStyle(node);
+        const css = window.getComputedStyle(node);
         return [rect.width,rect.height,css.fontSize,css.borderRadius,css.backgroundColor,css.borderTopColor];
       });
       assert.deepEqual(actual.parts,expected.parts,framework);

@@ -57,7 +57,7 @@ nav,.actions,.toggle,.tools,.brand,.filters {display:flex; align-items:center; g
 #menu:hover {background:var(--wash)}
 #bar nav {gap:clamp(14px,2.15vw,36px); height:100%}
 nav a {color:var(--muted)}
-#bar nav a {height:100%; min-width:44px; justify-content:center; position:relative; gap:6px; font-weight:510}
+#bar nav a {white-space:nowrap; height:100%; min-width:44px; justify-content:center; position:relative; gap:6px; font-weight:510}
 #bar nav a[aria-current],#bar nav a:hover {color:var(--text)}
 #bar nav a[aria-current]::after {content:""; position:absolute; inset:auto 0 -1px; border-bottom:2px solid var(--accent)}
 #bar .actions {margin-left:auto; gap:3px}
@@ -69,7 +69,9 @@ nav a {color:var(--muted)}
 .angular,.react {height:17px; width:17px}
 .angular {color:#dc285c}
 .react {color:#158aac}
-.lang {margin-left:18px; font-size:13px; padding:0 8px!important; gap:6px}
+#bar .open-list {position:relative; margin-left:6px}
+#bar [data-count] {position:absolute; top:0; right:0; min-width:18px; padding:2px 4px; background:var(--solid); color:var(--on-solid); font:600 11px/14px Geist,sans-serif; border-radius:12px}
+.lang {margin-left:6px; font-size:13px; padding:0 8px!important; gap:6px}
 #theme {position:relative}
 #theme::before {content:""; border-left:1px solid var(--line); position:absolute; height:20px; left:0}
 
@@ -200,6 +202,7 @@ pre:focus-visible {outline-offset:-3px}
 .comparison .stage a {justify-content:center; min-width:44px}
 .comparison iframe {height:clamp(355px,55dvh,700px)}
 .trail {display:flex; gap:6px; align-items:center; font-size:14px; color:var(--muted); margin-block:-12px 10px; flex-wrap:wrap}
+.trail>a {min-width:44px}
 .trail>.symbol {width:16px}
 .trail>.actions {margin-left:auto; gap:0}
 .tools.reference {border-bottom:1px solid var(--line); margin-block:var(--space)}
@@ -271,6 +274,7 @@ main[data-view=assistant] iframe:not(.phone) {height:clamp(600px,75dvh,760px)}
   .lang .symbol {display:none}
   .lang {margin-left:0}
   #bar .actions {gap:0}
+  #bar .open-list {margin:0}
   .lead {font-size:14px; margin-bottom:19px}
   .tools.filters {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) auto; align-items:end; margin-block:calc(var(--space) + 6px)}
   .filters label {display:grid; gap:4px; font-size:13px}
@@ -324,6 +328,8 @@ main[data-view=assistant] iframe:not(.phone) {height:clamp(600px,75dvh,760px)}
   .stage .settings {width:100%; padding-inline:7px}
 }
 @media(max-width:374px) {
+  #bar {padding-right:3px}
+  .brand {padding-left:3px; gap:0}
   .wordmark {width:44px; justify-content:center}
   .wordmark span {display:none}
 }
@@ -334,16 +340,18 @@ main[data-view=assistant] iframe:not(.phone) {height:clamp(600px,75dvh,760px)}
 /* Pair the behaviour that ships with the component with the work left to the host. */
 .ownership {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr)); gap:14px 28px; margin-block:20px; font-size:14px}
 .ownership dt {display:flex; align-items:center; flex-wrap:wrap; gap:7px; font-weight:600; min-height:28px}
-.ownership dt .symbol,.ownership code,.downloads [data-elements],.connect a {color:var(--accent)}
+.ownership dt .symbol,.ownership code,.downloads a:not(.cta),.connect a {color:var(--accent)}
 .ownership dt .symbol {width:17px}
 .ownership dd {margin:4px 0 0; color:var(--muted)}
 .ownership code {border-radius:6px; background:var(--wash); padding:2px 6px; font-size:12px; overflow-wrap:anywhere}
 .connect {margin-block:-12px 12px; font-size:14px}
 .recipe-lead {max-width:1320px; margin-block:-4px 17px; font-size:14px; overflow-wrap:anywhere}
-.recipes .toggle {min-width:0; width:100%}
-.recipes .toggle a {flex:1 1 auto; padding-inline:11px}
+.guides {display:grid; gap:0}
+.guides a {min-height:56px; justify-content:space-between; color:var(--accent); border-top:1px solid var(--line); padding-inline:8px}
+.guides a:hover {background:var(--soft)}
+.downloads {justify-content:flex-start; column-gap:24px}
 .downloads a {text-align:center; justify-content:center}
-.downloads [data-elements]:hover,.connect a:hover {text-decoration:underline}
+.downloads a:not(.cta):hover,.connect a:hover {text-decoration:underline}
 
 /* A compact native disclosure keeps the live example near the title on phones. */
 [data-guide] {font-size:14px; overflow-wrap:anywhere; margin-block-start:var(--space)}

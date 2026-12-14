@@ -15,7 +15,7 @@ import { inventoryEntry } from './inventory.mjs';
 import { inputs } from './inputs.mjs';
 
 const $ = selector => document.querySelector(selector);
-const pages = ['overview', 'inputs', 'styles'];
+const pages = ['setup', 'overview', 'guides', 'ai'];
 const groups = ['pages', 'actions', 'forms', 'data', 'layout', 'feedback', 'assistant'];
 const essentials = ['button','switch','card','field','choice','notice','status-chip','page-header','dialog','skeleton','field-error','empty-state'];
 const manifest = Object.fromEntries(data.manifest.map(item=>[item.name,item]));
@@ -35,7 +35,7 @@ const options = {
   style: [...preferredStyles, ...data.styles.filter(style => !preferredStyles.includes(style))],
   density: ['standard','compact','comfortable'], brand: ['default','harbor','meadow'],
   recipe: ['install', ...Object.keys(recipes)],
-  mode: ['preview','compare','code','html','api','setup'],
+  mode: ['preview','compare','code','html','api'],
   against: ['lucid', ...data.styles.filter(style => style !== 'lucid')], layout: ['chat','inline','workbench','sidecar','floating'],
   display: ['grid','list'], stacked:['false','true'], collapsed:['false','true'],
   availability:['all',...new Set(rows.map(row=>row.status))],
@@ -73,7 +73,16 @@ function readRoute() {
   }
   if (id === 'inventory') state.find = (params.get('find') || '').slice(0,120);
   component = components.find(entry => entry.id === id);
-  view = component || patterns.has(id) || [...pages, 'desktop','inventory','saved','setup','list'].includes(id) ? id : 'overview';
+  // Old links nested installation and every application recipe under a component.
+  const legacy = (component && params.get('mode') === 'setup') || (id === 'setup' && params.has('recipe'));
+  if (legacy) {
+    component = undefined;
+    view = state.recipe === 'install' ? 'setup' : 'guides';
+    window.history.replaceState(null, '', url(view));
+  } else {
+    view = component || patterns.has(id) || [...pages,'styles','inputs','desktop','inventory','saved','list'].includes(id) ? id : 'overview';
+  }
+  if (view !== 'guides') state.recipe = 'install';
   if (!component) {
     for (const key of ['disabled','layout','stacked','collapsed','surface','padding','status','pageLayout']) {
       state[key] = options[key][0];
@@ -83,14 +92,21 @@ function readRoute() {
 }
 
 function url(id, changes = {}) {
-  const values = id === view ? { ...state } : Object.fromEntries(persistent.map(key => [key, state[key]]));
+  // List and inventory entries also use the historical setup + recipe contract.
+  if (id === 'setup' && recipes[changes.recipe]) id = 'guides';
+  const globalPage = ['guides','setup','ai'].includes(id);
+  const values = id === view ? state : Object.fromEntries(persistent.map(key => [key, state[key]]));
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries({ ...values, ...changes })) {
+    if (globalPage && key !== 'recipe' && !persistent.includes(key)) continue;
     if (value !== options[key][0]) params.set(key, value);
   }
   return '#' + id + (params.size ? '?' + params : '');
 }
-const link = (id, text) => `<a href="${url(id)}" data-id="${id}" ${id === view ? 'aria-current="page"' : ''}>${text}</a>`;
+function link(id, text) {
+  const href = url(id, id === 'guides' ? {recipe:'install'} : {});
+  return `<a href="${href}" data-id="${id}" ${id === view ? 'aria-current="page"' : ''}>${text}</a>`;
+}
 const tool = (action, symbol, label = action) => `<button type="button" id="${action}" title="${t(label)}" aria-label="${t(label)}">${icon(symbol)}</button>`;
 const heading = (name, description) => `<h1>${name}</h1><p class="lead">${description}</p>`;
 function picker(key, keys = options[key], id = key) {
@@ -109,7 +125,8 @@ function shell() {
   document.documentElement.lang = state.lang;
   document.documentElement.dataset.theme = state.theme;
   document.documentElement.dataset.density = state.density;
-  document.title = (patterns.has(view) ? local(patterns.get(view)) : component?.[state.lang][0] || t(view === 'list' ? 'myList' : view)) + ' · keanUI';
+  const name = view === 'guides' && recipes[state.recipe] ? state.recipe : view === 'list' ? 'myList' : view;
+  document.title = (patterns.has(view) ? local(patterns.get(view)) : component?.[state.lang][0] || t(name)) + ' · keanUI';
   $('.skip').textContent = t('skip');
   navigation({t,state,view,url,link,patterns,toggles,pages,groups,rows});
 }
@@ -173,7 +190,7 @@ function codeBlock(text, label = title(state.framework)) {
 function usage(snippet) {
   const row = bindings[view];
   const recipe = row.recipe;
-  const next = recipe ? `<a data-connect="${recipe}" href="${url(view,{mode:'setup',recipe})}">
+  const next = recipe ? `<a data-connect="${recipe}" href="${url('guides',{recipe})}">
     ${t(recipe)} ${icon('arrow-forward')}</a>` : '';
   return `<dl class="ownership">
       <div><dt>${icon('check')}${t('automatic')}</dt><dd>${escape(local(row.automatic))}</dd></div>
@@ -182,7 +199,6 @@ function usage(snippet) {
     </dl>${next ? `<div class="connect">${next}</div>` : ''}${codeBlock(snippet)}`;
 }
 
-const guideFile = () => `<a href="guide.json" download>${icon('download')}${t('guideFile')}</a>`;
 function selectionGuide() {
   const {related, when} = guidance[view];
   const alternative = components.find(item=>item.id === related);
@@ -192,14 +208,14 @@ function selectionGuide() {
     <p>${escape(local(when))}</p>
     <p>${escape(local(binding.automatic))} ${escape(local(binding.host))}</p>
     <div><a data-related="${related}" href="${url(related)}">${t('alternative')} · ${alternative[state.lang][0]}${icon('arrow-forward')}</a>
-      ${binding.recipe ? `<a href="${url(view,{mode:'setup',recipe:binding.recipe})}">${glyph('code')}${t(binding.recipe)}</a>` : ''}
+      ${binding.recipe ? `<a href="${url('guides',{recipe:binding.recipe})}">${glyph('code')}${t(binding.recipe)}</a>` : ''}
       ${(manifest[view].holds ?? []).filter(id=>bindings[id] && id!==related).map(id=>link(id,components.find(entry=>entry.id===id)[state.lang][0])).join('')}
       <a href="${url(view,{mode:'compare',against:state.style==='lucid'?'quiet':'lucid'})}">${t('compare')}</a>
-      ${guideFile()}</div>
+    </div>
   </details>`;
 }
 
-function integration() {
+function gettingStarted() {
   const {style,brand,theme,density,framework,lang} = state;
   const attributes = [
     `lang="${lang}"`, `data-keanu-theme="${theme}"`,
@@ -216,21 +232,40 @@ function integration() {
       .replace('# @include presets.tokens();',
         `# @include ${brand}.tokens($selector: ":root[data-keanu-brand='${brand}']");\n# @include presets.tokens();`);
   }
-  const example = recipes[state.recipe];
-  return `<div class="tools downloads">
+  return `${heading(t('setup'), t('setupLead'))}
+    <div class="tools downloads">
+      <a href="${url('styles')}">${glyph('panel')}${t('customize')}${icon('arrow-forward')}</a>
       <a data-elements href="elements/?lang=${lang}&amp;style=${style}&amp;theme=${theme}" target="_blank" rel="noopener">
         ${glyph('code')}${t('elements')}${icon('open-in-new')}
       </a>
-      ${guideFile()}
-      <a href="privacy.html">${icon('lock')}${t('privacyNotice')}</a>
+    </div>
+    ${codeBlock(source, t('install') + ' · ' + title(framework))}`;
+}
+
+function aiResources() {
+  return `${heading(t('ai'), t('aiLead'))}
+    <div class="tools downloads">
       <a class="cta" href="SKILL.md" download>${icon('download')}${t('skill')}</a>
+      <a href="guide.json" download>${icon('download')}${t('guideFile')}</a>
       <a href="skills/keanu-refactor/SKILL.md" download>${icon('download')}${t('refactorSkill')}</a>
     </div>
-    ${state.recipe === 'install' ? `<p class="recipe-lead">${t('refactorLead')}</p>` : ''}
-    <nav class="tools recipes" aria-label="${t('examples')}">${toggles('recipe')}</nav>
-    ${example ? `<p class="recipe-lead">${escape(local(example.lead))}</p>` : ''}
-    ${codeBlock(example ? example[framework] : source)}`;
+    <p class="recipe-lead">${t('refactorLead')}</p>
+    <a class="cta" href="${url('list')}">${glyph('list')}${t('myList')} <span data-count>${listCount()}</span></a>`;
 }
+
+function guides() {
+  const example = recipes[state.recipe];
+  if (!example) {
+    return `${heading(t('guides'), t('guidesLead'))}
+      <nav class="guides" aria-label="${t('guides')}">${Object.keys(recipes).map(recipe=>
+        `<a href="${url('guides',{recipe})}" data-recipe="${recipe}">${t(recipe)}${icon('arrow-forward')}</a>`
+      ).join('')}</nav>`;
+  }
+  return `<div class="trail">${link('guides', icon('arrow-back') + t('guides'))}</div>
+    ${heading(t(state.recipe),escape(local(example.lead)))}
+    ${codeBlock(example[state.framework])}`;
+}
+
 function api() {
   const entry = manifest[view];
   const tags = values => values.map(value=>`<code>${escape(String(value))}</code>`).join(' ');
@@ -295,11 +330,11 @@ function detail() {
   const preview = mode === 'preview' || mode === 'compare';
   const modes = ['preview','code'];
   if (mode === 'compare') modes.push('compare');
-  if (!preview) modes.push(...(tags[view] ? ['html'] : []),'api','setup');
+  if (!preview) modes.push(...(tags[view] ? ['html'] : []),'api');
   const tabs = `<div class="mode">${toggles('mode',modes)}</div>${preview && controls ? `<div class="settings">${controls}</div>` : ''}`;
   const body = mode === 'preview' ? frame(src,view === 'bottom-sheet',tabs) :
     `<div class="tools reference">${tabs}</div>` + (
-    mode === 'code' ? usage(codeFor(view, state)) : mode === 'setup' ? integration() :
+    mode === 'code' ? usage(codeFor(view, state)) :
     mode === 'html' ? `<p class="recipe-lead">${local(['Carica elements.css ed elements.mjs una sola volta.','Load elements.css and elements.mjs once.'])}
       <a href="elements/?lang=${lang}">${t('elements')}${icon('arrow-forward')}</a></p>${codeBlock(codeFor(view,{...state,framework:'html'}),'HTML')}` :
     mode === 'api' ? api() : compare(src));
@@ -366,7 +401,7 @@ const routes = {
   overview: catalogue, saved: catalogue, styles, inputs: inputGallery,
   list: () => listView({state,url,codeFor}),
   inventory: () => inventory({t,url,local,escape,state}),
-  setup: () => heading(t('setup'),t('setupLead')) + integration(),
+  setup: gettingStarted, guides, ai: aiResources,
   desktop: () => heading('Vista · '+t('desktop'),t('desktopLead')) + frame(`desktop/?lang=${state.lang}&theme=${state.theme}`),
 };
 
@@ -392,6 +427,7 @@ function updateListCount() {
 let gallerySize;
 function render() {
   const previous = view;
+  const previousRecipe = state?.recipe;
   const focus = document.activeElement.id;
   const selection = Object.keys(options).find(key=>document.activeElement.closest('.toggle') && document.activeElement.dataset[key]);
   const railScroll = $('#rail-links')?.scrollTop ?? 0;
@@ -432,7 +468,7 @@ function render() {
     const current = $('#results a[aria-current]') || $('#quick > a[aria-current]');
     if (current) current.scrollIntoView({block:'nearest'});
   }
-  if (previous !== view) {
+  if (previous !== view || previousRecipe !== state.recipe) {
     const tile = returnTile?.route === url(view) && returnTile.id === previous
       ? $(`.grid [data-id="${previous}"]`) : null;
     window.scrollTo(0,tile ? returnTile.top : 0);

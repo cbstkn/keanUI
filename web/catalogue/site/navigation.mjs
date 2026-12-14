@@ -1,6 +1,6 @@
 import { guidance, tags } from './guidance.mjs';
 import { bindings } from './bindings.mjs';
-import { styleNotes } from './messages.mjs';
+import { copy, styleNotes } from './messages.mjs';
 import { recipes } from './recipes.mjs';
 import { components } from './components.mjs';
 import { componentIcon } from './tiles.mjs';
@@ -72,17 +72,23 @@ const tasks = {
   upload: ['allegare un file', 'attach a file'],
 };
 
-// Read the checked examples once. A binding can be an event or a property such as rowKey.
+// These helpers belong to snippets rather than individual catalogue entries.
+const legacySelectors = {
+  kCell:'keanuCell', kField:'keanuField', kDataTable:'keanu-data-table', kAgentAssistant:'keanu-agent-assistant',
+};
+
 function apiNames(source) {
   const imports = [...source.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"]@keanui\//g)]
     .flatMap(([,names]) => names.split(',').map(name => name.trim()));
-  const selectors = source.match(/\bkeanu(?:-[\w-]+|[A-Z]\w*)/g) ?? [];
-  return [...imports, ...selectors].map(normalize);
+  const selectors = source.match(/\b(?:keanu-[\w-]+|k(?:eanu)?[A-Z]\w*)/g) ?? [];
+  const aliases = selectors.map(selector => legacySelectors[selector]).filter(Boolean);
+  return [...imports, ...selectors, ...aliases].map(normalize);
 }
 
 const componentIndex = components.map(item => {
   const {id,it,en} = item;
-  const names = [id,it[0],en[0],bindings[id].angular,bindings[id].react,...(tasks[id] ?? [])].map(normalize);
+  const {angular,angularAliases = [],react} = bindings[id];
+  const names = [id,it[0],en[0],angular,...angularAliases,react,...(tasks[id] ?? [])].map(normalize);
   if (tags[id]) names.push('keanu-web-' + tags[id]);
   const apis = [...apiNames(item.angular), ...apiNames(item.react)];
   // Login imports Carousel, but a search for KeanuCarousel should open Carousel itself.
@@ -92,7 +98,7 @@ const componentIndex = components.map(item => {
 });
 
 const integrations = Object.entries(recipes).map(([recipe,sources]) => ({
-  recipe, lead:[...sources.lead,...(tasks[recipe] ?? [])].map(normalize),
+  recipe, lead:[...copy[recipe],...sources.lead,...(tasks[recipe] ?? [])].map(normalize),
   angular:apiNames(sources.angular), react:apiNames(sources.react),
 }));
 
@@ -101,9 +107,9 @@ function searchTerm(input) {
   const tag = input.match(/^<([\w-]+)\b([^>]*)/);
   if (tag) {
     if (/^keanu-|^[A-Z]/.test(tag[1])) return tag[1];
-    return tag[2].match(/\bkeanu[A-Z]\w*/)?.[0] ?? tag[2].match(/\bkeanu-[\w-]+/)?.[0] ?? tag[1];
+    return tag[2].match(/\bk(?:eanu)?[A-Z]\w*/)?.[0] ?? tag[2].match(/\bkeanu-[\w-]+/)?.[0] ?? tag[1];
   }
-  return input.match(/^\w*\[(keanu\w+)\]$/i)?.[1] ??
+  return input.match(/^\w*\[(k\w+)\]$/i)?.[1] ??
     input.match(/^import\s*\{\s*(\w+)/)?.[1] ?? input.replace(/\(\)$/,'');
 }
 
@@ -160,14 +166,20 @@ function searchBox({groups,t,state,view,url,link,rows}) {
         const match = api ?? frameworks.find(framework => sources[framework].some(name=>name.includes(term)));
         if (!match && (term.length < 3 || !sources.lead.some(text=>text.includes(term)))) continue;
         const framework = match ?? state.framework;
-        const href = url('setup',{framework,recipe});
+        const href = url('guides',{framework,recipe});
         // The MCP recipe also imports the assistant hooks. Prefer the general integration.
-        const first = api && !exact && recipe !== 'mcp';
+        const first = !exact && (api && recipe !== 'mcp' || sources.lead.includes(term));
         results.insertAdjacentHTML(first ? 'afterbegin' : 'beforeend',`<a class="to-index" href="${href}">
           ${glyph('code')}${t(recipe)}<small>${t(framework)}</small></a>`);
       }
-      if (term.length >= 3 && 'keanu-refactor refactoring frontend'.includes(term)) {
-        results.insertAdjacentHTML('beforeend',`<a class="to-index" href="${url('setup',{recipe:'install'})}">${glyph('code')}${t('refactorSkill')}</a>`);
+      const resources = [
+        ['setup','setup',...copy.install], ['styles','styles',...copy.customize],
+        ['guides','guides'], ['ai','ai'], ['ai','skill','keanu-ui'],
+        ['ai','refactorSkill','keanu-refactor'], ['ai','guideFile','guide.json'],
+      ];
+      for (const [id,label,...aliases] of resources) {
+        if (term.length < 3 || ![...aliases,...copy[label]].some(name=>normalize(name).includes(term))) continue;
+        results.insertAdjacentHTML('beforeend',link(id, glyph('code') + t(label)));
       }
       const matches = rows.filter(row=>normalize(row.keywords).includes(term));
       if (matches.length) {
@@ -214,6 +226,7 @@ export function navigation(context) {
     ${nav}
     <div class="actions">
       ${patterns.has(view) ? '<span>Angular</span>' : toggles('framework')}
+      <a class="open-list" href="${url('list')}" title="${t('myList')}">${glyph('list')}<span class="sr-only">${t('myList')}</span><span data-count>0</span></a>
       ${initials}
       <a id="theme" title="${t('theme')}" aria-label="${t('theme')}" href="${url(view,{theme})}">${glyph(theme==='dark'?'moon':'sun')}</a>
     </div>`;
@@ -223,17 +236,17 @@ export function navigation(context) {
     <kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></div>
     <div id="rail-links"><div id="quick">
       ${nav}
-      ${link('overview',glyph('grid')+t('catalogueEntries')+`<small>${components.length}</small>`)}
       ${link('list',glyph('list')+t('myList')+'<small><span id="list-count">0</span></small>')}
       ${link('saved',glyph('star')+t('saved')+`<small id="saved-count">${saved.size}</small>`)}
+      ${link('inputs',glyph('grid')+t('inputs'))}
+      ${link('styles',glyph('panel')+t('styles'))}
     </div><div id="results"></div></div>
-    <details class="rail-end" ${['setup','inventory','desktop'].includes(view) ? 'open' : ''}>
+    <details class="rail-end" ${['inventory','desktop'].includes(view) ? 'open' : ''}>
       <summary>${t('resources')}${glyph('chevron')}</summary>
-      ${link('setup',glyph('code')+t('setup'))}
       ${link('inventory',glyph('inventory')+t('inventory'))}
       ${link('desktop',glyph('panel')+t('desktop'))}
+      <a href="privacy.html">${glyph('globe')}${t('privacyNotice')}</a>
     </details>`;
-  $('#quick nav [data-id=overview]').remove();
   $('#menu').onclick = () => drawer($('#menu').getAttribute('aria-expanded')!=='true',narrow.matches);
   $('#shade').setAttribute('aria-label',t('close'));
   $('#shade').onclick = ()=>drawer(false,true);
