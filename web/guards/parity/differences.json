@@ -86,7 +86,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -113,7 +113,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -283.97 px",
+    "measured": "x -282.78 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -167,7 +167,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -221,7 +221,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -239,7 +239,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -293,7 +293,7 @@
     "look": "phone-light-default-it",
     "check": "tree",
     "part": "main > region > list",
-    "measured": "sha256:4ceef4c42f88025509a01e1deda0ce93e91d2cbacc85a37f9c3386e5b7763b01",
+    "measured": "sha256:27fb0ec41b46ce916c0e245a566f947de2926647a6621a1fe8c8b2f70f7a2b54",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -338,7 +338,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -374,7 +374,7 @@
     "look": "desktop-light-default-it",
     "check": "tree",
     "part": "main > region > list",
-    "measured": "sha256:4ceef4c42f88025509a01e1deda0ce93e91d2cbacc85a37f9c3386e5b7763b01",
+    "measured": "sha256:27fb0ec41b46ce916c0e245a566f947de2926647a6621a1fe8c8b2f70f7a2b54",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -383,7 +383,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -284.91 px",
+    "measured": "x -283.92 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -455,7 +455,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -518,7 +518,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -545,7 +545,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -599,7 +599,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -608,7 +608,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -617,7 +617,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -626,7 +626,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -635,7 +635,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -662,7 +662,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.09 px",
+    "measured": "x -284.86 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -680,7 +680,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.09 px",
+    "measured": "x -284.86 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -698,7 +698,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.09 px",
+    "measured": "x -284.86 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -716,7 +716,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.09 px",
+    "measured": "x -284.86 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -734,7 +734,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.09 px",
+    "measured": "x -284.86 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -779,7 +779,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -788,7 +788,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -797,7 +797,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -806,7 +806,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -815,7 +815,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -851,7 +851,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -860,7 +860,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -869,7 +869,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -878,7 +878,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -887,7 +887,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -905,7 +905,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -914,7 +914,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -923,7 +923,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -932,7 +932,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -941,7 +941,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -995,7 +995,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1022,7 +1022,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -284.67 px",
+    "measured": "x -285.27 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1067,7 +1067,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1103,7 +1103,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1121,7 +1121,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1175,7 +1175,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1202,7 +1202,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.31 px",
+    "measured": "x -285.97 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1247,7 +1247,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1283,7 +1283,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1301,7 +1301,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1355,7 +1355,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1382,7 +1382,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -284.67 px",
+    "measured": "x -284.16 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1427,7 +1427,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1463,7 +1463,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1481,7 +1481,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1535,7 +1535,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1562,7 +1562,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.66 px",
+    "measured": "x -286.45 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1607,7 +1607,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1643,7 +1643,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1661,7 +1661,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1859,7 +1859,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1877,7 +1877,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1895,7 +1895,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1913,7 +1913,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1931,7 +1931,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1949,7 +1949,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1967,7 +1967,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -1985,7 +1985,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2012,7 +2012,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -284.98 px",
+    "measured": "x -286.16 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2039,7 +2039,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -284.98 px",
+    "measured": "x -286.16 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2066,7 +2066,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -284.98 px",
+    "measured": "x -286.16 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2093,7 +2093,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -284.98 px",
+    "measured": "x -286.16 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2120,7 +2120,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -284.98 px",
+    "measured": "x -286.16 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2147,7 +2147,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -284.98 px",
+    "measured": "x -286.16 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2174,7 +2174,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -284.98 px",
+    "measured": "x -286.16 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2201,7 +2201,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -284.98 px",
+    "measured": "x -286.16 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2318,7 +2318,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2336,7 +2336,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2354,7 +2354,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2372,7 +2372,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2390,7 +2390,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2408,7 +2408,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2426,7 +2426,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2444,7 +2444,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2624,7 +2624,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2642,7 +2642,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2660,7 +2660,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2678,7 +2678,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2696,7 +2696,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2714,7 +2714,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2732,7 +2732,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2750,7 +2750,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2768,7 +2768,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2786,7 +2786,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2804,7 +2804,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2822,7 +2822,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2840,7 +2840,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2858,7 +2858,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2876,7 +2876,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2894,7 +2894,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2948,7 +2948,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -2975,7 +2975,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.22 px",
+    "measured": "x -285.09 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3020,7 +3020,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3056,7 +3056,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3074,7 +3074,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3128,7 +3128,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3155,7 +3155,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -286.02 px",
+    "measured": "x -287.06 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3200,7 +3200,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3236,7 +3236,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3254,7 +3254,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3344,7 +3344,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3362,7 +3362,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3380,7 +3380,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3407,7 +3407,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.59 px",
+    "measured": "x -286.12 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3434,7 +3434,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.59 px",
+    "measured": "x -286.12 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3461,7 +3461,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.59 px",
+    "measured": "x -286.12 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3524,7 +3524,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3542,7 +3542,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3560,7 +3560,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3632,7 +3632,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3650,7 +3650,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3668,7 +3668,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3686,7 +3686,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3704,7 +3704,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3722,7 +3722,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3812,7 +3812,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3830,7 +3830,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3848,7 +3848,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3875,7 +3875,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -286 px",
+    "measured": "x -287.62 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3902,7 +3902,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -286 px",
+    "measured": "x -287.62 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3929,7 +3929,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -286 px",
+    "measured": "x -287.62 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -3992,7 +3992,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4010,7 +4010,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4028,7 +4028,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4100,7 +4100,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4118,7 +4118,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4136,7 +4136,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4154,7 +4154,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4172,7 +4172,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4190,7 +4190,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4244,7 +4244,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4271,7 +4271,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4316,7 +4316,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4352,7 +4352,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4370,7 +4370,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4442,7 +4442,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4460,7 +4460,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4478,7 +4478,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4496,7 +4496,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4514,7 +4514,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4541,7 +4541,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4568,7 +4568,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4595,7 +4595,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4649,7 +4649,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4667,7 +4667,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4685,7 +4685,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4703,7 +4703,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4739,7 +4739,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4757,7 +4757,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4829,7 +4829,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4847,7 +4847,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4865,7 +4865,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4883,7 +4883,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4910,7 +4910,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4937,7 +4937,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -4991,7 +4991,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5009,7 +5009,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5027,7 +5027,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5063,7 +5063,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5081,7 +5081,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5153,7 +5153,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5171,7 +5171,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5189,7 +5189,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5207,7 +5207,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5234,7 +5234,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5261,7 +5261,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5315,7 +5315,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5333,7 +5333,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5351,7 +5351,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5387,7 +5387,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5405,7 +5405,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5477,7 +5477,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5495,7 +5495,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5513,7 +5513,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5531,7 +5531,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5558,7 +5558,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5585,7 +5585,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5639,7 +5639,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5657,7 +5657,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5675,7 +5675,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5711,7 +5711,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5729,7 +5729,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5801,7 +5801,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5819,7 +5819,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5837,7 +5837,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5855,7 +5855,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5882,7 +5882,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5909,7 +5909,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5963,7 +5963,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5981,7 +5981,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -5999,7 +5999,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6035,7 +6035,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6053,7 +6053,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6125,7 +6125,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6143,7 +6143,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6161,7 +6161,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6179,7 +6179,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6206,7 +6206,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6233,7 +6233,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6287,7 +6287,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6305,7 +6305,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6323,7 +6323,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6359,7 +6359,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6377,7 +6377,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6467,7 +6467,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6485,7 +6485,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6503,7 +6503,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6521,7 +6521,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6539,7 +6539,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6566,7 +6566,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6593,7 +6593,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6620,7 +6620,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6683,7 +6683,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6701,7 +6701,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6719,7 +6719,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6737,7 +6737,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6773,7 +6773,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6791,7 +6791,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6863,7 +6863,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6881,7 +6881,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6899,7 +6899,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6917,7 +6917,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6944,7 +6944,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -6971,7 +6971,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7025,7 +7025,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7043,7 +7043,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7061,7 +7061,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7097,7 +7097,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7115,7 +7115,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7124,7 +7124,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7133,7 +7133,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7142,7 +7142,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7151,7 +7151,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7169,7 +7169,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7187,7 +7187,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7205,7 +7205,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7214,7 +7214,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7223,7 +7223,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7232,7 +7232,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7241,7 +7241,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7250,7 +7250,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7259,7 +7259,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7268,7 +7268,7 @@
     "look": "desktop-light-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7277,7 +7277,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7295,7 +7295,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7313,7 +7313,7 @@
     "look": "desktop-light-default-it",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -285.91 px",
+    "measured": "x -286.8 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7331,7 +7331,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7340,7 +7340,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7349,7 +7349,7 @@
     "look": "desktop-dark-default-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7358,7 +7358,7 @@
     "look": "desktop-light-harbor-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   },
   {
@@ -7367,7 +7367,7 @@
     "look": "desktop-light-meadow-en",
     "check": "geometry",
     "part": "nav > .keanu-scroll-row-button#1",
-    "measured": "x -250.47 px",
+    "measured": "x -250.14 px",
     "reason": "Agent and home screen gap, issues #56 and #110: the Angular gallery lists its agent interface screen (B8, #46) and its home panel screen (C8, #68) in its screen menu and overview; their React twins (C4 and the React half of C8) are not built yet. The extra links add these tree rows, Tab stops or scroll-button shifts. Remove with C4 and C8 React."
   }
 ]
