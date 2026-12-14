@@ -8,10 +8,21 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { reflectComponentType } from '@angular/core';
 import { MANIFEST } from '@keanui/home-ui';
+import * as ui from '@keanui/ui';
 import { defineGallery, PLAYGROUND, SCREENS, settle } from '@keanui/ui-guards';
 
 const here = dirname(dirname(fileURLToPath(import.meta.url)));
+
+// HTML lowercases attributes. Use the compiled component selectors to pair each attribute
+// with its original host in the React gallery. Native buttons and directives keep their names.
+export const hostAliases = Object.fromEntries(Object.values(ui).flatMap(type => {
+  if (typeof type !== 'function') return [];
+  const selector = reflectComponentType(type)?.selector;
+  const match = /^(keanu-[\w-]+),\s*(?:div|span)\[(k[A-Z]\w*)\]$/.exec(selector ?? '');
+  return match ? [[match[2].toLowerCase(), match[1]]] : [];
+}));
 
 /** Every recording of the agent stream contract, by the contract's own index. */
 export const RECORDINGS = JSON.parse(readFileSync(join(here, '..', '..', '..', 'contracts', 'agent-stream', 'fixtures', 'index.json'), 'utf8')).fixtures.map(

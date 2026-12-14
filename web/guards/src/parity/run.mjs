@@ -51,8 +51,8 @@ function missingFrom(shard) {
  * report and the pictures that differ go to. PARITY_SHARDS and PARITY_LOOKS (names, with commas) narrow a run to
  * some shards or looks while a difference is worked on; such a run does not look for stale entries.
  */
-export function parity({ angular, react, parts, differences, report, concurrency = Math.max(2, Math.min(4, availableParallelism() - 1)) }) {
-  const names = partNames(parts);
+export function parity({ angular, react, parts, hosts = {}, differences, report, concurrency = Math.max(2, Math.min(4, availableParallelism() - 1)) }) {
+  const names = { ...partNames(parts), hosts };
   const entries = JSON.parse(readFileSync(differences, 'utf8'));
   assert.deepEqual(checkEntries(entries), []);
   const union = galleryShards(angular, react);
@@ -132,7 +132,7 @@ export function parity({ angular, react, parts, differences, report, concurrency
           if (state) await enter(page, side, state);
           await page.bringToFront();
           await script.start(page);
-          return play(page, script, names.classes);
+          return play(page, script, names);
         });
         record(script.name, compareKeys(logs.angular, logs.react));
         counts.scripts += 1;

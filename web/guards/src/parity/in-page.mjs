@@ -10,8 +10,10 @@
   const SCOPES = 'header, nav, main, aside, footer, [role=dialog], [role=alertdialog], [role=menu], [data-gallery]';
 
   /** The names of an element as a part: its host tag, then its part classes in the order of the manifest. */
-  function namesOf(element, classes) {
-    const names = element.localName.startsWith('keanu-') ? [`<${element.localName}>`] : [];
+  function namesOf(element, { classes, hosts }) {
+    const host = element.localName.startsWith('keanu-') ? element.localName
+      : element.getAttributeNames().map(name => hosts[name]).find(Boolean);
+    const names = host ? [`<${host}>`] : [];
     for (const name of classes) if (element.classList.contains(name)) names.push(`.${name}`);
     return names;
   }
@@ -29,10 +31,10 @@
    * moves the names inside what holds it, and no others. `visit(element, keys)` is called for every part, with every
    * name it has; `holder(element, key)` for every part and scope.
    */
-  function walk(classes, visit, holder = () => undefined) {
+  function walk(parts, visit, holder = () => undefined) {
     const within = (parent, path, counts) => {
       for (const element of parent.children) {
-        const names = namesOf(element, classes);
+        const names = namesOf(element, parts);
         const scope = names.length ? null : scopeOf(element);
         const place = (name) => {
           const index = counts.get(name) ?? 0;
@@ -58,9 +60,9 @@
   }
 
   /** Every part of the page: its names, its box in the window and the computed styles of the list. */
-  function parts({ classes, overlay, styles, inset }) {
+  function parts({ classes, hosts, overlay, styles, inset }) {
     const found = [];
-    walk(classes, (element, keys) => {
+    walk({ classes, hosts }, (element, keys) => {
       const box = element.getBoundingClientRect();
       const computed = getComputedStyle(element);
       const floats = overlay.some((name) => element.classList.contains(name));
@@ -72,11 +74,11 @@
   }
 
   /** Where the focus is: the part that has it, or the part or scope that holds it and its tag; `body` when nothing has it. */
-  function focus({ classes }) {
+  function focus(names) {
     const active = document.activeElement;
     if (!active || active === document.body || active === document.documentElement) return { body: true, part: 'body' };
     const keys = new Map();
-    walk(classes, () => undefined, (element, key) => keys.set(element, key));
+    walk(names, () => undefined, (element, key) => keys.set(element, key));
     if (keys.has(active)) return { body: false, part: keys.get(active) };
     for (let node = active.parentElement; node; node = node.parentElement) {
       if (keys.has(node)) return { body: false, part: `${keys.get(node)} > ${active.localName}` };

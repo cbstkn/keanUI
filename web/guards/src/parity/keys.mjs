@@ -140,18 +140,18 @@ const MOST = 120;
 
 /**
  * Plays the keys of a script in a page that stands where the script starts, and returns its log: for every key,
- * `{ key, focus, part, open, said }`. `classes` are the part classes parts are named by.
+ * `{ key, focus, part, open, said }`. Focus paths use the same names as the measured parts.
  */
-export async function play(page, script, classes) {
+export async function play(page, script, names) {
   const log = [];
   await page.evaluate(() => window.parityChecks.quiet().then(() => window.parityChecks.said()));
   const press = async (key) => {
     if (typeof key === 'string') await page.keyboard.press(key);
     else await page.keyboard.type(key.type);
-    const found = await page.evaluate(async (names) => {
+    const found = await page.evaluate(async (parts) => {
       await window.parityChecks.quiet();
-      return { ...window.parityChecks.focus({ classes: names }), open: window.parityChecks.open(), said: window.parityChecks.said() };
-    }, classes);
+      return { ...window.parityChecks.focus(parts), open: window.parityChecks.open(), said: window.parityChecks.said() };
+    }, names);
     // The first line of the focused element's snapshot: its role, its name and its states, as a reader hears them.
     const heard = found.body ? 'body' : (await page.locator(':focus').ariaSnapshot()).split('\n')[0].replace(/^- /, '').replace(/:$/, '');
     const step = {
