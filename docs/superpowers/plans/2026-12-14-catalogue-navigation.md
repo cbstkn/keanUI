@@ -32,3 +32,5 @@
 - TDD: pages.test.mjs and navigation.test.mjs failed (button title above table code, unavailable shortcuts, global downloads on components and missing selector searches) -> passes. The two suites passed 54 tests in Chromium, including the new aliases from the Angular adapter.
 
 - TDD: pages.test.mjs failed (one mixed Angular block, an ambiguous React label, narrow screens requiring horizontal scrolling and a demo link dropping appearance) -> passes. The catalogue suite passed 118 tests with two test workers. Additional browser checks covered the active section and the HTML demo URL, both languages, light and dark themes, keyboard input, touch targets and contrast.
+
+- TDD: pages.test.mjs failed (the inventory test waited for a legacy Angular host around an already visible button) -> passes against both element and attribute hosts. Check the interactive controls directly and expand the reasoning details with Enter.

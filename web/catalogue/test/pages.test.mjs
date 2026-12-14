@@ -320,10 +320,11 @@ test('only available inventory rows offer live examples, including agent and hom
   await page.goto(url + '#inventory?lang=en');
   assert.equal(await page.locator('[data-inventory][data-coverage=shared]:not(:has(a,.destinations span))').count(),0);
   assert.equal(await page.locator('[data-inventory][data-coverage=study] a').count(),0);
+  // Both the element and attribute hosts expose the same interactive controls.
   for (const [pattern, selector] of [
-    ['suggestions','keanu-agent-suggestions button'],
-    ['reasoning','keanu-agent-reasoning summary'],
-    ['link-dialog','keanu-agent-markdown button'],
+    ['suggestions','button.keanu-agent-suggestions-item'],
+    ['reasoning','summary.keanu-agent-reasoning-summary'],
+    ['link-dialog','button.keanu-agent-markdown-link'],
     ['home-confirmation','[role=dialog], [role=alertdialog]'],
   ]) {
     await page.goto(url + '#inventory?lang=en');
@@ -336,6 +337,9 @@ test('only available inventory rows offer live examples, including agent and hom
     } else if (pattern === 'suggestions') {
       await frame.locator(selector).first().click();
       await frame.locator('output').waitFor();
+    } else if (pattern === 'reasoning') {
+      await frame.locator(selector).press('Enter');
+      await frame.locator('.keanu-agent-reasoning-text').waitFor();
     }
   }
 });
