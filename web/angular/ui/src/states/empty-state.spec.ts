@@ -3,9 +3,6 @@ import { TestBed } from '@angular/core/testing';
 
 import type { Icons } from '../variants/variants';
 import { KeanuEmptyState, type EmptyStateKind } from './empty-state';
-import { KeanuFieldError } from './field-error';
-import { KeanuProgress } from './progress';
-import { KeanuSkeleton } from './skeleton';
 
 describe('KeanuEmptyState', () => {
   @Component({
@@ -74,101 +71,6 @@ describe('KeanuEmptyState heading level', () => {
       expect(heading()?.tagName).toBe(tag);
       expect(heading()?.textContent?.trim()).toBe('Nothing here yet');
     }
-  });
-});
-
-describe('KeanuSkeleton', () => {
-  @Component({ imports: [KeanuSkeleton], template: `<keanu-skeleton label="Loading the list" [rows]="rows()" />` })
-  class Host {
-    readonly rows = signal(3);
-  }
-
-  function render(rows: number) {
-    const fixture = TestBed.createComponent(Host);
-    fixture.componentInstance.rows.set(rows);
-    fixture.detectChanges();
-    return fixture.nativeElement as HTMLElement;
-  }
-
-  it('says what is loading and reserves its rows, hidden from assistive technology', () => {
-    const root = render(4);
-    expect(root.querySelector('[role=status]')?.textContent?.trim()).toBe('Loading the list');
-    const rows = root.querySelectorAll('.keanu-skeleton-row');
-    expect(rows).toHaveLength(4);
-    expect([...rows].every((row) => row.getAttribute('aria-hidden') === 'true')).toBe(true);
-  });
-
-  it('keeps between 1 and 12 rows', () => {
-    expect(render(0).querySelectorAll('.keanu-skeleton-row')).toHaveLength(1);
-    expect(render(40).querySelectorAll('.keanu-skeleton-row')).toHaveLength(12);
-  });
-});
-
-describe('KeanuProgress', () => {
-  @Component({ imports: [KeanuProgress], template: `<keanu-progress label="Uploading" [value]="value()" />` })
-  class Host {
-    readonly value = signal<number | null>(null);
-  }
-
-  it('names its bar, and leaves it indeterminate until it knows how far it is', () => {
-    const fixture = TestBed.createComponent(Host);
-    fixture.detectChanges();
-    const bar = (fixture.nativeElement as HTMLElement).querySelector('progress')!;
-    expect(bar.labels?.[0]?.textContent?.trim()).toBe('Uploading');
-    expect(bar.hasAttribute('value')).toBe(false);
-    fixture.componentInstance.value.set(40);
-    fixture.detectChanges();
-    expect([bar.getAttribute('value'), bar.getAttribute('max')]).toEqual(['40', '100']);
-  });
-});
-
-describe('KeanuProgress percentage', () => {
-  @Component({
-    imports: [KeanuProgress],
-    template: `<keanu-progress label="Uploading" [value]="value()" percentage />`,
-  })
-  class Host {
-    readonly value = signal<number | null>(40);
-  }
-
-  it('shows how far it is in words where asked, hidden from assistive technology, which reads the bar', () => {
-    const fixture = TestBed.createComponent(Host);
-    fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
-    const shown = root.querySelector('.keanu-progress-value');
-    expect(shown?.textContent?.replace(/\s/g, '')).toBe('40%');
-    expect(shown?.getAttribute('aria-hidden')).toBe('true');
-    fixture.componentInstance.value.set(null);
-    fixture.detectChanges();
-    expect(root.querySelector('.keanu-progress-value')).toBeNull();
-  });
-
-  it('shows no percentage unless asked', () => {
-    TestBed.overrideTemplate(Host, `<keanu-progress label="Uploading" [value]="value()" />`);
-    const fixture = TestBed.createComponent(Host);
-    fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelector('.keanu-progress-value')).toBeNull();
-  });
-});
-
-describe('keanuFieldError', () => {
-  @Component({
-    imports: [KeanuFieldError],
-    template: `<input aria-describedby="name-error" aria-label="Name" />
-      <p id="name-error" keanuFieldError>{{ error() }}</p>`,
-  })
-  class Host {
-    readonly error = signal('Write a name.');
-  }
-
-  it('keeps the explanation under the id the field points to, with an icon hidden from assistive technology', () => {
-    const fixture = TestBed.createComponent(Host);
-    fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
-    const message = root.querySelector('#name-error')!;
-    expect(message.querySelector('.keanu-field-explanation')?.textContent).toBe('Write a name.');
-    expect(message.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
-    expect(message.classList).toContain('keanu-field-error');
   });
 });
 

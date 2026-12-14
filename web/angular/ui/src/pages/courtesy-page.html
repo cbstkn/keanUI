@@ -1,0 +1,20 @@
+<div kCard class="keanu-courtesy-page-panel" surface="raised" padding="none">
+  <div class="keanu-courtesy-page-content">
+    <strong class="keanu-courtesy-page-brand">{{ copy().brand }}</strong>
+    @if (status() === 'offline' ? copy().offline : status(); as label) {
+      <keanu-status-chip [tone]="status() === 500 ? 'critical' : status() === 404 ? 'info' : 'attention'" icons="leading" [icon]="icons[status()]">
+        {{ label }}
+      </keanu-status-chip>
+    }
+    <keanu-page-header [title]="copy().heading" [description]="copy().description" phoneDetails />
+    <div class="keanu-courtesy-page-actions">
+      @if (copy().action; as primary) {
+        <button kButton type="button" variant="primary" icon="arrow-forward" icons="leading" [disabled]="!action.observed" (click)="action.emit()">{{ primary }}</button>
+      }
+      @if (copy().secondaryAction; as secondary) {
+        <button kButton type="button" [disabled]="!secondaryAction.observed" (click)="secondaryAction.emit()">{{ secondary }}</button>
+      }
+    </div>
+  </div>
+</div>
+<div class="keanu-courtesy-page-art"><ng-content /></div>

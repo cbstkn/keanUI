@@ -22,23 +22,11 @@ export interface CitationActivation {
  * The element is not a live region, and nothing in it is: the status region of the thread speaks for the run.
  */
 @Component({
-  selector: 'keanu-agent-markdown',
+  selector: 'keanu-agent-markdown, div[kAgentMarkdown]',
   imports: [KeanuAgentMarkdownBlock],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'keanu-agent-markdown', '[attr.data-keanu-streaming]': 'streaming() || null' },
-  template: `
-    @for (block of blocks(); track block.key) {
-      <div
-        class="keanu-agent-markdown-block"
-        [nodes]="block.nodes"
-        [base]="options.headingLevel"
-        [after]="before()[$index]"
-        [confirmExternal]="options.policy.links.confirmExternal"
-        (linkActivated)="ask($event)"
-        (citationActivated)="cite($event)"
-      ></div>
-    }
-  `,
+  templateUrl: './markdown.html',
 })
 export class KeanuAgentMarkdown {
   readonly text = input.required<string>();

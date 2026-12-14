@@ -20,28 +20,7 @@ export interface LinkQuestion {
   selector: 'keanu-agent-link-dialog',
   imports: [KeanuButton, KeanuDialogTitle, KeanuDialogContent, KeanuDialogActions, KeanuDialogClose],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <h2 keanuDialogTitle>{{ title }}</h2>
-    <div keanuDialogContent [id]="ref.id + '-message'">
-      <p>{{ body }}</p>
-      <p>
-        {{ addressLabel }}
-        <code class="keanu-agent-markdown-address">{{ link.href }}</code>
-      </p>
-    </div>
-    <div keanuDialogActions>
-      <button keanuButton type="button" data-keanu-cancel [keanuDialogClose]="false">{{ cancel }}</button>
-      <a
-        keanuButton class="keanu-button-primary"
-        [attr.href]="link.href"
-        target="_blank"
-        rel="noopener noreferrer"
-        referrerpolicy="no-referrer"
-        (click)="ref.close(true)"
-        >{{ open }}</a
-      >
-    </div>
-  `,
+  templateUrl: './link-dialog.html',
 })
 export class KeanuAgentLinkDialog {
   protected readonly link = inject<LinkQuestion>(DIALOG_DATA);

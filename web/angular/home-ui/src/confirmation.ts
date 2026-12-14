@@ -18,58 +18,13 @@ const TONES: Readonly<Record<Risk | 'unknown', StatusTone>> = {
 };
 
 @Component({
-  selector: 'keanu-home-confirmation',
+  selector: 'keanu-home-confirmation, div[kHomeConfirmation]',
   imports: [KeanuButton, KeanuDialogActions, KeanuDialogContent, KeanuDialogTitle, KeanuStatusChip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // The dialog of @keanui/ui (KeanuSheets): its focus trap, backdrop, phone bottom sheet and styles. Escape and the
   // backdrop never close it on their own: Escape declines, unless an answer is on its way.
-  template: `
-    <ng-template #body>
-      @if (request(); as request) {
-        <div class="keanu-home-confirmation" data-part="root">
-          <h2 keanuDialogTitle data-part="title">{{ words('confirmation') }}</h2>
-          <div keanuDialogContent>
-            <p>{{ request.tool }} · {{ words(request.effect) }}</p>
-            <p><keanu-status-chip data-part="risk" icons="leading" [tone]="tone()">{{ words('risk') }}: {{ words(risk()) }}</keanu-status-chip></p>
-            <dl data-part="summary">
-              @for (line of rows(request.summary); track $index) {
-                <dt>{{ summaryLabel(line.label) }}</dt><dd>{{ line.value }}</dd>
-              }
-              <dt>{{ words('policy') }}</dt><dd>{{ request.policyVersion }}</dd>
-              <dt>{{ words('reference') }}</dt><dd>{{ request.argumentsHash.slice(0, 12) }}</dd>
-            </dl>
-            @if (request.tainted) {
-              <p>{{ words('tainted') }}</p>
-              <ul>
-                @for (source of request.sources; track $index) {
-                  <li>{{ source.kind }}: {{ source.ref }}</li>
-                }
-              </ul>
-            }
-            @if (request.level === 'step_up') { <p>{{ words('stepUp') }}</p> }
-            <p role="timer" data-part="countdown">{{ words('remaining') }}: {{ seconds() }}</p>
-            <p role="status">{{ seconds() === 0 ? words('expired') : answering() ? words('working') : '' }}</p>
-            @if (failed() || authenticationFailed()) { <p role="alert">{{ words('error') }}</p> }
-          </div>
-          <div keanuDialogActions>
-            <button keanuButton type="button" data-part="cancel" data-keanu-cancel
-              [attr.aria-disabled]="answering() || null" (click)="answer('decline')">{{ words('cancel') }}</button>
-            @if (seconds() > 0) {
-              <button keanuButton class="keanu-button-primary" type="button" data-part="confirm"
-                [disabled]="answering() || (request.level === 'step_up' && !stepUp())"
-                (click)="answer('approve')">{{ words('confirm') }}</button>
-            }
-          </div>
-        </div>
-      }
-    </ng-template>
-  `,
-  styles: `
-    .keanu-home-confirmation { overflow-wrap: anywhere; }
-    dl { margin: 0; }
-    dt { font-weight: 600; }
-    dd { margin-inline-start: 0; margin-block-end: var(--keanu-space-2); }
-  `,
+  templateUrl: './confirmation.html',
+  styleUrl: './confirmation.scss',
 })
 export class KeanuHomeConfirmation {
   readonly request = input<ConfirmationRequest | null>(null);

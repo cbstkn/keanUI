@@ -1,0 +1,28 @@
+@if (slide(); as item) {
+  <div kCard surface="raised" padding="none">
+    <div class="keanu-carousel-slide" role="group" aria-roledescription="slide" i18n-aria-roledescription="@@keanu.carousel.slide"
+      [attr.aria-label]="position()" (touchstart)="begin($event)" (touchend)="end($event)" (touchcancel)="cancel()">
+      @if (image(); as src) {
+        <img class="keanu-carousel-image" [src]="src" [alt]="item.alt ?? ''" draggable="false" />
+      } @else if (item.icon) {
+        <div class="keanu-carousel-image"><keanu-icon [name]="item.icon" /></div>
+      }
+      <div class="keanu-carousel-content">
+        <strong class="keanu-carousel-title">{{ item.title }}</strong>
+        @if (item.description) { <p class="keanu-carousel-description">{{ item.description }}</p> }
+      </div>
+    </div>
+    @if (slides().length > 1) {
+      <div class="keanu-carousel-controls">
+        <button type="button" kButton icon="chevron-left" icons="only" class="keanu-icon-button"
+          [attr.aria-disabled]="current() === 0" (click)="select(current() - 1)" i18n="@@keanu.carousel.previous">Previous slide</button>
+        <span class="keanu-carousel-position" role="status" aria-atomic="true">
+          {{ position() }}<span class="keanu-visually-hidden"> · {{ item.title }}</span>
+          <progress class="keanu-carousel-progress" [value]="current() + 1" [max]="slides().length" aria-hidden="true"></progress>
+        </span>
+        <button type="button" kButton icon="chevron-right" icons="only" class="keanu-icon-button"
+          [attr.aria-disabled]="current() === slides().length - 1" (click)="select(current() + 1)" i18n="@@keanu.carousel.next">Next slide</button>
+      </div>
+    }
+  </div>
+}

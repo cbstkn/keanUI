@@ -1,0 +1,50 @@
+<nav class="keanu-sidebar" [attr.aria-label]="label()" [attr.data-collapsed]="collapsed() ? '' : null">
+  <button
+    type="button"
+    class="keanu-icon-button keanu-sidebar-toggle"
+    [attr.aria-label]="toggleText"
+    [attr.aria-pressed]="!collapsed()"
+    [kTooltip]="''"
+    (click)="collapsed.set(!collapsed())"
+  >
+    <keanu-icon [name]="collapsed() ? 'chevron-right' : 'chevron-left'" />
+  </button>
+  <div class="keanu-sidebar-sections">
+    @for (section of sections(); track $index; let index = $index) {
+      <div class="keanu-sidebar-section">
+        @if (section.label) {
+          @switch (level()) {
+            @case (3) {
+              <h3 class="keanu-sidebar-heading" [id]="id + '-section-' + index">{{ section.label }}</h3>
+            }
+            @case (4) {
+              <h4 class="keanu-sidebar-heading" [id]="id + '-section-' + index">{{ section.label }}</h4>
+            }
+            @default {
+              <h2 class="keanu-sidebar-heading" [id]="id + '-section-' + index">{{ section.label }}</h2>
+            }
+          }
+        }
+        <ul class="keanu-sidebar-list" [attr.aria-labelledby]="section.label ? id + '-section-' + index : null">
+          @for (item of section.items; track item.id) {
+            <li>
+              <a
+                class="keanu-sidebar-item"
+                [href]="item.href"
+                [attr.aria-current]="item.id === current() ? 'page' : null"
+                [kTooltip]="rail() ? item.label : null"
+                (click)="navigate.emit({ item, event: $event })"
+              >
+                <keanu-icon [name]="item.icon" />
+                <span class="keanu-sidebar-label">{{ item.label }}</span>
+                @if (item.count !== undefined) {
+                  <span class="keanu-sidebar-count">{{ count(item.count) }}</span>
+                }
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</nav>

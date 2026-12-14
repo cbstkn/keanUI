@@ -7,8 +7,8 @@ import { KEANU_AGENT_ATTACHMENTS } from '../attachments/service';
 import { agentLabel } from '../labels';
 import { injectAgentThread } from '../thread/store';
 
-/** What the application puts among the tools of the composer, beside the attach button: `<button keanuComposerTools>`. */
-@Directive({ selector: '[keanuComposerTools]' })
+/** What the application puts among the tools of the composer, beside the attach button: `<button kComposerTools>`. */
+@Directive({ selector: '[kComposerTools], [keanuComposerTools]' })
 export class KeanuComposerTools {}
 
 let counter = 0;
@@ -25,11 +25,11 @@ let counter = 0;
  * are ready, and then the files are cleared.
  *
  * Variants: `icons` (`only` by default: send, stop and attach are squares whose words are their name and tooltip),
- * `density`. Tools of the application go in with `keanuComposerTools`. `sent` says what went, `attach` that the attach
+ * `density`. Tools of the application go in with `kComposerTools`. `sent` says what went, `attach` that the attach
  * button was pressed (the picker of `provideAgentAttachments`, if there is one, opens too).
  */
 @Component({
-  selector: 'keanu-agent-composer',
+  selector: 'keanu-agent-composer, div[kAgentComposer]',
   imports: [KeanuButton, KeanuCard, KeanuAgentAttachments],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: KeanuDensity, inputs: ['keanuDensity: density'] }],
@@ -39,66 +39,7 @@ let counter = 0;
     '[attr.data-keanu-status]': 'agent.status()',
     '[attr.aria-busy]': "running() ? 'true' : null",
   },
-  template: `
-    <form
-      keanuCard
-      surface="glass"
-      padding="none"
-      class="keanu-agent-composer-form"
-      novalidate
-      (submit)="submitted($event)"
-      (dragenter)="files()?.dragOver($event)"
-      (dragover)="files()?.dragOver($event)"
-      (dragleave)="files()?.dragLeave($event)"
-      (drop)="files()?.drop($event)"
-    >
-      <label class="keanu-visually-hidden" [for]="id + '-field'">{{ labelText() }}</label>
-      @if (attachments) {
-        <keanu-agent-attachments (removed)="focusField()" />
-      }
-      <textarea
-        #field
-        class="keanu-textarea keanu-agent-composer-field"
-        rows="2"
-        [id]="id + '-field'"
-        [value]="draft()"
-        [disabled]="disabled()"
-        [attr.placeholder]="placeholderText()"
-        [attr.aria-invalid]="error() ? 'true' : null"
-        [attr.aria-describedby]="describedBy()"
-        (input)="typed($event)"
-        (keydown)="keydown($event)"
-        (compositionstart)="composing = true"
-        (compositionend)="composing = false"
-        (paste)="files()?.paste($event)"
-      ></textarea>
-      <div class="keanu-agent-composer-toolbar">
-        <div class="keanu-agent-composer-tools">
-          @if (canAttach()) {
-            <button type="button" keanuButton class="keanu-agent-composer-attach" icon="attachment" [icons]="shownIcons()" [attr.aria-disabled]="disabled() ? 'true' : null" (click)="attachPressed()">{{ attachLabel }}</button>
-          }
-          <ng-content select="[keanuComposerTools]" />
-        </div>
-        <button
-          class="keanu-agent-composer-send"
-          [class.keanu-button-primary]="!running()"
-          keanuButton
-          [attr.type]="running() ? 'button' : 'submit'"
-          [icon]="running() ? 'stop' : 'arrow-forward'"
-          [icons]="shownIcons()"
-          [attr.aria-disabled]="sendDisabled() ? 'true' : null"
-          (click)="pressed($event)"
-        >{{ buttonName() }}</button>
-      </div>
-      @if (error(); as message) {
-        <p class="keanu-agent-composer-error" role="alert" [id]="id + '-error'">{{ message }}</p>
-      }
-      @if (!coarse) {
-        <p class="keanu-agent-composer-help" [id]="id + '-help'">{{ helpText }}</p>
-      }
-      <p class="keanu-agent-composer-disclosure">{{ disclosure }}</p>
-    </form>
-  `,
+  templateUrl: './composer.html',
 })
 export class KeanuAgentComposer {
   /** The name of the field; "Message" without it. */

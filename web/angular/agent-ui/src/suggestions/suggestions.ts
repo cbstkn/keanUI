@@ -11,7 +11,7 @@ import { injectAgentThread } from '../thread/store';
  * not even its name, when there is nothing to suggest. It goes inside the empty state of the list of messages.
  */
 @Component({
-  selector: 'keanu-agent-suggestions',
+  selector: 'keanu-agent-suggestions, div[kAgentSuggestions]',
   imports: [KeanuButton, KeanuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -19,11 +19,7 @@ import { injectAgentThread } from '../thread/store';
     '[attr.role]': "list().length > 0 ? 'group' : null",
     '[attr.aria-label]': 'list().length > 0 ? label : null',
   },
-  template: `
-    @for (item of list(); track $index) {
-      <button type="button" keanuButton class="keanu-agent-suggestions-item keanu-button-plain keanu-chip" [disabled]="busy()" (click)="choose(item)">{{ item }} <keanu-icon name="arrow-forward" /></button>
-    }
-  `,
+  templateUrl: './suggestions.html',
 })
 export class KeanuAgentSuggestions {
   /** The suggestions; the conversation's own without it. */

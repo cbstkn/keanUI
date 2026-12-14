@@ -1,5 +1,5 @@
 // The repository's lint rules, plus Angular's: the selector prefix, and the
-// accessibility rules on inline templates (angular-eslint).
+// accessibility rules on component templates (angular-eslint).
 import angular from 'angular-eslint';
 import tseslint from 'typescript-eslint';
 
@@ -13,8 +13,11 @@ export default tseslint.config(
     extends: [...angular.configs.tsRecommended],
     processor: angular.processInlineTemplates,
     rules: {
-      '@angular-eslint/component-selector': ['error', { type: 'element', prefix: 'keanu', style: 'kebab-case' }],
-      '@angular-eslint/directive-selector': ['error', { type: 'attribute', prefix: 'keanu', style: 'camelCase' }],
+      '@angular-eslint/component-selector': ['error', [
+        { type: 'attribute', prefix: ['k', 'keanu'], style: 'camelCase' },
+        { type: 'element', prefix: 'keanu', style: 'kebab-case' },
+      ]],
+      '@angular-eslint/directive-selector': ['error', { type: 'attribute', prefix: ['k', 'keanu'], style: 'camelCase' }],
       // A component or a directive is a class its decorator gives a meaning to, even with no members.
       '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
     },

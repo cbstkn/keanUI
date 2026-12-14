@@ -1,0 +1,25 @@
+:host { display: block; min-inline-size: 0; overflow-wrap: anywhere; }
+section, article {
+  padding: var(--keanu-space-3);
+  margin-block-end: var(--keanu-space-3);
+  border: 1px solid var(--keanu-color-border);
+  border-radius: var(--keanu-radius-medium);
+  color: var(--keanu-color-text);
+  background: var(--keanu-color-surface);
+}
+h2, h3 { margin-block-start: 0; }
+dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--keanu-space-1) var(--keanu-space-2); }
+dt { font-weight: var(--keanu-font-weight-medium); }
+dd { margin: 0; }
+.rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--keanu-space-3); }
+.band { display: inline-block; border-inline-start: var(--keanu-space-1) solid currentColor; padding-inline-start: var(--keanu-space-1); }
+[data-band=normal] { border-color: var(--keanu-color-success); }
+[data-band=raised] { border-color: var(--keanu-color-warning); }
+[data-band=high] { border-color: var(--keanu-color-danger); }
+.presence { display: inline-block; inline-size: .6em; block-size: .6em; border: 1px solid currentColor; border-radius: 50%; }
+.occupied { background: var(--keanu-color-success); }
+.keanu-field { margin-block-start: var(--keanu-space-3); }
+/* A range has no class in @keanui/ui-css: it takes the field's edge, target size and focus ring from the tokens. */
+input[type=range] { display: block; box-sizing: border-box; inline-size: 100%; min-block-size: var(--keanu-target-size); margin-inline: 0;
+  border: 1px solid var(--keanu-color-border-control); border-radius: var(--keanu-radius-small); }
+input[type=range]:focus-visible { outline: 2px solid var(--keanu-color-focus); outline-offset: 2px; }

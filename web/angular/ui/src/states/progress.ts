@@ -7,20 +7,10 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject,
  * subtle surface, the part done in the accent colour; an indeterminate bar is the track alone until it knows.
  */
 @Component({
-  selector: 'keanu-progress',
+  selector: 'keanu-progress, div[kProgress]',
   host: { class: 'keanu-progress' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <label class="keanu-progress-field">
-      <span class="keanu-progress-label">
-        <span>{{ label() }}</span>
-        @if (shownValue(); as shown) {
-          <span class="keanu-progress-value" aria-hidden="true">{{ shown }}</span>
-        }
-      </span>
-      <progress class="keanu-progress-bar" max="100" [attr.value]="value()"></progress>
-    </label>
-  `,
+  templateUrl: './progress.html',
 })
 export class KeanuProgress {
   readonly label = input.required<string>();

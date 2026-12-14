@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const SRC = fileURLToPath(new URL('../src/', import.meta.url));
-const files = (readdirSync(SRC, { recursive: true }) as string[]).filter((file) => file.endsWith('.ts')).map((file) => file.replaceAll('\\', '/'));
+const files = (readdirSync(SRC, { recursive: true }) as string[]).filter((file) => file.endsWith('.ts') || file.endsWith('.html')).map((file) => file.replaceAll('\\', '/'));
 const source = (file: string): string => readFileSync(SRC + file, 'utf8');
 /** What ships: neither the specs nor their helpers. */
 const shipped = files.filter((file) => !file.endsWith('.spec.ts') && !file.startsWith('testing/') && file !== 'test-setup.ts');

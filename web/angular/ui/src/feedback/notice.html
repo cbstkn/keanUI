@@ -1,0 +1,35 @@
+@if (!repeated() && shownIcons() !== 'none') {
+  <svg class="keanu-icon keanu-notice-icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false">
+    <path [attr.d]="icon()" />
+  </svg>
+}
+<div class="keanu-notice-body">
+  @if (!repeated()) {
+    <span
+      class="keanu-notice-message"
+      [attr.id]="messageId() || null"
+      [attr.role]="own() ? (tone() === 'error' ? 'alert' : 'status') : null"
+      [attr.aria-live]="own() ? (tone() === 'error' ? 'assertive' : 'polite') : null"
+      [attr.aria-atomic]="own() || null"
+      >@if (heading()) {
+        <strong class="keanu-notice-heading">{{ heading() }}</strong>&ngsp;
+      }{{ message() }}</span
+    >
+    @if (code(); as code) {
+      <keanu-support-code [code]="code" />
+    }
+  }
+  <div class="keanu-notice-actions"><ng-content /></div>
+</div>
+@if (dismissible()) {
+  <button
+    type="button"
+    class="keanu-icon-button keanu-notice-close"
+    aria-label="Close message"
+    i18n-aria-label="@@keanu.notice.close"
+    kTooltip
+    (click)="dismissed.emit()"
+  >
+    <keanu-icon name="close" />
+  </button>
+}

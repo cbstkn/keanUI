@@ -1,6 +1,6 @@
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { DialogRef } from '@angular/cdk/dialog';
-import { afterNextRender, ChangeDetectionStrategy, Component, Directive, ElementRef, inject, input } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, Directive, ElementRef, inject, input } from '@angular/core';
 
 import { KeanuIcon } from '../icon/icon';
 import { KeanuTooltip } from '../variants/tooltip';
@@ -10,7 +10,7 @@ import { KeanuTooltip } from '../variants/tooltip';
  * assistive technology (its id is `<dialog id>-title`, which the dialog is labelled by).
  */
 @Directive({
-  selector: '[keanuDialogTitle]',
+  selector: '[kDialogTitle], [keanuDialogTitle]',
   host: { class: 'keanu-dialog-title', '[id]': 'id' },
 })
 export class KeanuDialogTitle {
@@ -21,7 +21,7 @@ export class KeanuDialogTitle {
 const CONTROLS = 'a[href], button, input, select, textarea, summary, [tabindex]';
 
 /**
- * The top of a dialog or a sheet: its title (`keanuDialogTitle`, inside) and, at its end, a close button that
+ * The top of a dialog or a sheet: its title (`kDialogTitle`, inside) and, at its end, a close button that
  * closes it with no result, as Escape does. The button shows an icon; its name ("Close", in the language of the
  * page) is read by assistive technology and shown in a tooltip on hover and on the keyboard's focus. A dialog that
  * cannot be closed but by its actions (`disableClose`) has none.
@@ -31,23 +31,11 @@ const CONTROLS = 'a[href], button, input, select, textarea, summary, [tabindex]'
  */
 @Component({
   // An attribute: the header stays the element the dialog chooses (a `header`, a `div`).
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: '[keanuDialogHeader]',
+  selector: '[kDialogHeader], [keanuDialogHeader]',
   imports: [KeanuIcon, KeanuTooltip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'keanu-dialog-header' },
-  template: `<ng-content />@if (closable) {
-      <button
-        type="button"
-        class="keanu-icon-button keanu-dialog-close"
-        aria-label="Close"
-        i18n-aria-label="@@keanu.dialog.close"
-        keanuTooltip
-        (click)="close()"
-      >
-        <keanu-icon name="close" />
-      </button>
-    }`,
+  templateUrl: './dialog-header.html',
 })
 export class KeanuDialogHeader {
   private readonly ref = inject(DialogRef, { optional: true });
@@ -76,20 +64,22 @@ export class KeanuDialogHeader {
 }
 
 /** The body of a dialog or a sheet: it scrolls between the title and the actions, which stay. */
-@Directive({ selector: '[keanuDialogContent]', host: { class: 'keanu-dialog-content' } })
+@Directive({ selector: '[kDialogContent], [keanuDialogContent]', host: { class: 'keanu-dialog-content' } })
 export class KeanuDialogContent {}
 
 /** The footer of a dialog or a sheet, with its buttons; on a phone they share its width. */
-@Directive({ selector: '[keanuDialogActions]', host: { class: 'keanu-dialog-actions' } })
+@Directive({ selector: '[kDialogActions], [keanuDialogActions]', host: { class: 'keanu-dialog-actions' } })
 export class KeanuDialogActions {}
 
-/** A button that closes the dialog it is in, with its value as the result: `[keanuDialogClose]="true"`. */
+/** A button that closes the dialog it is in, with its value as the result: `[kDialogClose]="true"`. */
 @Directive({
-  selector: 'button[keanuDialogClose]',
+  selector: 'button[kDialogClose], button[keanuDialogClose]',
   host: { '(click)': 'close()' },
 })
 export class KeanuDialogClose {
-  readonly result = input<unknown>(undefined, { alias: 'keanuDialogClose' });
+  readonly kDialogClose = input<unknown>();
+  readonly keanuDialogClose = input<unknown>();
+  readonly result = computed(() => this.kDialogClose() === undefined ? this.keanuDialogClose() : this.kDialogClose());
   private readonly ref = inject(DialogRef);
 
   protected close(): void {

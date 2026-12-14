@@ -18,7 +18,7 @@ describe('provideAssistant', () => {
     @Component({
       imports: [KeanuAgentAssistant],
       providers: [provideAssistant({ threadId: 'room 1', endpoint: '/api/', retry: { attempts: 0, delayMs: 0 } })],
-      template: '<keanu-agent-assistant layout="flow" />',
+      template: '<div kAgentAssistant layout="flow"></div>',
     })
     class Page { readonly agent = injectAgentThread(); }
     const { fixture, root } = await render(Page, [draw]);

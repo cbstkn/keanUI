@@ -1,0 +1,20 @@
+<h2 kDialogTitle>{{ title }}</h2>
+<div kDialogContent [id]="ref.id + '-message'">
+  <p>{{ body }}</p>
+  <p>
+    {{ addressLabel }}
+    <code class="keanu-agent-markdown-address">{{ link.href }}</code>
+  </p>
+</div>
+<div kDialogActions>
+  <button kButton type="button" data-keanu-cancel [kDialogClose]="false">{{ cancel }}</button>
+  <a
+    kButton class="keanu-button-primary"
+    [attr.href]="link.href"
+    target="_blank"
+    rel="noopener noreferrer"
+    referrerpolicy="no-referrer"
+    (click)="ref.close(true)"
+    >{{ open }}</a
+  >
+</div>

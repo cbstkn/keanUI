@@ -1,0 +1,17 @@
+<div class="keanu-agent-thread-status" role="status" aria-live="polite" aria-atomic="true">{{ said() }}</div>
+<ng-content select="[kAgentMessages], keanu-agent-messages" />
+@if (agent.interrupts().length > 0) {
+  <ul class="keanu-agent-thread-approvals" role="list" [attr.aria-label]="decisionsHeading">
+    @for (interrupt of agent.interrupts(); track interrupt.id) {
+      <li><keanu-agent-approval [interrupt]="interrupt" /></li>
+    }
+  </ul>
+  @if (agent.interrupts().length > 1) {
+    <div class="keanu-agent-thread-decisions">
+      <span>{{ decisionsLeft() }}</span>
+      <span>{{ decisionsHelp }}</span>
+      <button type="button" kButton variant="primary" [disabled]="!complete()" (click)="send()">{{ decisionsSend }}</button>
+    </div>
+  }
+}
+<ng-content />

@@ -1,0 +1,29 @@
+@if (controller().purposes.length) {
+  @if (draft(); as selected) {
+    <section #target kCard class="keanu-consent-panel" surface="raised" tabindex="-1" [attr.aria-label]="labels().title">
+      <h2 class="keanu-consent-title">{{ labels().title }}</h2>
+      <p class="keanu-consent-description">{{ labels().description }}</p>
+      <div class="keanu-consent-choices">
+        <label class="keanu-choice">
+          <input class="keanu-checkbox" type="checkbox" checked disabled />
+          <span>{{ labels().necessary }}</span>
+        </label>
+        @for (option of choices(); track option) {
+          @let purpose = option.purpose;
+          <label class="keanu-choice">
+            <input #choice class="keanu-checkbox" type="checkbox" autocomplete="off" [value]="purpose"
+              [checked]="selected.includes(purpose)" (change)="toggle(purpose, choice.checked)" />
+            <span>{{ labels()[purpose] }}</span>
+          </label>
+        }
+      </div>
+      <div class="keanu-consent-actions">
+        <button type="button" kButton (click)="save([])">{{ labels().reject }}</button>
+        <button type="button" kButton (click)="save(controller().purposes)">{{ labels().accept }}</button>
+        <button type="button" kButton (click)="save(draft() ?? [])">{{ labels().save }}</button>
+      </div>
+    </section>
+  } @else {
+    <button #target type="button" kButton class="keanu-consent-manage" (click)="manage()">{{ labels().manage }}</button>
+  }
+}

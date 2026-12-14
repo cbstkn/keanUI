@@ -12,7 +12,7 @@ import type { Playback } from './recordings';
 /** A page with a control of its own before the conversation: the focus a spec puts there must stay there. */
 @Component({
   imports: [KeanuAgentThread, KeanuAgentMessages],
-  template: `<button type="button" id="elsewhere">Elsewhere</button><keanu-agent-thread><keanu-agent-messages /></keanu-agent-thread>`,
+  template: `<button type="button" id="elsewhere">Elsewhere</button><div kAgentThread><div kAgentMessages></div></div>`,
 })
 export class ThreadPage {}
 

@@ -33,7 +33,8 @@ const sources = (readdirSync(SRC, { recursive: true }) as string[])
  * The components of the manifest the package has: those whose selector a source declares, as an element, or as a
  * class on the element it must be (the marker of a source is a button inside an answer, which holds no element of ours).
  */
-const built = AGENT_MANIFEST.filter((entry) => sources.includes(`selector: '${entry.selector}'`) || sources.includes(`selector: 'button.${entry.selector}'`));
+const selectors = new Set([...sources.matchAll(/selector: '([^']+)'/g)].flatMap(([, value]) => value!.split(/,\s*/)));
+const built = AGENT_MANIFEST.filter((entry) => selectors.has(entry.selector) || selectors.has(`button.${entry.selector}`));
 
 test('the package has the thread, the list, the message and the markdown renderer', () => {
   const names = built.map((entry) => entry.name);

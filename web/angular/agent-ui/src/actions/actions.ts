@@ -14,16 +14,11 @@ import { agentLabel } from '../labels';
  * Variant: `icons` (`leading` by default: the words; `only`: the icon alone, named and with a tooltip).
  */
 @Component({
-  selector: 'keanu-agent-actions',
+  selector: 'keanu-agent-actions, div[kAgentActions]',
   imports: [KeanuCopyFeedback],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'keanu-agent-actions', '[attr.data-icons]': 'shownIcons()' },
-  template: `
-    @if (copyable(); as value) {
-      <keanu-copy-feedback class="keanu-agent-actions-copy" [value]="value" [label]="copy" [copiedMessage]="copied" [manualMessage]="copy" [compact]="shownIcons() === 'only'" />
-    }
-    <ng-content />
-  `,
+  templateUrl: './actions.html',
 })
 export class KeanuAgentActions {
   readonly message = input.required<Message>();

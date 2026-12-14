@@ -16,7 +16,7 @@ function sizes(density: Density | undefined): { block: string | null; inline: st
 }
 
 /**
- * A density of @keanui/design for a region and what is inside it: `<form keanuDensity="compact">`. It sets the
+ * A density of @keanui/design for a region and what is inside it: `<form kDensity="compact">`. It sets the
  * density's sizes (`--keanu-control-padding-block`, `-inline`, `--keanu-gap`, `--keanu-row-height`) on the element,
  * so the buttons and fields inside follow, and marks it `data-keanu-density` for the components' own spacing.
  * Without a value it takes the density of the region around it, then the application's (`provideKeanuUi`), then
@@ -24,7 +24,7 @@ function sizes(density: Density | undefined): { block: string | null; inline: st
  * 44 px.
  */
 @Directive({
-  selector: '[keanuDensity]',
+  selector: '[kDensity], [keanuDensity]',
   host: {
     '[attr.data-keanu-density]': 'value() ?? null',
     '[style.--keanu-control-padding-block]': 'sizes().block',
@@ -34,7 +34,9 @@ function sizes(density: Density | undefined): { block: string | null; inline: st
   },
 })
 export class KeanuDensity {
-  readonly density = input<Density | '' | undefined>(undefined, { alias: 'keanuDensity' });
+  readonly kDensity = input<Density | ''>();
+  readonly keanuDensity = input<Density | ''>();
+  readonly density = computed(() => this.kDensity() ?? this.keanuDensity());
   private readonly around = inject(KeanuDensity, { optional: true, skipSelf: true });
   private readonly options = inject(KEANU_UI_OPTIONS);
   /** The density in use: this element's, the region's around it, the application's; none for the brand's. */

@@ -1,0 +1,3 @@
+@for (item of list(); track $index) {
+  <button type="button" kButton variant="plain" class="keanu-agent-suggestions-item keanu-chip" [disabled]="busy()" (click)="choose(item)">{{ item }} <keanu-icon name="arrow-forward" /></button>
+}

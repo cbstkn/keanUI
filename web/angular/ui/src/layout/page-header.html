@@ -1,0 +1,12 @@
+<header class="keanu-page-header-row">
+  <div class="keanu-page-header-heading">
+    @if (context()) {
+      <p class="keanu-page-header-context">{{ context() }}</p>
+    }
+    <h1 class="keanu-page-header-title" #heading tabindex="-1">{{ title() }}</h1>
+  </div>
+  <div class="keanu-page-header-actions"><ng-content /></div>
+  @if (description()) {
+    <p class="keanu-page-header-description">{{ description() }}</p>
+  }
+</header>

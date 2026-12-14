@@ -37,18 +37,10 @@ export function provideAssistant(options: AssistantOptions): Provider[] {
 
 /** The standard conversation. Custom compositions can use the same provider with the individual parts instead. */
 @Component({
-  selector: 'keanu-agent-assistant',
+  selector: 'keanu-agent-assistant, div[kAgentAssistant]',
   imports: [KeanuAgentActivity, KeanuAgentMcp, KeanuAgentThread, KeanuAgentMessages, KeanuAgentSources, KeanuAgentComposer],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <keanu-agent-thread [layout]="layout()" [width]="width()">
-      <keanu-agent-messages />
-      <keanu-agent-sources (opened)="opened.emit($event)" />
-      <keanu-agent-activity />
-      @if (mcp && mcp.threadId === thread().id) { <keanu-agent-mcp /> }
-      <keanu-agent-composer [disabled]="disabled()" [maxLength]="maxLength()" [placeholder]="placeholder()" (sent)="sent.emit($event)" />
-    </keanu-agent-thread>
-  `,
+  templateUrl: './assistant.html',
 })
 export class KeanuAgentAssistant {
   protected readonly thread = injectAgentThread().thread;

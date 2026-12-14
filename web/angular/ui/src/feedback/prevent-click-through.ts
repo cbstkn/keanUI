@@ -2,7 +2,7 @@ import { Directive } from '@angular/core';
 
 /** Keeps rapid pointer repeats on a dismissed overlay from activating the page below it. */
 @Directive({
-  selector: 'button[keanuPreventClickThrough]',
+  selector: 'button[kPreventClickThrough], button[keanuPreventClickThrough]',
   host: { '(click)': 'protectDismissal($event)' },
 })
 export class KeanuPreventClickThrough {

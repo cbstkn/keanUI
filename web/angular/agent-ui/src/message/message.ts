@@ -24,7 +24,7 @@ type Ending = 'stopped' | 'truncated' | 'error';
  * once. A finished answer that cites sources says how many.
  */
 @Component({
-  selector: 'keanu-agent-message',
+  selector: 'keanu-agent-message, div[kAgentMessage]',
   imports: [KeanuAgentBranches, KeanuAgentMarkdown, KeanuButton, KeanuNotice, NgComponentOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // The markers of sources and the passages they support are in this message.
@@ -37,65 +37,7 @@ type Ending = 'stopped' | 'truncated' | 'error';
     '[attr.data-keanu-pending]': 'pending() || null',
     '[attr.aria-busy]': 'pending() || null',
   },
-  template: `
-    <span class="keanu-agent-message-heading" role="heading" [attr.aria-level]="level()">{{ heading() }}</span>
-    @if (pending()) {
-      <span class="keanu-visually-hidden">{{ pendingLabel }}</span>
-    }
-    <div class="keanu-agent-message-body">
-      @for (part of message().parts; track part.type + ':' + part.id) {
-        @switch (part.type) {
-          @case ('text') {
-            @if (role() === 'user') {
-              <p class="keanu-agent-message-text">{{ part.text }}</p>
-            } @else {
-              <keanu-agent-markdown
-                [text]="part.text"
-                [streaming]="part.streaming"
-                [citations]="part.citations"
-                [numberOf]="numberOf()"
-                (citationActivated)="citationActivated.emit({ messageId: message().id, sourceId: $event.sourceId, number: $event.number })"
-              />
-            }
-          }
-          @case ('file') {
-            <p class="keanu-agent-message-file">{{ attachment(part) }}</p>
-          }
-          @default {
-            @if (renderer(part); as component) {
-              <ng-container *ngComponentOutlet="component; inputs: { part }" />
-            }
-          }
-        }
-      }
-    </div>
-    @if (ending(); as end) {
-      <div class="keanu-agent-message-end">
-        @if (end === 'stopped') {
-          {{ stopped }}
-        } @else {
-          <keanu-notice [tone]="end === 'error' ? 'error' : 'warning'" [announce]="false" [message]="end === 'error' ? failed : truncated">
-            @if (retryable()) {
-              <button type="button" keanuButton icon="refresh" (click)="retry()">{{ retryLabel }}</button>
-            }
-          </keanu-notice>
-        }
-      </div>
-    }
-    @if (grounding(); as note) {
-      <p class="keanu-agent-message-grounding">{{ note }}</p>
-    }
-    @if (agent.branches && !pending()) {
-      <keanu-agent-branches [message]="message()" />
-    }
-    @if (finished()) {
-      <div class="keanu-agent-message-actions">
-        @if (actions; as component) {
-          <ng-container *ngComponentOutlet="component; inputs: { message: message() }" />
-        }
-      </div>
-    }
-  `,
+  templateUrl: './message.html',
 })
 export class KeanuAgentMessage {
   readonly message = input.required<Message>();

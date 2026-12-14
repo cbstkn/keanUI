@@ -9,8 +9,8 @@ import {
 @Component({
   imports: [KeanuNumberInput, KeanuCombobox],
   template: `<form>
-    <keanu-number-input label="Crew" name="crew" [(value)]="crew" [disabled]="disabled()" />
-    <keanu-combobox label="Project" name="project" [config]="config()" [(value)]="project" />
+    <div kNumberInput label="Crew" name="crew" [(value)]="crew" [disabled]="disabled()"></div>
+    <div kCombobox label="Project" name="project" [config]="config()" [(value)]="project"></div>
   </form>`,
 })
 class Host {

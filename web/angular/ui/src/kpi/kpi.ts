@@ -26,8 +26,8 @@ const DIRECTION_ICONS: Record<KpiDirection, IconName> = { up: 'chevron-up', down
 let tiles = 0;
 
 /**
- * A figure with its change and its trend: `<keanu-kpi label="Revenue" [value]="12045" [delta]="{ value: 0.042,
- * format: 'percent', tone: 'positive' }" period="on last week" [series]="weeks" />`. A group named by its label.
+ * A figure with its change and its trend: `<div kKpi label="Revenue" [value]="12045" [delta]="{ value: 0.042,
+ * format: 'percent', tone: 'positive' }" period="on last week" [series]="weeks"></div>`. A group named by its label.
  * The figure and the change are written in the language of the page by @keanui/ui-core, the change with the sign the
  * locale gives; its tone (positive, critical, neutral: the application's, because up is not always good) colours it
  * and an icon shows its direction, but the words say it. The sparkline is drawn from the same function as in the
@@ -37,7 +37,7 @@ let tiles = 0;
  * the place with a skeleton under a label readers hear; empty says there is no data yet.
  */
 @Component({
-  selector: 'keanu-kpi',
+  selector: 'keanu-kpi, div[kKpi]',
   imports: [KeanuIcon, KeanuSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -46,38 +46,7 @@ let tiles = 0;
     '[attr.aria-labelledby]': 'labelId',
     '[attr.data-keanu-state]': 'state()',
   },
-  template: `<p class="keanu-kpi-label" [id]="labelId">{{ label() }}</p>
-    @switch (state()) {
-      @case ('loading') {
-        <keanu-skeleton [label]="loadingLabel" rows="2" />
-      }
-      @case ('empty') {
-        <p class="keanu-kpi-empty" i18n="@@keanu.kpi.empty">No data yet</p>
-      }
-      @default {
-        <p class="keanu-kpi-value">{{ shownValue() }}</p>
-        @if (delta(); as change) {
-          <p class="keanu-kpi-delta" [attr.data-tone]="change.tone">
-            <keanu-icon [name]="directionIcon()" />
-            <span class="keanu-kpi-change">{{ shownDelta() }}</span>
-            @if (period()) {
-              <span class="keanu-kpi-period">{{ period() }}</span>
-            }
-          </p>
-        }
-        @if (drawing().line) {
-          <svg class="keanu-kpi-sparkline" aria-hidden="true" focusable="false" [attr.viewBox]="viewBox">
-            <path [attr.d]="drawing().line" />
-            @if (drawing().last; as last) {
-              <circle [attr.cx]="last.x" [attr.cy]="last.y" r="2.5" />
-            }
-          </svg>
-        }
-        @if (summary(); as trend) {
-          <p class="keanu-kpi-summary keanu-visually-hidden">{{ trend }}</p>
-        }
-      }
-    }`,
+  templateUrl: './kpi.html',
 })
 export class KeanuKpi {
   readonly label = input.required<string>();

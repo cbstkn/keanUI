@@ -1,0 +1,58 @@
+<form
+  kCard
+  surface="glass"
+  padding="none"
+  class="keanu-agent-composer-form"
+  novalidate
+  (submit)="submitted($event)"
+  (dragenter)="files()?.dragOver($event)"
+  (dragover)="files()?.dragOver($event)"
+  (dragleave)="files()?.dragLeave($event)"
+  (drop)="files()?.drop($event)"
+>
+  <label class="keanu-visually-hidden" [for]="id + '-field'">{{ labelText() }}</label>
+  @if (attachments) {
+    <keanu-agent-attachments (removed)="focusField()" />
+  }
+  <textarea
+    #field
+    class="keanu-textarea keanu-agent-composer-field"
+    rows="2"
+    [id]="id + '-field'"
+    [value]="draft()"
+    [disabled]="disabled()"
+    [attr.placeholder]="placeholderText()"
+    [attr.aria-invalid]="error() ? 'true' : null"
+    [attr.aria-describedby]="describedBy()"
+    (input)="typed($event)"
+    (keydown)="keydown($event)"
+    (compositionstart)="composing = true"
+    (compositionend)="composing = false"
+    (paste)="files()?.paste($event)"
+  ></textarea>
+  <div class="keanu-agent-composer-toolbar">
+    <div class="keanu-agent-composer-tools">
+      @if (canAttach()) {
+        <button type="button" kButton class="keanu-agent-composer-attach" icon="attachment" [icons]="shownIcons()" [attr.aria-disabled]="disabled() ? 'true' : null" (click)="attachPressed()">{{ attachLabel }}</button>
+      }
+      <ng-content select="[kComposerTools], [keanuComposerTools]" />
+    </div>
+    <button
+      class="keanu-agent-composer-send"
+      [class.keanu-button-primary]="!running()"
+      kButton
+      [attr.type]="running() ? 'button' : 'submit'"
+      [icon]="running() ? 'stop' : 'arrow-forward'"
+      [icons]="shownIcons()"
+      [attr.aria-disabled]="sendDisabled() ? 'true' : null"
+      (click)="pressed($event)"
+    >{{ buttonName() }}</button>
+  </div>
+  @if (error(); as message) {
+    <p class="keanu-agent-composer-error" role="alert" [id]="id + '-error'">{{ message }}</p>
+  }
+  @if (!coarse) {
+    <p class="keanu-agent-composer-help" [id]="id + '-help'">{{ helpText }}</p>
+  }
+  <p class="keanu-agent-composer-disclosure">{{ disclosure }}</p>
+</form>

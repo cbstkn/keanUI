@@ -1,0 +1,48 @@
+<div class="keanu-command-palette">
+  <input
+    class="keanu-input keanu-command-palette-input"
+    role="combobox"
+    aria-expanded="true"
+    aria-autocomplete="list"
+    autocomplete="off"
+    enterkeyhint="go"
+    [attr.aria-controls]="id + '-list'"
+    [attr.aria-activedescendant]="activeId()"
+    [attr.aria-label]="label"
+    [placeholder]="placeholder"
+    (input)="search($event)"
+    (keydown)="keys($event)"
+  />
+  <div class="keanu-command-palette-list" role="listbox" [id]="id + '-list'" [attr.aria-label]="label">
+    @for (group of state().groups; track group.name; let index = $index) {
+      <div class="keanu-command-palette-group" role="group" [attr.aria-labelledby]="group.name ? id + '-group-' + index : null">
+        @if (group.name) {
+          <div class="keanu-command-palette-heading" [id]="id + '-group-' + index">{{ group.name }}</div>
+        }
+        @for (command of group.commands; track command.id) {
+          <!-- The keys belong to the field (aria-activedescendant): an option takes no focus, a press chooses it. -->
+          <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+          <div
+            class="keanu-command-palette-option"
+            role="option"
+            [id]="optionId(command)"
+            [attr.aria-selected]="command.id === state().active"
+            [attr.aria-disabled]="command.disabled ? 'true' : null"
+            (click)="choose(command)"
+          >
+            @if (command.icon) {
+              <keanu-icon [name]="iconOf(command)" />
+            }
+            <span class="keanu-command-palette-label">{{ command.label }}</span>
+            @if (command.hint) {
+              <span class="keanu-command-palette-hint">{{ command.hint }}</span>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+  @if (!state().count) {
+    <p class="keanu-command-palette-empty">{{ emptyText }}</p>
+  }
+</div>

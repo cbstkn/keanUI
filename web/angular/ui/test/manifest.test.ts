@@ -2,26 +2,26 @@
 // is a class its code writes, every text is a message of its code, every option an input (or the density of its host
 // directive). The defaults and the values are held by src/manifest.spec.ts, which renders each component.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { MANIFEST, partClass } from '@keanui/ui-core/manifest';
 
 /** The sources of each component of the manifest in the adapter. */
 const SOURCES: Record<string, string[]> = {
-  'select': ['forms/inputs.ts'],
-  'combobox': ['forms/inputs.ts'],
-  'multiselect': ['forms/inputs.ts'],
-  'tag-input': ['forms/inputs.ts'],
-  'number-input': ['forms/inputs.ts'],
-  'otp-input': ['forms/inputs.ts'],
-  'date-picker': ['forms/inputs.ts'],
-  'date-range-picker': ['forms/inputs.ts'],
-  'time-picker': ['forms/inputs.ts'],
-  'slider': ['forms/inputs.ts'],
-  'range-slider': ['forms/inputs.ts'],
-  'toggle': ['forms/inputs.ts'],
-  'toggle-group': ['forms/inputs.ts'],
+  'select': ['forms/select.ts', 'forms/control.ts'],
+  'combobox': ['forms/combobox.ts', 'forms/control.ts'],
+  'multiselect': ['forms/multiselect.ts', 'forms/control.ts'],
+  'tag-input': ['forms/tag-input.ts', 'forms/control.ts'],
+  'number-input': ['forms/number-input.ts', 'forms/control.ts'],
+  'otp-input': ['forms/otp-input.ts', 'forms/control.ts'],
+  'date-picker': ['forms/date-picker.ts', 'forms/control.ts'],
+  'date-range-picker': ['forms/date-range-picker.ts', 'forms/control.ts'],
+  'time-picker': ['forms/time-picker.ts', 'forms/control.ts'],
+  'slider': ['forms/slider.ts', 'forms/control.ts'],
+  'range-slider': ['forms/range-slider.ts', 'forms/control.ts'],
+  'toggle': ['forms/toggle.ts', 'forms/control.ts'],
+  'toggle-group': ['forms/toggle-group.ts', 'forms/control.ts'],
   assistant: ['assistant/assistant.ts'],
   button: ['button/button.ts'],
   carousel: ['carousel/carousel.ts'],
@@ -68,8 +68,9 @@ const SOURCES: Record<string, string[]> = {
 const source = (name: string): string =>
   (SOURCES[name] ?? []).map((file) => {
     const source = new URL(`../src/${file}`, import.meta.url);
-    const template = new URL(file.split('/').pop()!.replace(/\.ts$/, '.html'), source);
-    return readFileSync(source, 'utf8') + (existsSync(template) ? '\n' + readFileSync(template, 'utf8') : '');
+    const code = readFileSync(source, 'utf8');
+    const templates = [...code.matchAll(/templateUrl: '([^']+)'/g)].map(([, path]) => readFileSync(new URL(path!, source), 'utf8'));
+    return [code, ...templates].join('\n');
   }).join('\n');
 
 test('every component of the manifest is in the adapter', () => {
@@ -124,7 +125,10 @@ test('every option of a component is an input, or the density its host directive
     for (const name of Object.keys(entry.options)) {
       if (opened.has(entry.name)) {
         assert.match(code, new RegExp(`\\b${name}\\b`), `${entry.name}.${name}`);
-      } else if (name === 'density' && entry.name !== 'density') {
+      } else if (entry.name === 'density' && name === 'density') {
+        assert.match(code, /readonly kDensity = input\b/);
+        assert.match(code, /readonly keanuDensity = input\b/);
+      } else if (name === 'density') {
         assert.match(code, /inputs: \['keanuDensity: density'\]/, `${entry.name}.density`);
       } else {
         assert.match(code, new RegExp(`readonly ${name} = (input|model)\\b`), `${entry.name}.${name}`);

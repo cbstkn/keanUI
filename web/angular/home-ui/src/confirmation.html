@@ -1,0 +1,39 @@
+<ng-template #body>
+  @if (request(); as request) {
+    <div class="keanu-home-confirmation" data-part="root">
+      <h2 kDialogTitle data-part="title">{{ words('confirmation') }}</h2>
+      <div kDialogContent>
+        <p>{{ request.tool }} · {{ words(request.effect) }}</p>
+        <p><keanu-status-chip data-part="risk" icons="leading" [tone]="tone()">{{ words('risk') }}: {{ words(risk()) }}</keanu-status-chip></p>
+        <dl data-part="summary">
+          @for (line of rows(request.summary); track $index) {
+            <dt>{{ summaryLabel(line.label) }}</dt><dd>{{ line.value }}</dd>
+          }
+          <dt>{{ words('policy') }}</dt><dd>{{ request.policyVersion }}</dd>
+          <dt>{{ words('reference') }}</dt><dd>{{ request.argumentsHash.slice(0, 12) }}</dd>
+        </dl>
+        @if (request.tainted) {
+          <p>{{ words('tainted') }}</p>
+          <ul>
+            @for (source of request.sources; track $index) {
+              <li>{{ source.kind }}: {{ source.ref }}</li>
+            }
+          </ul>
+        }
+        @if (request.level === 'step_up') { <p>{{ words('stepUp') }}</p> }
+        <p role="timer" data-part="countdown">{{ words('remaining') }}: {{ seconds() }}</p>
+        <p role="status">{{ seconds() === 0 ? words('expired') : answering() ? words('working') : '' }}</p>
+        @if (failed() || authenticationFailed()) { <p role="alert">{{ words('error') }}</p> }
+      </div>
+      <div kDialogActions>
+        <button kButton type="button" data-part="cancel" data-keanu-cancel
+          [attr.aria-disabled]="answering() || null" (click)="answer('decline')">{{ words('cancel') }}</button>
+        @if (seconds() > 0) {
+          <button kButton variant="primary" type="button" data-part="confirm"
+            [disabled]="answering() || (request.level === 'step_up' && !stepUp())"
+            (click)="answer('approve')">{{ words('confirm') }}</button>
+        }
+      </div>
+    </div>
+  }
+</ng-template>

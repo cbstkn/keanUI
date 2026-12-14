@@ -8,41 +8,11 @@ export { createConsent, type ConsentController, type ConsentDecision, type Conse
 
 /** The application owns the controller and its gates. A draft belongs only to the current panel. */
 @Component({
-  selector: 'keanu-consent',
+  selector: 'keanu-consent, div[kConsent]',
   imports: [KeanuButton, KeanuCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'keanu-consent' },
-  template: `
-    @if (controller().purposes.length) {
-      @if (draft(); as selected) {
-        <section #target keanuCard class="keanu-consent-panel" surface="raised" tabindex="-1" [attr.aria-label]="labels().title">
-          <h2 class="keanu-consent-title">{{ labels().title }}</h2>
-          <p class="keanu-consent-description">{{ labels().description }}</p>
-          <div class="keanu-consent-choices">
-            <label class="keanu-choice">
-              <input class="keanu-checkbox" type="checkbox" checked disabled />
-              <span>{{ labels().necessary }}</span>
-            </label>
-            @for (option of choices(); track option) {
-              @let purpose = option.purpose;
-              <label class="keanu-choice">
-                <input #choice class="keanu-checkbox" type="checkbox" autocomplete="off" [value]="purpose"
-                  [checked]="selected.includes(purpose)" (change)="toggle(purpose, choice.checked)" />
-                <span>{{ labels()[purpose] }}</span>
-              </label>
-            }
-          </div>
-          <div class="keanu-consent-actions">
-            <button type="button" keanuButton (click)="save([])">{{ labels().reject }}</button>
-            <button type="button" keanuButton (click)="save(controller().purposes)">{{ labels().accept }}</button>
-            <button type="button" keanuButton (click)="save(draft() ?? [])">{{ labels().save }}</button>
-          </div>
-        </section>
-      } @else {
-        <button #target type="button" keanuButton class="keanu-consent-manage" (click)="manage()">{{ labels().manage }}</button>
-      }
-    }
-  `,
+  templateUrl: './consent.html',
 })
 export class KeanuConsent {
   readonly controller = input.required<ConsentController>();

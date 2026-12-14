@@ -63,7 +63,7 @@ const sameIds = (a: readonly string[], b: readonly string[]): boolean => a.lengt
  * The logic is the table store of @keanui/ui-core, shared with the React twin. The host takes no box.
  */
 @Component({
-  selector: 'div[kTable], keanu-table',
+  selector: 'keanu-table, div[kTable]',
   imports: [NgTemplateOutlet, KeanuIcon, KeanuPager, KeanuSkeleton, KeanuEmptyState, KeanuNotice],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: KeanuDensity, inputs: ['keanuDensity: density'] }],

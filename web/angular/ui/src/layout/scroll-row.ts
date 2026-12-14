@@ -31,7 +31,7 @@ const reducedMotion = (): boolean => globalThis.matchMedia?.('(prefers-reduced-m
  * order and semantics.
  */
 @Directive({
-  selector: '[keanuScrollRow]',
+  selector: '[kScrollRow], [keanuScrollRow]',
   host: {
     'data-keanu-scroll-row': '',
     '(scroll)': 'update()',

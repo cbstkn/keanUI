@@ -5,18 +5,9 @@ import { ChangeDetectionStrategy, Component, effect, input, output, signal } fro
  * (milliseconds since the epoch). The count is not read aloud each second; its end is.
  */
 @Component({
-  selector: 'keanu-countdown',
+  selector: 'keanu-countdown, span[kCountdown]',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `@if (seconds()) {
-      <span role="timer" aria-live="off" i18n="@@keanu.countdown.wait"
-        >You can try again in {{ seconds() // i18n(ph="seconds") }} s.</span
-      >
-    }
-    <span role="status" aria-live="polite">
-      @if (!seconds()) {
-        <span i18n="@@keanu.countdown.now">You can try again now.</span>
-      }
-    </span>`,
+  templateUrl: './countdown.html',
 })
 export class KeanuCountdown {
   readonly deadline = input.required<number>();

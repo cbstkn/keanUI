@@ -1,0 +1,7 @@
+<keanu-agent-thread [layout]="layout()" [width]="width()">
+  <keanu-agent-messages />
+  <keanu-agent-sources (opened)="opened.emit($event)" />
+  <keanu-agent-activity />
+  @if (mcp && mcp.threadId === thread().id) { <keanu-agent-mcp /> }
+  <keanu-agent-composer [disabled]="disabled()" [maxLength]="maxLength()" [placeholder]="placeholder()" (sent)="sent.emit($event)" />
+</keanu-agent-thread>

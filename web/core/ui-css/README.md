@@ -53,7 +53,7 @@ The page should focus the new heading after routing. A larger viewport opens the
 menu and retains the current destination. Omit the wrapper to always show the
 labelled sidebar or omit the sidebar to leave one pane.
 
-Angular uses `<details keanuPhoneFold class="keanu-workspace-menu">` around
+Angular uses `<details kPhoneFold class="keanu-workspace-menu">` around
 the summary and `keanu-sidebar`. This behaviour works with every preset.
 
 For project rows use `<ul class="keanu-list-panel keanu-records">`. Each list item

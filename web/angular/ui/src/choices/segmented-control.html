@@ -1,0 +1,34 @@
+<fieldset
+  class="keanu-segmented-control"
+  role="radiogroup"
+  [attr.aria-busy]="formPending() || null"
+  [attr.aria-invalid]="formInvalid() || null"
+  [attr.aria-describedby]="formDescription()"
+  (focusout)="leave($event)"
+  [attr.data-keanu-density]="densityInUse()"
+  [attr.data-icons]="shownIcons()"
+  [attr.data-fill]="fill() ? '' : null"
+  [attr.data-show-label]="showLabel() ? '' : null"
+>
+  <legend class="keanu-segmented-control-legend" [class.keanu-visually-hidden]="!showLabel()">{{ label() }}</legend>
+  @for (option of options(); track option.value) {
+    <label class="keanu-segmented-control-option">
+      <input
+        type="radio"
+        class="keanu-segmented-control-input"
+        [name]="groupName()"
+        [value]="option.value"
+        [checked]="option.value === selected()"
+        [disabled]="formDisabled() || !!option.disabled"
+        (change)="choose(option.value)"
+      />
+      @if (shownIcons() === 'leading' && option.icon) {
+        <keanu-icon [name]="option.icon" />
+      }
+      <span class="keanu-segmented-control-label">{{ option.label }}</span>
+      @if (option.count !== undefined) {
+        <span class="keanu-segmented-control-count">{{ count(option.count) }}</span>
+      }
+    </label>
+  }
+</fieldset>

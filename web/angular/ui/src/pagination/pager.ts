@@ -21,8 +21,8 @@ export interface ListTop {
  * narrow column) the page controls take a row of their own, edge to edge, with "next" under the right thumb. On a
  * phone the controls are drawn without boxes.
  *
- * `<keanu-pager label="Pages of projects" [(page)]="page" [(size)]="size" [total]="result.total" [sizes]="sizes"
- * [top]="heading" />`. The pager shows only when it has something to offer: more results than the smallest page
+ * `<div kPager label="Pages of projects" [(page)]="page" [(size)]="size" [total]="result.total" [sizes]="sizes"
+ * [top]="heading"></div>`. The pager shows only when it has something to offer: more results than the smallest page
  * holds, or a page after the first. A new size keeps the first result of the page in view. After a choice (an arrow,
  * a list chosen with a pointer or a finger, a typed number confirmed with Enter) the element given as `top` is
  * brought into view and takes the focus, so reading goes on from the first result. A list stepped through with the
@@ -33,118 +33,12 @@ export interface ListTop {
  * spacing.
  */
 @Component({
-  selector: 'keanu-pager',
+  selector: 'keanu-pager, div[kPager]',
   imports: [KeanuIcon, KeanuTooltip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: KeanuDensity, inputs: ['keanuDensity: density'] }],
   host: { class: 'keanu-pager', '[attr.data-layout]': 'layout()', '[attr.data-icons]': 'arrows()' },
-  template: `
-    @if (shown()) {
-      <nav class="keanu-pager-nav" [attr.aria-label]="label()">
-        <p class="keanu-pager-range">{{ range() }}</p>
-        @if (options().length > 1 && layout() === 'full') {
-          <label class="keanu-pager-label">
-            <span class="keanu-pager-name" i18n="@@keanu.pager.perPage">Results per page</span>
-            <select
-              class="keanu-pager-field"
-              #perPage
-              data-pager="size"
-              (pointerdown)="keys = false"
-              (keydown)="keys = true"
-              (change)="resize(+perPage.value)"
-            >
-              @for (option of options(); track option) {
-                <option [value]="option" [selected]="option === size()">{{ option }}</option>
-              }
-            </select>
-          </label>
-        }
-        @if (last() > 1) {
-          <div class="keanu-pager-turn">
-            <button
-              type="button"
-              class="keanu-pager-previous"
-              [class.keanu-icon-button]="arrows() === 'only'"
-              [class.keanu-button]="arrows() !== 'only'"
-              data-pager="previous"
-              aria-label="Previous page"
-              i18n-aria-label="@@keanu.pager.previous"
-              [keanuTooltip]="arrows() === 'only' ? '' : null"
-              [disabled]="page() === 0"
-              (click)="turn(page() - 1)"
-            >
-              @if (arrows() !== 'none') {
-                <keanu-icon name="chevron-left" />
-              }
-              @if (arrows() !== 'only') {
-                <span class="keanu-pager-word" i18n="@@keanu.pager.previousWord">Previous</span>
-              }
-            </button>
-            @if (layout() === 'full') {
-            <span class="keanu-pager-jump">
-              @if (last() <= listed) {
-                <label class="keanu-pager-label">
-                  <span class="keanu-pager-name" i18n="@@keanu.pager.page">Page</span>
-                  <select
-                    class="keanu-pager-field"
-                    #chosen
-                    data-pager="page"
-                    (pointerdown)="keys = false"
-                    (keydown)="keys = true"
-                    (change)="choose(+chosen.value - 1, !keys)"
-                  >
-                    @for (index of pages(); track index) {
-                      <option [selected]="index === page()">{{ index + 1 }}</option>
-                    }
-                  </select>
-                </label>
-              } @else {
-                <label class="keanu-pager-label">
-                  <span class="keanu-pager-name" i18n="@@keanu.pager.page">Page</span>
-                  <!-- No digits-only keypad (inputmode): on an iPhone it has no key to confirm the number with. -->
-                  <!-- The handler ends in true: Angular cancels a key whose handler returns false, which the
-                       assignment alone would do for every key but Enter (#44). -->
-                  <input
-                    class="keanu-pager-field"
-                    #typed
-                    data-pager="page"
-                    type="number"
-                    enterkeyhint="go"
-                    min="1"
-                    [max]="count()"
-                    [value]="page() + 1"
-                    (keydown)="confirmed = $event.key === 'Enter'; true"
-                    (change)="type(typed)"
-                  />
-                </label>
-              }
-              <span class="keanu-pager-of" i18n="@@keanu.pager.of">of {{ number(count()) // i18n(ph="count") }}</span>
-            </span>
-            }
-            <button
-              type="button"
-              class="keanu-pager-next"
-              [class.keanu-icon-button]="arrows() === 'only'"
-              [class.keanu-button]="arrows() !== 'only'"
-              data-pager="next"
-              aria-label="Next page"
-              i18n-aria-label="@@keanu.pager.next"
-              [keanuTooltip]="arrows() === 'only' ? '' : null"
-              [disabled]="page() >= count() - 1"
-              (click)="turn(page() + 1)"
-            >
-              @if (arrows() !== 'only') {
-                <span class="keanu-pager-word" i18n="@@keanu.pager.nextWord">Next</span>
-              }
-              @if (arrows() !== 'none') {
-                <keanu-icon name="chevron-right" />
-              }
-            </button>
-          </div>
-        }
-      </nav>
-    }
-  `,
+  templateUrl: './pager.html',
 })
 export class KeanuPager {
   /** The page on screen, counted from zero as the API does. */

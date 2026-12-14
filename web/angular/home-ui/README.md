@@ -26,11 +26,11 @@
 Use `KeanuHomePanel` in a standalone component and give it your application’s data source. The [synthetic screen](../gallery/src/screens/home-ui/home-ui.ts) uses the same inputs with the [tested fake](../gallery/test/home-demo.test.mjs).
 
 ```html
-<keanu-home-panel [source]="home">
+<div kHomePanel [source]="home">
   <section home-assistant>
     <app-home-assistant />
   </section>
-</keanu-home-panel>
+</div>
 ```
 
 Use `KeanuHomeConfirmation` with the request from the confirmation endpoint when an application owns the decision flow independently of the panel. Bind the application’s reauthentication callback to `stepUp`. The `decision` event is ready to send once the callback has succeeded and the request is still live.

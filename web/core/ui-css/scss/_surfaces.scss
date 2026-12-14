@@ -42,13 +42,13 @@
   .keanu-workspace-menu > summary::-webkit-details-marker {
     display: none;
   }
-  .keanu-workspace-menu > summary keanu-icon {
+  .keanu-workspace-menu > summary .keanu-icon-host {
     color: var(--keanu-color-accent);
   }
-  .keanu-workspace-menu > summary keanu-icon:last-child {
+  .keanu-workspace-menu > summary .keanu-icon-host:last-child {
     margin-inline-start: auto;
   }
-  .keanu-workspace-menu:open > summary keanu-icon:last-child {
+  .keanu-workspace-menu:open > summary .keanu-icon-host:last-child {
     transform: rotate(180deg);
   }
   .keanu-workspace-menu > summary:focus-visible {
@@ -88,7 +88,7 @@
     overflow: var(--keanu-workspace-overflow, visible);
   }
   .keanu-workspace > .keanu-sidebar,
-  .keanu-workspace > keanu-sidebar > .keanu-sidebar,
+  .keanu-workspace > :is(keanu-sidebar, div) > .keanu-sidebar,
   .keanu-workspace > .keanu-workspace-menu .keanu-sidebar {
     border-radius: var(--keanu-workspace-rail-radius, var(--keanu-card-radius, var(--keanu-radius-large)));
     box-shadow: var(--keanu-workspace-rail-shadow, var(--keanu-shadow-panel, inset 0 0 0 1px var(--keanu-color-border)));
@@ -111,11 +111,11 @@
   }
   @media (min-width: 600px) {
     // Both adapters use a display: contents host. Plain HTML can use a nav directly.
-    .keanu-workspace:has(> .keanu-workspace-menu, > .keanu-sidebar, > keanu-sidebar > .keanu-sidebar) {
+    .keanu-workspace:has(> .keanu-workspace-menu, > .keanu-sidebar, > :is(keanu-sidebar, div) > .keanu-sidebar) {
       grid-template-columns: auto minmax(0, 1fr);
     }
     .keanu-workspace > .keanu-sidebar,
-    .keanu-workspace > keanu-sidebar > .keanu-sidebar,
+    .keanu-workspace > :is(keanu-sidebar, div) > .keanu-sidebar,
     .keanu-workspace > .keanu-workspace-menu .keanu-sidebar {
       align-self: stretch;
       border-inline-end: var(--keanu-workspace-edge, 0 solid transparent);

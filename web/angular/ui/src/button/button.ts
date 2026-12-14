@@ -16,7 +16,6 @@ export type ButtonVariant = 'secondary' | 'primary' | 'danger' | 'plain';
  */
 @Component({
   // An attribute: a button stays a button (its type, its form, its focus), and a link a link.
-  // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'button[kButton], a[kButton], button[keanuButton], a[keanuButton]',
   imports: [KeanuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,

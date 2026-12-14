@@ -31,68 +31,12 @@ const ICONS: Record<EmptyStateKind, IconName> = {
  * `density` for its padding. With an action or without is what goes inside.
  */
 @Component({
-  selector: 'keanu-empty-state',
+  selector: 'keanu-empty-state, div[kEmptyState]',
   host: { class: 'keanu-empty-state' },
   imports: [KeanuIcon, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: KeanuDensity, inputs: ['keanuDensity: density'] }],
-  template: `
-    <ng-template #heading>
-      @if (title()) {
-        {{ title() }}
-      } @else {
-        @switch (kind()) {
-          @case ('first-use') {
-            <span i18n="@@keanu.empty.firstUse.title">Start here</span>
-          }
-          @case ('filtered-empty') {
-            <span i18n="@@keanu.empty.filtered.title">No results for these filters</span>
-          }
-          @case ('no-permission') {
-            <span i18n="@@keanu.empty.permission.title">Access not available</span>
-          }
-          @case ('no-data') {
-            <span i18n="@@keanu.empty.noData.title">Nothing here yet</span>
-          }
-        }
-      }
-    </ng-template>
-    <section class="keanu-empty-state-body">
-      @if (shownIcons() !== 'none') {
-        <keanu-icon class="keanu-empty-state-icon" [name]="shownIcon()" />
-      }
-      @switch (level()) {
-        @case (3) {
-          <h3 class="keanu-empty-state-heading"><ng-container [ngTemplateOutlet]="heading" /></h3>
-        }
-        @case (4) {
-          <h4 class="keanu-empty-state-heading"><ng-container [ngTemplateOutlet]="heading" /></h4>
-        }
-        @default {
-          <h2 class="keanu-empty-state-heading"><ng-container [ngTemplateOutlet]="heading" /></h2>
-        }
-      }
-      @if (!title()) {
-        <p class="keanu-empty-state-help">
-          @switch (kind()) {
-            @case ('first-use') {
-              <span i18n="@@keanu.empty.firstUse.help">Add the first item to get started.</span>
-            }
-            @case ('filtered-empty') {
-              <span i18n="@@keanu.empty.filtered.help">Change or clear the filters to see more results.</span>
-            }
-            @case ('no-permission') {
-              <span i18n="@@keanu.empty.permission.help">Ask whoever manages this area for access.</span>
-            }
-            @case ('no-data') {
-              <span i18n="@@keanu.empty.noData.help">There is nothing to show here yet.</span>
-            }
-          }
-        </p>
-      }
-      <ng-content />
-    </section>
-  `,
+  templateUrl: './empty-state.html',
 })
 export class KeanuEmptyState {
   readonly kind = input<EmptyStateKind>('first-use');

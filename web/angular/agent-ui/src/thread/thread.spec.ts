@@ -35,7 +35,7 @@ describe('KeanuAgentThread: the status region', () => {
     const status = region(root);
     expect(status.textContent).toBe('');
     expect([status.getAttribute('role'), status.getAttribute('aria-live'), status.getAttribute('aria-atomic')]).toEqual(['status', 'polite', 'true']);
-    expect(status.parentElement).toBe(root.querySelector('keanu-agent-thread'));
+    expect(status.parentElement).toBe(root.querySelector('.keanu-agent-thread'));
     expect(root.querySelectorAll('[aria-live], [role="status"], [role="alert"], [role="log"]').length).toBe(1);
   });
 
@@ -134,7 +134,7 @@ describe('KeanuAgentThread: the region and its options', () => {
 
   it('is a named region that fills its place in a narrow column, with the density of its place, by default', async () => {
     const { root } = await render(Plain, idle());
-    const thread = root.querySelector('keanu-agent-thread')!;
+    const thread = root.querySelector('.keanu-agent-thread')!;
     expect(thread.classList.contains('keanu-agent-thread')).toBe(true);
     expect([thread.getAttribute('role'), thread.getAttribute('aria-label')]).toEqual(['region', 'Conversation']);
     expect([thread.getAttribute('data-layout'), thread.getAttribute('data-width'), thread.getAttribute('data-keanu-density')]).toEqual(['fill', 'narrow', null]);
@@ -143,7 +143,7 @@ describe('KeanuAgentThread: the region and its options', () => {
 
   it('shows the layout, the width and the density it is given', async () => {
     const shown = await render(Options, idle());
-    const thread = shown.root.querySelector('keanu-agent-thread')!;
+    const thread = shown.root.querySelector('.keanu-agent-thread')!;
     shown.fixture.componentInstance.layout.set('flow');
     shown.fixture.componentInstance.width.set('wide');
     shown.fixture.componentInstance.density.set('compact');
@@ -154,7 +154,7 @@ describe('KeanuAgentThread: the region and its options', () => {
   it('shows the status of the run for the styles of an application', async () => {
     const playback = play(recording('plain-text'));
     const shown = await page(playback);
-    const thread = shown.root.querySelector('keanu-agent-thread')!;
+    const thread = shown.root.querySelector('.keanu-agent-thread')!;
     const statuses = [thread.getAttribute('data-keanu-status')];
     playback.start();
     await shown.settle();
@@ -180,7 +180,7 @@ describe('KeanuAgentThread: the region and its options', () => {
       expect(places()).toEqual([1, 1]);
       expect(shown.root.querySelector('.keanu-agent-thread-decisions')?.textContent).toContain('3 decisions still to make');
       // The messages come first, then the decisions, then whatever else the thread holds.
-      const order = [...shown.root.querySelector('keanu-agent-thread')!.children].map((child) => child.className);
+      const order = [...shown.root.querySelector('.keanu-agent-thread')!.children].map((child) => child.className);
       expect(order.indexOf('keanu-agent-messages')).toBeLessThan(order.indexOf('keanu-agent-thread-approvals'));
     }
     await playback.finish(() => shown.settle());

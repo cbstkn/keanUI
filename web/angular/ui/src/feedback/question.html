@@ -1,0 +1,10 @@
+@if (feedback.question(); as question) {
+  <keanu-notice surface="toast" tone="info" [message]="question.message" [announce]="announce()" animate.leave="keanu-notice-leaving">
+    <button type="button" class="keanu-button keanu-button-primary" (click)="reply(question, true)">
+      {{ question.accept }}
+    </button>
+    <button type="button" class="keanu-button" (click)="reply(question, false)">
+      {{ question.decline }}
+    </button>
+  </keanu-notice>
+}

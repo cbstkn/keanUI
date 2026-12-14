@@ -10,6 +10,7 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   type ComponentRef,
   DestroyRef,
   Directive,
@@ -76,7 +77,7 @@ class TooltipCues {
   selector: 'keanu-tooltip',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'keanu-tooltip', 'aria-hidden': 'true' },
-  template: `{{ words() }}`,
+  templateUrl: './tooltip-pane.html',
 })
 export class KeanuTooltipPane {
   readonly words = input('');
@@ -91,13 +92,13 @@ export class KeanuTooltipPane {
  * closing menu or dialog does, shows nothing. It
  * shows the words the control already has as its name (`aria-label`, or the words it hides for assistive
  * technology), so it is hidden from assistive technology itself: they are never read twice. A tap on a touch
- * screen shows nothing. `[keanuTooltip]="text"` shows other words; `null` turns it off.
+ * screen shows nothing. `[kTooltip]="text"` shows other words; `null` turns it off.
  *
  * It opens in the overlay of the CDK, above everything and inside the window, so no container clips it and it
  * never widens the page.
  */
 @Directive({
-  selector: '[keanuTooltip]',
+  selector: '[kTooltip], [keanuTooltip]',
   host: {
     '(focus)': 'focus()',
     '(blur)': 'blur()',
@@ -108,7 +109,9 @@ export class KeanuTooltipPane {
 })
 export class KeanuTooltip {
   /** The words to show; empty for the control's own name, `null` for no tooltip. */
-  readonly text = input<string | null | undefined>('', { alias: 'keanuTooltip' });
+  readonly kTooltip = input<string | null>();
+  readonly keanuTooltip = input<string | null | undefined>('');
+  readonly text = computed(() => this.kTooltip() === undefined ? this.keanuTooltip() : this.kTooltip());
   /** Whether it may show: a component whose words are shown only some of the time turns it off meanwhile. */
   readonly enabled = signal(true);
 

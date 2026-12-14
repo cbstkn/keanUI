@@ -21,7 +21,7 @@ describe('the recorded streams of the contract', () => {
       const shown = await page(playback);
       const elsewhere = shown.root.querySelector<HTMLButtonElement>('#elsewhere')!;
       const status = shown.root.querySelector('.keanu-agent-thread-status')!;
-      const messages = shown.root.querySelector('keanu-agent-messages')!;
+      const messages = shown.root.querySelector('.keanu-agent-messages')!;
       elsewhere.focus();
       expect(document.activeElement).toBe(elsewhere);
       expect(status.textContent).toBe('');

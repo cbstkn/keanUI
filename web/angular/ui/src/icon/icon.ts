@@ -8,21 +8,10 @@ import { iconPath, type IconName } from '@keanui/design';
  * only label of what it sits in.
  */
 @Component({
-  selector: 'keanu-icon',
+  selector: 'keanu-icon, span[kIcon]',
   host: { class: 'keanu-icon-host' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<svg
-    class="keanu-icon"
-    viewBox="0 -960 960 960"
-    fill="currentColor"
-    focusable="false"
-    [attr.data-icon]="name()"
-    [attr.aria-hidden]="label() ? null : 'true'"
-    [attr.role]="label() ? 'img' : null"
-    [attr.aria-label]="label() || null"
-  >
-    <path [attr.d]="path()" />
-  </svg>`,
+  templateUrl: './icon.html',
 })
 export class KeanuIcon {
   readonly name = input.required<IconName>();
