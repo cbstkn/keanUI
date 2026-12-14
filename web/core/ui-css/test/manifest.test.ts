@@ -68,6 +68,7 @@ test("every component token of the manifest is declared in its component's parti
 test('a shared workspace places the real sidebar and page header in both adapters', () => {
   assert.ok(SHARED_CLASSES['keanu-workspace']);
   assert.ok(all.includes('.keanu-workspace-menu > summary .keanu-icon-host:last-child'));
+  assert.ok(all.includes('.keanu-records > li > .keanu-icon-host'));
   assert.ok(all.includes('.keanu-workspace > :is(keanu-sidebar, div) > .keanu-sidebar'));
   assert.ok(SHARED_CLASSES['keanu-workspace-body']);
   assert.match(all, /\.keanu-workspace > \.keanu-sidebar/);

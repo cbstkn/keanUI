@@ -236,7 +236,7 @@
     inline-size: min(18%, var(--keanu-record-size, 2.5rem));
     border-radius: var(--keanu-record-radius, var(--keanu-radius-medium));
   }
-  .keanu-records > li > keanu-icon {
+  .keanu-records > li > .keanu-icon-host {
     display: grid;
     place-content: center;
     inline-size: var(--keanu-space-8);
