@@ -10,7 +10,7 @@ import { LOOK, lookName } from '../look';
   imports: [KeanuIcon, KeanuPageHeader, KeanuTooltip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <keanu-page-header
+    <div kPageHeader
       data-first-view="status"
       title="Icons"
       i18n-title="@@gallery.icons.heading"
@@ -18,13 +18,13 @@ import { LOOK, lookName } from '../look';
       description="Inline, in the colour of the text around them; decoration unless they are the only label."
       i18n-description="@@gallery.icons.description"
     >
-      <button type="button" class="keanu-icon-button" data-first-view="action" keanuTooltip="Search" i18n-keanuTooltip="@@gallery.icons.search">
-        <keanu-icon name="search" label="Search" i18n-label="@@gallery.icons.search" />
+      <button type="button" class="keanu-icon-button" data-first-view="action" kTooltip="Search" i18n-kTooltip="@@gallery.icons.search">
+        <span kIcon name="search" label="Search" i18n-label="@@gallery.icons.search"></span>
       </button>
-    </keanu-page-header>
+    </div>
     <ul class="gallery-icons" translate="no">
       @for (name of names; track name) {
-        <li><keanu-icon [name]="name" /><span>{{ name }}</span></li>
+        <li><span kIcon [name]="name"></span><span>{{ name }}</span></li>
       }
     </ul>
   `,

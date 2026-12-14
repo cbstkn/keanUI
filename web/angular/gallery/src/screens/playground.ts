@@ -1,7 +1,7 @@
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { KeanuCopyFeedback, KeanuDialogActions, KeanuDialogClose, KeanuDialogContent, KeanuDialogTitle, KeanuPageHeader, KeanuSheets } from '@keanui/ui';
+import { KeanuButton, KeanuCopyFeedback, KeanuDialogActions, KeanuDialogClose, KeanuDialogContent, KeanuDialogTitle, KeanuPageHeader, KeanuSheets } from '@keanui/ui';
 import { map } from 'rxjs';
 
 import { lookName } from '../look';
@@ -13,13 +13,13 @@ import { PlaygroundState } from '../playground/state';
 /** The controls in a sheet: on a phone, a bottom sheet over the preview, which changes behind it. */
 @Component({
   selector: 'gallery-controls-sheet',
-  imports: [KeanuDialogTitle, KeanuDialogContent, KeanuDialogActions, KeanuDialogClose, PlaygroundControls],
+  imports: [KeanuButton, KeanuDialogTitle, KeanuDialogContent, KeanuDialogActions, KeanuDialogClose, PlaygroundControls],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h2 keanuDialogTitle i18n="@@gallery.playground.options">Options</h2>
-    <div keanuDialogContent><gallery-controls /></div>
-    <div keanuDialogActions>
-      <button type="button" class="keanu-button keanu-button-primary" [keanuDialogClose]="true" i18n="@@gallery.playground.done">Done</button>
+    <h2 kDialogTitle i18n="@@gallery.playground.options">Options</h2>
+    <div kDialogContent><gallery-controls /></div>
+    <div kDialogActions>
+      <button type="button" kButton variant="primary" [kDialogClose]="true" i18n="@@gallery.playground.done">Done</button>
     </div>
   `,
 })
@@ -35,10 +35,10 @@ class ControlsSheet {
  */
 @Component({
   selector: 'gallery-playground',
-  imports: [KeanuCopyFeedback, KeanuPageHeader, PlaygroundControls, PlaygroundPreview],
+  imports: [KeanuButton, KeanuCopyFeedback, KeanuPageHeader, PlaygroundControls, PlaygroundPreview],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <keanu-page-header
+    <div kPageHeader
       data-first-view="status"
       title="Playground"
       i18n-title="@@gallery.playground.heading"
@@ -49,14 +49,14 @@ class ControlsSheet {
       @if (phone()) {
         <button
           type="button"
-          class="keanu-button keanu-button-primary"
+          kButton variant="primary"
           data-first-view="action"
           data-gallery-open="controls"
           (click)="openControls()"
           i18n="@@gallery.playground.options"
         >Options</button>
       }
-    </keanu-page-header>
+    </div>
     <div class="gallery-playground">
       @if (!phone()) {
         <section class="gallery-playground-controls" aria-labelledby="options-heading">
@@ -75,15 +75,14 @@ class ControlsSheet {
           <h2 id="code-heading" i18n="@@gallery.playground.code">Code</h2>
           <pre><code>{{ state.code() }}</code></pre>
           <p class="gallery-copy">
-            <keanu-copy-feedback
+            <span kCopyFeedback
               [value]="state.code()"
               label="Copy the code"
               i18n-label="@@gallery.playground.copy"
               copiedMessage="Code copied"
               i18n-copiedMessage="@@gallery.playground.copied"
               manualMessage="Select the code and copy it."
-              i18n-manualMessage="@@gallery.playground.manual"
-            />
+              i18n-manualMessage="@@gallery.playground.manual"></span>
           </p>
         </section>
       </div>

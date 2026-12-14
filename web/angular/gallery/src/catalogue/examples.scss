@@ -41,13 +41,13 @@ main.gallery-example {
     inline-size: 100%;
   }
 
-  :is(keanu-page-header, keanu-notice, keanu-empty-state, keanu-pager, .gallery-stack, .gallery-form, .gallery-tabs, .gallery-fold) {
+  :is(.keanu-page-header, .keanu-notice, .keanu-empty-state, .keanu-pager, .gallery-stack, .gallery-form, .gallery-tabs, .gallery-fold) {
     justify-self: stretch;
     inline-size: 100%;
     margin-inline: auto;
   }
 
-  .gallery-row > keanu-icon {
+  .gallery-row > .keanu-icon-host {
     font-size: var(--keanu-font-size-section);
   }
 

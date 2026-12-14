@@ -1,7 +1,7 @@
 import { bindings } from './bindings.mjs';
 import { components } from './components.mjs';
 import data from './data.mjs';
-import { canDisable } from './example.mjs';
+import { angularFiles, canDisable } from './example.mjs';
 import { glyph } from './icons.mjs';
 import { copy } from './messages.mjs';
 import { icon } from './tiles.mjs';
@@ -128,7 +128,7 @@ function instructions(state, code) {
     const goal = task ? tasks[task][Number(state.lang === 'en')] : '';
     const variant = Object.entries(options).map(([key, value]) => key + '=' + value).join(', ');
     const recipe = bindings[id].recipe;
-    return [i + 1 + '. ' + id, goal, role && JSON.stringify(role), variant,
+    return [i + 1 + '. ' + id, framework === 'angular' && bindings[id].angular, goal, role && JSON.stringify(role), variant,
       recipe && framework !== 'html' && 'recipes.' + recipe,
       code[i] ? t(...bindings[id].host) : htmlNote(id, t)].filter(Boolean).join(' · ');
   });
@@ -142,6 +142,8 @@ function instructions(state, code) {
       framework + t('.code in web/catalogue/dist/guide.json. Carica lo stile globale una sola volta.', '.code in web/catalogue/dist/guide.json. Load global styles once.'),
     t('Mantieni ogni ruolo separato. I testi tra virgolette sono etichette. Evita di duplicare i controlli già inclusi nelle pagine.',
       'Keep each role separate. Quoted text is a label. Avoid duplicating controls already included in pages.'),
+    framework === 'angular' && t('Usa i file html e ts in adapters.angular.files per ogni esempio. Conserva gli import Keanu e usa gli attributi kButton e kTable.',
+      'Use the html and ts files in adapters.angular.files for each example. Keep the Keanu imports and use kButton and kTable attributes.'),
     framework === 'html' && t('Usa solo i tag documentati. Segnala le lacune HTML e includi elements.css ed elements.mjs una sola volta.',
       'Use only documented tags. Flag HTML gaps and include elements.css and elements.mjs once.'),
     rows.some(row => row.id === 'table') && t('Filtra localmente solo dati completi. Per pagine remote mantieni ricerca e totale sul server.',
@@ -171,6 +173,10 @@ export function listView({state, url, codeFor}) {
   const recipe = bindings[current.id].recipe;
   const available = code.filter(Boolean).length;
   const output = use === 'code' ? code[selected] : instructions(state, code);
+  const files = use === 'code' && framework === 'angular' && angularFiles(output);
+  const copyButton = (id, name = '') => `<button type="button" class="list-copy" id="${id}" aria-controls="${id.replace('copy', 'output')}"
+    aria-label="${t('Copia', 'Copy')}${name && ' ' + name}">${icon('copy')}${t('Copia', 'Copy')}</button>`;
+  const block = (text, id = 'list-output') => `<pre id="${id}" tabindex="0">${escape(text)}</pre>`;
   return header + `<div class="list-work">
     <section aria-label="${t('Componenti scelti', 'Selected components')}">
       ${tasksMenu}
@@ -200,10 +206,13 @@ export function listView({state, url, codeFor}) {
       </div>
       <p id="list-coverage" role="status">${available} / ${rows.length} ${t('esempi disponibili per', 'examples available for')} ${labels[framework]}</p>
       <div class="list-line"><h2>${use === 'code' ? (selected + 1) + ' · ' + name(current.id) : t('Istruzioni per l’AI', 'AI instructions')}</h2>
-        ${output ? `<button type="button" id="list-copy">${icon('copy')}${t('Copia', 'Copy')}</button>` : ''}</div>
+        ${output && !files ? copyButton('list-copy') : ''}</div>
       ${use === 'code' && output ? `<p>${framework === 'html' ? t('Carica elements.css ed elements.mjs una sola volta.', 'Load elements.css and elements.mjs once.')
         : t(...bindings[current.id].host)}</p>` : ''}
-      ${output ? `<pre id="list-output" tabindex="0">${escape(output)}</pre>`
+      ${files ? `<div class="list-line"><strong>Angular · example.html</strong>${copyButton('list-copy', 'example.html')}</div>
+        ${block(files.html)}
+        <div class="list-line"><strong>Angular · example.ts</strong>${copyButton('list-copy-ts', 'example.ts')}</div>
+        ${block(files.ts, 'list-output-ts')}` : output ? block(output)
         : `<p class="list-gap">${htmlNote(current.id, t)}</p>`}
       ${use === 'code' && framework !== 'html' ? `<div class="list-line"><a href="${url('setup', {...current.options, recipe: 'install'})}">${t('Configurazione', 'Setup')}</a>
         ${recipe ? `<a href="${url('setup', {...current.options, recipe})}">${t(...copy[recipe])}${icon('arrow-forward')}</a>` : ''}</div>` : ''}
@@ -262,14 +271,14 @@ export function bindList({state, url, codeFor, refresh, notify}) {
       focus(rows.length ? `[data-list-row]:nth-child(${Math.min(i + 1, rows.length)}) [data-remove]` : 'summary');
     };
   });
-  const button = root.querySelector('#list-copy');
-  if (button) button.onclick = async () => {
+  for (const button of root.querySelectorAll('.list-copy')) button.onclick = async () => {
+    const target = root.querySelector('#' + button.getAttribute('aria-controls'));
     try {
-      await navigator.clipboard.writeText(output.textContent);
+      await navigator.clipboard.writeText(target.textContent);
       notify(t(...copy.done));
     } catch {
-      output.focus();
-      window.getSelection().selectAllChildren(output);
+      target.focus();
+      window.getSelection().selectAllChildren(target);
       notify(t(...copy.manual));
     }
   };

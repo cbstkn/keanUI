@@ -21,7 +21,7 @@ export function exampleUrl(id, state) {
 function disable(code, id, framework) {
   if (framework === 'html') return code.replace(/<keanu-web-[\w-]+/, '$& disabled');
   if (Object.hasOwn(inputs, id)) {
-    const tag = framework === 'angular' ? 'keanu-' + id : names[id];
+    const tag = framework === 'angular' ? 'div k' + names[id] : names[id];
     return code.replace('<' + tag + ' ', '<' + tag + ' disabled ');
   }
   if (id === 'segmented-control') {
@@ -30,7 +30,7 @@ function disable(code, id, framework) {
       : code.replace('<SegmentedControl ', '<SegmentedControl disabled ');
   }
   if (id === 'password-field') {
-    code = code.replace('<keanu-password-field ', '<keanu-password-field [disabled]="true" ')
+    code = code.replace('<span kPasswordField ', '<span kPasswordField [disabled]="true" ')
       .replace('<PasswordField ', '<PasswordField disabled ');
   }
   return code.replace(/<(?:[bB]utton|input|textarea|select)\b/g, '$& disabled');
@@ -52,4 +52,16 @@ export function configuredExample(item, state) {
       .replace('setCollapsed] = useState(false)', 'setCollapsed] = useState(true)');
   }
   return code;
+}
+
+// Split only the single, literal template used by our generated examples and recipes.
+// The complete inline source remains available to older guide clients.
+export function angularFiles(source) {
+  if (!source?.includes('@Component({')) return null;
+  const templates = [...source.matchAll(/^  template: (`[^`]*`|'[^'\n]*')(?=,?\n)/gm)];
+  if (templates.length !== 1) return null;
+  const [property, literal] = templates[0];
+  const html = literal.slice(1, -1).replace(/^    /gm, '').trim();
+  if (!html || html.includes('${')) return null;
+  return {html, ts: source.replace(property, "  templateUrl: './example.html'")};
 }

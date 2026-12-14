@@ -60,13 +60,13 @@ function homeState(parameter, name) {
       const url = new URL(page.url());
       url.searchParams.set(parameter, name);
       await page.goto(url.href);
-      const panel = page.locator('keanu-home-panel');
+      const panel = page.locator('[kHomePanel]');
       if (parameter === 'panel' && name === 'busy') {
         await panel.locator('[data-part=rooms] button').first().click();
       }
       const root = dialog
         ? page.locator('[role=alertdialog]:has([data-part=cancel])')
-        : page.locator(`keanu-home-panel[data-keanu-state="${parameter === 'panel' ? name : 'ready'}"]`);
+        : page.locator(`[kHomePanel][data-keanu-state="${parameter === 'panel' ? name : 'ready'}"]`);
       await root.waitFor();
       await settle(page);
       return root;

@@ -17,8 +17,10 @@ Read `AGENTS.md` and package READMEs. Run `pnpm install --frozen-lockfile` at th
 
 | Framework | Entry point | Application defaults | Button |
 |---|---|---|---|
-| Angular | `@keanui/ui` | `provideKeanuUi({})` in providers | Import `KeanuButton`, use `button[keanuButton]` |
+| Angular | `@keanui/ui` | `provideKeanuUi({})` in providers | Import `KeanuButton`, use `button[kButton]` |
 | React | `@keanui/ui-react` | Wrap the tree in `UiProvider` | Import `Button` |
+
+For Angular, read `components[id].adapters.angular.files.html` and `.files.ts` together. Save them as `example.html` and `example.ts` or adapt `templateUrl` to your file names. The `code` field still contains the complete inline example. Check the actual host and imports. Use `<button type="button" kButton variant="primary" icon="add">New project</button>` for a primary action. Other variants are `secondary` (default), `plain` and `danger`. Use `<div kTable …></div>` around `<ng-template kCell="status" let-row>…</ng-template>` and selection actions marked `kTableActions`. The responsive component builds its own table. Keep legacy selectors when editing an existing template that depends on them. Pure HTML uses `adapters.html` where available.
 
 ## Select by intent
 
@@ -40,14 +42,14 @@ Open `#inputs` to try the 13 interactive controls together. Use `#overview?group
 
 - Use `Select` for one known value, `Combobox` for local search and optional creation, `Multiselect` for a set of known values and `TagInput` for free entry. Keep option IDs stable and translate labels.
 - Use `NumberInput` for precise entry, `Slider` for one bounded number and `RangeSlider` for a pair. Keep `OtpInput` values as digit strings. Use `DatePicker`, `DateRangePicker` and `TimePicker` for calendar dates, a date pair and local time. `Toggle` takes a boolean and `ToggleGroup` takes an array even in single-selection mode.
-- Check `web/core/ui-inputs/README.md` for value shapes. Angular uses `<keanu-select label="Project" [config]="config" [(value)]="project" />` with `KeanuSelect` and `config = { options }`. React uses `<Select label="Project" options={options} value={project} onValueChange={setProject} />` under `UiProvider`. HTML uses `keanu-web-select` with JSON `config` and a bubbling `change` carrying the value in `event.detail`.
+- Check `web/core/ui-inputs/README.md` for value shapes. Angular uses `<div kSelect label="Project" [config]="config" [(value)]="project"></div>` with `KeanuSelect` and `config = { options }`. React uses `<Select label="Project" options={options} value={project} onValueChange={setProject} />` under `UiProvider`. HTML uses `keanu-web-select` with JSON `config` and a bubbling `change` carrying the value in `event.detail`.
 
 ## Start with the smallest API
 
 Use the native control or ready component for simple content. For interactions read `web/controllers.md` and the checked examples in `web/catalogue/site/recipes.mjs`. Mount a controller at the feature owner. Keep its configuration stable, change data through its methods and let the framework unsubscribe on teardown.
 
 - React uses hooks such as `useDataTable`, `useFilters`, `useAutocomplete`, `useUpload`, `usePreferences`, `useTheme`, `useHotkeys` and `useDragDrop`. For Angular replace the prefix with `inject` and call in an injection context. Read reactive state as a signal in Angular. Supply application data, validation, accessible labels and callbacks. Pass abort signals to network operations.
-- For forms use React Hook Form through `useForm` and `useSegmentedField`, or Angular Reactive Forms and `[keanuField]`. Check blur, submit, reset, disabled state, error association and server validation.
+- For forms use React Hook Form through `useForm` and `useSegmentedField`, or Angular Reactive Forms and `[kField]`. Check blur, submit, reset, disabled state, error association and server validation.
 - For HTML copy `elements.css` and `elements.mjs` from the optional Web Components build. Check `web/elements/README.md` for available tags and events. Use native form controls in the light DOM. The connected assistant needs its own adapter.
 
 ## Choose a visual direction
@@ -80,7 +82,7 @@ Keep the primary task first. Project an optional child in Angular or pass childr
 
 Start from the assistant's built-in Card and Button composition. Compare the same conversation at `#assistant?mode=compare&style=quiet&against=lucid`. Set style and theme on the document so the composer, actions and supporting panels share the application's design tokens. Keep the assistant's own controls when changing the look.
 
-For related content outside the assistant, import `KeanuCard` and `KeanuButton` in Angular or `Card` and `Button` in React. Use `<div keanuCard surface="raised">` or `<Card surface="raised">` around a heading, details and a real button. Use `panel` for the default surface or `glass` for translucency. Choose `padding="none"` when the content supplies its own spacing. See `components.card` in the guide.
+For related content outside the assistant, import `KeanuCard` and `KeanuButton` in Angular or `Card` and `Button` in React. Use `<div kCard surface="raised">` or `<Card surface="raised">` around a heading, details and a real button. Use `panel` for the default surface or `glass` for translucency. Choose `padding="none"` when the content supplies its own spacing. See `components.card` in the guide.
 
 For a connected chat, configure a stable thread and AG-UI base URL. React imports `useAssistant` and `Assistant` from `@keanui/agent-ui-react` under `UiProvider`. Angular imports `provideAssistant` and `KeanuAgentAssistant` from `@keanui/agent-ui`.
 
@@ -89,7 +91,7 @@ const assistant = useAssistant({ endpoint: '/api', threadId, branching: true });
 return <Assistant controller={assistant} />;
 ```
 
-In Angular set `providers: [provideAssistant({ endpoint: '/api', threadId: 'demo', branching: true })]` and render `<keanu-agent-assistant />`. Use a real application thread ID per conversation. Load both UI and agent styles. The HTTP transport consumes ordered AG-UI events over SSE and resumes by sequence as defined in `contracts/agent-stream`. Supply a custom transport for other protocols. Keep model credentials on the server. Provide an upload adapter for attachments and protected storage through `onHistory` and `initial`. After restoring a live thread call `attach()`. Test a dropped connection, explicit stop and a failed run separately.
+In Angular set `providers: [provideAssistant({ endpoint: '/api', threadId: 'demo', branching: true })]` and render `<div kAgentAssistant></div>`. Use a real application thread ID per conversation. Load both UI and agent styles. The HTTP transport consumes ordered AG-UI events over SSE and resumes by sequence as defined in `contracts/agent-stream`. Supply a custom transport for other protocols. Keep model credentials on the server. Provide an upload adapter for attachments and protected storage through `onHistory` and `initial`. After restoring a live thread call `attach()`. Test a dropped connection, explicit stop and a failed run separately.
 
 For host-controlled presentation use `KeanuAssistant` or `Assistant` from the base UI packages. Choose `inline` for one task, `chat` for dialogue, `workbench` for evidence, `sidecar` alongside a record or `floating` for occasional help. Wire send, stop, source and decision events. Handle edits, branches and feedback with Angular `(action)` or React `onAction`. The host owns history and transport. Check `@keanui/agent-ui` and `@keanui/agent-ui-react` exports separately.
 

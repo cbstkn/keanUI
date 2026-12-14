@@ -14,14 +14,13 @@ const OTHER = 'c3d9e2b1-7a64-4f08-b5e1-92a07c4d6f3e';
   imports: [KeanuDatePipe, KeanuPageHeader, KeanuReferencePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <keanu-page-header
+    <div kPageHeader
       data-first-view="status"
       title="Formats"
       i18n-title="@@gallery.formats.heading"
       [context]="lookName"
       description="Dates in the language of the page, and references without internal identifiers."
-      i18n-description="@@gallery.formats.description"
-    />
+      i18n-description="@@gallery.formats.description"></div>
     <section class="gallery-section" aria-labelledby="dates-heading">
       <h2 id="dates-heading" i18n="@@gallery.formats.dates">Dates</h2>
       <dl class="gallery-terms" data-first-view="status">

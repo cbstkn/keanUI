@@ -17,17 +17,17 @@ import { HomeUiScreen } from '../screens/home-ui/home-ui';
       <section class="gallery-example-content">
         @switch (pattern) {
           @case ('suggestions') {
-            <keanu-agent-suggestions [items]="questions" (chosen)="selection.set($event)" />
+            <div kAgentSuggestions [items]="questions" (chosen)="selection.set($event)"></div>
             @if (selection(); as question) {
               <output>{{ question }} · {{ answer }}</output>
             }
           }
           @case ('reasoning') {
-            <keanu-agent-reasoning [part]="part" />
+            <div kAgentReasoning [part]="part"></div>
             <p>{{ answer }}</p>
           }
           @case ('link-dialog') {
-            <keanu-agent-markdown [text]="markdown" />
+            <div kAgentMarkdown [text]="markdown"></div>
           }
           @default {
             <gallery-home-ui />

@@ -9,18 +9,17 @@ import { LOOK, lookName } from '../look';
   imports: [KeanuPageHeader, KeanuPager],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <keanu-page-header
+    <div kPageHeader
       data-first-view="status"
       title="Pager"
       i18n-title="@@gallery.pager.heading"
       [context]="lookName"
       description="Under a list: the range, the results per page and the page. On a phone, two rows."
-      i18n-description="@@gallery.pager.description"
-    />
+      i18n-description="@@gallery.pager.description"></div>
     <div class="gallery-pagers" data-gallery="pagers">
       <section class="gallery-section" aria-labelledby="first-heading">
         <h2 id="first-heading" #first tabindex="-1" i18n="@@gallery.pager.first">First page</h2>
-        <keanu-pager
+        <div kPager
           data-first-view="action"
           label="Pages of the first example"
           i18n-label="@@gallery.pager.firstLabel"
@@ -28,58 +27,53 @@ import { LOOK, lookName } from '../look';
           [(size)]="firstSize"
           [total]="95"
           [sizes]="[10, 25, 50]"
-          [top]="first"
-        />
+          [top]="first"></div>
       </section>
       <section class="gallery-section" aria-labelledby="middle-heading">
         <h2 id="middle-heading" #middle tabindex="-1" i18n="@@gallery.pager.middle">A middle page</h2>
-        <keanu-pager
+        <div kPager
           label="Pages of the second example"
           i18n-label="@@gallery.pager.middleLabel"
           [(page)]="middlePage"
           [(size)]="middleSize"
           [total]="95"
           [sizes]="[10, 25, 50]"
-          [top]="middle"
-        />
+          [top]="middle"></div>
       </section>
       <section class="gallery-section" aria-labelledby="last-heading">
         <h2 id="last-heading" #last tabindex="-1" i18n="@@gallery.pager.last">Last page</h2>
-        <keanu-pager
+        <div kPager
           label="Pages of the third example"
           i18n-label="@@gallery.pager.lastLabel"
           [(page)]="lastPage"
           [(size)]="lastSize"
           [total]="95"
           [sizes]="[10, 25, 50]"
-          [top]="last"
-        />
+          [top]="last"></div>
       </section>
     </div>
     <section class="gallery-section" aria-labelledby="many-heading">
       <h2 id="many-heading" #many tabindex="-1" i18n="@@gallery.pager.many">Many pages</h2>
       <p class="gallery-note" i18n="@@gallery.pager.many.note">Past a hundred pages the page is typed, not chosen from a list.</p>
-      <keanu-pager
+      <div kPager
         label="Pages of the fourth example"
         i18n-label="@@gallery.pager.manyLabel"
         [(page)]="manyPage"
         [(size)]="manySize"
         [total]="2400"
-        [top]="many"
-      />
+        [top]="many"></div>
     </section>
     <section class="gallery-section" aria-labelledby="one-heading">
       <h2 id="one-heading" #one tabindex="-1" i18n="@@gallery.pager.one">One page</h2>
       <p class="gallery-note" i18n="@@gallery.pager.one.note">Seven results fit on the smallest page: the pager stays hidden.</p>
-      <keanu-pager
+      <div kPager
         label="Pages of the fifth example"
         i18n-label="@@gallery.pager.oneLabel"
         [(page)]="onePage"
         [(size)]="oneSize"
         [total]="7"
         [sizes]="[10, 25, 50]"
-        [top]="one"
-      />
+        [top]="one"></div>
     </section>
   `,
 })

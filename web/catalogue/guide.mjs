@@ -1,4 +1,5 @@
 import { components, setup } from './components.mjs';
+import { angularFiles } from './site/example.mjs';
 import { bindings } from './site/bindings.mjs';
 import { guidance, tags } from './site/guidance.mjs';
 import { recipes } from './site/recipes.mjs';
@@ -20,6 +21,9 @@ export function buildGuide(manifest) {
         binding: binding[framework], code: example[framework], preview: '#' + id + '?framework=' + framework,
       };
     }
+    adapters.angular.files = angularFiles(example.angular);
+    if (binding.angularAliases) adapters.angular.aliases = binding.angularAliases;
+    if (id === 'button') adapters.angular.variant = { values: ['secondary', 'primary', 'plain', 'danger'], default: 'secondary' };
     const tag = tags[id];
     if (tag) adapters.html = {binding:'keanu-web-' + tag, code:html[tag], demo:'elements/'};
     return [id, {

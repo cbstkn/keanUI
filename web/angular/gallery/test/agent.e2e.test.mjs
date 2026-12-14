@@ -64,7 +64,7 @@ for (const streaming of [false, true]) {
       const found = await corpus.evaluate(
         (root, [elements, attributes]) => {
           const foreign = [];
-          for (const markdown of root.querySelectorAll('keanu-agent-markdown')) {
+          for (const markdown of root.querySelectorAll('.keanu-agent-markdown')) {
             for (const element of markdown.querySelectorAll('*')) {
               const name = element.closest('[data-attack]')?.getAttribute('data-attack');
               if (!elements.includes(element.localName)) foreign.push(`${name}: <${element.localName}>`);

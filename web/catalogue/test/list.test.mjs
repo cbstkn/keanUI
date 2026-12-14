@@ -211,3 +211,32 @@ test('a task creates editable rows, new-page instructions and a safe manual copy
   assert.equal(await page.evaluate(() => window.getSelection().toString()), await page.locator('#list-output').textContent());
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320));
 });
+
+test('the Angular list copies the configured template and the matching component separately', async t => {
+  const page = await openList(t, '#list?framework=angular&lang=en');
+  await page.evaluate(async () => {
+    const { addToList } = await import('./list.mjs');
+    addToList('button', {disabled: 'true'});
+  });
+  await page.reload();
+  for (const [lang, verb] of [['en', 'Copy'], ['it', 'Copia']]) {
+    await page.goto('https://catalogue.test/#list?framework=angular&lang=' + lang);
+    const copyFile = async name => {
+      const button = page.getByRole('button', { name: verb + ' ' + name });
+      assert.equal(await button.count(), 1);
+      await button.press('Enter');
+      return page.evaluate(() => window.copied);
+    };
+    const html = await copyFile('example.html');
+    assert.match(html, /<button [^>]*disabled[^>]*kButton[^>]*variant="primary"/);
+    assert.doesNotMatch(html, /@Component|keanu-web-/);
+    const ts = await copyFile('example.ts');
+    assert.match(ts, /templateUrl: '\.\/example\.html'/);
+    assert.match(ts, /imports: \[KeanuButton\]/);
+    assert.doesNotMatch(ts, /<button/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320));
+  }
+  await page.locator('#list-use').selectOption('new');
+  await page.locator('#list-copy').click();
+  assert.match(await page.evaluate(() => window.copied), /kButton/);
+});

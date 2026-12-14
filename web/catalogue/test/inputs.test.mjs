@@ -16,7 +16,7 @@ test('each Inputs control leads to its own working example in both adapters', ()
     assert.equal(availability(group, name, entry), 'shared', name);
     assert.ok(MANIFEST.some(row => row.name === id));
     const example = components.find(row => row.id === id);
-    assert.ok(example?.angular.includes('<keanu-' + id), id);
+    assert.ok(example?.angular.includes('<div k' + id.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join('')), id);
     assert.ok(example.react.includes('onValueChange'), id);
   }
 });

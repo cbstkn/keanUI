@@ -43,19 +43,18 @@ const TILES: readonly { label: string; value: number; format?: KpiFormat; delta?
   imports: [KeanuKpi, KeanuPageHeader, KeanuStatusChip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <keanu-page-header
+    <div kPageHeader
       data-first-view="status"
       title="Status chip"
       i18n-title="@@gallery.status.heading"
       [context]="lookName"
       description="A status as a short label: the words tell the states apart, the colour helps."
-      i18n-description="@@gallery.status.description"
-    />
+      i18n-description="@@gallery.status.description"></div>
     <section class="gallery-section" aria-labelledby="tones-heading">
       <h2 id="tones-heading" i18n="@@gallery.status.tones">Every tone</h2>
       <ul class="gallery-choices" data-first-view="status">
         @for (chip of chips; track chip.tone) {
-          <li><keanu-status-chip [tone]="chip.tone">{{ chip.label }}</keanu-status-chip></li>
+          <li><span kStatusChip [tone]="chip.tone">{{ chip.label }}</span></li>
         }
       </ul>
     </section>
@@ -65,7 +64,7 @@ const TILES: readonly { label: string; value: number; format?: KpiFormat; delta?
         @for (chip of chips; track chip.tone) {
           <li>
             <span class="gallery-row-name">{{ chip.name }}</span>
-            <keanu-status-chip [tone]="chip.tone">{{ chip.label }}</keanu-status-chip>
+            <span kStatusChip [tone]="chip.tone">{{ chip.label }}</span>
           </li>
         }
       </ul>
@@ -74,7 +73,7 @@ const TILES: readonly { label: string; value: number; format?: KpiFormat; delta?
       <h2 id="kpi-heading" i18n="@@gallery.kpi.heading">Figures</h2>
       <div class="keanu-tile-grid" data-gallery="kpi">
         @for (tile of tiles; track tile.label) {
-          <keanu-kpi
+          <div kKpi
             [label]="tile.label"
             [value]="tile.value"
             [format]="tile.format ?? 'number'"
@@ -82,8 +81,7 @@ const TILES: readonly { label: string; value: number; format?: KpiFormat; delta?
             period="on last month"
             i18n-period="@@gallery.kpi.period"
             [series]="tile.series ?? []"
-            [state]="tile.state ?? 'ready'"
-          />
+            [state]="tile.state ?? 'ready'"></div>
         }
       </div>
     </section>

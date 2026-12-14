@@ -18,7 +18,7 @@
   .list-tasks summary {min-height:50px; cursor:pointer; padding-inline:12px}
   .list-tasks summary::-webkit-details-marker {display:none}
   .list-tasks[open] summary .symbol {transform:rotate(180deg)}
-  .list-tasks button, .list-line button:not(#list-copy) {
+  .list-tasks button, .list-line button:not(.list-copy) {
     background:transparent;
     border:0;
     border-radius:6px;
@@ -59,9 +59,9 @@
   #list-coverage {margin:10px 0 16px; padding-bottom:14px; border-bottom:1px solid var(--line)}
   .list-panel .list-line {gap:8px; margin-block:8px; flex-wrap:wrap}
   .list-panel h2 {font-size:20px; overflow-wrap:anywhere}
-  #list-copy {background:var(--solid); color:var(--on-solid); padding-inline:14px; border:0; border-radius:7px}
-  #list-copy:hover {background:color-mix(in srgb, var(--solid) 88%, var(--text))}
-  #list-output {
+  .list-copy {min-height:44px; background:var(--solid); color:var(--on-solid); padding-inline:14px; border:0; border-radius:7px}
+  .list-copy:hover {background:color-mix(in srgb, var(--solid) 88%, var(--text))}
+  .list-panel pre {
     margin-top:14px;
     padding:16px;
     background:var(--soft);
@@ -84,6 +84,6 @@
     [data-list-row] {padding-inline:9px}
     .list-line {gap:4px}
     .list-controls {gap:8px}
-    #list-output {padding:12px}
+    .list-panel pre {padding:12px}
   }
 }

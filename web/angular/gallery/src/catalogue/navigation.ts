@@ -15,23 +15,23 @@ const items = SIDEBAR.flatMap((section) => section.items);
   host: { class: 'keanu-workspace' },
   template: `
     @if (view.sidebar) {
-      <details class="keanu-workspace-menu" keanuPhoneFold>
-        <summary><keanu-icon name="menu" /><span i18n="@@gallery.layout.sidebar.work">Work</span><keanu-icon name="chevron-down" /></summary>
-        <keanu-sidebar label="Main" i18n-label="@@gallery.layout.sidebar.label" [sections]="sidebar"
-          [current]="current()" [(collapsed)]="collapsed" (navigate)="navigate($event)" />
+      <details class="keanu-workspace-menu" kPhoneFold>
+        <summary><span kIcon name="menu"></span><span i18n="@@gallery.layout.sidebar.work">Work</span><span kIcon name="chevron-down"></span></summary>
+        <div kSidebar label="Main" i18n-label="@@gallery.layout.sidebar.label" [sections]="sidebar"
+          [current]="current()" [(collapsed)]="collapsed" (navigate)="navigate($event)"></div>
       </details>
     }
     <div class="keanu-workspace-body">
-      <keanu-page-header [title]="item()?.label ?? text.projects" [context]="text.projectsContext"
+      <div kPageHeader [title]="item()?.label ?? text.projects" [context]="text.projectsContext"
         [description]="current() === 'projects' ? text.projectsDescription : ''" [layout]="view.layout" [icons]="view.icons" [phoneDetails]="view.details">
         @if (current() === 'projects') {
-          <button type="button" keanuButton icon="filter" [attr.aria-expanded]="panel() === 'filter'" (click)="toggle('filter')">
+          <button type="button" kButton icon="filter" [attr.aria-expanded]="panel() === 'filter'" (click)="toggle('filter')">
             {{ text.filters }}{{ filter() ? ' · 1' : '' }}
           </button>
-          <button #add type="button" keanuButton class="keanu-button-primary" icon="add"
+          <button #add type="button" kButton variant="primary" icon="add"
             [attr.aria-expanded]="panel() === 'create'" (click)="toggle('create')">{{ text.newProject }}</button>
         }
-      </keanu-page-header>
+      </div>
       @if (panel() === 'filter') {
         <label class="keanu-field gallery-workspace-tools">
           <span class="keanu-field-label" i18n="@@gallery.layout.state">State</span>
@@ -48,8 +48,8 @@ const items = SIDEBAR.flatMap((section) => section.items);
             <span class="keanu-field-label" i18n="@@gallery.lists.name">Name of the project</span>
             <input #name class="keanu-input" required pattern=".*\\S.*" maxlength="64" autocomplete="off" />
           </label>
-          <button type="button" class="keanu-button" (click)="closeForm()" i18n="@@gallery.cancel">Cancel</button>
-          <button type="submit" class="keanu-button keanu-button-primary">{{ text.addProject }}</button>
+          <button type="button" kButton (click)="closeForm()" i18n="@@gallery.cancel">Cancel</button>
+          <button type="submit" kButton variant="primary">{{ text.addProject }}</button>
         </form>
       }
       @if (current() === 'settings') {
@@ -64,10 +64,10 @@ const items = SIDEBAR.flatMap((section) => section.items);
               @if (current() === 'projects' && cover(row.reference); as image) {
                 <img class="keanu-record-cover" [src]="image" alt="" />
               } @else {
-                <keanu-icon [name]="item()?.icon ?? 'document'" />
+                <span kIcon [name]="item()?.icon ?? 'document'"></span>
               }
               <div><strong>{{ row.name }}</strong><small>{{ row.reference }}</small></div>
-              <keanu-status-chip [tone]="row.tone">{{ states[row.tone] }}</keanu-status-chip>
+              <span kStatusChip [tone]="row.tone">{{ states[row.tone] }}</span>
             </li>
           }
         </ul>

@@ -83,16 +83,16 @@ function sheet(method, title, content, options = '') {
   const config = options ? `, { ${options} }` : '';
   const args = method === 'open' ? '' : ', null';
   return {
-    angular: angular('KeanuDialogHeader, KeanuDialogTitle, KeanuDialogContent',
-      `<button type="button" class="keanu-button"
+    angular: angular('KeanuButton, KeanuDialogHeader, KeanuDialogTitle, KeanuDialogContent',
+      `<button type="button" kButton
   (click)="sheets.${method}(panel${args}${config})">
   ${title}
 </button>
 <ng-template #panel>
-  <header keanuDialogHeader>
-    <h2 keanuDialogTitle>${title}</h2>
+  <header kDialogHeader>
+    <h2 kDialogTitle>${title}</h2>
   </header>
-  <div keanuDialogContent>${content}</div>
+  <div kDialogContent>${content}</div>
 </ng-template>`, 'readonly sheets = inject(KeanuSheets);', 'KeanuSheets'),
     react: react('DialogHeader, DialogTitle, DialogContent, useSheets',
       `<button type="button" className="keanu-button"
@@ -268,15 +268,15 @@ export function courtesyExample(framework, status = '404') {
   const collection = status === '404' || status === 'offline';
   const support = status === '500';
   const extra = collection ? 'Carousel' : support ? 'SupportCode' : '';
-  const angularChild = collection ? '<keanu-carousel label="Projects" [slides]="slides" />'
-    : support ? '<keanu-support-code code="ST-4827" />' : '';
+  const angularChild = collection ? '<div kCarousel label="Projects" [slides]="slides"></div>'
+    : support ? '<span kSupportCode code="ST-4827"></span>' : '';
   const reactChild = collection ? '<Carousel label="Projects" slides={slides} />'
     : support ? '<SupportCode code="ST-4827" />' : '';
   return framework === 'angular'
     ? angular(collection ? 'KeanuCourtesyPage, KeanuCarousel' : support ? 'KeanuCourtesyPage, KeanuSupportCode' : 'KeanuCourtesyPage',
-      `<keanu-courtesy-page [copy]="copy" [status]="${value}" (action)="recover()">
+      `<div kCourtesyPage [copy]="copy" [status]="${value}" (action)="recover()">
   ${angularChild}
-</keanu-courtesy-page>`,
+</div>`,
       `readonly copy = ${copy};
 ${collection ? 'readonly slides = ' + slides + ';\n' : ''}recover() { ${command}; }`)
     : react('CourtesyPage' + (extra ? ', ' + extra : ''),
@@ -300,7 +300,7 @@ function inputExample(id, it, en) {
   return {
     id, group:'forms', it, en,
     angular: angular('Keanu' + name,
-      `<keanu-${id} label="${label}" name="${id}" [config]="config" [(value)]="value" />`,
+      `<div k${name} label="${label}" name="${id}" [config]="config" [(value)]="value"></div>`,
       `value: ${type} = ${initial};\nreadonly config = ${options} as const;`),
     react: react(name, `<${name} label="${label}" name="${id}" {...config} value={value} onValueChange={setValue} />`,
       `const [value, setValue] = useState<${type}>(${initial});\nconst config = ${options} as const;`),
@@ -326,10 +326,10 @@ export const components = [
     id: 'login-page', group: 'pages',
     it: ['Pagina di accesso', 'Accedi con nome utente e password. Nella demo usa solo dati inventati.'],
     en: ['Login page', 'Sign in with a username and password. Use only fictional credentials in the demo.'],
-    angular: angular('KeanuLoginPage, KeanuCarousel', `<keanu-login-page [copy]="copy" [busy]="busy()" [error]="error()"
+    angular: angular('KeanuLoginPage, KeanuCarousel', `<div kLoginPage [copy]="copy" [busy]="busy()" [error]="error()"
   (signIn)="submit($event)">
-  <keanu-carousel layout="poster" label="Projects" [slides]="slides" />
-</keanu-login-page>`, `readonly copy = ${loginCopy};
+  <div kCarousel layout="poster" label="Projects" [slides]="slides"></div>
+</div>`, `readonly copy = ${loginCopy};
 readonly slides = ${slides};
 readonly authenticate = input.required<(data: LoginCredentials) => Promise<void>>();
 readonly busy = signal(false);
@@ -369,7 +369,7 @@ async function submit(data: LoginCredentials) {
     id: 'carousel', group: 'data',
     it: ['Carosello', 'Sfoglia una sequenza di immagini o schede con tastiera, gesti o pulsanti.'],
     en: ['Carousel', 'Browse a slideshow of images or cards with keys, swipes or buttons.'],
-    angular: angular('KeanuCarousel', `<keanu-carousel label="Projects" [slides]="slides" layout="feature" />`,
+    angular: angular('KeanuCarousel', `<div kCarousel label="Projects" [slides]="slides" layout="feature"></div>`,
       `readonly slides = ${slides};`),
     react: react('Carousel', `<Carousel label="Projects" slides={slides} layout="feature" />`,
       `const slides = ${slides};`),
@@ -378,7 +378,7 @@ async function submit(data: LoginCredentials) {
     id: 'consent', group: 'feedback',
     it: ['Consenso ai cookie', 'Scegli quali servizi facoltativi attivare e rivedi le preferenze sulla privacy.'],
     en: ['Cookie consent', 'Choose optional services that use cookies and revisit privacy settings.'],
-    angular: angular('KeanuConsent', `<keanu-consent [controller]="consent" [labels]="labels" />`,
+    angular: angular('KeanuConsent', `<div kConsent [controller]="consent" [labels]="labels"></div>`,
       `readonly labels = ${consentLabels};
 readonly consent = ${consentSetup};
 readonly startAnalytics = input.required<() => () => void>();
@@ -403,9 +403,7 @@ useEffect(() => consent.gate('media', startMedia), [consent, startMedia]);`,
     id: 'button', group: 'actions',
     it: ['Pulsante', 'Dai risalto a un’azione con una parola, un’icona o entrambe.'],
     en: ['Button', 'Highlight an action with a label, an icon or both.'],
-    angular: angular('KeanuButton', `<button type="button" keanuButton icon="add" class="keanu-button-primary">
-  New project
-</button>`),
+    angular: angular('KeanuButton', `<button type="button" kButton variant="primary" icon="add">New project</button>`),
     react: react('Button', `<Button type="button" icon="add" className="keanu-button-primary">
   New project
 </Button>`),
@@ -415,8 +413,8 @@ useEffect(() => consent.gate('media', startMedia), [consent, startMedia]);`,
     it: ['Suggerimento', 'Mostra il nome di un comando al passaggio del mouse o al focus.'],
     en: ['Tooltip', 'Reveal a control’s name on hover or keyboard focus.'],
     angular: angular('KeanuTooltip, KeanuIcon', `<button type="button" class="keanu-icon-button"
-  aria-label="Search" keanuTooltip>
-  <keanu-icon name="search" />
+  aria-label="Search" kTooltip>
+  <span kIcon name="search"></span>
 </button>`),
     react: react('Tooltip, Icon', `<Tooltip text="Search">
   <button type="button" className="keanu-icon-button" aria-label="Search">
@@ -428,20 +426,20 @@ useEffect(() => consent.gate('media', startMedia), [consent, startMedia]);`,
     id: 'icon', group: 'actions',
     it: ['Icona', 'Usa un simbolo del tema e dagli un nome se compare da solo.'],
     en: ['Icon', 'Use a theme icon and give it a name when it stands alone.'],
-    angular: angular('KeanuIcon', '<keanu-icon name="calendar" label="Calendar" />'),
+    angular: angular('KeanuIcon', '<span kIcon name="calendar" label="Calendar"></span>'),
     react: react('Icon', '<Icon name="calendar" label="Calendar" />'),
   },
   {
     id: 'page-header', group: 'layout',
     it: ['Intestazione', 'Filtra i progetti o aggiungine uno dalle azioni accanto al titolo.'],
     en: ['Page header', 'Filter projects or add one using the actions beside the title.'],
-    angular: angular('KeanuPageHeader, KeanuButton', `<keanu-page-header title="Projects" context="North / Sample" layout="inline"
+    angular: angular('KeanuPageHeader, KeanuButton', `<div kPageHeader title="Projects" context="North / Sample" layout="inline"
   description="Every project of the team, newest first." phoneDetails>
-  <button keanuButton type="button" icon="filter" [attr.aria-expanded]="filters"
+  <button kButton type="button" icon="filter" [attr.aria-expanded]="filters"
     (click)="filters = !filters">Filters</button>
-  <button keanuButton type="button" icon="add" class="keanu-button-primary"
+  <button kButton type="button" variant="primary" icon="add"
     [attr.aria-expanded]="adding" (click)="adding = !adding">New project</button>
-</keanu-page-header>
+</div>
 <select #status class="keanu-select" aria-label="Status" [hidden]="!filters"
   (change)="openOnly = status.value === 'open'">
   <option value="all">All</option>
@@ -450,7 +448,7 @@ useEffect(() => consent.gate('media', startMedia), [consent, startMedia]);`,
 @if (adding) {
   <form (submit)="$event.preventDefault(); create(name.value.trim())">
     <input #name class="keanu-input" aria-label="Project name" required />
-    <button keanuButton type="submit">Create</button>
+    <button kButton type="submit">Create</button>
   </form>
 }
 <ul>
@@ -503,7 +501,7 @@ function create(data: FormData) {
     id: 'scroll-row', group: 'layout',
     it: ['Riga scorrevole', 'Scorri i collegamenti mantenendo in vista la pagina attiva.'],
     en: ['Scroll row', 'Scroll through links while keeping the active page in view.'],
-    angular: angular('KeanuScrollRow', `<nav class="tabs" keanuScrollRow aria-label="Project">
+    angular: angular('KeanuScrollRow', `<nav class="tabs" kScrollRow aria-label="Project">
   <a href="#overview" aria-current="page">Overview</a>
   <a href="#history">History</a>
 </nav>`) + '\n\n// styles.scss (after setup)\n// .tabs { @include ui.scroll-row(); }',
@@ -540,7 +538,7 @@ function create(data: FormData) {
     id: 'confirmation', group: 'actions',
     it: ['Conferma', 'Chiedi conferma prima di applicare una modifica importante.'],
     en: ['Confirmation', 'Ask before making a change with lasting effects.'],
-    angular: angular('', `<button type="button" class="keanu-button" (click)="archive()">
+    angular: angular('KeanuButton', `<button type="button" kButton (click)="archive()">
   Archive
 </button>
 @if (archived()) { <p>Archived</p> }`, `readonly sheets = inject(KeanuSheets);
@@ -567,8 +565,8 @@ async function archive() {
     id: 'messages', group: 'feedback',
     it: ['Messaggi', 'Raccogli conferme, avvisi ed errori in un’unica area della pagina.'],
     en: ['Messages', 'Show confirmations, warnings and errors in one place.'],
-    angular: angular('KeanuMessages', `<keanu-messages />
-<button type="button" class="keanu-button"
+    angular: angular('KeanuButton, KeanuMessages', `<div kMessages></div>
+<button type="button" kButton
   (click)="feedback.success('Draft saved.')">
   Save draft
 </button>`, 'readonly feedback = inject(KeanuFeedback);', 'KeanuFeedback'),
@@ -584,10 +582,10 @@ async function archive() {
     id: 'question', group: 'feedback',
     it: ['Domanda', 'Proponi due risposte senza interrompere il lavoro.'],
     en: ['Question', 'Offer two answers without interrupting the task.'],
-    angular: angular('KeanuQuestion', `<button type="button" class="keanu-button" (click)="check()">
+    angular: angular('KeanuButton, KeanuQuestion', `<button type="button" kButton (click)="check()">
   Check for updates
 </button>
-<keanu-question />`, `readonly feedback = inject(KeanuFeedback);
+<div kQuestion></div>`, `readonly feedback = inject(KeanuFeedback);
 
 async check() {
   const open = await this.feedback.ask(${indent(question, 2).trimStart()});
@@ -609,8 +607,8 @@ async function check() {
     id: 'notice', group: 'feedback',
     it: ['Avviso', 'Spiega cosa è successo accanto al contenuto interessato.'],
     en: ['Notice', 'Explain what happened beside the affected content.'],
-    angular: angular('KeanuNotice', `<keanu-notice tone="warning" heading="Offline"
-  message="Changes will sync when you reconnect." />`),
+    angular: angular('KeanuNotice', `<div kNotice tone="warning" heading="Offline"
+  message="Changes will sync when you reconnect."></div>`),
     react: react('Notice', `<Notice tone="warning" heading="Offline"
   message="Changes will sync when you reconnect." />`),
   },
@@ -618,7 +616,7 @@ async function check() {
     id: 'countdown', group: 'feedback',
     it: ['Conto alla rovescia', 'Mostra quanti secondi mancano al prossimo tentativo.'],
     en: ['Countdown', 'Show how many seconds remain before the next attempt.'],
-    angular: angular('KeanuCountdown', '<keanu-countdown [deadline]="retryAt" />',
+    angular: angular('KeanuCountdown', '<span kCountdown [deadline]="retryAt"></span>',
       'readonly retryAt = Date.now() + 30_000;'),
     react: react('Countdown', '<Countdown deadline={retryAt} />',
       'const [retryAt] = useState(() => Date.now() + 30_000);'),
@@ -627,16 +625,16 @@ async function check() {
     id: 'support-code', group: 'feedback',
     it: ['Codice di assistenza', 'Fornisci un codice da copiare per segnalare un problema.'],
     en: ['Support code', 'Give people a reference they can copy into a support request.'],
-    angular: angular('KeanuSupportCode', '<keanu-support-code code="S-0428" />'),
+    angular: angular('KeanuSupportCode', '<span kSupportCode code="S-0428"></span>'),
     react: react('SupportCode', '<SupportCode code="S-0428" />'),
   },
   {
     id: 'copy-feedback', group: 'actions',
     it: ['Copia negli appunti', 'Conferma la copia o offri il testo da selezionare a mano.'],
     en: ['Copy to clipboard', 'Confirm a successful copy or offer the text for manual selection.'],
-    angular: angular('KeanuCopyFeedback', `<keanu-copy-feedback value="PRJ-084" label="Copy reference"
+    angular: angular('KeanuCopyFeedback', `<span kCopyFeedback value="PRJ-084" label="Copy reference"
   copiedMessage="Reference copied"
-  manualMessage="Select and copy the reference." />`),
+  manualMessage="Select and copy the reference."></span>`),
     react: react('CopyFeedback', `<CopyFeedback value="PRJ-084" label="Copy reference"
   copiedMessage="Reference copied"
   manualMessage="Select and copy the reference." />`),
@@ -645,21 +643,21 @@ async function check() {
     id: 'empty-state', group: 'feedback',
     it: ['Stato vuoto', 'Spiega perché mancano i risultati e indica come proseguire.'],
     en: ['Empty state', 'Explain why there are no results and suggest what to do next.'],
-    angular: angular('KeanuEmptyState', '<keanu-empty-state kind="filtered-empty" />'),
+    angular: angular('KeanuEmptyState', '<div kEmptyState kind="filtered-empty"></div>'),
     react: react('EmptyState', '<EmptyState kind="filtered-empty" />'),
   },
   {
     id: 'skeleton', group: 'feedback',
     it: ['Segnaposto', 'Riserva lo spazio per le righe durante il caricamento.'],
     en: ['Skeleton', 'Hold space for rows while their contents load.'],
-    angular: angular('KeanuSkeleton', '<keanu-skeleton label="Loading projects" [rows]="4" />'),
+    angular: angular('KeanuSkeleton', '<div kSkeleton label="Loading projects" [rows]="4"></div>'),
     react: react('Skeleton', '<Skeleton label="Loading projects" rows={4} />'),
   },
   {
     id: 'progress', group: 'feedback',
     it: ['Avanzamento', 'Mostra a che punto è un’operazione, anche quando la durata è incerta.'],
     en: ['Progress', 'Show how work is progressing, even when the duration is unknown.'],
-    angular: angular('KeanuProgress', '<keanu-progress label="Uploading" [value]="65" percentage />'),
+    angular: angular('KeanuProgress', '<div kProgress label="Uploading" [value]="65" percentage></div>'),
     react: react('Progress', '<Progress label="Uploading" value={65} percentage />'),
   },
   {
@@ -668,7 +666,7 @@ async function check() {
     en: ['Field error', 'Connect an error message to the field that needs attention.'],
     angular: angular('KeanuFieldError', `<input class="keanu-input" aria-label="Project name"
   aria-invalid="true" aria-describedby="name-error" />
-<p id="name-error" keanuFieldError>Enter a project name.</p>`),
+<p id="name-error" kFieldError>Enter a project name.</p>`),
     react: react('FieldError', `<>
   <input className="keanu-input" aria-label="Project name"
     aria-invalid="true" aria-describedby="name-error" />
@@ -679,8 +677,8 @@ async function check() {
     id: 'pager', group: 'data',
     it: ['Paginazione', 'Sfoglia i risultati e scegli quante righe vedere per pagina.'],
     en: ['Pagination', 'Browse results and choose how many rows to show per page.'],
-    angular: angular('KeanuPager', `<keanu-pager label="Project pages" [total]="120"
-  [(page)]="page" [(size)]="size" [sizes]="[10, 25, 50]" />`, `page = 0;
+    angular: angular('KeanuPager', `<div kPager label="Project pages" [total]="120"
+  [(page)]="page" [(size)]="size" [sizes]="[10, 25, 50]"></div>`, `page = 0;
 size = 10;`),
     react: react('Pager', `<Pager label="Project pages" total={120}
   page={page} onPageChange={setPage}
@@ -692,29 +690,29 @@ const [size, setSize] = useState(10);`),
     id: 'status-chip', group: 'data',
     it: ['Etichetta di stato', 'Rendi leggibile lo stato di una voce anche senza il colore.'],
     en: ['Status chip', 'Make an item’s status clear even without colour.'],
-    angular: angular('KeanuStatusChip', '<keanu-status-chip tone="positive">Approved</keanu-status-chip>'),
+    angular: angular('KeanuStatusChip', '<span kStatusChip tone="positive">Approved</span>'),
     react: react('StatusChip', '<StatusChip tone="positive">Approved</StatusChip>'),
   },
   {
     id: 'language-menu', group: 'layout',
     it: ['Menu delle lingue', 'Cambia lingua mantenendo la pagina e i filtri correnti.'],
     en: ['Language menu', 'Switch languages while keeping the current page and filters.'],
-    angular: angular('KeanuLanguageMenu', '<keanu-language-menu labelled />') + localePaths,
+    angular: angular('KeanuLanguageMenu', '<span kLanguageMenu labelled></span>') + localePaths,
     react: react('LanguageMenu', '<LanguageMenu labelled />') + localePaths,
   },
   {
     id: 'flag', group: 'layout',
     it: ['Bandiera', 'Affianca una bandiera al nome della lingua.'],
     en: ['Flag', 'Pair a flag with the written name of a language.'],
-    angular: angular('KeanuFlag', '<span><keanu-flag code="gb" /> English</span>'),
+    angular: angular('KeanuFlag', '<span><span kFlag code="gb"></span> English</span>'),
     react: react('Flag', '<span><Flag code="gb" /> English</span>'),
   },
   {
     id: 'segmented-control', group: 'forms',
     it: ['Controllo segmentato', 'Scegli una sola opzione tra poche alternative sempre visibili.'],
     en: ['Segmented control', 'Pick one option from a short list of visible alternatives.'],
-    angular: angular('KeanuSegmentedControl', `<keanu-segmented-control label="Period"
-  [options]="periods" [(value)]="period" />`, `readonly periods = ${periods};
+    angular: angular('KeanuSegmentedControl', `<div kSegmentedControl label="Period"
+  [options]="periods" [(value)]="period"></div>`, `readonly periods = ${periods};
 period: string | undefined = 'week';`),
     react: react('SegmentedControl', `<SegmentedControl label="Period"
   options={periods} value={period} onValueChange={setPeriod} />`, `const periods = ${periods};
@@ -724,7 +722,7 @@ const [period, setPeriod] = useState('week');`),
     id: 'card', group: 'data',
     it: ['Scheda informativa', 'Raggruppa titolo, dettagli e azioni su una superficie piana, in rilievo o in vetro.'],
     en: ['Card', 'Group a heading, details and actions on a panel, raised surface or glass.'],
-    angular: angular('KeanuCard', `<div keanuCard surface="panel" padding="standard">
+    angular: angular('KeanuCard', `<div kCard surface="panel" padding="standard">
   <strong>North</strong>
   <div>Project review</div>
 </div>`),
@@ -737,9 +735,9 @@ const [period, setPeriod] = useState('week');`),
     id: 'kpi', group: 'data',
     it: ['Indicatore KPI', 'Affianca a un valore la variazione e l’andamento nel tempo.'],
     en: ['KPI', 'Pair a value with its change and trend over time.'],
-    angular: angular('KeanuKpi', `<keanu-kpi label="Active projects" [value]="24"
+    angular: angular('KeanuKpi', `<div kKpi label="Active projects" [value]="24"
   [delta]="{ value: 4, tone: 'positive' }" period="since Monday"
-  [series]="[20, 21, 19, 22, 24]" />`),
+  [series]="[20, 21, 19, 22, 24]"></div>`),
     react: react('Kpi', `<Kpi label="Active projects" value={24}
   delta={{ value: 4, tone: 'positive' }} period="since Monday"
   series={[20, 21, 19, 22, 24]} />`),
@@ -748,9 +746,17 @@ const [period, setPeriod] = useState('week');`),
     id: 'table', group: 'data',
     it: ['Tabella', 'Ordina e seleziona righe che diventano schede negli spazi stretti.'],
     en: ['Table', 'Sort and select rows that turn into cards in narrow spaces.'],
-    angular: angular('KeanuTable', `<keanu-table label="Projects" [rows]="rows"
-  [columns]="columns" [rowKey]="key" />`, `readonly rows = ${rows};
-readonly columns = ${columns};
+    angular: angular('KeanuTable, KeanuCell', `<div kTable label="Projects" [rows]="rows"
+  [columns]="columns" [rowKey]="key">
+  <ng-template kCell="status" let-row>{{ row.status }}</ng-template>
+</div>`, `readonly rows = [
+  { id: 'a', name: 'North', status: 'Active' },
+  { id: 'b', name: 'West', status: 'Pending' }
+];
+readonly columns = [
+  { key: 'name', header: 'Project', sortable: true, phone: 'title' },
+  { key: 'status', header: 'Status', phone: 'detail' }
+] as const;
 readonly key = (row: { id: string }) => row.id;`),
     react: react('Table', `<Table label="Projects" rows={rows}
   columns={columns} rowKey={row => row.id} />`, `const rows = ${rows};
@@ -760,7 +766,7 @@ const columns = ${columns};`),
     id: 'command-palette', group: 'actions',
     it: ['Ricerca comandi', 'Trova e scegli un comando digitando poche lettere.'],
     en: ['Command palette', 'Find and select a command by typing a few letters.'],
-    angular: angular('KeanuCommandsTrigger', `<button type="button" class="keanu-button" keanuCommands [commands]="commands"
+    angular: angular('KeanuButton, KeanuCommandsTrigger', `<button type="button" kButton kCommands [commands]="commands"
   (chosen)="choice = $event">Commands</button>
 <output>{{ choice }}</output>`, `readonly commands = ${commands};
 choice = '';`),
@@ -777,14 +783,14 @@ const [choice, setChoice] = useState('');`),
     it: ['Barra laterale', 'Cambia sezione e mantieni visibile la voce attiva anche nel menu ridotto.'],
     en: ['Sidebar', 'Switch sections and keep the active item visible even in the collapsed menu.'],
     angular: angular('KeanuSidebar, KeanuPageHeader, KeanuPhoneFold, KeanuIcon', `<div class="keanu-workspace">
-  <details keanuPhoneFold class="keanu-workspace-menu">
-    <summary><keanu-icon name="menu" />Work<keanu-icon name="chevron-down" /></summary>
-    <keanu-sidebar label="Main" [sections]="sections"
+  <details kPhoneFold class="keanu-workspace-menu">
+    <summary><span kIcon name="menu"></span>Work<span kIcon name="chevron-down"></span></summary>
+    <div kSidebar label="Main" [sections]="sections"
       [current]="current.id" [(collapsed)]="collapsed"
-      (navigate)="select($event)" />
+      (navigate)="select($event)"></div>
   </details>
   <section class="keanu-workspace-body">
-    <keanu-page-header [title]="current.label" />
+    <div kPageHeader [title]="current.label"></div>
   </section>
 </div>`, `readonly sections = ${sections};
 current: SidebarItem = this.sections[0].items[1];
@@ -817,10 +823,10 @@ const [collapsed, setCollapsed] = useState(false);`),
     en: ['Password field', 'Show or hide a password while keeping the original input. Use fictional data in the demo.'],
     angular: angular('KeanuPasswordField', `<div class="keanu-field">
   <label class="keanu-field-label" [for]="fieldId()">New password</label>
-  <keanu-password-field showLabel="Show password" hideLabel="Hide password">
+  <span kPasswordField showLabel="Show password" hideLabel="Hide password">
     <input [id]="fieldId()" class="keanu-input" type="password" autocomplete="new-password"
       autocapitalize="none" spellcheck="false" />
-  </keanu-password-field>
+  </span>
 </div>`, 'readonly fieldId = input.required<string>();'),
     react: react('PasswordField', `<div className="keanu-field">
   <label className="keanu-field-label" htmlFor={fieldId}>New password</label>
@@ -891,7 +897,7 @@ const [collapsed, setCollapsed] = useState(false);`),
     id: 'phone-fold', group: 'layout',
     it: ['Sezione richiudibile', 'Riduci i dettagli sul telefono e mostrali sugli schermi più grandi.'],
     en: ['Phone fold', 'Collapse details on phones and show them on larger screens.'],
-    angular: angular('KeanuPhoneFold', `<details class="notes" keanuPhoneFold>
+    angular: angular('KeanuPhoneFold', `<details class="notes" kPhoneFold>
   <summary>Notes</summary>
   <p>Changes are saved automatically.</p>
 </details>`) + '\n\n// styles.scss (after setup)\n// .notes { @include ui.phone-fold(); }',
@@ -904,8 +910,8 @@ const [collapsed, setCollapsed] = useState(false);`),
     id: 'density', group: 'layout',
     it: ['Densità', 'Regola la spaziatura dei controlli in una sezione.'],
     en: ['Density', 'Adjust the spacing of controls within a section.'],
-    angular: angular('KeanuDensity, KeanuButton', `<div keanuDensity="compact">
-  <button type="button" keanuButton icon="add">Add row</button>
+    angular: angular('KeanuDensity, KeanuButton', `<div kDensity="compact">
+  <button type="button" kButton icon="add">Add row</button>
 </div>`),
     react: react('Density, Button', `<Density value="compact">
   <Button type="button" icon="add">Add row</Button>
@@ -915,9 +921,9 @@ const [collapsed, setCollapsed] = useState(false);`),
     id: 'assistant', group: 'assistant',
     it: ['Assistente', 'Modifica una domanda, rigenera la risposta o apri un nuovo ramo. Confronta le versioni e verifica le fonti.'],
     en: ['Assistant', 'Edit a question, retry an answer or start a new branch. Compare versions and check the sources.'],
-    angular: angular('KeanuAssistant', `<keanu-assistant layout="chat" [messages]="messages"
+    angular: angular('KeanuAssistant', `<div kAssistant layout="chat" [messages]="messages"
   [suggestions]="suggestions" (send)="dispatch($event)"
-  (action)="dispatch($event)" />`, `readonly suggestions = ${prompts};
+  (action)="dispatch($event)"></div>`, `readonly suggestions = ${prompts};
 private chat = ${initialChat};
 messages = visible(this.chat);
 

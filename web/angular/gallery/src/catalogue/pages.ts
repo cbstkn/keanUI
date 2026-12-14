@@ -62,25 +62,25 @@ const copy = {
   host: { class: 'gallery-studio' },
   template: `
     @if (open()) {
-      <keanu-page-header [title]="copy.workspace" />
-      <keanu-carousel [label]="copy.workspace" [slides]="view.slides" [(index)]="index" />
-      <button type="button" class="keanu-button" data-gallery-return keanuButton (click)="open.set(false)">{{ copy.back }}</button>
+      <div kPageHeader [title]="copy.workspace"></div>
+      <div kCarousel [label]="copy.workspace" [slides]="view.slides" [(index)]="index"></div>
+      <button type="button" kButton data-gallery-return (click)="open.set(false)">{{ copy.back }}</button>
     } @else {
       @switch (view.name) {
         @case ('login-page') {
-          <keanu-login-page [copy]="copy" (resetPassword)="help.set(true)" (signIn)="enter()">
-            @if (help()) { <keanu-notice [message]="copy.recovery" /> }
-            <keanu-carousel layout="poster" [label]="copy.workspace" [slides]="view.slides" [(index)]="index" />
-          </keanu-login-page>
+          <div kLoginPage [copy]="copy" (resetPassword)="help.set(true)" (signIn)="enter()">
+            @if (help()) { <div kNotice [message]="copy.recovery"></div> }
+            <div kCarousel layout="poster" [label]="copy.workspace" [slides]="view.slides" [(index)]="index"></div>
+          </div>
         }
         @case ('courtesy-page') {
-          <keanu-courtesy-page [copy]="view.status(status())" [status]="status()" (action)="enter()">
+          <div kCourtesyPage [copy]="view.status(status())" [status]="status()" (action)="enter()">
             @if (status() === 404 || status() === 'offline') {
-              <keanu-carousel [label]="copy.workspace" [slides]="view.slides" [(index)]="index" />
+              <div kCarousel [label]="copy.workspace" [slides]="view.slides" [(index)]="index"></div>
             } @else if (status() === 500) {
-              <keanu-support-code code="ST-4827" />
+              <span kSupportCode code="ST-4827"></span>
             }
-          </keanu-courtesy-page>
+          </div>
           @if (view.showPicker) {
             <label class="keanu-field">
               <span class="keanu-field-label">{{ copy.scenario }}</span>
@@ -93,13 +93,13 @@ const copy = {
           }
         }
         @case ('carousel') {
-          <keanu-carousel [label]="copy.workspace" [slides]="view.slides" [layout]="view.layout" />
+          <div kCarousel [label]="copy.workspace" [slides]="view.slides" [layout]="view.layout"></div>
         }
         @case ('consent') {
-          <keanu-consent [controller]="consent" [labels]="labels" />
+          <div kConsent [controller]="consent" [labels]="labels"></div>
           @let print = view.slides[index()];
           @if (print) {
-            <article keanuCard class="gallery-print">
+            <article kCard class="gallery-print">
               @if (media()) {
                 <img data-gallery-media [src]="print.image" [alt]="print.alt" />
               } @else {
@@ -109,7 +109,7 @@ const copy = {
                 <strong>{{ print.title }}</strong>
                 @if (count() !== null) { <small>{{ copy.count }} · {{ count() }}</small> }
               </div>
-              <button type="button" class="keanu-button" keanuButton (click)="next()">{{ copy.next }}</button>
+              <button type="button" kButton (click)="next()">{{ copy.next }}</button>
             </article>
           }
         }
