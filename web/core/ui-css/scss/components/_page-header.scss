@@ -38,7 +38,7 @@
     // A small mark ties the context to the brand, even in a style without a pill.
     .keanu-page-header-context::before {
       content: '';
-      display: inline-block;
+      display: var(--keanu-context-mark, inline-block);
       width: var(--keanu-space-2);
       height: var(--keanu-space-2);
       margin-inline-end: var(--keanu-space-2);

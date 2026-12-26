@@ -43,26 +43,26 @@
   }
   .keanu-button-primary {
     border-radius: var(--keanu-primary-radius, var(--keanu-radius-control, var(--keanu-radius-small)));
-    border-color: var(--keanu-color-accent);
-    background: var(--keanu-color-accent);
+    border-color: var(--keanu-action, var(--keanu-color-accent));
+    background: var(--keanu-action, var(--keanu-color-accent));
     background-image: var(--keanu-accent-gradient, none);
     box-shadow: var(--keanu-shadow-button, none);
-    color: var(--keanu-color-on-accent);
+    color: var(--keanu-on-action, var(--keanu-color-on-accent));
   }
   // Secondary actions identified by a label and an icon keep the full target and focus ring.
   .keanu-button-plain {
     border-color: transparent;
     background: transparent;
     box-shadow: none;
-    color: var(--keanu-color-accent);
-    --keanu-button-secondary-hover: var(--keanu-color-surface-accent);
+    color: var(--keanu-plain-ink, var(--keanu-color-accent));
+    --keanu-button-secondary-hover: var(--keanu-plain-hover, var(--keanu-color-surface-accent));
     --keanu-shadow-card-hover: none;
     --keanu-hover-lift: none;
   }
   .keanu-button-danger {
     border-color: var(--keanu-color-danger);
-    background: var(--keanu-color-danger);
-    color: var(--keanu-color-on-danger);
+    background: var(--keanu-danger-fill, var(--keanu-color-danger));
+    color: var(--keanu-danger-ink, var(--keanu-color-on-danger));
   }
 
   .keanu-icon-button {
@@ -94,11 +94,11 @@
       translate: var(--keanu-hover-lift, none);
     }
     .keanu-button-primary:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--keanu-color-accent) 82%, var(--keanu-color-text));
+      background: color-mix(in srgb, var(--keanu-action, var(--keanu-color-accent)) 82%, var(--keanu-action-shade, var(--keanu-color-text)));
       box-shadow: var(--keanu-shadow-button-hover, none);
     }
     .keanu-button-danger:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--keanu-color-danger) 82%, var(--keanu-color-text));
+      background: var(--keanu-danger-hover, color-mix(in srgb, var(--keanu-color-danger) 82%, var(--keanu-color-text)));
     }
     .keanu-icon-button:hover:not(:disabled) {
       background: color-mix(in srgb, currentColor 8%, transparent);
@@ -117,10 +117,10 @@
     scale: var(--keanu-press-scale, none);
   }
   .keanu-button-primary:active:not(:disabled) {
-    background: color-mix(in srgb, var(--keanu-color-accent) 66%, var(--keanu-color-text));
+    background: color-mix(in srgb, var(--keanu-action, var(--keanu-color-accent)) 66%, var(--keanu-action-shade, var(--keanu-color-text)));
   }
   .keanu-button-danger:active:not(:disabled) {
-    background: color-mix(in srgb, var(--keanu-color-danger) 66%, var(--keanu-color-text));
+    background: var(--keanu-danger-active, color-mix(in srgb, var(--keanu-color-danger) 66%, var(--keanu-color-text)));
   }
   .keanu-icon-button:active:not(:disabled) {
     background: color-mix(in srgb, currentColor 16%, transparent);

@@ -16,6 +16,7 @@
     "./css/*": "./dist/css/*",
     "./json/*": "./dist/json/*",
     "./native/*": "./dist/native/*",
+    "./fonts/*": "./dist/fonts/*",
     "./icons/*": "./dist/icons/*"
   },
   "bin": {

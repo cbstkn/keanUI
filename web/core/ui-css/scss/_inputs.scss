@@ -7,12 +7,12 @@
   :where(:root) {
     --keanu-input-font-size-caption: 0.75rem;
     --keanu-input-font-size-small: 0.8125rem;
-    --keanu-input-font-size-body: 0.875rem;
+    --keanu-input-font-size-body: var(--keanu-field-text, 0.875rem);
     --keanu-input-radius-small: 6px;
-    --keanu-input-radius-medium: 10px;
+    --keanu-input-radius-medium: var(--keanu-field-corner, 10px);
     --keanu-input-easing: cubic-bezier(0.22, 1, 0.36, 1);
     --keanu-input-duration-short: 150ms;
-    --keanu-input-control-height: 36px;
+    --keanu-input-control-height: var(--keanu-field-height, 36px);
     --keanu-input-button-surface: var(--keanu-input-color-surface-raised, var(--keanu-color-surface));
     --keanu-input-target-size: 44px;
   }
@@ -108,7 +108,7 @@
     }
     .keanu-ic-button {
       position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      height: var(--keanu-control-height); padding: 0 14px; border-radius: var(--keanu-radius-medium);
+      height: var(--keanu-control-height); padding: 0 14px; border-radius: var(--keanu-field-button-radius, var(--keanu-radius-medium));
       border: 1px solid var(--keanu-color-border-strong); background: var(--keanu-button-surface);
       box-shadow: var(--keanu-shadow-1), var(--keanu-input-highlight, none); font-weight: 500; white-space: nowrap; cursor: pointer;
       transition: background-color var(--keanu-duration-short) var(--keanu-easing), border-color var(--keanu-duration-short) var(--keanu-easing), transform var(--keanu-duration-short) var(--keanu-easing);
@@ -126,7 +126,7 @@
     .keanu-ic-button.keanu-ic-small { height: 30px; padding: 0 10px; font-size: var(--keanu-font-size-small); }
     .keanu-ic-button.keanu-ic-small::after { inset: -7px -4px; }
     .keanu-ic-spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
-    .keanu-ic-label { font-weight: 500; display: flex; justify-content: space-between; gap: 8px; }
+    .keanu-ic-label { font-size: var(--keanu-field-label-size, inherit); font-weight: 500; display: flex; justify-content: space-between; gap: 8px; }
     .keanu-ic-label .keanu-ic-muted { font-weight: 400; }
     .keanu-ic-hint .keanu-ic-spinner { display: inline-block; vertical-align: middle; width: 12px; height: 12px; margin-inline-end: 8px; border-width: 1.5px; }
     .keanu-ic-hint { font-size: var(--keanu-font-size-small); color: var(--keanu-color-text-muted); }

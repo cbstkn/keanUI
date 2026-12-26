@@ -17,7 +17,7 @@
     max-inline-size: 100%;
     padding: var(--keanu-space-2);
     border-radius: var(--keanu-card-radius, var(--keanu-radius-large));
-    box-shadow: var(--keanu-shadow-panel, inset 0 0 0 1px var(--keanu-color-border));
+    box-shadow: var(--keanu-sidebar-frame, var(--keanu-shadow-panel, inset 0 0 0 1px var(--keanu-color-border)));
     background-color: var(--keanu-sidebar-solid, transparent);
     @include surfaces.glass(
       var(--keanu-sidebar-glass, var(--keanu-sidebar-solid, transparent)),
@@ -33,7 +33,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .keanu-sidebar-section + .keanu-sidebar-section {
-    border-block-start: 1px solid var(--keanu-edge, var(--keanu-color-border));
+    border-block-start: var(--keanu-sidebar-divider, 1px solid var(--keanu-edge, var(--keanu-color-border)));
     padding-block-start: var(--keanu-space-2);
   }
   .keanu-sidebar-heading {
@@ -63,7 +63,7 @@
     padding: 0 var(--keanu-space-2);
     border-radius: var(--keanu-tab-radius, var(--keanu-radius-medium));
     transition: background-color var(--keanu-duration-short) var(--keanu-easing-standard);
-    color: var(--keanu-color-text);
+    color: var(--keanu-sidebar-rest-ink, var(--keanu-color-text));
     text-decoration: none;
   }
   .keanu-sidebar-item .keanu-icon {
@@ -101,7 +101,8 @@
   }
   @media (hover: hover) {
     .keanu-sidebar-item:hover:not([aria-current=page]) {
-      background-color: var(--keanu-color-surface-subtle);
+      background-color: var(--keanu-sidebar-hover, var(--keanu-color-surface-subtle));
+      color: var(--keanu-color-text);
     }
   }
   .keanu-sidebar-label {
@@ -111,14 +112,14 @@
   }
   .keanu-sidebar-count {
     margin-inline-start: auto;
-    font-weight: var(--keanu-font-weight-strong);
+    font-weight: var(--keanu-sidebar-count-weight, var(--keanu-font-weight-strong));
     box-sizing: border-box;
     min-inline-size: var(--keanu-space-6);
     text-align: center;
     padding: 0 var(--keanu-space-2);
     border-radius: var(--keanu-radius-full);
-    background-color: var(--keanu-color-surface-subtle);
-    color: var(--keanu-color-text);
+    background-color: var(--keanu-sidebar-count-fill, var(--keanu-color-surface-subtle));
+    color: var(--keanu-sidebar-count-ink, var(--keanu-color-text));
     font-size: var(--keanu-font-size-small);
     font-variant-numeric: tabular-nums;
   }

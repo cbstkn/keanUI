@@ -79,8 +79,8 @@ test('a shared workspace places the real sidebar and page header in both adapter
 
 test('a status chip can wrap a long label inside its column, including an unbroken reference', () => {
   const chip = /\.keanu-status-chip \{([^}]+)\}/.exec(partial('status-chip'))?.[1] ?? '';
-  assert.match(chip, /max-inline-size: 100%/);
-  assert.match(chip, /white-space: normal/);
+  assert.match(chip, /max-inline-size: var\(--keanu-chip-limit, 100%\)/);
+  assert.match(chip, /white-space: var\(--keanu-chip-wrap, normal\)/);
   assert.match(chip, /overflow-wrap: anywhere/);
 });
 

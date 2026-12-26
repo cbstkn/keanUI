@@ -22,7 +22,7 @@ Every style of the UI components, for every framework: one stylesheet by class a
 
 ### Shared inputs
 
-Include `ui.styles()` once after the brand tokens. The adapters supply the host and field markup. The input family reads `--keanu-input-*` properties such as `--keanu-input-color-focus` and `--keanu-input-control-height`. Check [Inputs](http://127.0.0.1:4173/#inputs?lang=en) in both themes and verify that expanded menus and calendars fit the available width.
+Include `ui.styles()` once after the brand tokens. The adapters supply the host and field markup. The input family reads `--keanu-input-*` properties such as `--keanu-input-color-focus` and `--keanu-input-control-height`. In the base look and in `quiet` these fields share the height, corner and text size of the native ones. For a dense tool set `--keanu-field-height: 36px`, `--keanu-field-corner: 10px` and `--keanu-field-text: 0.875rem` on the root; a touch screen still gets 44 px. Check [Inputs](http://127.0.0.1:4173/#inputs?lang=en) in both themes and verify that expanded menus and calendars fit the available width.
 
 ### An application workspace
 

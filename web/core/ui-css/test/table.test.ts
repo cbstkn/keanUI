@@ -43,7 +43,12 @@ test('the grid scrolls sideways inside its region only, with the ring of the set
   assert.equal(declarations('.keanu-table-scroll:focus-visible')['outline'], '2px solid var(--keanu-color-focus)');
   const header = declarations('.keanu-table-header');
   assert.equal(header['position'], 'sticky');
-  assert.equal(header['background-color'], 'var(--keanu-color-surface-subtle)');
+  assert.equal(header['background-color'], 'var(--keanu-table-head-fill, var(--keanu-color-surface-subtle))');
+});
+
+test('a status and a figure stay on one line in the grid, which scrolls before a word breaks', () => {
+  assert.equal(declarations('.keanu-table-cell')['--keanu-chip-wrap'], 'nowrap');
+  assert.equal(declarations('.keanu-table-cell[data-format=number]')['white-space'], 'nowrap');
 });
 
 test('a sort button is a 44 px target that shows the ring of the set', () => {

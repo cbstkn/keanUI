@@ -274,9 +274,9 @@
     text-decoration: none;
   }
   .keanu-chip:is([aria-current='true'], [aria-current='page'], [aria-pressed='true'], [aria-checked='true'], [aria-selected='true']) {
-    border-color: var(--keanu-color-accent);
-    background: var(--keanu-color-surface-accent);
-    box-shadow: inset 0 0 0 1px var(--keanu-color-accent);
+    border-color: var(--keanu-chip-selected-edge, var(--keanu-color-accent));
+    background: var(--keanu-chip-selected-fill, var(--keanu-color-surface-accent));
+    box-shadow: inset 0 0 0 1px var(--keanu-chip-selected-edge, var(--keanu-color-accent));
     color: var(--keanu-chip-selected-color, var(--keanu-color-text));
   }
   // The check: two borders of a turned box, in the colour of the words (no glyph to read out, no colour written).
@@ -343,9 +343,9 @@
     box-shadow: var(--keanu-segmented-item-shadow, var(--keanu-shadow-raised, none));
   }
   .keanu-segmented .keanu-chip:is([aria-current='true'], [aria-current='page'], [aria-pressed='true'], [aria-checked='true'], [aria-selected='true']) {
-    border-color: var(--keanu-segmented-thumb-edge, var(--keanu-color-accent));
-    background: var(--keanu-segmented-thumb, var(--keanu-color-surface-accent));
-    box-shadow: var(--keanu-segmented-thumb-shadow, inset 0 0 0 1px var(--keanu-color-accent));
+    border-color: var(--keanu-segmented-thumb-edge, var(--keanu-chip-selected-edge, var(--keanu-color-accent)));
+    background: var(--keanu-segmented-thumb, var(--keanu-chip-selected-fill, var(--keanu-color-surface-accent)));
+    box-shadow: var(--keanu-segmented-thumb-shadow, inset 0 0 0 1px var(--keanu-chip-selected-edge, var(--keanu-color-accent)));
     color: var(--keanu-segmented-thumb-ink, var(--keanu-chip-selected-color, var(--keanu-color-text)));
   }
   .keanu-segmented .keanu-chip:is([aria-current='true'], [aria-current='page'], [aria-pressed='true'], [aria-checked='true'], [aria-selected='true'])::before {

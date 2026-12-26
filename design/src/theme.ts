@@ -4,6 +4,7 @@
  * export (native.ts) are written from the same list, so they cannot disagree.
  */
 import { effectColour, GRADIENT_ACCENT_PERCENT, GRAIN, presets, styleMetrics, type EffectColour, type Effects, type ShadowLayer } from './styles.ts';
+import { baseLook } from './base-look.ts';
 import type { Brand } from './brand.ts';
 import { COLOUR_ROLES, tokens, type FontSize, type ThemeName } from './tokens.ts';
 import { titleGradientEnd } from './contrast.ts';
@@ -72,7 +73,7 @@ export function brandTokens(brand: Brand): readonly Token[] {
   const style = brand.style ?? 'classic';
   const metrics = styleMetrics(style);
   const preset = style === 'classic' ? undefined : presets[style];
-  return [
+  const base = [
     ...COLOUR_ROLES.map((role) => ({
       name: `color-${role}`,
       light: light[role],
@@ -121,6 +122,12 @@ export function brandTokens(brand: Brand): readonly Token[] {
     brand.logo === null
       ? same('logo', 'none')
       : { name: 'logo', light: url(brand.logo.light), dark: url(brand.logo.dark), css: url(brand.logo.light) },
+  ];
+  // Without a style the page takes the base look; one value may refine a shared token.
+  const look = preset ? {} : baseLook(brand);
+  return [
+    ...base.map((token) => (token.name in look ? same(token.name, look[token.name] ?? '') : token)),
+    ...Object.entries(look).filter(([name]) => !base.some((token) => token.name === name)).map(([name, value]) => same(name, value)),
   ];
 }
 

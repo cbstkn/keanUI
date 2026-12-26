@@ -7,20 +7,20 @@
     --keanu-status-surface: var(--keanu-color-surface-subtle);
     display: inline-flex;
     box-sizing: border-box;
-    max-inline-size: 100%;
+    max-inline-size: var(--keanu-chip-limit, 100%);
     align-items: center;
     gap: var(--keanu-space-2);
     min-height: var(--keanu-chip-height, 1.75rem);
-    padding: 0 var(--keanu-space-3);
+    padding: 0 var(--keanu-chip-inset, var(--keanu-space-3));
     border-radius: var(--keanu-radius-chip, var(--keanu-radius-full));
     // A modern style: a hairline of the tone around its tint (Ink drops the tint: a dot, a ring and the word).
     background: var(--keanu-chip-fill, var(--keanu-status-surface));
     box-shadow: var(--keanu-chip-ring, none);
-    color: var(--keanu-status-ink);
+    color: var(--keanu-chip-ink, var(--keanu-status-ink));
     font-size: var(--keanu-font-size-small);
-    font-weight: var(--keanu-font-weight-strong);
+    font-weight: var(--keanu-chip-weight, var(--keanu-font-weight-strong));
     line-height: var(--keanu-line-height-tight);
-    white-space: normal;
+    white-space: var(--keanu-chip-wrap, normal);
     overflow-wrap: anywhere;
   }
   // A modern style leads the word with a dot of the tone, where the chip has no icon: the word still says it all.
@@ -30,14 +30,14 @@
     inline-size: 0.5rem;
     block-size: 0.5rem;
     border-radius: var(--keanu-radius-full);
-    background: currentColor;
+    background: var(--keanu-status-ink);
   }
   .keanu-status-chip:not([data-icons='leading'], [data-icons='only']) {
     padding-inline-start: var(--keanu-chip-dot-inset, var(--keanu-space-3));
   }
   .keanu-status-chip[data-icons='leading'] {
     gap: var(--keanu-space-1);
-    padding-inline-start: var(--keanu-space-2);
+    padding-inline-start: var(--keanu-chip-inset, var(--keanu-space-2));
   }
   .keanu-status-chip[data-icons='only'] {
     justify-content: center;
@@ -46,11 +46,11 @@
   }
   .keanu-status-chip[data-keanu-density='compact'] {
     min-height: 1.5rem;
-    padding-inline: var(--keanu-space-2);
+    padding-inline: var(--keanu-chip-inset, var(--keanu-space-2));
   }
   .keanu-status-chip[data-keanu-density='comfortable'] {
     min-height: 2rem;
-    padding-inline: var(--keanu-space-4);
+    padding-inline: var(--keanu-chip-inset, var(--keanu-space-4));
   }
   .keanu-status-chip[data-keanu-density='compact'][data-icons='only'] {
     min-width: 1.5rem;
@@ -61,6 +61,7 @@
     padding: 0;
   }
   .keanu-status-chip .keanu-status-icon {
+    color: var(--keanu-status-ink);
     font-size: 0.875em;
   }
   .keanu-status-chip[data-tone='positive'] {
@@ -78,5 +79,17 @@
   .keanu-status-chip[data-tone='info'] {
     --keanu-status-ink: var(--keanu-color-info);
     --keanu-status-surface: var(--keanu-color-info-surface);
+  }
+  // Where the statuses rest as plain words, the one that waits for the reader keeps its fill, and a problem its colour.
+  .keanu-status-chip:is([data-tone='attention'], [data-tone='critical']) {
+    color: var(--keanu-status-ink);
+  }
+  .keanu-status-chip[data-tone='attention'] {
+    background: var(--keanu-chip-attention-fill, var(--keanu-chip-fill, var(--keanu-status-surface)));
+    font-weight: var(--keanu-chip-attention-weight, var(--keanu-chip-weight, var(--keanu-font-weight-strong)));
+  }
+  // The density of a style without that fill stays: this only adds room where the chip has none of its own.
+  .keanu-status-chip[data-tone='attention']:not([data-icons='only']) {
+    border-inline: var(--keanu-chip-attention-inset, 0) solid transparent;
   }
 }

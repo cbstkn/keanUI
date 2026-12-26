@@ -254,7 +254,8 @@
       .keanu-ic-track-wrap { --keanu-thumb-radius: 12px; padding-block: 20px; }
       .keanu-ic-scale { margin-inline: 12px; }
       .keanu-ic-segmented { width: 100%; }
-      .keanu-ic-segmented button { flex: 1; min-height: 36px; }
+      // Each choice is at least as wide as its words: with less room the row wraps, not the word.
+      .keanu-ic-segmented button { flex: 1 1 auto; min-height: 36px; }
       .keanu-ic-segmented button::after { content: ''; position: absolute; inset: -4px 0; }
     }
   }

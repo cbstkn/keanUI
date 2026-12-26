@@ -2,7 +2,7 @@
 
 ![The brand file and the brands, the base tokens they extend, the token forms that must pass the contrast guard, the Sass entry point and the icon set, and the component sets that load them](docs/overview.svg)
 
-The look of an application as data: base tokens (spacing, type scale, elevation, motion, densities, content widths, target size), light and dark themes, and the brand parameters on top of them (colours, type, logo, radius, density). One brand file becomes CSS custom properties `--keanu-*`, a Sass partial, a JSON form and an export for native platforms, and a brand ships only if every pair of colours it draws meets WCAG 2.2 AA in both themes. It also carries a neutral icon set and the few base styles every component relies on. It leaves the components to `@keanui/ui` and `@keanui/ui-react`, and the loading of fonts to the application. This folder is also the `design/` domain.
+The look of an application as data: base tokens (spacing, type scale, elevation, motion, densities, content widths, target size), light and dark themes, and the brand parameters on top of them (colours, type, logo, radius, density). One brand file becomes CSS custom properties `--keanu-*`, a Sass partial, a JSON form and an export for native platforms, and a brand ships only if every pair of colours it draws meets WCAG 2.2 AA in both themes. It also carries a neutral icon set and the few base styles every component relies on. It leaves the components to `@keanui/ui` and `@keanui/ui-react`, and the choice of loading its typeface to the application. This folder is also the `design/` domain.
 
 **Status:** unreleased · **Version:** 0.0.0 · **Used by:** the [component gallery](../web/angular/gallery/README.md), which holds it to the layout and accessibility guards
 
@@ -49,7 +49,8 @@ The same steps run in code: `defineBrand(input)`, `contrastFailures(brand)`, `br
 ### Visual style presets
 
 A brand file may set `"style": "quiet"` or use another lowercase name from the
-table below. The default `"classic"` preserves the existing exports byte for byte.
+table below. The default `"classic"` is the base look described below; naming it is the same as
+leaving it out.
 The resolver starts with the preset and applies explicit parameters from the base
 brand and then the current brand. Light and dark still select the palette independently.
 The library exports the available names as `STYLES` and the corresponding type as
@@ -63,8 +64,48 @@ feedback of controls (`--keanu-radius-control`, `--keanu-radius-field`,
 `--keanu-radius-chip`, `--keanu-control-height`, `--keanu-hover-lift`,
 `--keanu-press-scale`, `--keanu-focus-glow`), tabs, chips, titles, the scrim and the
 agent thread (`src/theme.ts` lists them all). The shared CSS of `@keanui/ui-css` and
-`@keanui/agent-css` reads each with the classic value as its fallback, so the same
-stylesheet draws classic and every modern style for both frameworks.
+`@keanui/agent-css` reads each with a plain fallback, so the same stylesheet draws
+every style for both frameworks.
+
+### The base look
+
+A page that chooses no style gets the drawing in `src/base-look.ts`: neutral paper, one
+ink action per view, fields and buttons of the same 44 px height, tabs without a track,
+a status as a dot and a plain word (only `attention` is filled), rows of space and
+hairlines, navigation without a box. Every value is a custom property, so an application
+changes one by setting it on the root:
+
+```css
+:root {
+  --keanu-segment-track: var(--keanu-color-surface-subtle);
+  --keanu-table-row-height: 3.75rem;
+}
+```
+
+A brand changes the most visible parts in its file. A brand that names its `accent` puts
+it on the main action; `"action": "text"` keeps the ink, `"action": "accent"` asks for the
+accent. The corners of buttons and fields follow `radius.small`: 10 gives pills, 2 gives
+nearly square buttons.
+
+```json
+{ "id": "acme", "name": "Acme", "action": "text", "colours": { "light": { "accent": "#0b5d5d" } } }
+```
+
+A style replaces the whole drawing. The generated style rules first clear the base
+values, so nothing of the base look shows through it. When you add a value to
+`base-look.ts`, give the component CSS a fallback that keeps the other styles as they are.
+
+### The typeface
+
+The default brand is drawn in Geist. Load it once, before the tokens; without it the
+system font takes its place:
+
+```ts
+import '@keanui/design/css/fonts.css';
+```
+
+The stylesheet names three local files (Geist Latin and Latin Extended, Geist Mono Latin),
+under the SIL Open Font License. No request leaves the application's own address.
 
 | Style | Look |
 | --- | --- |
@@ -130,12 +171,12 @@ reader prefers reduced transparency. With reduced motion, buttons stay still.
 
 All styles work with system fonts. Quiet also recognises Geist and Geist Mono
 when available, and Lucid lists Inter as a fallback. Applications provide any web
-fonts. The native format keeps its existing shape and exports the resolved colours,
+font other than Geist. The native format keeps its existing shape and exports the resolved colours,
 sizes, radii, density, elevation and durations.
 
 ## What a brand may change
 
-Colours (any role, per theme), type (the `sans`, `display` and `mono` font lists and the title weight), logo (`light`, and `dark` when it differs), radius (`small`, `medium`, `large`) and density (`compact`, `standard`, `comfortable`). Nothing else: spacing, the type scale, elevation, motion and the 44 px target are the same for every brand, and a test holds every built-in brand to it. A brand may extend another: `defineBrand(input, harborBrand)`.
+Colours (any role, per theme), type (the `sans`, `display` and `mono` font lists and the title weight), logo (`light`, and `dark` when it differs), radius (`small`, `medium`, `large`), density (`compact`, `standard`, `comfortable`) and the fill of the main action (`action`: `text` or `accent`). Nothing else: spacing, the type scale, elevation, motion and the 44 px target are the same for every brand, and a test holds every built-in brand to it. A brand may extend another: `defineBrand(input, harborBrand)`.
 
 ## Examples
 
@@ -201,13 +242,13 @@ An icon as a file or from the sprite: `<img src="…/icons/close.svg" alt="">`, 
 ## Reference
 
 - **Install:** `pnpm add @keanui/design` (workspace dependency, private).
-- **Entry points:** `@keanui/design` (TypeScript), `@keanui/design/scss` (Sass, also under the `sass` condition), `@keanui/design/scss/brands/<id>`, `@keanui/design/css/<id>.css` and `css/base.css`, `@keanui/design/json/<id>.json`, `@keanui/design/native/<id>.json`, `@keanui/design/icons/<name>.svg` and `icons/sprite.svg`. Built-in ids: `default`, `harbor`, `meadow`.
+- **Entry points:** `@keanui/design` (TypeScript), `@keanui/design/scss` (Sass, also under the `sass` condition), `@keanui/design/scss/brands/<id>`, `@keanui/design/css/<id>.css` `css/base.css` and `css/fonts.css` (with `fonts/`), `@keanui/design/json/<id>.json`, `@keanui/design/native/<id>.json`, `@keanui/design/icons/<name>.svg` and `icons/sprite.svg`. Built-in ids: `default`, `harbor`, `meadow`.
 - **Custom properties:** `--keanu-color-<role>`; `--keanu-font-sans`, `-display`, `-mono`; `--keanu-font-size-small`, `-body`, `-large`, `-section`, `-title` (grows from 320 to 1280 px wide); `--keanu-font-weight-regular`, `-medium`, `-strong`, `-bold`, `-display`; `--keanu-line-height-tight`, `-body`; `--keanu-space-1` to `-16` (4 to 64 px); `--keanu-radius-small`, `-medium`, `-large`, `-full`; `--keanu-content-narrow`, `-regular`, `-wide` (40, 64 and 80 rem: the widest a page's content grows, in rem so that enlarged text keeps its words per line; the `page-content()` mixin of `@keanui/ui` reads them); `--keanu-target-size`; `--keanu-control-padding-block`, `-inline`, `--keanu-gap`, `--keanu-row-height` (from the density); `--keanu-shadow-1` to `-3`; `--keanu-duration-short`, `-medium`, `-long` (0 with reduced motion); `--keanu-easing-standard`, `-enter`, `-exit`; `--keanu-logo`.
 - **Attributes:** `data-keanu-theme` (`light` or `dark`) on the element that carries the brand: `:root`, or the selector a scoped brand was built with (one selector, not a list).
 - **Command:** `keanu-design build <brand.json> --out <folder>`; exit codes 0 written, 1 contrast failures, 2 a wrong command or brand file.
 - **Native export:** per theme, colours `#rrggbb` and sizes in points (one CSS pixel each), with `format: 1`. Prepared for `mobile/` and read by nothing yet; its shape is a proposal until that work starts.
 - **Icons:** `add`, `arrow-back`, `arrow-forward`, `assistant`, `attachment`, `calendar`, `call`, `camera`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `close`, `contacts`, `copy`, `dark-mode`, `delete`, `document`, `download`, `drag-handle`, `edit`, `error`, `filter`, `first-page`, `help`, `home`, `image`, `inbox`, `info`, `keyboard`, `language`, `last-page`, `light-mode`, `location`, `lock`, `mail`, `meal`, `menu`, `mic`, `mic-off`, `more-horizontal`, `more-vertical`, `music`, `notifications`, `offline`, `open-in-new`, `pause`, `people`, `person`, `play`, `receipt`, `refresh`, `remove`, `search`, `search-off`, `send`, `settings`, `shopping-cart`, `sign-in`, `sign-out`, `sort`, `stock`, `stop`, `time`, `tune`, `upload`, `visibility`, `visibility-off`, `volume`, `warning`.
-- **Limits and known gaps:** `light-dark()` needs a 2024 browser (Chrome 123, Firefox 120, Safari 17.5). No fonts are shipped: a brand names font lists and the application loads the faces. Contrast is checked for opaque colours only. The guard checks the roles, not what a component paints with them: a component that puts `text-muted` on `accent` is outside it.
+- **Limits and known gaps:** `light-dark()` needs a 2024 browser (Chrome 123, Firefox 120, Safari 17.5). Geist and Geist Mono are the only fonts shipped; a brand that names another face loads it itself. The native export holds the shared type scale and weights, not the base look. Contrast is checked for opaque colours only. The guard checks the roles, not what a component paints with them: a component that puts `text-muted` on `accent` is outside it.
 - **Spelling:** CSS names follow CSS (`--keanu-color-*`); TypeScript names follow the repository's prose (`colours`, `ColourRole`).
 - **Changelog:** `CHANGELOG.md` in this folder, written at the first release. **Third-party notices:** [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

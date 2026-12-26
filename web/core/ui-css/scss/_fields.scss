@@ -30,6 +30,7 @@
     min-width: 0;
   }
   .keanu-field-label {
+    font-size: var(--keanu-field-label-size, inherit);
     font-weight: var(--keanu-font-weight-medium);
   }
   .keanu-field-hint {
@@ -188,7 +189,7 @@
     place-content: center;
     box-sizing: border-box;
     margin: 0;
-    border: 2px solid var(--keanu-color-border-control);
+    border: var(--keanu-choice-edge, 2px) solid var(--keanu-color-border-control);
     background-color: var(--keanu-color-surface);
     font: inherit;
     cursor: pointer;
@@ -199,7 +200,7 @@
     block-size: 1.25em;
   }
   .keanu-checkbox {
-    border-radius: var(--keanu-radius-small);
+    border-radius: var(--keanu-check-radius, var(--keanu-radius-small));
   }
   .keanu-radio {
     border-radius: var(--keanu-radius-full);
@@ -252,12 +253,15 @@
     block-size: 1.5em;
     border-radius: var(--keanu-radius-full);
   }
+  .keanu-switch:not(:checked, :disabled) {
+    background-color: var(--keanu-switch-track, var(--keanu-color-surface));
+  }
   .keanu-switch::before {
     content: '';
-    inline-size: calc(1.5em - 8px);
-    block-size: calc(1.5em - 8px);
+    inline-size: calc(1.5em - 4px - 2 * var(--keanu-choice-edge, 2px));
+    block-size: calc(1.5em - 4px - 2 * var(--keanu-choice-edge, 2px));
     border-radius: var(--keanu-radius-full);
-    background-color: var(--keanu-color-text-muted);
+    background-color: var(--keanu-switch-thumb, var(--keanu-color-text-muted));
     transition: translate var(--keanu-duration-short) var(--keanu-easing-standard);
   }
   .keanu-switch:checked::before {

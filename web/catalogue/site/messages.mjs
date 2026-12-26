@@ -188,7 +188,7 @@ export const styleNotes = {
   'ai-native': ['Un documento e la sua conversazione nello stesso spazio. Toni prugna e accenti corallo distinguono richieste e strumenti.', 'A document beside its conversation. Plum tones and coral accents distinguish requests and tools.'],
   print: ['Bordi decisi, caratteri marcati e rosso vermiglio.', 'Firm edges, bold type and vermilion red.'],
   orchard: ['Verde botanico e titoli con grazie.', 'Botanical green and serif headings.'],
-  classic: ['La base della libreria, con un ritmo regolare.', 'The library default with a regular rhythm.'],
+  classic: ['Carta neutra, un’azione in inchiostro e righe leggere. L’aspetto di partenza.', 'Neutral paper, one ink action and fine rows. The starting look.'],
   haze: ['Un velo di colore e superfici di vetro.', 'A wash of colour with glass surfaces.'],
   ink: ['Testo compatto e superfici tonali.', 'Compact text and tonal surfaces.'],
   form: ['Geometrie nette e gerarchie pronunciate.', 'Crisp geometry and strong hierarchy.'],

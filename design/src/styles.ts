@@ -53,7 +53,7 @@ export interface Effects {
     | 'context-tracking' | 'context-case' | 'eyebrow-background' | 'eyebrow-padding'
     | 'card-radius' | 'press-radius' | 'primary-radius' | 'chip-ring' | 'chip-fill' | 'chip-height'
     | 'composer-shadow' | 'composer-radius' | 'conversation-shadow' | 'conversation-radius' | 'bubble-tail'
-    | 'assistant-marker' | 'assistant-marker-ink' | 'assistant-marker-radius',
+    | 'assistant-marker' | 'assistant-marker-ink' | 'assistant-marker-radius' | 'field-height' | 'field-corner' | 'field-text',
     string
   >>;
   /** Lights on the page canvas, over the background colour. */
@@ -464,7 +464,7 @@ export const presets: Readonly<Record<ModernStyle, Preset>> = {
       button: [contact],
       buttonHover: [contact],
       radius: { control: 8, field: 8, chip: 6, tab: 6, toast: 10 },
-      controlHeight: 48,
+      controlHeight: 44,
       secondary: 'surface',
       secondaryBorder: 'border-control',
       lift: 'none',
@@ -485,6 +485,10 @@ export const presets: Readonly<Record<ModernStyle, Preset>> = {
         'choice-divider': 'var(--keanu-row-divider)',
         'choice-fill': 'var(--keanu-color-surface-accent)',
         'field-background': 'var(--keanu-color-surface)',
+        // Native and enhanced fields share one height, corner and text size, and a button beside them the same height.
+        'field-height': 'var(--keanu-control-height)',
+        'field-corner': 'var(--keanu-radius-field)',
+        'field-text': 'var(--keanu-font-size-body)',
         'banner-stripe': 'var(--keanu-space-1)',
         'notice-well': '0',
         'notice-well-colour': 'transparent',

@@ -956,6 +956,11 @@ test('live input geometry follows the original Northwind controls in both framew
     let first;
     for (const framework of ['angular','react']) {
       await view.goto(url + 'examples/' + framework + '/en/?embed=inputs&style=quiet&theme=light');
+      // Quiet gives these fields the height of the native ones; the reference is their compact form.
+      await view.evaluate(() => {
+        for (const [name,value] of [['height','36px'],['corner','10px'],['text','0.875rem']])
+          document.documentElement.style.setProperty('--keanu-field-' + name,value);
+      });
       const actual = await metrics(true);
       const rendering = await view.screenshot({fullPage:true, animations:'disabled'});
       // The reference shows this particular field focused. Move real focus after measuring open popovers.

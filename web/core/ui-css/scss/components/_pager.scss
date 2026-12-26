@@ -55,7 +55,7 @@
     // A modern style raises the page buttons like its other secondary buttons.
     .keanu-icon-button,
     .keanu-button {
-      border: 1px solid var(--keanu-button-secondary-border, var(--keanu-color-border-control));
+      border: 1px solid var(--keanu-pager-edge, var(--keanu-button-secondary-border, var(--keanu-color-border-control)));
       box-shadow: var(--keanu-shadow-raised, none);
     }
     .keanu-icon-button {
@@ -69,6 +69,7 @@
     .keanu-button {
       padding-inline: var(--keanu-space-3);
       font-size: inherit;
+      background-color: var(--keanu-pager-fill, var(--keanu-button-secondary-background, var(--keanu-color-surface)));
     }
   }
   // Minimal: the range and the two buttons, side by side wherever they fit.

@@ -10,11 +10,14 @@
 @use '@keanui/design/scss/brands/harbor';
 @use '@keanui/design/scss/brands/meadow';
 @use '@keanui/design/scss/brands/styles' as style-presets;
+@use 'sass:meta';
 @use '@keanui/design/scss' as design;
 @use '@keanui/ui-css/scss' as ui;
 @use '@keanui/agent-css/scss' as agent;
 
 @mixin styles($layered) {
+  // Geist, the typeface of the default brand: in both stylesheets, as an application loads it once.
+  @include meta.load-css('@keanui/design/css/fonts.css');
   @include default-brand.tokens();
   @include harbor.tokens($selector: ":root[data-keanu-brand='harbor']");
   @include meadow.tokens($selector: ":root[data-keanu-brand='meadow']");

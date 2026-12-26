@@ -42,10 +42,10 @@
     overflow-wrap: anywhere;
     cursor: pointer;
   }
-  // The active option: a tint and an edge at its start, so it never depends on the colour alone.
+  // The active option: a tint and an edge at its start or all around, so it never depends on the tint alone.
   .keanu-command-palette-option[aria-selected=true] {
-    background-color: var(--keanu-color-surface-accent);
-    box-shadow: inset 3px 0 0 var(--keanu-color-accent);
+    background-color: var(--keanu-command-fill, var(--keanu-color-surface-accent));
+    box-shadow: var(--keanu-command-mark, inset 3px 0 0 var(--keanu-color-accent));
   }
   .keanu-command-palette-option[aria-disabled=true] {
     color: var(--keanu-color-text-muted);
