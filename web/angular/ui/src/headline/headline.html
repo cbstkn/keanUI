@@ -1,0 +1,8 @@
+@switch (level()) {
+  @case (1) { <h1 class="keanu-headline-title"><ng-container [ngTemplateOutlet]="words" /></h1> }
+  @case (3) { <h3 class="keanu-headline-title"><ng-container [ngTemplateOutlet]="words" /></h3> }
+  @default { <h2 class="keanu-headline-title"><ng-container [ngTemplateOutlet]="words" /></h2> }
+}
+@if (lead(); as text) { <p class="keanu-headline-lead">{{ text }}</p> }
+<div class="keanu-headline-actions"><ng-content /></div>
+<ng-template #words>{{ heading() }}@if (quiet(); as text) {{{ ' ' }}<span class="keanu-headline-quiet">{{ text }}</span>}</ng-template>

@@ -29,6 +29,7 @@ const comparisons = {
 const preferredStyles = ['quiet','lucid','mac','tide','studio', ...Object.keys(comparisons)];
 const options = {
   status: defaultFirst({...manifest['courtesy-page'].options.status, default:'404'}),
+  sceneLayout: defaultFirst({...manifest.scene.options.layout, default:'opening'}),
   pageLayout: defaultFirst(manifest.carousel.options.layout),
   surface: defaultFirst(cardOptions.surface), padding: defaultFirst(cardOptions.padding),
   framework: ['angular','react'], lang: ['it','en'], theme: ['light','dark'],
@@ -84,7 +85,7 @@ function readRoute() {
   }
   if (view !== 'guides') state.recipe = '';
   if (!component) {
-    for (const key of ['disabled','layout','stacked','collapsed','surface','padding','status','pageLayout']) {
+    for (const key of ['disabled','layout','stacked','collapsed','surface','padding','status','pageLayout','sceneLayout']) {
       state[key] = options[key][0];
     }
   }
@@ -346,6 +347,7 @@ function detail() {
   const src = exampleUrl(view, state);
   const controls = `
     ${view === 'courtesy-page' ? picker('status', options.status, 'courtesy-status') : ''}
+    ${view === 'scene' ? picker('sceneLayout') : ''}
     ${view === 'carousel' ? picker('pageLayout') : ''}
     ${view === 'assistant' ? picker('layout') : ''}
     ${view === 'card' ? picker('surface') + picker('padding') : ''}

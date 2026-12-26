@@ -119,6 +119,94 @@ export function catalogue(config) {
     }
   });
 
+  test('the example page fills its window, its scenes are drawn, its steps change by keyboard and it leads to the working screen', async () => {
+    for (const [width, height] of [[1440, 900], [320, 640]]) {
+      const page = await gallery.page({ viewport: { width, height } });
+      try {
+        await page.goto(`${gallery.origin}/en/?embed=scene`);
+        const scenes = page.locator('.keanu-story .keanu-scene');
+        await scenes.first().waitFor();
+        assert.equal(await scenes.count(), 3);
+        const opening = await scenes.first().boundingBox();
+        assert.deepEqual([opening.x, opening.width], [0, width]);
+        assert.equal(await page.locator('h1').count(), 1);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+        const steps = page.locator('.keanu-steps [role=tab]');
+        await steps.first().focus();
+        await page.keyboard.press('ArrowDown');
+        await page.locator('.keanu-steps [role=tab]:nth-child(2)[aria-selected=true]').waitFor();
+        await page.locator('.keanu-steps-panel').getByText('Puts in order', { exact: true }).waitFor();
+        await page.locator('.keanu-scene .keanu-button-primary').first().click();
+        const screen = page.locator('.keanu-scene[data-layout=screen]');
+        await screen.locator('.keanu-workspace-body .keanu-page-header').waitFor();
+        assert.equal((await screen.boundingBox()).width, width);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+        assert.deepEqual(page.errors, []);
+      } finally {
+        await page.context().close();
+      }
+    }
+  });
+
+  test('the light words of a scene read on the light itself, measured in the pixels behind them', async () => {
+    for (const [layout, width] of [['opening', 1440], ['opening', 320], ['closing', 1440], ['closing', 320], ['screen', 1440], ['screen', 320]]) {
+      for (const brand of ['default', 'harbor', 'meadow']) {
+        const page = await gallery.page({ viewport: { width, height: 800 } });
+        try {
+          await page.goto(`${gallery.origin}/en/?embed=scene&sceneLayout=${layout}&brand=${brand}`);
+          await page.locator('.keanu-scene-light[data-drawn]').first().waitFor();
+          await page.evaluate(() => document.fonts.ready);
+          // The words, where they stand and how large they are; then the same picture without them.
+          const words = await page.evaluate(() => [...document.querySelectorAll('.keanu-scene:first-of-type :is(.keanu-headline-title, .keanu-headline-quiet, .keanu-headline-lead, .keanu-button, .keanu-sidebar-item)')]
+            .filter((element) => !element.closest('.keanu-card, .keanu-workspace-body'))
+            .map((element) => {
+              const { x, y, width: w, height: h } = element.getBoundingClientRect();
+              const style = getComputedStyle(element);
+              return { text: element.textContent.trim(), x, y, w, h, colour: style.color, large: parseFloat(style.fontSize) >= 24 };
+            }).filter((word) => word.w > 0 && word.y >= 0 && word.y + word.h <= innerHeight));
+          assert.ok(words.length > 0, layout);
+          await page.evaluate(() => {
+            for (const element of document.querySelectorAll('.keanu-scene *')) {
+              element.style.setProperty('transition', 'none');
+              element.style.setProperty('color', 'transparent', 'important');
+              if (element.matches('.keanu-icon, .keanu-sidebar-count')) element.style.setProperty('visibility', 'hidden');
+            }
+          });
+          const picture = (await page.screenshot({ scale: 'css' })).toString('base64');
+          const ratios = await page.evaluate(async ({ picture: data, words: list }) => {
+            const image = new Image();
+            image.src = `data:image/png;base64,${data}`;
+            await image.decode();
+            const canvas = document.createElement('canvas');
+            canvas.width = image.width;
+            canvas.height = image.height;
+            const context = canvas.getContext('2d', { willReadFrequently: true });
+            context.drawImage(image, 0, 0);
+            const probe = document.createElement('canvas').getContext('2d');
+            const rgb = (colour) => { probe.fillStyle = colour; probe.fillRect(0, 0, 1, 1); return probe.getImageData(0, 0, 1, 1).data; };
+            const light = ([r, g, b]) => [r, g, b].map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+              .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+            return list.map((word) => {
+              const ink = light(rgb(word.colour));
+              // The rounded corners of a control show what is outside it.
+              const inset = Math.min(word.h / 3, 14);
+              const { data: pixels } = context.getImageData(word.x + inset, word.y + inset / 2, Math.max(1, word.w - 2 * inset), Math.max(1, word.h - inset));
+              let worst = 21;
+              for (let i = 0; i < pixels.length; i += 4) {
+                const ground = light([pixels[i], pixels[i + 1], pixels[i + 2]]);
+                worst = Math.min(worst, (Math.max(ink, ground) + 0.05) / (Math.min(ink, ground) + 0.05));
+              }
+              return { text: word.text, ratio: worst, least: word.large ? 3 : 4.5 };
+            });
+          }, { picture, words });
+          assert.deepEqual(ratios.filter(({ ratio, least }) => ratio < least), [], `${layout} ${width} ${brand}`);
+        } finally {
+          await page.context().close();
+        }
+      }
+    }
+  });
+
   test('carousel layouts advance through original local artwork', async () => {
     const page = await gallery.page('desktop');
     try {

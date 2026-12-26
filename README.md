@@ -16,7 +16,7 @@ Open [the catalogue](http://127.0.0.1:4173/) or jump to [styles](http://127.0.0.
 
 Start with the [12 essentials](http://127.0.0.1:4173/#overview?group=essentials&lang=en) or add a task in [My list](http://127.0.0.1:4173/#list?lang=en). Use **+** to collect configured controls, give repeated fields distinct roles and copy an example or instructions for an agent. The [catalogue guide](web/catalogue/README.md) covers the Angular, React and HTML options.
 
-Try all 13 [interactive inputs](http://127.0.0.1:4173/#inputs?lang=en) together or open the [form cards](http://127.0.0.1:4173/#overview?group=forms&lang=en) for individual examples. The catalogue has 55 live examples across Angular and React. The HTML bundle registers 27 custom elements.
+Try all 13 [interactive inputs](http://127.0.0.1:4173/#inputs?lang=en) together or open the [form cards](http://127.0.0.1:4173/#overview?group=forms&lang=en) for individual examples. The catalogue has 59 live examples across Angular and React. The HTML bundle registers 27 custom elements.
 
 ## Use the library
 

@@ -1,0 +1,93 @@
+// keanu-steps: a story in steps, one shown at a time (vertical tabs). Parts: -list, -step, -title, -description,
+// -panel. The chosen step is aria-selected. Beside its panel where there is room; on a narrow page the list comes
+// first and only the chosen step shows its description, so the panel stays in view under the finger.
+@mixin steps() {
+  .keanu-steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-4);
+    min-inline-size: 0;
+  }
+  .keanu-steps-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--keanu-space-1);
+  }
+  .keanu-steps-step {
+    display: grid;
+    align-content: center;
+    gap: var(--keanu-space-2);
+    min-block-size: var(--keanu-target-size);
+    padding: 0.875rem 1.25rem;
+    border: 0;
+    border-radius: calc(var(--keanu-radius-large) * 1.2);
+    background: transparent;
+    color: var(--keanu-color-text-muted);
+    font: inherit;
+    line-height: var(--keanu-line-height-body);
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--keanu-duration-short) var(--keanu-easing-standard), color var(--keanu-duration-short) var(--keanu-easing-standard);
+  }
+  .keanu-steps-title {
+    font-family: var(--keanu-font-display);
+    font-size: 1.375rem;
+    font-weight: var(--keanu-headline-weight, var(--keanu-font-weight-display));
+    line-height: var(--keanu-line-height-tight);
+    letter-spacing: var(--keanu-tracking-display, normal);
+    overflow-wrap: anywhere;
+  }
+  .keanu-steps-description {
+    display: none;
+    max-inline-size: 32em;
+    overflow-wrap: anywhere;
+  }
+  .keanu-steps-step[aria-selected='true'] {
+    background: var(--keanu-color-surface-subtle);
+  }
+  .keanu-steps-step[aria-selected='true'] > .keanu-steps-title {
+    color: var(--keanu-color-text);
+  }
+  .keanu-steps-step[aria-selected='true'] > .keanu-steps-description {
+    display: block;
+  }
+  .keanu-steps-step:focus-visible,
+  .keanu-steps-panel:focus-visible {
+    outline: 2px solid var(--keanu-color-focus);
+    outline-offset: 2px;
+  }
+  .keanu-steps-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    border-radius: calc(var(--keanu-radius-large) * 1.5);
+  }
+  @media (hover: hover) {
+    .keanu-steps-step:hover > .keanu-steps-title {
+      color: var(--keanu-color-text);
+    }
+  }
+  @media (min-width: 860px) {
+    .keanu-steps {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--keanu-space-6);
+    }
+    .keanu-steps-step {
+      padding: 1.5rem 1.625rem;
+    }
+    .keanu-steps-description {
+      display: block;
+    }
+  }
+  @media (forced-colors: active) {
+    .keanu-steps-step[aria-selected='true'] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .keanu-steps-step {
+      transition: none;
+    }
+  }
+}

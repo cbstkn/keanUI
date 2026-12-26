@@ -38,7 +38,7 @@ Check `automatic` and `host` before wiring callbacks. Copy `adapters[framework].
 
 ### Shared inputs
 
-Open `#inputs` to try the 13 interactive controls together. Use `#overview?group=forms` for individual form cards. The catalogue has 55 live examples, 12 essentials and 27 HTML tags. Historical screenshots remain in the repository as design references.
+Open `#inputs` to try the 13 interactive controls together. Use `#overview?group=forms` for individual form cards. The catalogue has 59 live examples, 12 essentials and 27 HTML tags. Historical screenshots remain in the repository as design references.
 
 - Use `Select` for one known value, `Combobox` for local search and optional creation, `Multiselect` for a set of known values and `TagInput` for free entry. Keep option IDs stable and translate labels.
 - Use `NumberInput` for precise entry, `Slider` for one bounded number and `RangeSlider` for a pair. Keep `OtpInput` values as digit strings. Use `DatePicker`, `DateRangePicker` and `TimePicker` for calendar dates, a date pair and local time. `Toggle` takes a boolean and `ToggleGroup` takes an array even in single-selection mode.
@@ -65,6 +65,29 @@ Load brand tokens, `@keanui/design/scss/brands/styles` with its `tokens()` mixin
 Omit style for `classic`, the base look: neutral paper, one ink action, Geist (`@keanui/design/css/fonts.css`). Omit theme for device preference. Check `STYLES` in `@keanui/design`. Compare the same task in `lucid` (soft grouped controls), `mac` (frosted sidebar, compact toolbar, blue selection and raised segments), `tide` (iPhone apps, grouped glass surfaces and floating teal controls), `studio` (Swiss type, ink rules and burnt orange), `quiet` (graphite), `print` (sharp edges), `orchard` (serif), `haze` (frosted), `ink` (compact), `form` (warm) or `paper` (numbered tabs). Keep density independent. For a Mac application look, set `data-keanu-style="mac"`. Use `data-keanu-style="tide"` for an iPhone app look on any device. Keep the requested style when the viewport changes. Use the same components in Angular, React and the supported Web Components. The system font follows the device.
 
 Use `expressive` for playful Material 3 Expressive shapes or `fluent` for precise Windows-style panels. Choose `linear` for compact project tools, `spatial` for floating translucent layers or `editorial` for Editorial Luxury’s serif headings and fine rules. For a document with a conversation alongside it, combine `data-keanu-style="ai-native"` with the assistant’s `sidecar` layout. Changing the style alone preserves the layout.
+
+## Compose a page that tells something
+
+For a landing page, a product introduction or the ground of an app, start from `#scene` and keep its structure. Do not draw new gradients, shadows, type scales or spacing: the parts below already hold them.
+
+| Part | Angular | React | Use |
+|---|---|---|---|
+| Page rhythm | `class="keanu-story"` on `main` | same class | One direct child per section. It sets the measure and the space between sections. `keanu-story-row` puts a headline beside a picture |
+| Scene | `section[kScene]` | `Scene` | `layout="opening"` first, `closing` last, `well` for one or two moments between, `screen` around a `keanu-workspace` |
+| Headline | `div[kHeadline]` | `Headline` | One thought per section. `heading` states it, `quiet` answers it, `lead` adds one or two sentences |
+| Steps | `div[kSteps]` | `Steps` | Two to four steps beside a scene whose content changes with the step |
+| Area chart | `div[kAreaChart]` | `AreaChart` | One trend, edge to edge. Put the figure that matters in the headline |
+| Floating card | `kCard surface="floating"` | `Card surface="floating"` | What lies on a scene: tables, forms, a piece of the product |
+
+1. Write the words first. Say what changes for the reader, with facts of the product. Leave out slogans, invented numbers, testimonials and logos.
+2. Show the product itself in the opening: a floating card with real components and synthetic data that works, never a drawing of an interface.
+3. Give each section one job and a different shape: a row, steps, a chart, a well. Leave out rows of three identical cards with an icon, badges over titles and decorative emoji.
+4. Keep scenes rare. Two scenes never touch and most of the page stays on paper. Only `opening` takes `live`. Give each scene its own `seed`.
+5. Put text, forms and tables on a card or on the page. Only headlines, buttons, a segmented control, a sidebar and a page header lie on the light.
+6. For another colour set `scene` in the brand file. It needs 4.5:1 against white. A brand that names its accent gets its scene from it.
+7. A working screen has a `kPageHeader` or `PageHeader`, not a headline. Put it in `keanu-workspace-body` inside `layout="screen"`.
+
+These parts have no custom element. In plain HTML use the classes `keanu-story`, `keanu-headline` and `keanu-card`. A `keanu-scene` without its script shows a still gradient.
 
 ## Pages, media and privacy
 

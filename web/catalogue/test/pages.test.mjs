@@ -790,8 +790,8 @@ test('the 12 foundations use real, windowed examples and the same route as the d
   }
   await page.goto(url + '#overview');
   await page.locator('[data-sample=button] iframe').waitFor();
-  assert.equal(await page.locator('[data-sample]').count(), 55);
-  assert.ok(await page.locator('[data-sample] iframe').count() < 55);
+  assert.equal(await page.locator('[data-sample]').count(), 59);
+  assert.ok(await page.locator('[data-sample] iframe').count() < 59);
   const last = page.locator('[data-sample]').last();
   await last.scrollIntoViewIfNeeded();
   await last.locator('iframe').waitFor();

@@ -42,6 +42,7 @@ import { AssistantDemo } from './assistant.tsx';
 import { InputsDemo } from './inputs.tsx';
 import { NavigationDemo } from './navigation.tsx';
 import { PagesDemo } from './pages.tsx';
+import { StoryDemo } from './story.tsx';
 
 const example = readExample(location.search);
 const chosen = readChoice(example.playground);
@@ -134,6 +135,11 @@ export function Catalogue(): ReactNode {
       case 'carousel':
       case 'consent':
         return <PagesDemo />;
+      case 'scene':
+      case 'headline':
+      case 'steps':
+      case 'area-chart':
+        return <StoryDemo />;
       case 'card':
         return (
           <Card render={<article />} surface={example.surface} padding={example.padding}>

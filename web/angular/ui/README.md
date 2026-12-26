@@ -151,6 +151,25 @@ sheets.openSideSheet(PlaceSheet, { id: 's-1' }, { density: 'compact' });
 bootstrapApplication(App, { providers: [provideKeanuUi({ density: 'compact', icons: 'only', width: 'wide' })] });
 ```
 
+## Pages that tell something
+
+Put `class="keanu-story"` on `main` and give each section one direct child: a `kScene`, a `kHeadline` with what it introduces, `kSteps` or a `kAreaChart`.
+
+```html
+<main class="keanu-story">
+  <section kScene layout="opening" live>
+    <div kHeadline size="display" align="center" [level]="1" heading="Every order in one place." quiet="And you always know the next."></div>
+    <article kCard surface="floating"><div kTable label="Orders" [rows]="orders" [columns]="columns" [rowKey]="key"></div></article>
+  </section>
+  <section>
+    <div kHeadline heading="The month," quiet="without opening a spreadsheet."></div>
+    <div kAreaChart label="Received in December" [points]="points"></div>
+  </section>
+</main>
+```
+
+For an application, `<section kScene layout="screen">` goes around a `keanu-workspace`. See the whole page in the catalogue at `#scene`.
+
 ## Pages, carousel and consent
 
 Project a `kCarousel` with `layout="poster"` inside `kLoginPage` for a collection beside the task on wide screens. Omit the child for a standalone card. Project `kSupportCode` inside `kCourtesyPage` when a safe incident reference is available. Both pages use `KeanuPageHeader`. For a password elsewhere, project one native password input into `kPasswordField` and supply translated `showLabel` and `hideLabel`. Put validation and autocomplete on the input.

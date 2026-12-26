@@ -94,7 +94,7 @@ const rows = {
   Charts: {
     'Chart line': ['Grafico a linee', 'catalogue-display'],
     'Chart bar': ['Grafico a barre', 'catalogue-display'],
-    'Chart area': ['Grafico ad area', 'catalogue-display'],
+    'Chart area': ['Grafico ad area', 'catalogue-display', 'area-chart'],
     'Chart share (stacked bar)': ['Quote con barre in pila', 'catalogue-display'],
     'Sparkline': ['Minigrafico di tendenza', 'dashboard', 'kpi'],
   },

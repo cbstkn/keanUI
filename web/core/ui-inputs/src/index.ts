@@ -1,3 +1,4 @@
+export { createSceneLight, type SceneLight, type SceneLightOptions, sceneTime } from './scene-light.ts';
 import { datePicker, dateRangePicker, timePicker } from './calendar.ts';
 import { combobox, multiselect, select, tagInput } from './choices.ts';
 import { type Control, el, type Field, icon, type InputOptions } from './shared.ts';

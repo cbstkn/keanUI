@@ -1,5 +1,11 @@
 function applyDensity: (element: HTMLElement, density: 'compact' | 'standard' | 'comfortable' | undefined) => void
 
+interface AreaPoint
+  label: string
+  value: number
+
+type AreaShape = 'line' | 'step'
+
 type AssistantAction = { readonly id: string; readonly type: 'edit'; readonly text: string; } | { readonly id: string; readonly type: 'fork' | 'retry' | 'previous' | 'next'; } | { readonly id: string; readonly type: 'feedback'; readonly value: AssistantFeedback; }
 
 interface AssistantApproval
@@ -17,7 +23,7 @@ interface AssistantDecision
 
 type AssistantFeedback = 'up' | 'down' | null
 
-type AssistantLayout = 'inline' | 'chat' | 'workbench' | 'sidecar' | 'floating'
+type AssistantLayout = 'floating' | 'inline' | 'chat' | 'workbench' | 'sidecar'
 
 interface AssistantMessage
   approval?: AssistantApproval | undefined
@@ -44,7 +50,7 @@ type ButtonVariant = 'secondary' | 'primary' | 'danger' | 'plain'
 
 type CardPadding = 'standard' | 'none'
 
-type CardSurface = 'panel' | 'raised' | 'glass'
+type CardSurface = 'panel' | 'raised' | 'glass' | 'floating'
 
 type CarouselLayout = 'compact' | 'feature' | 'poster'
 
@@ -146,6 +152,12 @@ interface FeedbackQuestion
 
 type FlagCode = 'it' | 'gb'
 
+type HeadlineAlign = 'center' | 'start'
+
+type HeadlineLevel = 3 | 1 | 2
+
+type HeadlineSize = 'section' | 'display'
+
 type Icons = 'none' | 'leading' | 'only'
 
 const ICONS: readonly ['none', 'leading', 'only']
@@ -239,13 +251,24 @@ const KEANU_TIME_ZONE: InjectionToken<string | undefined>
 
 const KEANU_UI_OPTIONS: InjectionToken<KeanuUiOptions>
 
+class KeanuAreaChart
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuAreaChart, "keanu-area-chart, div[kAreaChart]", never, { "label": { "alias": "label"; "required": true; "isSignal": true; }; "points": { "alias": "points"; "required": true; "isSignal": true; }; "shape": { "alias": "shape"; "required": false; "isSignal": true; }; "summary": { "alias": "summary"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
+  label: InputSignal<string>
+  points: InputSignal<ReadonlyArray<AreaPoint>>
+  protected drawing: Signal<{ line: string; area: string; ticks: Array<string>; }>
+  protected id: string
+  protected viewBox: '0 0 1000 300'
+  protected words: Signal<string>
+  shape: InputSignal<'line' | 'step'>
+  summary: InputSignal<string | undefined>
+
 class KeanuAssistant
   static ɵcmp: i0.ɵɵComponentDeclaration<KeanuAssistant, "keanu-assistant, div[kAssistant]", never, { "messages": { "alias": "messages"; "required": true; "isSignal": true; }; "suggestions": { "alias": "suggestions"; "required": false; "isSignal": true; }; "layout": { "alias": "layout"; "required": false; "isSignal": true; }; "busy": { "alias": "busy"; "required": false; "isSignal": true; }; "sendDisabled": { "alias": "sendDisabled"; "required": false; "isSignal": true; }; "hasAttachments": { "alias": "hasAttachments"; "required": false; "isSignal": true; }; "statusText": { "alias": "statusText"; "required": false; "isSignal": true; }; }, { "action": "action"; "send": "send"; "stop": "stop"; "source": "source"; "decision": "decision"; }, never, ["*"], true, never>
   action: EventEmitter<AssistantAction>
   busy: InputSignal<boolean>
   decision: EventEmitter<AssistantDecision>
   hasAttachments: InputSignal<boolean>
-  layout: InputSignal<'inline' | 'chat' | 'workbench' | 'sidecar' | 'floating'>
+  layout: InputSignal<'floating' | 'inline' | 'chat' | 'workbench' | 'sidecar'>
   messages: InputSignal<ReadonlyArray<AssistantMessage>>
   protected assistantLabel: string
   protected busyLabel: string
@@ -290,7 +313,7 @@ class KeanuButton
 class KeanuCard
   static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuCard, "[kCard], [keanuCard]", never, { "surface": { "alias": "surface"; "required": false; "isSignal": true; }; "padding": { "alias": "padding"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
   padding: InputSignal<'standard' | 'none'>
-  surface: InputSignal<'panel' | 'raised' | 'glass'>
+  surface: InputSignal<'panel' | 'raised' | 'glass' | 'floating'>
 
 class KeanuCarousel
   static ɵcmp: i0.ɵɵComponentDeclaration<KeanuCarousel, "keanu-carousel, div[kCarousel]", never, { "label": { "alias": "label"; "required": true; "isSignal": true; }; "slides": { "alias": "slides"; "required": true; "isSignal": true; }; "index": { "alias": "index"; "required": false; "isSignal": true; }; "layout": { "alias": "layout"; "required": false; "isSignal": true; }; }, { "index": "indexChange"; }, never, never, true, never>
@@ -483,6 +506,15 @@ class KeanuFlag
   code: InputSignal<FlagCode>
   protected clip: string
 
+class KeanuHeadline
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuHeadline, "keanu-headline, div[kHeadline]", never, { "heading": { "alias": "heading"; "required": true; "isSignal": true; }; "quiet": { "alias": "quiet"; "required": false; "isSignal": true; }; "lead": { "alias": "lead"; "required": false; "isSignal": true; }; "size": { "alias": "size"; "required": false; "isSignal": true; }; "align": { "alias": "align"; "required": false; "isSignal": true; }; "level": { "alias": "level"; "required": false; "isSignal": true; }; }, {}, never, ["*"], true, never>
+  align: InputSignal<'center' | 'start'>
+  heading: InputSignal<string>
+  lead: InputSignal<string | undefined>
+  level: InputSignal<3 | 1 | 2>
+  quiet: InputSignal<string | undefined>
+  size: InputSignal<'section' | 'display'>
+
 class KeanuIcon
   static ɵcmp: i0.ɵɵComponentDeclaration<KeanuIcon, "keanu-icon, span[kIcon]", never, { "name": { "alias": "name"; "required": true; "isSignal": true; }; "label": { "alias": "label"; "required": false; "isSignal": true; }; }, {}, never, never, true, never>
   label: InputSignal<string | undefined>
@@ -663,6 +695,12 @@ class KeanuReferencePipe
   static ɵpipe: i0.ɵɵPipeDeclaration<KeanuReferencePipe, "keanuReference", true>
   transform: (value: string | null | undefined, person?: KnownPerson | null | undefined) => string
 
+class KeanuScene
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuScene, "keanu-scene, [kScene]", never, { "layout": { "alias": "layout"; "required": false; "isSignal": true; }; "seed": { "alias": "seed"; "required": false; "isSignal": true; }; "live": { "alias": "live"; "required": false; "isSignal": true; }; }, {}, never, ["*"], true, never>
+  layout: InputSignal<'well' | 'opening' | 'closing' | 'screen'>
+  live: InputSignalWithTransform<boolean, unknown>
+  seed: InputSignal<number>
+
 class KeanuScrollRow
   static ɵdir: i0.ɵɵDirectiveDeclaration<KeanuScrollRow, "[kScrollRow], [keanuScrollRow]", never, {}, {}, never, never, true, never>
   protected onFocus: (event: FocusEvent) => void
@@ -733,6 +771,16 @@ class KeanuStatusChip
   protected shown: Signal<'none' | 'leading' | 'only'>
   protected toneIcons: Record<StatusTone, 'sort' | 'offline' | 'lock' | 'search-off' | 'error' | 'time' | 'warning' | 'info' | 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'stock' | 'stop' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume'>
   tone: InputSignal<StatusTone>
+
+class KeanuSteps
+  static ɵcmp: i0.ɵɵComponentDeclaration<KeanuSteps, "keanu-steps, div[kSteps]", never, { "label": { "alias": "label"; "required": true; "isSignal": true; }; "items": { "alias": "items"; "required": true; "isSignal": true; }; "value": { "alias": "value"; "required": false; "isSignal": true; }; }, { "value": "valueChange"; }, never, ["*"], true, never>
+  items: InputSignal<ReadonlyArray<StepItem>>
+  label: InputSignal<string>
+  protected choose: (index: number) => void
+  protected current: Signal<number>
+  protected id: string
+  protected keydown: (event: KeyboardEvent) => void
+  value: ModelSignal<string | undefined>
 
 class KeanuSupportCode
   static ɵcmp: i0.ɵɵComponentDeclaration<KeanuSupportCode, "keanu-support-code, span[kSupportCode]", never, { "code": { "alias": "code"; "required": true; "isSignal": true; }; }, {}, never, never, true, never>
@@ -880,6 +928,8 @@ type PagerLayout = 'full' | 'minimal'
 
 function provideKeanuUi: (options: KeanuUiOptions) => EnvironmentProviders
 
+type SceneLayout = 'well' | 'opening' | 'closing' | 'screen'
+
 interface SegmentedOption
   count?: number | undefined
   disabled?: boolean | undefined
@@ -905,6 +955,11 @@ interface SidebarSection
   label?: string | undefined
 
 type StatusTone = 'info' | 'neutral' | 'positive' | 'attention' | 'critical'
+
+interface StepItem
+  description?: string | undefined
+  id: string
+  title: string
 
 interface TableColumn
   align?: 'start' | 'end' | undefined

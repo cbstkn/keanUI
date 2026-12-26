@@ -91,6 +91,8 @@ nearly square buttons.
 { "id": "acme", "name": "Acme", "action": "text", "colours": { "light": { "accent": "#0b5d5d" } } }
 ```
 
+The ground of a scene is one dark colour in both themes, under white words. Without `scene` it is the accent of the light theme, darkened until white has 4.5:1. `"scene": "#5b2a86"` sets another; the contrast guard refuses one that is too light.
+
 A style replaces the whole drawing. The generated style rules first clear the base
 values, so nothing of the base look shows through it. When you add a value to
 `base-look.ts`, give the component CSS a fallback that keeps the other styles as they are.
@@ -176,7 +178,7 @@ sizes, radii, density, elevation and durations.
 
 ## What a brand may change
 
-Colours (any role, per theme), type (the `sans`, `display` and `mono` font lists and the title weight), logo (`light`, and `dark` when it differs), radius (`small`, `medium`, `large`), density (`compact`, `standard`, `comfortable`) and the fill of the main action (`action`: `text` or `accent`). Nothing else: spacing, the type scale, elevation, motion and the 44 px target are the same for every brand, and a test holds every built-in brand to it. A brand may extend another: `defineBrand(input, harborBrand)`.
+Colours (any role, per theme), type (the `sans`, `display` and `mono` font lists and the title weight), logo (`light`, and `dark` when it differs), radius (`small`, `medium`, `large`), density (`compact`, `standard`, `comfortable`) the fill of the main action (`action`: `text` or `accent`) and the ground of a scene (`scene`). Nothing else: spacing, the type scale, elevation, motion and the 44 px target are the same for every brand, and a test holds every built-in brand to it. A brand may extend another: `defineBrand(input, harborBrand)`.
 
 ## Examples
 

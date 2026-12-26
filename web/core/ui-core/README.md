@@ -45,6 +45,10 @@ The manifest includes the 13 [shared inputs](../ui-inputs/README.md). Their DOM 
 3. `@keanui/ui-css`'s tests hold the stylesheet to the manifest both ways: every class it styles is a part, a state class, a look or a shared class, and each of those has a rule (but the `unstyled` parts); every attribute it reads is ARIA, an option's or a state's; every token is declared.
 4. `@keanui/ui-guards`' tests hold the states the manifest names to the screens and states the guards open, and every one of those to a component or to `FRAME_SCREENS`.
 
+## Steps and area charts
+
+`stepIndex` and `stepKey` hold the choice and the keyboard of `keanu-steps`. `areaChart(points, shape)` gives the paths of a `keanu-area-chart` and at most four labels for its axis. `SCENE_LAYOUTS`, `HEADLINE_SIZES`, `HEADLINE_ALIGNS`, `HEADLINE_LEVELS` and `AREA_SHAPES` list the options of the new parts.
+
 ## Pages, carousel and consent
 
 The manifest records the shared page header and password field. The carousel layouts are `compact` for thumbnails, `feature` for a landscape and `poster` for taller artwork. All share the same index, gestures and local path policy.

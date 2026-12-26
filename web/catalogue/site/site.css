@@ -157,6 +157,7 @@ input::placeholder {color:var(--subtle)}
 :is([data-sample=page-header],[data-sample=carousel],[data-sample=consent]) {--scale:.34}
 :is([data-sample=sidebar],[data-sample=table],[data-sample=assistant]) {--scale:.29}
 [data-sample=login-page] {--scale:.26}
+:is([data-sample=scene],[data-sample=headline],[data-sample=steps],[data-sample=area-chart]) {--scale:.29}
 [data-sample=courtesy-page] {--scale:.21}
 .style-example {position:relative}
 .preset {position:absolute; inset:0}

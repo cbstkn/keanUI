@@ -53,8 +53,9 @@ test('every attribute the stylesheet reads is ARIA, or an option or a state of t
   const states = MANIFEST.flatMap((entry) => Object.keys(entry.stateAttributes ?? {}));
   const read = attributesOf(all);
   assert.deepEqual([...read].filter((name) => !name.startsWith('aria-') && !options.includes(name) && !states.includes(name)), []);
-  // data-flag names the flag the adapter draws; every other attribute changes a rule.
-  assert.deepEqual([...new Set([...options, ...states])].filter((name) => !read.has(name)), ['data-flag']);
+  // data-flag names the flag the adapter draws and data-live says that the light drifts in, which the drawing does;
+  // every other attribute changes a rule.
+  assert.deepEqual([...new Set([...options, ...states])].filter((name) => !read.has(name)).sort(), ['data-flag', 'data-live']);
 });
 
 test("every component token of the manifest is declared in its component's partial", () => {

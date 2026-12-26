@@ -9,6 +9,7 @@ export function exampleUrl(id, state) {
   const {style,brand,theme,layout,density,disabled,stacked,collapsed,framework,lang} = state;
   const query = new URLSearchParams({embed:id,style,brand,theme,layout,density,disabled,stacked,collapsed});
   if (id === 'courtesy-page') query.set('status', state.status);
+  if (id === 'scene') query.set('sceneLayout', state.sceneLayout);
   if (id === 'carousel') query.set('pageLayout', state.pageLayout);
   if (id === 'card') {
     query.set('surface', state.surface);
@@ -38,10 +39,11 @@ function disable(code, id, framework) {
 
 export function configuredExample(item, state) {
   const {id} = item;
-  const {framework, disabled, surface, padding, pageLayout, layout, stacked, collapsed} = state;
+  const {framework, disabled, surface, padding, pageLayout, sceneLayout, layout, stacked, collapsed} = state;
   let code = framework === 'html' ? html[tags[id]] : item[framework];
   if (!code) return '';
   if (canDisable.includes(id) && disabled === 'true') code = disable(code, id, framework);
+  if (id === 'scene' && sceneLayout) code = code.replace('layout="opening" live', `layout="${sceneLayout}"${sceneLayout === 'opening' ? ' live' : ''}`);
   if (id === 'carousel' && pageLayout) code = code.replace('layout="feature"', `layout="${pageLayout}"`);
   if (id === 'card' && surface && padding) code = code.replace('surface="panel"', `surface="${surface}"`)
     .replace('padding="standard"', `padding="${padding}"`);

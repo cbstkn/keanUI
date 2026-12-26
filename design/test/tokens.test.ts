@@ -47,7 +47,7 @@ test('page content has three widths in rem, so a reader who enlarges the text ke
 });
 
 test('a brand changes colours, type, logo, radius and density, and nothing the components are built from', () => {
-  const brandParameter = /^(color-|font-(sans|display|mono)$|font-weight-display$|radius-(small|medium|large)$|radius-(control|field)$|check-radius$|control-|gap$|row-height$|logo$|action$|on-action$|action-shade$)/;
+  const brandParameter = /^(color-|font-(sans|display|mono)$|font-weight-display$|radius-(small|medium|large)$|radius-(control|field)$|check-radius$|control-|gap$|row-height$|logo$|action$|on-action$|action-shade$|scene-color$)/;
   const shared = (brand: (typeof BRANDS)[number]): Record<string, string> =>
     Object.fromEntries(Object.entries(resolveTheme(brand, 'light')).filter(([name]) => !brandParameter.test(name)));
   for (const brand of BRANDS) assert.deepEqual(shared(brand), shared(defaultBrand), brand.id);

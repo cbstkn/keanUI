@@ -10,6 +10,10 @@ import { type ComponentManifest, MANIFEST, partClass } from '@keanui/ui-core/man
 import { DENSITIES } from '@keanui/design';
 
 import { createConsent } from '@keanui/ui-core';
+import { KeanuAreaChart } from './area-chart/area-chart';
+import { KeanuScene } from './scene/scene';
+import { KeanuHeadline } from './headline/headline';
+import { KeanuSteps } from './steps/steps';
 import { KeanuCarousel } from './carousel/carousel';
 import { KeanuPasswordField } from './forms/password-field';
 import { KeanuLoginPage } from './pages/login-page';
@@ -34,6 +38,10 @@ import { KeanuStatusChip } from './status/status-chip';
 
 /** The components the manifest names that render as an element of their own, with the inputs each requires. */
 const COMPONENTS: Record<string, { type: Type<unknown>; required: Record<string, unknown> }> = {
+  scene: { type: KeanuScene, required: {} },
+  headline: { type: KeanuHeadline, required: { heading: 'Orders' } },
+  steps: { type: KeanuSteps, required: { label: 'How it works', items: [{ id: 'gather', title: 'Gather' }] } },
+  'area-chart': { type: KeanuAreaChart, required: { label: 'Received', points: [{ label: '1', value: 0 }, { label: '2', value: 4 }] } },
   carousel: { type: KeanuCarousel, required: { label: 'Projects', slides: [{ title: 'North' }, { title: 'West' }] } },
   'password-field': { type: KeanuPasswordField, required: { showLabel: 'Show', hideLabel: 'Hide' } },
   'login-page': { type: KeanuLoginPage, required: { copy: { brand: 'Studio', heading: 'Sign in' } } },

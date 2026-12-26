@@ -26,6 +26,10 @@ Supply a translated `label` and, where useful, a `hint`, `placeholder` or `error
 
 Set `name` to include values in a form. Arrays produce repeated entries in order. Disabled controls, `null` and `false` contribute no entries. Validate submitted values on the server. Keep codes and other sensitive data out of logs and examples.
 
+## The light of a scene
+
+`createSceneLight(canvas, { seed, live })` draws the light behind a `keanu-scene` and returns `update` and `destroy`. Every scene of a page shares one WebGL context and copies its picture to a 2D canvas. The colour is the computed background of the scene, read again when the theme, the style or the brand changes. `live` lets the folds drift in for less than five seconds, never with reduced motion. Without WebGL nothing is drawn and the gradient of the stylesheet stays.
+
 ## Adapter lifecycle
 
 After the host element exists in the browser, call `bindInput(host, kind, emit)` once. The binding owns the host's children. Call `update(options, value)` to mount or update a field. Omit the value to use the current value or the control's initial default. Updating configuration can rebuild the editor, so keep options stable while users type. Call `destroy()` on teardown to release document listeners and remove the field.

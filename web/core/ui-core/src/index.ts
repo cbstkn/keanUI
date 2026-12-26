@@ -4,6 +4,8 @@
  * manifest is its own entry point, `@keanui/ui-core/manifest`.
  */
 export { CAROUSEL_LAYOUTS, carouselIndex, carouselKey, carouselSwipe, carouselImage, type CarouselLayout, type CarouselSlide } from './carousel.ts';
+export { AREA_CHART_HEIGHT, AREA_CHART_WIDTH, AREA_SHAPES, areaChart, type AreaPoint, type AreaShape } from './area-chart.ts';
+export { type StepItem, stepIndex, stepKey } from './steps.ts';
 export type { LoginCredentials, LoginPageCopy, CourtesyPageCopy, CourtesyStatus } from './pages.ts';
 export { createStore, mapStore, type Store, type WritableStore } from './store.ts';
 export { type Clock, type ManualClock, manualClock, systemClock } from './clock.ts';
@@ -16,8 +18,16 @@ export {
   chosenIcons,
   DENSITIES,
   type Density,
+  HEADLINE_ALIGNS,
+  HEADLINE_LEVELS,
+  HEADLINE_SIZES,
+  type HeadlineAlign,
+  type HeadlineLevel,
+  type HeadlineSize,
   ICONS,
   type Icons,
+  SCENE_LAYOUTS,
+  type SceneLayout,
   type UiOptions,
   type Width,
   WIDTHS,

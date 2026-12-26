@@ -7,7 +7,7 @@ import { effectColour, GRADIENT_ACCENT_PERCENT, GRAIN, presets, styleMetrics, ty
 import { baseLook } from './base-look.ts';
 import type { Brand } from './brand.ts';
 import { COLOUR_ROLES, tokens, type FontSize, type ThemeName } from './tokens.ts';
-import { titleGradientEnd } from './contrast.ts';
+import { sceneColour, titleGradientEnd } from './contrast.ts';
 
 /** One token: its name without the `--keanu-` prefix, its value per theme, and its CSS value. */
 export interface Token {
@@ -105,6 +105,17 @@ export function brandTokens(brand: Brand): readonly Token[] {
       dark: `0 ${y}px ${blur}px ${night}`,
       css: `0 ${y}px ${blur}px light-dark(${shade}, ${night})`,
     })),
+    // A scene is the same dark field in both themes: its words, its glass and the light that falls on it are too.
+    same('scene-color', sceneColour(brand)),
+    same('scene-ink', '#ffffff'),
+    same('scene-action', '#ffffff'),
+    same('scene-on-action', '#0d0d0d'),
+    same('scene-glass', '#0000003d'),
+    same('scene-glass-strong', '#0000005c'),
+    same('scene-lit', '#ffffff4d'),
+    same('scene-shade', '#0000003d'),
+    // What floats over a scene or a page: a hairline and a deep soft shadow.
+    same('shadow-floating', '0 0 0 1px color-mix(in srgb, var(--keanu-color-text) 8%, transparent), 0 2px 6px #0418401a, 0 30px 70px -30px #04184099'),
     ...Object.entries(metrics.duration).map(([name, ms]) => same(`duration-${name}`, `${ms}ms`)),
     ...Object.entries(metrics.easing).map(([name, curve]) => same(`easing-${name}`, curve)),
     ...(preset ? [

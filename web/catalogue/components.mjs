@@ -51,7 +51,7 @@ function indent(code, spaces) {
 
 // Each example is one importable component. Only template dependencies belong in Angular's imports.
 function angular(imports, template, fields = '', extra = '') {
-  const core = ['Component', fields.includes('input.required') && 'input', fields.includes('inject(') && 'inject', fields.includes('signal(') && 'signal'].filter(Boolean).join(', ');
+  const core = ['Component', fields.includes('input.required') && 'input', fields.includes('inject(') && 'inject', /\bsignal[<(]/.test(fields) && 'signal'].filter(Boolean).join(', ');
   const names = [imports, extra].filter(Boolean).join(', ');
   return `import { ${core} } from '@angular/core';
 ${names ? `import { ${names} } from '@keanui/ui';\n` : ''}
@@ -240,6 +240,16 @@ const slides = `[
   { title: 'West', description: 'Site visit', icon: 'location' },
   { title: 'East', description: 'Team meeting', icon: 'people' }
 ] as const`;
+const storySteps = `[
+  { id: 'gather', title: 'Gathers', description: 'Every order enters the same list.' },
+  { id: 'queue', title: 'Puts in order', description: 'On top is what waits for you.' }
+]`;
+const storyPoints = `[
+  { label: '1 Dec', value: 0 },
+  { label: '8 Dec', value: 1010 },
+  { label: '15 Dec', value: 2186 },
+  { label: '24 Dec', value: 2916 }
+]`;
 const consentLabels = `{
   title: 'Privacy settings', description: 'Choose optional services.',
   necessary: 'Essential services are always active.',
@@ -364,6 +374,60 @@ async function submit(data: LoginCredentials) {
     en: ['Courtesy page', 'Explain a 403, 404, 500, 503 or offline state and offer a way forward.'],
     angular: courtesyExample('angular'),
     react: courtesyExample('react'),
+  },
+  {
+    id: 'scene', group: 'pages',
+    it: ['Scena', 'Dai a una pagina o a un’intera app un campo di luce su cui poggiare titoli e schede.'],
+    en: ['Scene', 'Give a page or a whole app a field of light for its headlines and cards to lie on.'],
+    angular: angular('KeanuButton, KeanuCard, KeanuHeadline, KeanuScene', `<section kScene layout="opening" live>
+  <div kHeadline size="display" align="center" [level]="1"
+    heading="Every order in one place." quiet="And you always know the next.">
+    <button type="button" kButton variant="primary">Open the orders</button>
+  </div>
+  <article kCard surface="floating">Hardware North · Ready to send</article>
+</section>`),
+    react: react('Button, Card, Headline, Scene', `<Scene layout="opening" live>
+  <Headline size="display" align="center" level={1}
+    heading="Every order in one place." quiet="And you always know the next.">
+    <Button type="button" className="keanu-button-primary">Open the orders</Button>
+  </Headline>
+  <Card surface="floating">Hardware North · Ready to send</Card>
+</Scene>`),
+  },
+  {
+    id: 'headline', group: 'pages',
+    it: ['Titolo grande', 'Apri una pagina o una sezione con un’idea sola, in due frasi di peso diverso.'],
+    en: ['Headline', 'Open a page or a section with one thought, in two sentences of different weight.'],
+    angular: angular('KeanuButton, KeanuHeadline', `<div kHeadline heading="It comes in, it queues, it leaves." quiet="You only look at the first."
+  lead="What waits for you is always on top.">
+  <button type="button" kButton variant="primary">Open the orders</button>
+</div>`),
+    react: react('Button, Headline', `<Headline heading="It comes in, it queues, it leaves." quiet="You only look at the first."
+  lead="What waits for you is always on top.">
+  <Button type="button" className="keanu-button-primary">Open the orders</Button>
+</Headline>`),
+  },
+  {
+    id: 'steps', group: 'pages',
+    it: ['Passaggi', 'Racconta come funziona qualcosa un passaggio alla volta, accanto alla scena che cambia.'],
+    en: ['Steps', 'Tell how something works one step at a time, beside a scene that changes.'],
+    angular: angular('KeanuCard, KeanuScene, KeanuSteps', `<div kSteps label="How it works" [items]="items" [(value)]="step"><section kScene>
+  <article kCard surface="floating">{{ step() === 'queue' ? 'One payment to chase' : 'Three new orders' }}</article>
+</section></div>`, `readonly items = ${storySteps};
+readonly step = signal<string | undefined>('gather');`),
+    react: react('Card, Scene, Steps', `<Steps label="How it works" items={items} value={step} onValueChange={setStep}>
+  <Scene>
+    <Card surface="floating">{step === 'queue' ? 'One payment to chase' : 'Three new orders'}</Card>
+  </Scene>
+</Steps>`, `const items = ${storySteps};
+const [step, setStep] = useState('gather');`),
+  },
+  {
+    id: 'area-chart', group: 'data',
+    it: ['Andamento', 'Mostra come cresce un totale nel tempo, a tutta larghezza.'],
+    en: ['Area chart', 'Show how a total grows over time, from edge to edge.'],
+    angular: angular('KeanuAreaChart', `<div kAreaChart label="Received in December" [points]="points"></div>`, `readonly points = ${storyPoints};`),
+    react: react('AreaChart', `<AreaChart label="Received in December" points={points} />`, `const points = ${storyPoints};`),
   },
   {
     id: 'carousel', group: 'data',

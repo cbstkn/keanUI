@@ -81,6 +81,7 @@ export const copy = {
   inventory: ['Stato di sviluppo', 'Development status'],
   pages: ['Pagine', 'Pages'],
   pageLayout: ['Formato', 'Layout'],
+  sceneLayout: ['Formato', 'Layout'],
   feature: ['In evidenza', 'Featured'],
   poster: ['Manifesto', 'Poster'],
   status: ['Stato', 'Status'],

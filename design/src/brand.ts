@@ -50,6 +50,8 @@ export interface Brand {
   readonly logo: Logo | null;
   /** The fill of the main action in the base look; a style of its own always uses the accent. */
   readonly action: Action;
+  /** The ground of a scene, dark enough for white words in both themes; without it, the accent of the light theme. */
+  readonly scene?: string;
   readonly style?: Style;
 }
 
@@ -64,6 +66,8 @@ export interface BrandInput {
   readonly density?: Density;
   /** Left out, a brand that names its accent puts it on the main action. */
   readonly action?: Action;
+  /** The ground of a scene (#rrggbb), under white words. Left out, it follows the accent. */
+  readonly scene?: string;
   /** `dark` may be left out when one logo reads on both themes. */
   readonly logo?: { readonly light: string; readonly dark?: string } | null;
 }
@@ -141,6 +145,7 @@ export const defaultBrand: Brand = {
   density: 'standard',
   logo: null,
   action: 'text',
+  scene: '#1557e0',
 };
 
 /** The neutral values every style of `styles.ts` was drawn on: what a preset leaves out comes from here. */
@@ -210,7 +215,7 @@ const FONT_LIST = /^[^;{}\n\r]+$/;
 const ADDRESS = /^[^"\\\n\r]+$/;
 const TYPE_FONTS = ['sans', 'display', 'mono'] as const;
 const RADII = ['small', 'medium', 'large'] as const;
-const PARAMETERS = ['id', 'name', 'colours', 'type', 'radius', 'density', 'logo', 'action', 'style'];
+const PARAMETERS = ['id', 'name', 'colours', 'type', 'radius', 'density', 'logo', 'action', 'scene', 'style'];
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const has = (list: readonly string[], value: string): boolean => list.includes(value);
@@ -328,6 +333,12 @@ function mergeBrand(input: BrandInput, base: Brand, style: Style, problems: stri
     else action = raw.action as Action;
   }
 
+  let scene = light?.accent === undefined ? base.scene : undefined;
+  if (raw.scene !== undefined) {
+    if (typeof raw.scene !== 'string' || !HEX_COLOUR.test(raw.scene)) problems.push('scene must be a colour written #rrggbb');
+    else scene = raw.scene;
+  }
+
   if (problems.length > 0) throw new BrandError(problems);
-  return { id: input.id, name: input.name, colours, type, radius, density, logo, action, ...(style === 'classic' ? {} : { style }) };
+  return { id: input.id, name: input.name, colours, type, radius, density, logo, action, ...(scene ? { scene } : {}), ...(style === 'classic' ? {} : { style }) };
 }

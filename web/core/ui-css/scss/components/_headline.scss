@@ -1,0 +1,77 @@
+// keanu-headline: one thought in large type. Parts: -title, -quiet (its second sentence, which stands back), -lead,
+// -actions. State: data-size (section, display), data-align (start, center). Not the title bar of a working screen,
+// which is keanu-page-header.
+@mixin headline() {
+  .keanu-headline {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: clamp(1rem, 2vw, 1.625rem);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    color: var(--keanu-headline-ink, var(--keanu-color-text));
+  }
+  .keanu-headline-title {
+    max-inline-size: 16em;
+    margin: 0;
+    font-family: var(--keanu-font-display);
+    font-size: clamp(2.125rem, 4.3vw, 3.5rem);
+    font-weight: var(--keanu-headline-weight, var(--keanu-font-weight-display));
+    line-height: 1.04;
+    letter-spacing: var(--keanu-headline-tracking, var(--keanu-tracking-display, normal));
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+  .keanu-headline[data-size='display'] > .keanu-headline-title {
+    font-size: clamp(2.5rem, 5.1vw, 4.25rem);
+    line-height: 1;
+  }
+  // Large type only: 3:1 on the page and on every surface.
+  .keanu-headline-quiet {
+    color: var(--keanu-headline-quiet, color-mix(in srgb, var(--keanu-color-text-muted) 78%, var(--keanu-color-surface)));
+  }
+  .keanu-headline-lead {
+    max-inline-size: 34em;
+    margin: 0;
+    color: var(--keanu-headline-lead, var(--keanu-color-text-muted));
+    font-size: 1.125rem;
+    line-height: 1.55;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+  .keanu-headline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-block-start: var(--keanu-space-2);
+  }
+  .keanu-headline-actions:empty {
+    display: none;
+  }
+  .keanu-headline-actions > .keanu-button {
+    min-block-size: 3rem;
+    padding-inline: 1.375rem;
+    text-decoration: none;
+  }
+  .keanu-headline[data-align='center'] {
+    justify-items: center;
+    text-align: center;
+  }
+  .keanu-headline[data-align='center'] > .keanu-headline-actions {
+    justify-content: center;
+  }
+  // The second sentence of an opening starts on its own line where there is room for both.
+  @media (min-width: 860px) {
+    .keanu-headline[data-size='display'] .keanu-headline-quiet {
+      display: block;
+    }
+  }
+  @media (max-width: 599.98px) {
+    .keanu-headline-actions {
+      inline-size: 100%;
+    }
+    .keanu-headline-actions > .keanu-button {
+      flex: 1 1 14rem;
+    }
+  }
+}

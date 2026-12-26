@@ -17,6 +17,9 @@ export function baseLook(brand: Brand): Readonly<Record<string, string>> {
     'font-size-title': 'clamp(1.625rem, 1.5417rem + 0.4167vw, 1.875rem)',
     'font-weight-strong': '500',
     'tracking-display': '-0.025em',
+    // Large type is light and close.
+    'headline-weight': '400',
+    'headline-tracking': '-0.05em',
     // The main action: the ink of the text, or the accent a brand names.
     action: onAccent ? 'var(--keanu-color-accent)' : 'var(--keanu-color-text)',
     'on-action': onAccent ? 'var(--keanu-color-on-accent)' : 'var(--keanu-color-surface)',

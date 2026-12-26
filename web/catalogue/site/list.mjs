@@ -33,6 +33,7 @@ const common = {
 const flag = ['true', 'false'];
 const variants = {
   'courtesy-page': {status: manifest['courtesy-page'].status.values},
+  scene: {sceneLayout: manifest.scene.layout.values},
   carousel: {pageLayout: manifest.carousel.layout.values},
   card: {surface: manifest.card.surface.values, padding: manifest.card.padding.values},
   assistant: {layout: manifest.assistant.layout.values},

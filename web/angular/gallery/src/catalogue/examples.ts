@@ -42,6 +42,7 @@ import { languageHref, readExample } from './example';
 import { InputsDemo } from './inputs';
 import { NavigationDemo } from './navigation';
 import { PagesDemo } from './pages';
+import { StoryDemo } from './story';
 
 type Project = (typeof PROJECTS)[number];
 
@@ -52,7 +53,7 @@ type Project = (typeof PROJECTS)[number];
     AssistantDemo, KeanuButton, KeanuCard, KeanuCell, KeanuCommandsTrigger, KeanuCopyFeedback, KeanuCountdown, KeanuDensity, KeanuFieldError,
     KeanuFlag, KeanuIcon, KeanuKpi, KeanuLanguageMenu, KeanuMessages, KeanuPasswordField, KeanuPhoneFold, KeanuProgress, KeanuScrollRow,
     KeanuSegmentedControl, KeanuSkeleton, KeanuStatusChip, KeanuSupportCode, KeanuTable, KeanuTooltip,
-    InputsDemo, NavigationDemo, PagesDemo, PlaygroundPreview,
+    InputsDemo, NavigationDemo, PagesDemo, PlaygroundPreview, StoryDemo,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -85,6 +86,10 @@ type Project = (typeof PROJECTS)[number];
           @case ('consent') {
             <gallery-pages />
           }
+          @case ('scene')
+          @case ('headline')
+          @case ('steps')
+          @case ('area-chart') { <gallery-story /> }
           @case ('card') {
             <article kCard [surface]="example.surface" [padding]="example.padding">
               <strong i18n="@@gallery.card.name">North</strong>

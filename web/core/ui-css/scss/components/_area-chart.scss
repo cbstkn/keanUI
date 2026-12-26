@@ -1,0 +1,37 @@
+// keanu-area-chart: the shape of a total over time, as wide as its page. Parts: -plot (stretched to the width), -area,
+// -axis (a few labels), -summary (visually hidden: what the shape shows). The figure it leads to belongs in the
+// headline beside it.
+@mixin area-chart() {
+  .keanu-area-chart {
+    // Positioned, so the hidden summary never stretches the page.
+    position: relative;
+    display: block;
+    min-inline-size: 0;
+    color: var(--keanu-scene-color);
+  }
+  .keanu-area-chart-plot {
+    display: block;
+    inline-size: 100%;
+    block-size: clamp(11rem, 26vw, 22.5rem);
+    mask-image: linear-gradient(currentColor, color-mix(in srgb, currentColor 50%, transparent));
+  }
+  .keanu-area-chart-area {
+    fill: currentColor;
+  }
+  .keanu-area-chart-axis {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--keanu-space-2);
+    margin: 0 auto;
+    padding: var(--keanu-space-3) 0 0;
+    inline-size: min(75rem, 100% - 2 * clamp(1.25rem, 4vw, 2rem));
+    color: var(--keanu-color-text-muted);
+    font-size: var(--keanu-font-size-small);
+    list-style: none;
+  }
+  @media (forced-colors: active) {
+    .keanu-area-chart {
+      color: CanvasText;
+    }
+  }
+}

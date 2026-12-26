@@ -35,7 +35,7 @@ Old bookmarks such as `#button?recipe=records&mode=setup` and `#setup?recipe=rec
 
 Use Ctrl+K or Command+K to search in either language, then the arrow keys and Enter to open an example. Try a task like `send a request`, a selector like `button[kButton]` or `div[kTable]`, an import or a piece of markup. Earlier spellings such as `button[keanuButton]` and `<keanu-table>` still find the corresponding example. The side panel collapses on desktop and opens as a drawer on phones.
 
-Use **Category** to choose a group or the 12 essentials among the 55 working examples. The grid loads the same gallery URL as the interactive detail near the viewport. Open the tile to interact, or use the list view to browse without loading the previews. **Density** changes the catalogue's card height, gaps, rows, sidebar and preview space. It also reaches the examples. Individual controls can have fixed dimensions. The framework, language, style, density, theme and view preferences travel with the link.
+Use **Category** to choose a group or the 12 essentials among the 59 working examples. The grid loads the same gallery URL as the interactive detail near the viewport. Open the tile to interact, or use the list view to browse without loading the previews. **Density** changes the catalogue's card height, gaps, rows, sidebar and preview space. It also reaches the examples. Individual controls can have fixed dimensions. The framework, language, style, density, theme and view preferences travel with the link.
 
 Open **Customize appearance** in Getting started or **Appearance** in the sidebar to choose a style and optional visual identity, then **View components**. The catalogue starts with Quiet and the default identity. Harbor and Meadow are fictional examples. **More resources** in the sidebar opens development status, the desktop demo and the privacy notice.
 
@@ -71,6 +71,8 @@ Search for a hook or injectable by name, such as `useDataTable` or `injectAutoco
 | `#login-page?framework=react&style=lucid` | Sign-in screen with local validation. Only use fictional credentials. |
 | `#courtesy-page?status=503` | Switch between 403, 404, 500, 503 and offline, then copy the recovery action. |
 | `#password-field` | Reveal or mask fictional input without replacing a form control. |
+| `#scene` | A whole page on scenes. Its main action opens the working screen, also at `#scene?sceneLayout=screen`. |
+| `#steps` | Change the picture beside a story with the arrows. |
 | `#carousel?pageLayout=poster` | Compare poster, compact and featured slides using arrows and swipes. |
 | `#consent` | Try optional services, reject them and reopen preferences. The example uses its own in-memory choices. |
 | `#card?surface=glass&padding=none&style=lucid` | Preview a glass card with edge-to-edge content. Open Code to copy the selected settings. |
@@ -103,7 +105,7 @@ Search for a hook or injectable by name, such as `useDataTable` or `injectAutoco
 | `#guides?recipe=mcp` | MCP Apps and elicitation with an application-supplied host |
 | `#guides?recipe=agent` | Connected assistant using an application-provided AG-UI base URL |
 
-The [shared manifest](../core/ui-core/src/manifest.ts) has 55 entries, including native markup and compositions. Each has an interactive preview and a compiled example in both frameworks. The broader inventory covers 190 tasks. Several tasks can use one component. Check each row's status for its current implementation. The [historical studies](../../docs/research/2026-12/ui-2026/) and their screenshots remain in the repository only.
+The [shared manifest](../core/ui-core/src/manifest.ts) has 59 entries, including native markup and compositions. Each has an interactive preview and a compiled example in both frameworks. The broader inventory covers 190 tasks. Several tasks can use one component. Check each row's status for its current implementation. The [historical studies](../../docs/research/2026-12/ui-2026/) and their screenshots remain in the repository only.
 
 Use the CSV or JSON buttons in the inventory to download the matching rows. CSV uses a semicolon in Italian and a comma in English. JSON has the same fields, with null for missing references. Open an `example`, `integration` or `pattern` fragment relative to the catalogue root. Resolve `evidence` from the repository root. The export never contains the typed query or browser storage.
 

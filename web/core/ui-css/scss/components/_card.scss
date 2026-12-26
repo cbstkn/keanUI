@@ -22,4 +22,11 @@
   .keanu-card[data-surface='glass'] {
     @include surfaces.glass();
   }
+
+  // The product itself, lifted off a scene or a page: a sheet with a deep soft shadow.
+  .keanu-card[data-surface='floating'] {
+    border-color: transparent;
+    border-radius: calc(var(--keanu-radius-large) * 1.33);
+    box-shadow: var(--keanu-shadow-floating);
+  }
 }

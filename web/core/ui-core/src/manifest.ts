@@ -16,10 +16,11 @@
  * read from the page), the wiring of the framework's overlay and dialog, focus and click-through handling, the
  * clipboard, and the scroll row's measuring. Their texts are in the catalogues here.
  */
+import { AREA_SHAPES } from './area-chart.ts';
 import { ASSISTANT_LAYOUTS } from './assistant.ts';
 import { CAROUSEL_LAYOUTS } from './carousel.ts';
 import type { MessageId } from './catalogue.ts';
-import { CARD_PADDINGS, CARD_SURFACES, DENSITIES, ICONS, WIDTHS } from './variants.ts';
+import { CARD_PADDINGS, CARD_SURFACES, DENSITIES, HEADLINE_ALIGNS, HEADLINE_LEVELS, HEADLINE_SIZES, ICONS, SCENE_LAYOUTS, WIDTHS } from './variants.ts';
 
 /** How far an adapter has come with a component: released only when both are `stable` and parity passes. */
 export type AdapterStatus = 'stable' | 'preview' | 'missing';
@@ -68,6 +69,8 @@ export const SHARED_CLASSES: Readonly<Record<string, string>> = {
   'keanu-visually-hidden-phone': 'for screen readers only on a phone: a title that repeats the selected tab',
   'keanu-label-value': 'a label and its value on one line, as the term-list() mixin sets them',
   'keanu-tile-grid': 'a grid of tiles (KPI tiles): one column on a phone, as many as fit on a wider screen',
+  'keanu-story': 'a page told in sections: it sets their width and the space between them; scenes and charts go from edge to edge',
+  'keanu-story-row': 'a section of a story in two columns, words and picture, one under the other on a phone',
   'keanu-workspace': 'a responsive frame for a sidebar and its page, stacked on a phone',
   'keanu-workspace-menu': 'a phone disclosure around a sidebar, open on wider screens',
   'keanu-records': 'a list panel with references, optional covers and statuses',
@@ -300,6 +303,47 @@ export const MANIFEST: readonly ComponentManifest[] = [
     options: {},
     holds: ['button', 'card', 'choice'],
     states: ['catalogue'], tokens: [], messages: [], status: both,
+  },
+  {
+    // A field of light behind what matters. The light is a canvas hidden from readers; its colour is one token.
+    name: 'scene',
+    parts: ['root', 'light', 'content'],
+    options: {
+      layout: { values: SCENE_LAYOUTS, default: 'well', attribute: 'data-layout' },
+      live: flag(false, 'data-live'),
+    },
+    stateAttributes: { 'data-drawn': 'the light is drawn; without it the background of the stylesheet shows' },
+    holds: ['button', 'card', 'headline', 'segmented-control', 'sidebar', 'page-header'],
+    states: ['catalogue'], tokens: [], messages: [], status: both,
+  },
+  {
+    // One thought in one heading: a sentence in full ink and, where it helps, a second one that stands back.
+    name: 'headline',
+    parts: ['root', 'title', 'quiet', 'lead', 'actions'],
+    options: {
+      size: { values: HEADLINE_SIZES, default: 'section', attribute: 'data-size' },
+      align: { values: HEADLINE_ALIGNS, default: 'start', attribute: 'data-align' },
+      level: { values: HEADLINE_LEVELS.map(String), default: '2' },
+    },
+    holds: ['button'],
+    states: ['catalogue'], tokens: [], messages: [], status: both,
+  },
+  {
+    // Vertical tabs that tell a story: the chosen step names the panel beside it.
+    name: 'steps',
+    parts: ['root', 'list', 'step', 'title', 'description', 'panel'],
+    options: {},
+    holds: ['scene'],
+    apg: 'tabs',
+    states: ['catalogue'], tokens: [], messages: [], status: both,
+  },
+  {
+    // The shape of a total over time, as wide as its page; what it shows is said in words for readers.
+    name: 'area-chart',
+    parts: ['root', 'plot', 'area', 'axis', 'summary'],
+    options: { shape: { values: AREA_SHAPES, default: 'step' } },
+    unstyled: ['summary'],
+    states: ['catalogue'], tokens: [], messages: ['keanu.kpi.trend'], status: both,
   },
   {
     name: 'card',

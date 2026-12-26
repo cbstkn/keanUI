@@ -13,3 +13,5 @@ if (typeof ResizeObserver === 'undefined') {
     disconnect(): void {}
   } as unknown as typeof ResizeObserver;
 }
+// Nor does it draw: a canvas has no context, as in a browser without graphics.
+if (typeof HTMLCanvasElement !== 'undefined') HTMLCanvasElement.prototype.getContext = () => null;

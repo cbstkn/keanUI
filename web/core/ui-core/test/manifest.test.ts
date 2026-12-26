@@ -204,7 +204,7 @@ test('the screens no component owns are named: the frame and the functions', () 
 
 test('a card has the same surface and padding options on either host', () => {
   assert.deepEqual(entry('card').options, {
-    surface: { values: ['panel', 'raised', 'glass'], default: 'panel', attribute: 'data-surface' },
+    surface: { values: ['panel', 'raised', 'glass', 'floating'], default: 'panel', attribute: 'data-surface' },
     padding: { values: ['none', 'standard'], default: 'standard', attribute: 'data-padding' },
   });
   assert.ok(entry('assistant').holds?.includes('card'));
@@ -223,4 +223,13 @@ test('full pages and interactive patterns are built from shared controls in both
 
 test('password visibility is independently reusable around a native field', () => {
   assert.deepEqual(entry('password-field').holds, ['button', 'field']);
+});
+
+test('a page is composed from a scene, a headline, steps and an area chart', () => {
+  assert.deepEqual(entry('scene').parts, ['root', 'light', 'content']);
+  assert.deepEqual(entry('scene').options['layout'], { values: ['well', 'opening', 'closing', 'screen'], default: 'well', attribute: 'data-layout' });
+  assert.deepEqual(entry('headline').options['level']?.values, ['1', '2', '3']);
+  assert.equal(entry('steps').apg, 'tabs');
+  assert.ok(entry('area-chart').messages.includes('keanu.kpi.trend'));
+  assert.ok(entry('card').options['surface']?.values.includes('floating'));
 });

@@ -17,7 +17,7 @@ const symbols = {
   'toggle': 'filter',
   'toggle-group': 'settings',
 
-  'login-page': 'lock', 'courtesy-page': 'error', carousel: 'image', consent: 'tune',
+  'login-page': 'lock', 'courtesy-page': 'error', carousel: 'image', scene: 'image', headline: 'edit', steps: 'sort', 'area-chart': 'stock', consent: 'tune',
   button: 'add', tooltip: 'help', icon: 'image', confirmation: 'check-circle', 'copy-feedback': 'copy',
   'command-palette': 'keyboard', 'page-header': 'document', 'scroll-row': 'more-horizontal', sidebar: 'menu',
   dialog: 'inbox', 'bottom-sheet': 'drag-handle', 'side-sheet': 'last-page', sheet: 'first-page',
