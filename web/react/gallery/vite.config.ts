@@ -30,6 +30,8 @@ export default defineConfig(({ mode }) => {
   const locale = mode === 'it' ? 'it' : 'en';
   return {
     base: `/${locale}/`,
+    // A stylesheet finds its fonts beside itself, so the catalogue can serve the build from any folder.
+    experimental: { renderBuiltUrl: (_file, { hostType }) => (hostType === 'css' ? { relative: true } : undefined) },
     publicDir: "../../angular/gallery/public",
     plugins: [page(locale, process.env['GALLERY_CSP'] === 'strict'), react(), babel({ presets: [reactCompilerPreset()] })],
     // The timings of the compiler's plugin are known to be most of the build: no table of them on every build.
