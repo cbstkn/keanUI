@@ -10,11 +10,14 @@
 @use '@keanui/design/scss/brands/harbor';
 @use '@keanui/design/scss/brands/meadow';
 @use '@keanui/design/scss/brands/styles' as style-presets;
+@use 'sass:meta';
 @use '@keanui/design/scss' as design;
 @use '@keanui/ui/scss' as ui;
 @use '@keanui/agent-css/scss' as agent;
 
 @mixin styles($layered) {
+  // Geist, the typeface of the default brand: in both stylesheets, as an application loads it once.
+  @include meta.load-css('@keanui/design/css/fonts.css');
   @include default-brand.tokens();
   @include harbor.tokens($selector: ":root[data-keanu-brand='harbor']");
   @include meadow.tokens($selector: ":root[data-keanu-brand='meadow']");
@@ -46,6 +49,11 @@
       overflow: auto;
       // A control the keyboard brings into view stops clear of the edge, its focus ring whole.
       scroll-padding-block: var(--keanu-space-4);
+
+      // Firefox may leave the last few pixels of a focused link below the scrollport.
+      :is(.keanu-sidebar-item, .keanu-link-button):focus-visible {
+        scroll-margin-block: var(--keanu-space-4);
+      }
     }
   }
 
@@ -226,6 +234,10 @@
     gap: var(--keanu-space-1);
     border-block-end: 1px solid var(--keanu-color-border);
   }
+  .gallery-tabs:focus-visible {
+    outline: 2px solid var(--keanu-color-focus);
+    outline-offset: -2px;
+  }
 
   .gallery-terms {
     @include ui.term-list();
@@ -255,7 +267,7 @@
     padding-block: var(--keanu-space-2);
     border-block-end: 1px solid var(--keanu-color-border);
   }
-  .gallery-rows keanu-status-chip {
+  .gallery-rows .keanu-status-chip {
     justify-self: start;
   }
   .gallery-row-name {
@@ -335,7 +347,7 @@
     gap: var(--keanu-space-2) var(--keanu-space-3);
     margin: 0;
   }
-  .gallery-copy > span:first-child {
+  .gallery-copy > span:has(+ .keanu-copy-feedback) {
     font-family: var(--keanu-font-mono);
   }
 
@@ -344,7 +356,7 @@
     // Three columns on a phone, so the whole set fits its budget of phone screens; never wider than the screen: at
     // twice the root text size 7rem is wider than a third of a 320 px phone.
     grid-template-columns: repeat(auto-fill, minmax(min(7rem, 100%), 1fr));
-    gap: var(--keanu-space-2);
+    gap: var(--keanu-space-1) var(--keanu-space-2);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -407,10 +419,10 @@
     border-radius: var(--keanu-radius-medium);
   }
   // What spans the preview: a header, a notice, an empty state, a pager.
-  .gallery-playground-preview > gallery-preview > :is(keanu-page-header, keanu-notice, keanu-empty-state, keanu-pager) {
+  .gallery-playground-preview > gallery-preview > :is(.keanu-page-header, .keanu-notice, .keanu-empty-state, .keanu-pager) {
     justify-self: stretch;
   }
-  .gallery-playground-preview keanu-page-header {
+  .gallery-playground-preview .keanu-page-header {
     margin-block-end: 0;
   }
   .gallery-playground-code pre {

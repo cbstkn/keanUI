@@ -1,0 +1,22 @@
+{
+  "name": "@keanui/ui-inputs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Browser controls shared by the Angular, React and HTML adapters",
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@keanui/design": "workspace:^"
+  },
+  "devDependencies": {
+    "jsdom": "~31.0.1"
+  },
+  "license": "MIT"
+}

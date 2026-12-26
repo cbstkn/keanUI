@@ -53,8 +53,9 @@ test('every attribute the stylesheet reads is ARIA, or an option or a state of t
   const states = MANIFEST.flatMap((entry) => Object.keys(entry.stateAttributes ?? {}));
   const read = attributesOf(all);
   assert.deepEqual([...read].filter((name) => !name.startsWith('aria-') && !options.includes(name) && !states.includes(name)), []);
-  // data-flag names the flag the adapter draws; every other attribute changes a rule.
-  assert.deepEqual([...new Set([...options, ...states])].filter((name) => !read.has(name)), ['data-flag']);
+  // data-flag names the flag the adapter draws and data-live says that the light drifts in, which the drawing does;
+  // every other attribute changes a rule.
+  assert.deepEqual([...new Set([...options, ...states])].filter((name) => !read.has(name)).sort(), ['data-flag', 'data-live']);
 });
 
 test("every component token of the manifest is declared in its component's partial", () => {
@@ -67,11 +68,28 @@ test("every component token of the manifest is declared in its component's parti
 
 test('a shared workspace places the real sidebar and page header in both adapters', () => {
   assert.ok(SHARED_CLASSES['keanu-workspace']);
+  assert.ok(all.includes('.keanu-workspace-menu > summary .keanu-icon-host:last-child'));
+  assert.ok(all.includes('.keanu-records > li > .keanu-icon-host'));
+  assert.ok(all.includes('.keanu-workspace > :is(keanu-sidebar, div) > .keanu-sidebar'));
   assert.ok(SHARED_CLASSES['keanu-workspace-body']);
   assert.match(all, /\.keanu-workspace > \.keanu-sidebar/);
   assert.match(all, /\.keanu-workspace-body > \.keanu-page-header/);
   assert.match(all, /var\(--keanu-sidebar-current-fill,/);
   assert.match(all, /var\(--keanu-workspace-shadow,/);
+});
+
+test('a status chip can wrap a long label inside its column, including an unbroken reference', () => {
+  const chip = /\.keanu-status-chip \{([^}]+)\}/.exec(partial('status-chip'))?.[1] ?? '';
+  assert.match(chip, /max-inline-size: var\(--keanu-chip-limit, 100%\)/);
+  assert.match(chip, /white-space: var\(--keanu-chip-wrap, normal\)/);
+  assert.match(chip, /overflow-wrap: anywhere/);
+});
+
+test('long identifiers can wrap in actions, field labels, validation feedback and empty states', () => {
+  for (const name of ['button', 'field', 'field-error', 'choice', 'choices-legend', 'empty-state']) {
+    const body = new RegExp('\n\\.keanu-' + name + ' \\{([^}]+)\\}').exec(all)?.[1] ?? '';
+    assert.match(body, /overflow-wrap: anywhere/, name);
+  }
 });
 
 test('an optional phone menu and record rows are shared by both adapters', () => {

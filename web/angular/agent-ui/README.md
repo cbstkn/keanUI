@@ -22,7 +22,7 @@ import { KeanuAgentAssistant, provideAssistant } from '@keanui/agent-ui';
   selector: 'example-chat',
   imports: [KeanuAgentAssistant],
   providers: [provideAssistant({ threadId: 'demo', endpoint: '/api', branching: true })],
-  template: '<keanu-agent-assistant />',
+  template: '<div kAgentAssistant></div>',
 })
 export class Chat {}
 ```
@@ -76,11 +76,11 @@ import {
     provideAgentUi({ reasoning: 'hidden' }),
   ],
   template: `
-    <keanu-agent-thread layout="flow">
-      <keanu-agent-messages />
-      <keanu-agent-sources />
-      <keanu-agent-composer />
-    </keanu-agent-thread>
+    <div kAgentThread layout="flow">
+      <div kAgentMessages></div>
+      <div kAgentSources></div>
+      <div kAgentComposer></div>
+    </div>
   `,
 })
 export class ExampleAgent {}

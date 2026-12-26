@@ -36,68 +36,19 @@ let sidebars = 0;
 const PHONE = '(max-width: 599.98px)';
 
 /**
- * The navigation of an application: `<keanu-sidebar label="Main" [sections]="sections" [current]="route"
- * [(collapsed)]="folded" />`. Links in sections, the current one `aria-current="page"` by its id, a count in the
+ * The navigation of an application: `<div kSidebar label="Main" [sections]="sections" [current]="route"
+ * [(collapsed)]="folded"></div>`. Links in sections, the current one `aria-current="page"` by its id, a count in the
  * link's name. From 600 px up, `collapsed` folds it to a rail of icons: the words stay for readers and show in the
  * tooltip of the set. On a phone it is the whole width with its words and no toggle. The toggle has one name and is
  * pressed while the labels show. `navigate` tells which item was chosen. Where it sits in a page is the
  * application's (later the shell's).
  */
 @Component({
-  selector: 'keanu-sidebar',
+  selector: 'keanu-sidebar, div[kSidebar]',
   imports: [KeanuIcon, KeanuTooltip],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { style: 'display: contents' },
-  template: `<nav class="keanu-sidebar" [attr.aria-label]="label()" [attr.data-collapsed]="collapsed() ? '' : null">
-    <button
-      type="button"
-      class="keanu-icon-button keanu-sidebar-toggle"
-      [attr.aria-label]="toggleText"
-      [attr.aria-pressed]="!collapsed()"
-      [keanuTooltip]="''"
-      (click)="collapsed.set(!collapsed())"
-    >
-      <keanu-icon [name]="collapsed() ? 'chevron-right' : 'chevron-left'" />
-    </button>
-    <div class="keanu-sidebar-sections">
-      @for (section of sections(); track $index; let index = $index) {
-        <div class="keanu-sidebar-section">
-          @if (section.label) {
-            @switch (level()) {
-              @case (3) {
-                <h3 class="keanu-sidebar-heading" [id]="id + '-section-' + index">{{ section.label }}</h3>
-              }
-              @case (4) {
-                <h4 class="keanu-sidebar-heading" [id]="id + '-section-' + index">{{ section.label }}</h4>
-              }
-              @default {
-                <h2 class="keanu-sidebar-heading" [id]="id + '-section-' + index">{{ section.label }}</h2>
-              }
-            }
-          }
-          <ul class="keanu-sidebar-list" [attr.aria-labelledby]="section.label ? id + '-section-' + index : null">
-            @for (item of section.items; track item.id) {
-              <li>
-                <a
-                  class="keanu-sidebar-item"
-                  [href]="item.href"
-                  [attr.aria-current]="item.id === current() ? 'page' : null"
-                  [keanuTooltip]="rail() ? item.label : null"
-                  (click)="navigate.emit({ item, event: $event })"
-                >
-                  <keanu-icon [name]="item.icon" />
-                  <span class="keanu-sidebar-label">{{ item.label }}</span>
-                  @if (item.count !== undefined) {
-                    <span class="keanu-sidebar-count">{{ count(item.count) }}</span>
-                  }
-                </a>
-              </li>
-            }
-          </ul>
-        </div>
-      }
-    </div>
-  </nav>`,
+  styleUrl: './sidebar.scss',
+  templateUrl: './sidebar.html',
 })
 export class KeanuSidebar {
   /** The name of the navigation. */

@@ -240,14 +240,14 @@ export const SCREENS = [
  * (`defineGallery({ code })`); the playground guard checks each one, and the pager's as its options change.
  */
 export const ANGULAR_CODE = {
-  button: [{ icons: 'only' }, /^<button type="button" keanuButton class="keanu-button-primary" icon="add" icons="only">/],
-  'page-header': [{ layout: 'stacked', icons: 'only', details: 'on' }, /^<keanu-page-header [^>]*layout="stacked" icons="only"[^>]* phoneDetails>/],
-  notice: [{ heading: 'on', surface: 'banner' }, /^<keanu-notice [^>]*surface="banner"[^>]*heading="/],
-  'empty-state': [{ icons: 'none', action: 'off' }, /^<keanu-empty-state [^>]*icons="none" \/>$/],
-  'status-chip': [{ icons: 'leading' }, /^<keanu-status-chip tone="positive" icons="leading">/],
-  pager: [{}, /^<keanu-pager\b/],
-  'language-menu': [{ icons: 'only' }, /^<keanu-language-menu icons="only" \/>$/],
-  messages: [{ width: 'narrow' }, /^<keanu-messages width="narrow" \/>/],
+  button: [{ icons: 'only' }, /^<button type="button" kButton variant="primary" icon="add" icons="only">/],
+  'page-header': [{ layout: 'stacked', icons: 'only', details: 'on' }, /^<div kPageHeader [^>]*layout="stacked" icons="only"[^>]* phoneDetails>/],
+  notice: [{ heading: 'on', surface: 'banner' }, /^<div kNotice [^>]*surface="banner"[^>]*heading="/],
+  'empty-state': [{ icons: 'none', action: 'off' }, /^<div kEmptyState [^>]*icons="none"><\/div>$/],
+  'status-chip': [{ icons: 'leading' }, /^<span kStatusChip tone="positive" icons="leading">/],
+  pager: [{}, /^<div kPager\b/],
+  'language-menu': [{ icons: 'only' }, /^<span kLanguageMenu icons="only"><\/span>$/],
+  messages: [{ width: 'narrow' }, /^<div kMessages width="narrow"><\/div>/],
   dialog: [{ width: 'wide', density: 'compact' }, /openDialog\(.*\{ width: 'wide', density: 'compact' \}\)/s],
   'side-sheet': [{ width: 'narrow' }, /openSideSheet\(.*\{ width: 'narrow' \}\)/s],
 };

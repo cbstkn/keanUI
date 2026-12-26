@@ -21,7 +21,7 @@
     margin: 0;
     color: var(--keanu-color-text-muted);
     font-size: var(--keanu-font-size-small);
-    font-weight: var(--keanu-font-weight-strong);
+    font-weight: var(--keanu-kpi-label-weight, var(--keanu-font-weight-strong));
     line-height: var(--keanu-line-height-tight);
   }
   // A figure is never cut: at twice the text it wraps where it must.
@@ -30,6 +30,7 @@
     font-size: var(--keanu-font-size-title);
     font-weight: var(--keanu-font-weight-display);
     line-height: var(--keanu-line-height-tight);
+    letter-spacing: var(--keanu-kpi-tracking, normal);
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
@@ -68,6 +69,7 @@
   .keanu-kpi-sparkline {
     display: block;
     inline-size: 100%;
+    max-inline-size: var(--keanu-kpi-chart-width, none);
     block-size: auto;
     margin-block-start: var(--keanu-space-2);
     overflow: visible;

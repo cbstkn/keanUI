@@ -1,0 +1,27 @@
+@if (compact()) {
+  <button type="button" class="keanu-icon-button" [attr.aria-label]="label()" kTooltip (click)="copy()">
+    <keanu-icon [name]="result() === 'copied' ? 'check' : 'copy'" />
+  </button>
+} @else {
+  <button type="button" class="keanu-link-button" (click)="copy()">{{ label() }}</button>
+}
+<span role="status" aria-live="polite" class="keanu-copy-result" [class.keanu-visually-hidden]="compact()">
+  @if (result() === 'copied') {
+    {{ copiedMessage() }}
+  }
+  @if (result() === 'manual') {
+    {{ manualMessage() }}
+  }
+</span>
+@if (result() === 'manual') {
+  <label class="keanu-copy-feedback-field">
+    @if (compact()) {
+      {{ manualMessage() }}
+    } @else if (fieldLabel()) {
+      {{ fieldLabel() }}
+    } @else {
+      <span i18n="@@keanu.copy.field">Full text</span>
+    }
+    <input class="keanu-copy-feedback-input" #field readonly dir="ltr" [value]="value()" (focus)="field.select()" />
+  </label>
+}

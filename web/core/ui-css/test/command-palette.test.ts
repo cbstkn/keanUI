@@ -35,8 +35,8 @@ test('each command is a 44 px target; the active one is tinted and edged, a disa
   assert.equal(option['min-height'], 'var(--keanu-target-size)');
   assert.equal(option['cursor'], 'pointer');
   const active = declarations(".keanu-command-palette-option[aria-selected=true]");
-  assert.equal(active['background-color'], 'var(--keanu-color-surface-accent)');
-  assert.equal(active['box-shadow'], 'inset 3px 0 0 var(--keanu-color-accent)');
+  assert.equal(active['background-color'], 'var(--keanu-command-fill, var(--keanu-color-surface-accent))');
+  assert.equal(active['box-shadow'], 'var(--keanu-command-mark, inset 3px 0 0 var(--keanu-color-accent))');
   const disabled = declarations(".keanu-command-palette-option[aria-disabled=true]");
   assert.equal(disabled['color'], 'var(--keanu-color-text-muted)');
   assert.equal(disabled['cursor'], 'not-allowed');

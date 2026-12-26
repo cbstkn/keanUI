@@ -89,14 +89,14 @@ export function PlaygroundPreview({ onAction }: { readonly onAction?: (action: '
             dismissible={value('surface') === 'toast'}
             onDismissed={() => setClosed(chosen)}
           >
-            <button type="button" className="keanu-button" onClick={() => setClosed(chosen)}>
+            <Button type="button" onClick={() => setClosed(chosen)}>
               {t(TEXTS.retry)}
-            </button>
+            </Button>
           </Notice>
         ) : (
-          <button type="button" className="keanu-button" onClick={() => setClosed(null)}>
+          <Button type="button" onClick={() => setClosed(null)}>
             {t('gallery.playground.showAgain')}
-          </button>
+          </Button>
         );
       case 'empty-state':
         return (
@@ -148,9 +148,8 @@ export function PlaygroundPreview({ onAction }: { readonly onAction?: (action: '
       case 'messages':
         // The messages float from the frame, where an application places them (Messages in app.tsx).
         return (
-          <button
+          <Button
             type="button"
-            className="keanu-button"
             data-gallery-open="preview"
             onClick={() => {
               feedback.success(t(TEXTS.saved));
@@ -158,19 +157,19 @@ export function PlaygroundPreview({ onAction }: { readonly onAction?: (action: '
             }}
           >
             {t('gallery.playground.showMessages')}
-          </button>
+          </Button>
         );
       case 'dialog':
         return (
-          <button type="button" className="keanu-button" data-gallery-open="preview" onClick={() => sheets.openDialog(RenameDialog, { name: t(TEXTS.projectName) }, config)}>
+          <Button type="button" data-gallery-open="preview" onClick={() => sheets.openDialog(RenameDialog, { name: t(TEXTS.projectName) }, config)}>
             {t('gallery.sheets.rename.open')}
-          </button>
+          </Button>
         );
       case 'side-sheet':
         return (
-          <button type="button" className="keanu-button" data-gallery-open="preview" onClick={() => sheets.openSideSheet(PlaceSheet, { area: 'north' }, config)}>
+          <Button type="button" data-gallery-open="preview" onClick={() => sheets.openSideSheet(PlaceSheet, { area: 'north' }, config)}>
             {t('gallery.sheets.place.open')}
-          </button>
+          </Button>
         );
     }
   }

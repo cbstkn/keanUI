@@ -22,7 +22,7 @@ import { KeanuFieldError } from '../states/field-error';
   selector: 'keanu-validation',
   imports: [KeanuFieldError],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<p keanuFieldError role="alert" [id]="messageId()">{{ text() }}</p>`,
+  templateUrl: './validation.html',
 })
 class FieldMessage {
   readonly messageId = input.required<string>();
@@ -34,7 +34,7 @@ class FieldMessage {
  * Keep native accessors on ordinary controls. Rebind the subscription if the application replaces a control.
  */
 @Directive({
-  selector: '[keanuField]',
+  selector: '[kField], [keanuField]',
   host: {
     '[attr.aria-busy]': 'pending || null',
     '[attr.aria-invalid]': 'invalid || null',
@@ -42,7 +42,8 @@ class FieldMessage {
   },
 })
 export class KeanuField implements DoCheck {
-  readonly keanuField = input.required<Readonly<Record<string, string>>>();
+  readonly kField = input<Readonly<Record<string, string>>>();
+  readonly keanuField = input<Readonly<Record<string, string>>>({});
   private readonly ngControl = inject(NgControl, { self: true });
   private readonly form = inject(FormGroupDirective, { optional: true });
   private readonly segmented = inject(KeanuSegmentedControl, { self: true, optional: true });
@@ -70,7 +71,7 @@ export class KeanuField implements DoCheck {
     }
     this.pending = !!control?.pending;
     this.invalid = !!(control?.invalid && (control.touched || this.form?.submitted));
-    const messages = this.keanuField();
+    const messages = this.kField() ?? this.keanuField();
     const key = this.invalid && Object.keys(messages).find((code) => control?.hasError(code));
     const text = key && messages[key];
     this.description = text ? (this.hint ? this.hint + ' ' + this.id : this.id) : this.hint;

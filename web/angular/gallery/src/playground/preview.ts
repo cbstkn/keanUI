@@ -35,14 +35,14 @@ import { PlaygroundState } from './state';
     @switch (component()) {
       @case ('button') {
         <div class="gallery-row">
-          <button type="button" keanuButton class="keanu-button-primary" icon="add" [icons]="icons()" [density]="density()">
+          <button type="button" kButton variant="primary" icon="add" [icons]="icons()" [density]="density()">
             {{ t.newProject }}
           </button>
-          <button type="button" keanuButton icon="filter" [icons]="icons()" [density]="density()">{{ t.filters }}</button>
+          <button type="button" kButton icon="filter" [icons]="icons()" [density]="density()">{{ t.filters }}</button>
         </div>
       }
       @case ('page-header') {
-        <keanu-page-header
+        <div kPageHeader
           [title]="t.projects"
           [context]="t.projectsContext"
           [description]="t.projectsDescription"
@@ -51,13 +51,13 @@ import { PlaygroundState } from './state';
           [icons]="icons()"
           [density]="density()"
         >
-          <button type="button" keanuButton icon="filter" (click)="action.emit('filter')">{{ t.filters }}</button>
-          <button type="button" keanuButton class="keanu-button-primary" icon="add" (click)="action.emit('create')">{{ t.newProject }}</button>
-        </keanu-page-header>
+          <button type="button" kButton icon="filter" (click)="action.emit('filter')">{{ t.filters }}</button>
+          <button type="button" kButton variant="primary" icon="add" (click)="action.emit('create')">{{ t.newProject }}</button>
+        </div>
       }
       @case ('notice') {
         @if (noticeShown()) {
-          <keanu-notice
+          <div kNotice
             tone="warning"
             [surface]="surface()"
             [heading]="value('heading') === 'on' ? t.noticeHeading : ''"
@@ -67,29 +67,29 @@ import { PlaygroundState } from './state';
             [dismissible]="surface() === 'toast'"
             (dismissed)="noticeShown.set(false)"
           >
-            <button type="button" class="keanu-button" (click)="noticeShown.set(false)">{{ t.retry }}</button>
-          </keanu-notice>
+            <button type="button" kButton (click)="noticeShown.set(false)">{{ t.retry }}</button>
+          </div>
         } @else {
-          <button type="button" class="keanu-button" (click)="noticeShown.set(true)" i18n="@@gallery.playground.showAgain">Show the notice again</button>
+          <button type="button" kButton (click)="noticeShown.set(true)" i18n="@@gallery.playground.showAgain">Show the notice again</button>
         }
       }
       @case ('empty-state') {
-        <keanu-empty-state kind="first-use" [icons]="icons()" [density]="density()">
+        <div kEmptyState kind="first-use" [icons]="icons()" [density]="density()">
           @if (value('action') === 'on') {
-            <button type="button" keanuButton class="keanu-button-primary" icon="add" (click)="action.emit('create')">{{ t.addProject }}</button>
+            <button type="button" kButton variant="primary" icon="add" (click)="action.emit('create')">{{ t.addProject }}</button>
           }
-        </keanu-empty-state>
+        </div>
       }
       @case ('status-chip') {
         <div class="gallery-row">
-          <keanu-status-chip tone="positive" [icons]="icons()" [density]="density()">{{ t.approved }}</keanu-status-chip>
-          <keanu-status-chip tone="attention" [icons]="icons()" [density]="density()">{{ t.waiting }}</keanu-status-chip>
-          <keanu-status-chip tone="critical" [icons]="icons()" [density]="density()">{{ t.rejected }}</keanu-status-chip>
+          <span kStatusChip tone="positive" [icons]="icons()" [density]="density()">{{ t.approved }}</span>
+          <span kStatusChip tone="attention" [icons]="icons()" [density]="density()">{{ t.waiting }}</span>
+          <span kStatusChip tone="critical" [icons]="icons()" [density]="density()">{{ t.rejected }}</span>
         </div>
       }
       @case ('pager') {
         <p class="gallery-note" #top tabindex="-1" i18n="@@gallery.playground.pagerTop">The list of the projects would be here.</p>
-        <keanu-pager
+        <div kPager
           [label]="t.pagerLabel"
           [(page)]="page"
           [(size)]="size"
@@ -98,21 +98,20 @@ import { PlaygroundState } from './state';
           [top]="top"
           [layout]="pagerLayout()"
           [icons]="icons()"
-          [density]="density()"
-        />
+          [density]="density()"></div>
       }
       @case ('language-menu') {
-        <keanu-language-menu [icons]="icons()" [labelled]="value('label') === 'name'" [flags]="value('flags') === 'on'" />
+        <span kLanguageMenu [icons]="icons()" [labelled]="value('label') === 'name'" [flags]="value('flags') === 'on'"></span>
       }
       @case ('messages') {
         <!-- The messages float from the frame, where an application places them (keanu-messages in app.ts). -->
-        <button type="button" class="keanu-button" data-gallery-open="preview" (click)="messages()" i18n="@@gallery.playground.showMessages">Show the messages</button>
+        <button type="button" kButton data-gallery-open="preview" (click)="messages()" i18n="@@gallery.playground.showMessages">Show the messages</button>
       }
       @case ('dialog') {
-        <button type="button" class="keanu-button" data-gallery-open="preview" (click)="dialog()" i18n="@@gallery.sheets.rename.open">Rename the project</button>
+        <button type="button" kButton data-gallery-open="preview" (click)="dialog()" i18n="@@gallery.sheets.rename.open">Rename the project</button>
       }
       @case ('side-sheet') {
-        <button type="button" class="keanu-button" data-gallery-open="preview" (click)="sideSheet()" i18n="@@gallery.sheets.place.open">New place</button>
+        <button type="button" kButton data-gallery-open="preview" (click)="sideSheet()" i18n="@@gallery.sheets.place.open">New place</button>
       }
     }
   `,

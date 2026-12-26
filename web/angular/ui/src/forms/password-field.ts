@@ -7,17 +7,11 @@ import { KeanuButton } from '../button/button';
  * The wrapper owns visibility only. Bind [(visible)] to mask the field again on submission or reset.
  */
 @Component({
-  selector: 'keanu-password-field',
+  selector: 'keanu-password-field, span[kPasswordField]',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [KeanuButton],
   host: { class: 'keanu-password-field' },
-  template: `
-    <ng-content select="input" />
-    <button keanuButton class="keanu-button-plain keanu-icon-button" type="button" [disabled]="disabled()" icons="only"
-      [icon]="revealed() ? 'visibility-off' : 'visibility'" (click)="visible.set(!visible())">
-      {{ revealed() ? hideLabel() : showLabel() }}
-    </button>
-  `,
+  templateUrl: './password-field.html',
 })
 export class KeanuPasswordField {
   readonly showLabel = input.required<string>();

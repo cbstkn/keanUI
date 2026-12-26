@@ -7,7 +7,7 @@ import { KeanuCard } from './card';
   imports: [KeanuCard],
   template: `
     <div keanuCard>North</div>
-    <article keanuCard [surface]="surface()" padding="none" role="group" aria-label="Review" class="project" hidden>
+    <article kCard [surface]="surface()" padding="none" role="group" aria-label="Review" class="project" hidden>
       <strong>Project</strong>
     </article>
   `,

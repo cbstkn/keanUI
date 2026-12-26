@@ -139,10 +139,11 @@ export async function startGallery(gallery, { engine = 'chromium' } = {}) {
      * A page in a look; reduced motion, so nothing is measured or pictured halfway through a movement. `rootText`
      * sets the root text size, as a browser's or a phone's text-size setting does (2 for twice it).
      */
-    async page(device, { locale = 'en', theme = 'light', rootText = 1 } = {}) {
+    async page(device, { locale = 'en', theme = 'light', rootText = 1, timezoneId } = {}) {
       const context = await browser.newContext({
         ...(typeof device === 'string' ? DEVICES[device] : device),
         locale: locale === 'it' ? 'it-IT' : 'en-GB',
+        timezoneId,
         colorScheme: theme,
         reducedMotion: 'reduce',
       });

@@ -20,9 +20,12 @@
 @use 'assistant';
 @use 'buttons';
 @use 'fields';
+@use 'inputs';
 @use 'layout';
 @use 'overlays';
+@use 'story';
 @use 'surfaces';
+@use 'components/area-chart';
 @use 'components/button';
 @use 'components/carousel';
 @use 'components/password-field';
@@ -35,6 +38,7 @@
 @use 'components/empty-state';
 @use 'components/field-error';
 @use 'components/flag';
+@use 'components/headline';
 @use 'components/icon';
 @use 'components/kpi';
 @use 'components/language-menu';
@@ -44,10 +48,12 @@
 @use 'components/pager';
 @use 'components/progress';
 @use 'components/question';
+@use 'components/scene';
 @use 'components/segmented-control';
 @use 'components/sidebar';
 @use 'components/skeleton';
 @use 'components/status-chip';
+@use 'components/steps';
 @use 'components/support-code';
 @use 'components/table';
 
@@ -77,7 +83,9 @@ $layers: 'keanu.base, keanu.components, keanu.utilities';
 
 // Every component, after what they share: on equal weight a component's own rule wins.
 @mixin components() {
+  @include inputs.styles();
   @include surfaces.surfaces();
+  @include story.story();
   @include card.card();
   @include carousel.carousel();
   @include password-field.password-field();
@@ -106,6 +114,11 @@ $layers: 'keanu.base, keanu.components, keanu.utilities';
   @include command-palette.command-palette();
   @include sidebar.sidebar();
   @include language-menu.language-menu();
+  @include headline.headline();
+  @include steps.steps();
+  @include area-chart.area-chart();
+  // After the controls it lights.
+  @include scene.scene();
 }
 
 @mixin styles($layered: false) {

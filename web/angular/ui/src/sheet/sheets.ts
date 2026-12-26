@@ -34,7 +34,7 @@ let opened = 0;
 
 /**
  * Opens dialogs and sheets with the CDK dialog: a focus trap, Escape, the backdrop,
- * the dialog role labelled by its title (`keanuDialogTitle`), `DIALOG_DATA` and
+ * the dialog role labelled by its title (`kDialogTitle`), `DIALOG_DATA` and
  * `DialogRef` come with every one. From 600 px up each opens as its configuration
  * says; on a phone every one is a bottom sheet (anchored at the bottom, the full
  * width, as tall as its content up to 90 % of the screen), with the same data and

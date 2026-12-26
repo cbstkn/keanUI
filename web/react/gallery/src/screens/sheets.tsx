@@ -3,6 +3,7 @@
  * palette opens from its button or with Ctrl+K.
  */
 import {
+  Button,
   type Command,
   CommandsTrigger,
   DialogActions,
@@ -10,7 +11,6 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  Icon,
   PageHeader,
   type SheetProps,
   useSheets,
@@ -43,12 +43,12 @@ export function RenameDialog({ data }: SheetProps<{ readonly name: string }, str
       </label>
     </DialogContent>,
     <DialogActions>
-      <DialogClose className="keanu-button" result={RESULTS.cancelled}>
+      <Button render={<DialogClose result={RESULTS.cancelled} />}>
         {t('gallery.cancel')}
-      </DialogClose>
-      <DialogClose className="keanu-button keanu-button-primary" result={RESULTS.renamed}>
+      </Button>
+      <Button render={<DialogClose result={RESULTS.renamed} />} className="keanu-button-primary">
         {t('gallery.sheets.rename.save')}
-      </DialogClose>
+      </Button>
     </DialogActions>,
   );
 }
@@ -83,12 +83,12 @@ export function PlaceSheet(): ReactNode {
       </label>
     </DialogContent>,
     <DialogActions>
-      <DialogClose className="keanu-button" result={RESULTS.cancelled}>
+      <Button render={<DialogClose result={RESULTS.cancelled} />}>
         {t('gallery.cancel')}
-      </DialogClose>
-      <DialogClose className="keanu-button keanu-button-primary" result={RESULTS.created}>
+      </Button>
+      <Button render={<DialogClose result={RESULTS.created} />} className="keanu-button-primary">
         {t('gallery.sheets.place.create')}
-      </DialogClose>
+      </Button>
     </DialogActions>,
   );
 }
@@ -142,9 +142,9 @@ export function SheetsScreen(): ReactNode {
     'gallery-sheets',
     null,
     <PageHeader data-first-view="status" title={t('gallery.sheets.heading')} context={lookName(LOOK)} description={t('gallery.sheets.description')}>
-      <button type="button" className="keanu-button keanu-button-primary" data-first-view="action" data-gallery-open="side-sheet" onClick={sideSheet}>
+      <Button type="button" className="keanu-button-primary" data-first-view="action" data-gallery-open="side-sheet" onClick={sideSheet}>
         {t('gallery.sheets.place.open')}
-      </button>
+      </Button>
     </PageHeader>,
     <p className="gallery-result" role="status">
       {result ? <span>{t('gallery.sheets.result', { INTERPOLATION: result })}</span> : null}
@@ -152,34 +152,33 @@ export function SheetsScreen(): ReactNode {
     <section className="gallery-section" aria-labelledby="dialog-heading">
       <h2 id="dialog-heading">{t('gallery.sheets.dialog')}</h2>
       <p className="gallery-note">{t('gallery.sheets.dialog.note')}</p>
-      <button type="button" className="keanu-button" data-gallery-open="dialog" onClick={dialog}>
+      <Button type="button" data-gallery-open="dialog" onClick={dialog}>
         {t('gallery.sheets.rename.open')}
-      </button>
+      </Button>
     </section>,
     <section className="gallery-section" aria-labelledby="side-heading">
       <h2 id="side-heading">{t('gallery.sheets.side')}</h2>
       <p className="gallery-note">{t('gallery.sheets.side.note')}</p>
-      <button type="button" className="keanu-button" onClick={sideSheet}>
+      <Button type="button" onClick={sideSheet}>
         {t('gallery.sheets.place.open')}
-      </button>
+      </Button>
     </section>,
     <section className="gallery-section" aria-labelledby="confirm-heading">
       <h2 id="confirm-heading">{t('gallery.sheets.confirm')}</h2>
       <p className="gallery-note">{t('gallery.sheets.confirm.note')}</p>
       <div className="gallery-row">
-        <button type="button" className="keanu-button" data-gallery-open="confirmation" onClick={() => confirm(false)}>
+        <Button type="button" data-gallery-open="confirmation" onClick={() => confirm(false)}>
           {t('gallery.sheets.archive.open')}
-        </button>
-        <button type="button" className="keanu-button" data-gallery-open="destructive" onClick={() => confirm(true)}>
+        </Button>
+        <Button type="button" data-gallery-open="destructive" onClick={() => confirm(true)}>
           {t('gallery.sheets.remove.open')}
-        </button>
+        </Button>
       </div>
     </section>,
     <section className="gallery-section" aria-labelledby="commands-heading">
       <h2 id="commands-heading">{t('gallery.sheets.commands')}</h2>
       <p className="gallery-note">{t('gallery.sheets.commands.note')}</p>
-      <CommandsTrigger commands={COMMANDS} onChosen={chosen} data-gallery-open="commands">
-        <Icon name="search" />
+      <CommandsTrigger render={<Button icon="search" />} commands={COMMANDS} onChosen={chosen} data-gallery-open="commands">
         <span>{t('gallery.sheets.commands.open')}</span>
       </CommandsTrigger>
     </section>,

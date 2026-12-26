@@ -3,7 +3,6 @@ import { ApplicationRef, Component, LOCALE_ID, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import type { Icons } from '../variants/variants';
-import { KeanuFlag } from './flag';
 import { KeanuLanguageMenu } from './language-menu';
 import { KEANU_LANGUAGES, languageOf, type Language } from './languages';
 
@@ -19,20 +18,6 @@ describe('the languages the package ships', () => {
     expect(languageOf('en-GB').locale).toBe('en');
     expect(languageOf('it').locale).toBe('it');
     expect(languageOf('fr').locale).toBe('it');
-  });
-});
-
-describe('KeanuFlag', () => {
-  @Component({ imports: [KeanuFlag], template: `<keanu-flag code="it" /><keanu-flag code="gb" />` })
-  class Host {}
-
-  it('draws a round flag for each language shipped, as decoration', () => {
-    const fixture = TestBed.createComponent(Host);
-    fixture.detectChanges();
-    const flags = [...(fixture.nativeElement as HTMLElement).querySelectorAll('keanu-flag')];
-    expect(flags.map((flag) => flag.getAttribute('data-flag'))).toEqual(['it', 'gb']);
-    expect(flags.every((flag) => flag.getAttribute('aria-hidden') === 'true')).toBe(true);
-    expect(flags.every((flag) => flag.querySelector('svg circle, svg clipPath'))).toBe(true);
   });
 });
 

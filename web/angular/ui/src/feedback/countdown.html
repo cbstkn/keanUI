@@ -1,0 +1,10 @@
+@if (seconds()) {
+  <span role="timer" aria-live="off" i18n="@@keanu.countdown.wait"
+    >You can try again in {{ seconds() // i18n(ph="seconds") }} s.</span
+  >
+}
+<span role="status" aria-live="polite">
+  @if (!seconds()) {
+    <span i18n="@@keanu.countdown.now">You can try again now.</span>
+  }
+</span>

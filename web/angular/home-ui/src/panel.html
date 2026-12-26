@@ -1,0 +1,114 @@
+<p role="status">{{ loading() || busy() ? words('working') : result() }}</p>
+@if (failed()) {
+  <p role="alert">{{ words('error') }}</p>
+  @if (!overview()) {
+    <button kButton type="button" (click)="load(source())">{{ words('retry') }}</button>
+  }
+}
+@if (overview(); as house) {
+  <section data-part="now">
+    <h2>{{ words('now') }}</h2>
+    <dl>
+      <dt>{{ words('people') }}</dt><dd>{{ measure(house.peopleHome) }}</dd>
+      <dt>{{ words('indoors') }}</dt><dd>{{ measure(readings().indoorTemperature, ' °C') }}</dd>
+      <dt>{{ words('outdoors') }}</dt><dd>{{ measure(readings().outdoorTemperature, ' °C') }}</dd>
+      <dt>{{ words('power') }}</dt><dd>{{ measure(readings().powerWatts, ' W') }}</dd>
+      <dt>{{ words('lights') }}</dt><dd>{{ lightsOn() }}</dd>
+    </dl>
+    @if (house.attention.length) {
+      <ul>
+        @for (item of house.attention; track item.entityId) {
+          <li>{{ words(item.kind) }} · {{ item.nameTrust === 'untrusted' ? '“' + item.name + '” (' + item.entityId + ')' : item.name }}</li>
+        }
+      </ul>
+    } @else { <p>{{ words('noAttention') }}</p> }
+  </section>
+
+  <section data-part="rooms">
+    <h2>{{ words('rooms') }}</h2>
+    <div class="rooms">
+      @for (area of house.areas; track area.areaId) {
+        <article>
+          <h3>{{ area.name }}</h3>
+          @let room = readings().rooms?.[area.areaId];
+          <dl>
+            <dt>{{ words('temperature') }}</dt><dd>{{ measure(area.temperature, ' °C') }}</dd>
+            <dt>{{ words('co2') }}</dt>
+            <dd>{{ measure(area.co2, ' ppm') }}
+              @if (room?.co2Band; as band) { <span class="band" [attr.data-band]="band">{{ words(band) }}</span> }
+            </dd>
+            <dt>{{ words('presence') }}</dt>
+            <dd>
+              @if (room?.occupied !== undefined) { <span class="presence" [class.occupied]="room?.occupied"></span> }
+              {{ words(room?.occupied === undefined ? 'unknown' : room?.occupied ? 'occupied' : 'vacant') }}
+            </dd>
+            <dt>{{ words('lights') }}</dt><dd>{{ area.lights.on }} / {{ area.lights.total }}</dd>
+            <dt>{{ words('covers') }}</dt><dd>{{ area.covers.open }} / {{ area.covers.total }}</dd>
+          </dl>
+          @if (area.lights.total > 0) {
+            <button kButton type="button" [disabled]="blocked()" (click)="toggleLights(area)">
+              {{ words(area.lights.on === area.lights.total ? 'lightsOff' : 'lightsOn') }}
+            </button>
+          }
+          @if (area.covers.total > 0) {
+            @if (room?.blind; as blind) {
+              <div class="keanu-field">
+                <label class="keanu-field-label" [for]="'keanu-home-blind-' + area.areaId">{{ words('blind') }}</label>
+                <input type="range" min="0" max="100" [id]="'keanu-home-blind-' + area.areaId"
+                  [disabled]="blocked()" [value]="blind.position"
+                  [attr.aria-describedby]="'keanu-home-blind-hint-' + area.areaId"
+                  (keydown)="blindKey(blind, $event)" (pointerdown)="blindPointer()"
+                  (change)="blindChange(blind, $event)" (blur)="blindBlur(blind, $event)">
+                <p class="keanu-field-hint" [id]="'keanu-home-blind-hint-' + area.areaId">{{ words('blindHint') }}</p>
+              </div>
+            }
+          }
+        </article>
+      } @empty { <p>{{ words('emptyRooms') }}</p> }
+    </div>
+  </section>
+
+  <section data-part="energy">
+    <h2>{{ words('energy') }}</h2>
+    <dl>
+      <dt>{{ words('today') }}</dt><dd>{{ measure(readings().todayKwh, ' kWh') }}</dd>
+      <dt>{{ words('average') }}</dt><dd>{{ measure(readings().averageKwh, ' kWh') }}</dd>
+    </dl>
+    @if (consumers().length) {
+      <h3>{{ words('consumers') }}</h3>
+      <ol>@for (consumer of consumers(); track $index) {
+        <li>{{ consumer.name }} · {{ measure(consumer.kwh, ' kWh') }}</li>
+      }</ol>
+    }
+  </section>
+
+  <section data-part="activity">
+    <h2>{{ words('activity') }}</h2>
+    @if (actors().length) {
+      <div class="keanu-field">
+        <label class="keanu-field-label" for="keanu-home-actor">{{ words('actor') }}</label>
+        <select class="keanu-select" id="keanu-home-actor" (change)="filter($event)">
+          <option value="">{{ words('allActors') }}</option>
+          @for (actor of actors(); track actor) { <option [value]="actor">{{ actor }}</option> }
+        </select>
+      </div>
+    }
+    <ul>
+      @for (item of filteredActivity(); track $index) {
+        <li><time [attr.datetime]="item.at">{{ activityDate(item.at) }}</time>
+          · {{ item.actorId }} · {{ words(item.kind) }}
+          @if (item.service) { · {{ item.service }} }
+          @if (item.outcome) { · {{ words(item.outcome === 'confirm' ? 'pending' : item.outcome) }} }
+          @if (item.confirmationState; as state) { · {{ words(state === 'expired' ? 'expiredState' : state) }} }
+          @if (item.dryRun) { · {{ words('dry_run') }} }
+        </li>
+      } @empty { <li>{{ words('emptyActivity') }}</li> }
+    </ul>
+    @if (cursor() !== null) {
+      <button kButton type="button" [disabled]="blocked()" (click)="more()">{{ words('more') }}</button>
+    }
+  </section>
+}
+<div data-part="assistant"><ng-content select="[home-assistant]" /></div>
+<keanu-home-confirmation [request]="confirmation()" [busy]="busy()" [failed]="failed()"
+  [stepUp]="reauthenticate()" [clock]="clock()" (decision)="decide($event)" (dismissed)="dismiss()" />

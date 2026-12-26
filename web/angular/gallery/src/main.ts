@@ -1,7 +1,6 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { KEANU_MESSAGE_TIMES, KEANU_SUPPORT_CODE_PREFIX, KEANU_TIME_ZONE } from '@keanui/ui';
 
-import { GalleryApp } from './app';
 import { applyCascade } from './cascade';
 import { applyLook, readLook } from './look';
 
@@ -12,7 +11,7 @@ applyCascade(document, location.search)
     const query = new URLSearchParams(location.search);
     const root = query.has('pattern')
       ? (await import('./catalogue/patterns')).CataloguePatterns
-      : query.has('embed') ? (await import('./catalogue/examples')).Catalogue : GalleryApp;
+      : query.has('embed') ? (await import('./catalogue/examples')).Catalogue : (await import('./app')).GalleryApp;
     return bootstrapApplication(root, {
       providers: [
         // Messages stay until they are closed, so that a reviewer and a screenshot see them;

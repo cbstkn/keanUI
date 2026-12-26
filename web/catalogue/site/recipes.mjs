@@ -36,19 +36,19 @@ export const recipes = {
     ],
     angular: `import { Component, output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { KeanuField } from '@keanui/ui';
+import { KeanuButton, KeanuField } from '@keanui/ui';
 
 ${checkAvailability}
 
 @Component({
   selector: 'app-account',
-  imports: [ReactiveFormsModule, KeanuField],
+  imports: [ReactiveFormsModule, KeanuButton, KeanuField],
   template: \`
     <form [formGroup]="form" (ngSubmit)="form.valid && save.emit(form.controls.name.value)">
       <label for="name">Name</label>
-      <input id="name" class="keanu-input" formControlName="name" [keanuField]="messages" />
-      <button type="submit" class="keanu-button" [disabled]="form.pending">Save</button>
-      <button type="reset" class="keanu-button">Reset</button>
+      <input id="name" class="keanu-input" formControlName="name" [kField]="messages" />
+      <button type="submit" kButton [disabled]="form.pending">Save</button>
+      <button type="reset" kButton>Reset</button>
     </form>
   \`
 })
@@ -154,14 +154,14 @@ import { injectDataTable, KeanuDataTable } from '@keanui/ui';
   imports: [KeanuDataTable],
   template: \`
     <label>Search <input #query class="keanu-input" (input)="table.setQuery(query.value)" /></label>
-    <keanu-data-table label="Cities" [controller]="table" />
+    <div kDataTable label="Cities" [controller]="table"></div>
   \`
 })
 export class Cities {
   readonly table = injectDataTable({
     rows: [{ id: 'a', name: 'Roma' }, { id: 'b', name: 'Torino' }],
     key: row => row.id,
-    columns: [{ key: 'name', header: 'City', sortable: true }]
+    columns: [{ key: 'name', header: 'City', sortable: true, phone: 'title' }]
   });
 }`,
     react: `import { Table, useDataTable } from '@keanui/ui-react';
@@ -170,7 +170,7 @@ export function Cities() {
   const table = useDataTable({
     rows: [{ id: 'a', name: 'Roma' }, { id: 'b', name: 'Torino' }],
     key: row => row.id,
-    columns: [{ key: 'name', header: 'City', sortable: true }]
+    columns: [{ key: 'name', header: 'City', sortable: true, phone: 'title' }]
   });
   return (
     <>
@@ -187,17 +187,18 @@ export function Cities() {
       'Supply a sender that honours AbortSignal. The controller cancels the previous upload and lets you retry. Check the file on the server too.',
     ],
     angular: `import { Component, input } from '@angular/core';
-import { injectUpload } from '@keanui/ui';
+import { KeanuButton, injectUpload } from '@keanui/ui';
 
 @Component({
   selector: 'app-upload',
+  imports: [KeanuButton],
   template: \`
     <label>File <input #picker type="file" class="keanu-input"
       (change)="picker.files?.[0] && files.upload(picker.files![0]!)" /></label>
     @if (files.state().status === 'uploading') {
-      <button type="button" class="keanu-button" (click)="files.cancel()">Stop</button>
+      <button type="button" kButton (click)="files.cancel()">Stop</button>
     } @else if (files.state().status === 'error') {
-      <button type="button" class="keanu-button" (click)="files.retry()">Retry</button>
+      <button type="button" kButton (click)="files.retry()">Retry</button>
     }
   \`
 })
@@ -231,12 +232,13 @@ export function Upload({ send }: { send: Send }) {
       'Mount once per page. Ctrl/⌘ J toggles the theme like the button. Store only non-sensitive preferences. Unmounting releases the shortcut and restores the attributes.',
     ],
     angular: `import { Component, effect } from '@angular/core';
-import { injectHotkeys, injectPreferences, injectTheme } from '@keanui/ui';
+import { KeanuButton, injectHotkeys, injectPreferences, injectTheme } from '@keanui/ui';
 
 @Component({
   selector: 'app-theme',
+  imports: [KeanuButton],
   template: \`
-    <button class="keanu-button" type="button" (click)="toggle()"
+    <button kButton type="button" (click)="toggle()"
       [attr.aria-pressed]="dark.state()">Dark mode</button>
   \`
 })
@@ -268,10 +270,11 @@ export function Theme() {
       'Drag to reorder or use the keyboard buttons. The filter hides the controls when the list is locked. Save the new order in your app.',
     ],
     angular: `import { Component } from '@angular/core';
-import { injectDragDrop, injectFilters } from '@keanui/ui';
+import { KeanuButton, injectDragDrop, injectFilters } from '@keanui/ui';
 
 @Component({
   selector: 'app-order',
+  imports: [KeanuButton],
   template: \`
     <label><input #locked type="checkbox" class="keanu-checkbox"
       (change)="filters.patch({locked: locked.checked})" /> Lock order</label>
@@ -281,7 +284,7 @@ import { injectDragDrop, injectFilters } from '@keanui/ui';
           (dragover)="$event.preventDefault()" (drop)="list.drop(i)" (dragend)="list.cancel()">
           {{ item }}
           @if (!filters.state().locked) {
-            <button type="button" class="keanu-button" [disabled]="!i"
+            <button type="button" kButton [disabled]="!i"
               (click)="list.move(i, i - 1)">Move up</button>
           }
         </li>
@@ -332,7 +335,7 @@ export function calendarProviders(session: ReturnType<typeof connectCalendar>) {
 @Component({
   selector: 'app-calendar',
   imports: [KeanuAgentAssistant],
-  template: '<keanu-agent-assistant />'
+  template: '<div kAgentAssistant></div>'
 })
 export class CalendarChat {}`,
     react: `import { Assistant, useAssistant } from '@keanui/agent-ui-react';
@@ -357,7 +360,7 @@ import { KeanuAgentAssistant, provideAssistant } from '@keanui/agent-ui';
   selector: 'app-chat',
   imports: [KeanuAgentAssistant],
   providers: [provideAssistant({ threadId: 'demo', endpoint: '/api', branching: true })],
-  template: '<keanu-agent-assistant />'
+  template: '<div kAgentAssistant></div>'
 })
 export class Chat {}`,
     react: `import { Assistant, useAssistant } from '@keanui/agent-ui-react';

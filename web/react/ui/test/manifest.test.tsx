@@ -19,9 +19,11 @@ import { type ReactElement, useEffect } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  Select, Combobox, Multiselect, TagInput, NumberInput, OtpInput, DatePicker, DateRangePicker, TimePicker, Slider, RangeSlider, Toggle, ToggleGroup,
   PasswordField,
   Assistant,
   Button,
+  AreaChart,
   Carousel,
   Consent,
   createConsent,
@@ -36,6 +38,7 @@ import {
   Flag,
   Kpi,
   type FlagCode,
+  Headline,
   Icon,
   Density,
   DialogActions,
@@ -51,9 +54,11 @@ import {
   Pager,
   PhoneFold,
   Progress,
+  Scene,
   ScrollRow,
   Skeleton,
   StatusChip,
+  Steps,
   SupportCode,
   type StatusTone,
   Table,
@@ -173,6 +178,35 @@ const KINDS: Record<string, EmptyStateKind> = { add: 'first-use', 'search-off': 
 
 /** The components built so far, each with how the contract renders and reads it. */
 const IMPLEMENTED: Record<string, Contract> = {
+  'select': { render: props => <Select label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'combobox': { render: props => <Combobox label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'multiselect': { render: props => <Multiselect label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'tag-input': { render: props => <TagInput label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'number-input': { render: props => <NumberInput label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'otp-input': { render: props => <OtpInput label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'date-picker': { render: props => <DatePicker label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'date-range-picker': { render: props => <DateRangePicker label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'time-picker': { render: props => <TimePicker label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'slider': { render: props => <Slider label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'range-slider': { render: props => <RangeSlider label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'toggle': { render: props => <Toggle label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  'toggle-group': { render: props => <ToggleGroup label="Example" {...props} />, sources: ['forms/inputs.tsx'] },
+  scene: { render: (props) => <Scene {...props}><p>Orders</p></Scene>, seen: { live: (root) => String(root.hasAttribute('data-live')) }, sources: ['scene/scene.tsx'] },
+  headline: {
+    render: (props) => <Headline heading="Every order in one place." {...props} />,
+    full: { quiet: 'You always know the next.', lead: 'For small shops.', children: <a href="/start">Start</a> },
+    seen: { level: (root) => root.querySelector('.keanu-headline-title')!.localName.slice(1) },
+    sources: ['headline/headline.tsx'],
+  },
+  steps: {
+    render: (props) => <Steps label="How it works" items={[{ id: 'gather', title: 'Gather', description: 'From everywhere' }, { id: 'queue', title: 'Queue' }]} {...props} />,
+    sources: ['steps/steps.tsx'],
+  },
+  'area-chart': {
+    render: (props) => <AreaChart label="Received" points={[{ label: '1', value: 0 }, { label: '2', value: 4 }]} {...props} />,
+    seen: { shape: (root) => (root.querySelector('path')!.getAttribute('d')!.includes('L') ? 'line' : 'step') },
+    sources: ['area-chart/area-chart.tsx'],
+  },
   carousel: {
     render: (props) => <Carousel label="Projects" slides={[{ title: 'North', description: 'First', image: 'north.svg', alt: 'Mountains' }, { title: 'West' }]} {...props} />,
     sources: ['carousel/carousel.tsx'],
@@ -558,6 +592,8 @@ const PENDING: readonly string[] = [];
 /** The attribute on the element that shows an option's value, for the options the stylesheet reads. */
 const SHOWN: Record<string, string> = {
   layout: 'data-layout',
+  size: 'data-size',
+  align: 'data-align',
   tone: 'data-tone',
   status: 'data-status',
   surface: 'data-surface',

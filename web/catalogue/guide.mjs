@@ -1,38 +1,9 @@
 import { components, setup } from './components.mjs';
+import { angularFiles } from './site/example.mjs';
 import { bindings } from './site/bindings.mjs';
 import { guidance, tags } from './site/guidance.mjs';
 import { recipes } from './site/recipes.mjs';
-
-// Each fragment is loaded with the same two assets as the optional example.
-const html = {
-  field: '<keanu-web-field label="Email" name="email" type="email" required></keanu-web-field>',
-  choice: '<keanu-web-choice name="archive" label="Attach CSV"></keanu-web-choice>',
-  switch: '<keanu-web-switch name="digest" label="Send daily updates"></keanu-web-switch>',
-  segments: `<keanu-web-segments name="interval" label="Interval" show-label>
-  <label><input type="radio" value="day" checked><span>Day</span></label>
-  <label><input type="radio" value="month"><span>Month</span></label>
-</keanu-web-segments>`,
-  button: '<keanu-web-button type="submit" variant="primary">Save</keanu-web-button>',
-  header: '<keanu-web-header context="Workspace" heading="Projects"></keanu-web-header>',
-  kpi: '<keanu-web-kpi label="Projects" value="8"></keanu-web-kpi>',
-  notice: '<keanu-web-notice tone="success" message="Saved"></keanu-web-notice>',
-  status: '<keanu-web-status tone="positive">Active</keanu-web-status>',
-  progress: '<keanu-web-progress label="Upload" value="60" percentage></keanu-web-progress>',
-  empty: '<keanu-web-empty kind="filtered-empty"></keanu-web-empty>',
-  skeleton: '<div role="status" aria-label="Loading"><keanu-web-skeleton rows="3"></keanu-web-skeleton></div>',
-  pager: '<keanu-web-pager label="Projects" total="42" page="0" size="10"></keanu-web-pager>',
-  table: `<keanu-web-table label="Projects" search="Find projects"></keanu-web-table>
-<script type="module">
-  import './elements.mjs';
-  const table = document.querySelector('keanu-web-table');
-  table.options = {
-    key: row => row.id,
-    rows: [{ id: 'one', name: 'Atlas' }],
-    columns: [{ key: 'name', header: 'Project', sortable: true }],
-    size: 10,
-  };
-</script>`,
-};
+import { html } from './site/html.mjs';
 
 export function buildGuide(manifest) {
   function describe(example) {
@@ -50,6 +21,9 @@ export function buildGuide(manifest) {
         binding: binding[framework], code: example[framework], preview: '#' + id + '?framework=' + framework,
       };
     }
+    adapters.angular.files = angularFiles(example.angular);
+    if (binding.angularAliases) adapters.angular.aliases = binding.angularAliases;
+    if (id === 'button') adapters.angular.variant = { values: ['secondary', 'primary', 'plain', 'danger'], default: 'secondary' };
     const tag = tags[id];
     if (tag) adapters.html = {binding:'keanu-web-' + tag, code:html[tag], demo:'elements/'};
     return [id, {

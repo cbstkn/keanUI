@@ -1,6 +1,7 @@
 import { DIALOG_DATA } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
+  KeanuButton,
   type Command,
   KeanuCommandsTrigger,
   KeanuDialogActions,
@@ -8,7 +9,6 @@ import {
   KeanuDialogContent,
   KeanuDialogHeader,
   KeanuDialogTitle,
-  KeanuIcon,
   KeanuPageHeader,
   KeanuSheets,
 } from '@keanui/ui';
@@ -27,19 +27,19 @@ const RESULTS = {
 /** A centred dialog with one field: renaming a record. */
 @Component({
   selector: 'gallery-rename-dialog',
-  imports: [KeanuDialogTitle, KeanuDialogContent, KeanuDialogActions, KeanuDialogClose],
+  imports: [KeanuButton, KeanuDialogTitle, KeanuDialogContent, KeanuDialogActions, KeanuDialogClose],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h2 keanuDialogTitle i18n="@@gallery.sheets.rename.title">Rename the project</h2>
-    <div keanuDialogContent>
+    <h2 kDialogTitle i18n="@@gallery.sheets.rename.title">Rename the project</h2>
+    <div kDialogContent>
       <label class="keanu-field"
         ><span class="keanu-field-label" i18n="@@gallery.sheets.rename.name">Name</span>
         <input class="keanu-input" [value]="data.name" autocomplete="off"
       /></label>
     </div>
-    <div keanuDialogActions>
-      <button type="button" class="keanu-button" [keanuDialogClose]="results.cancelled" i18n="@@gallery.cancel">Cancel</button>
-      <button type="button" class="keanu-button keanu-button-primary" [keanuDialogClose]="results.renamed" i18n="@@gallery.sheets.rename.save">
+    <div kDialogActions>
+      <button type="button" kButton [kDialogClose]="results.cancelled" i18n="@@gallery.cancel">Cancel</button>
+      <button type="button" kButton variant="primary" [kDialogClose]="results.renamed" i18n="@@gallery.sheets.rename.save">
         Save
       </button>
     </div>
@@ -53,11 +53,11 @@ export class RenameDialog {
 /** An editor at the right edge, the full height: a new record with a few fields, and a header with a close button. */
 @Component({
   selector: 'gallery-place-sheet',
-  imports: [KeanuDialogHeader, KeanuDialogTitle, KeanuDialogContent, KeanuDialogActions, KeanuDialogClose],
+  imports: [KeanuButton, KeanuDialogHeader, KeanuDialogTitle, KeanuDialogContent, KeanuDialogActions, KeanuDialogClose],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header keanuDialogHeader><h2 keanuDialogTitle i18n="@@gallery.sheets.place.title">New place</h2></header>
-    <div keanuDialogContent class="gallery-fields">
+    <header kDialogHeader><h2 kDialogTitle i18n="@@gallery.sheets.place.title">New place</h2></header>
+    <div kDialogContent class="gallery-fields">
       <label class="keanu-field"
         ><span class="keanu-field-label" i18n="@@gallery.sheets.place.name">Name</span> <input class="keanu-input" autocomplete="off"
       /></label>
@@ -74,9 +74,9 @@ export class RenameDialog {
         ><span class="keanu-field-label" i18n="@@gallery.sheets.place.notes">Notes</span> <textarea class="keanu-textarea" rows="3"></textarea
       ></label>
     </div>
-    <div keanuDialogActions>
-      <button type="button" class="keanu-button" [keanuDialogClose]="results.cancelled" i18n="@@gallery.cancel">Cancel</button>
-      <button type="button" class="keanu-button keanu-button-primary" [keanuDialogClose]="results.created" i18n="@@gallery.sheets.place.create">
+    <div kDialogActions>
+      <button type="button" kButton [kDialogClose]="results.cancelled" i18n="@@gallery.cancel">Cancel</button>
+      <button type="button" kButton variant="primary" [kDialogClose]="results.created" i18n="@@gallery.sheets.place.create">
         Create
       </button>
     </div>
@@ -109,10 +109,10 @@ const COMMANDS: readonly Command[] = [
  */
 @Component({
   selector: 'gallery-sheets',
-  imports: [KeanuPageHeader, KeanuCommandsTrigger, KeanuIcon],
+  imports: [KeanuButton, KeanuPageHeader, KeanuCommandsTrigger],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <keanu-page-header
+    <div kPageHeader
       data-first-view="status"
       title="Dialogs and sheets"
       i18n-title="@@gallery.sheets.heading"
@@ -122,14 +122,14 @@ const COMMANDS: readonly Command[] = [
     >
       <button
         type="button"
-        class="keanu-button keanu-button-primary"
+        kButton variant="primary"
         data-first-view="action"
         data-gallery-open="side-sheet"
         (click)="sideSheet()"
         i18n="@@gallery.sheets.place.open"
       >New place</button
       >
-    </keanu-page-header>
+    </div>
     <p class="gallery-result" role="status">
       @if (result(); as result) {
         <span i18n="@@gallery.sheets.result">Closed with: {{ result }}</span>
@@ -138,23 +138,23 @@ const COMMANDS: readonly Command[] = [
     <section class="gallery-section" aria-labelledby="dialog-heading">
       <h2 id="dialog-heading" i18n="@@gallery.sheets.dialog">Dialog</h2>
       <p class="gallery-note" i18n="@@gallery.sheets.dialog.note">520 px wide in the centre from 600 px up.</p>
-      <button type="button" class="keanu-button" data-gallery-open="dialog" (click)="dialog()" i18n="@@gallery.sheets.rename.open">
+      <button type="button" kButton data-gallery-open="dialog" (click)="dialog()" i18n="@@gallery.sheets.rename.open">
         Rename the project
       </button>
     </section>
     <section class="gallery-section" aria-labelledby="side-heading">
       <h2 id="side-heading" i18n="@@gallery.sheets.side">Side sheet</h2>
       <p class="gallery-note" i18n="@@gallery.sheets.side.note">480 px wide at the right edge, the full height, with a close button in its header.</p>
-      <button type="button" class="keanu-button" (click)="sideSheet()" i18n="@@gallery.sheets.place.open">New place</button>
+      <button type="button" kButton (click)="sideSheet()" i18n="@@gallery.sheets.place.open">New place</button>
     </section>
     <section class="gallery-section" aria-labelledby="confirm-heading">
       <h2 id="confirm-heading" i18n="@@gallery.sheets.confirm">Confirmation</h2>
       <p class="gallery-note" i18n="@@gallery.sheets.confirm.note">An alert dialog with the cancel button focused.</p>
       <div class="gallery-row">
-        <button type="button" class="keanu-button" data-gallery-open="confirmation" (click)="confirm(false)" i18n="@@gallery.sheets.archive.open">
+        <button type="button" kButton data-gallery-open="confirmation" (click)="confirm(false)" i18n="@@gallery.sheets.archive.open">
           Archive the project
         </button>
-        <button type="button" class="keanu-button" data-gallery-open="destructive" (click)="confirm(true)" i18n="@@gallery.sheets.remove.open">
+        <button type="button" kButton data-gallery-open="destructive" (click)="confirm(true)" i18n="@@gallery.sheets.remove.open">
           Remove the item
         </button>
       </div>
@@ -162,8 +162,7 @@ const COMMANDS: readonly Command[] = [
     <section class="gallery-section" aria-labelledby="commands-heading">
       <h2 id="commands-heading" i18n="@@gallery.sheets.commands">Command palette</h2>
       <p class="gallery-note" i18n="@@gallery.sheets.commands.note">Opens from its button or with Ctrl+K (⌘K on a Mac); type to filter, the arrows to move, Enter to choose.</p>
-      <button type="button" class="keanu-button" keanuCommands data-gallery-open="commands" [commands]="commands" (chosen)="chosen($event)">
-        <keanu-icon name="search" />
+      <button type="button" kButton icon="search" kCommands data-gallery-open="commands" [commands]="commands" (chosen)="chosen($event)">
         <span i18n="@@gallery.sheets.commands.open">Search the commands</span>
       </button>
     </section>

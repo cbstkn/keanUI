@@ -16,10 +16,11 @@
  * read from the page), the wiring of the framework's overlay and dialog, focus and click-through handling, the
  * clipboard, and the scroll row's measuring. Their texts are in the catalogues here.
  */
+import { AREA_SHAPES } from './area-chart.ts';
 import { ASSISTANT_LAYOUTS } from './assistant.ts';
 import { CAROUSEL_LAYOUTS } from './carousel.ts';
 import type { MessageId } from './catalogue.ts';
-import { CARD_PADDINGS, CARD_SURFACES, DENSITIES, ICONS, WIDTHS } from './variants.ts';
+import { CARD_PADDINGS, CARD_SURFACES, DENSITIES, HEADLINE_ALIGNS, HEADLINE_LEVELS, HEADLINE_SIZES, ICONS, SCENE_LAYOUTS, WIDTHS } from './variants.ts';
 
 /** How far an adapter has come with a component: released only when both are `stable` and parity passes. */
 export type AdapterStatus = 'stable' | 'preview' | 'missing';
@@ -68,6 +69,8 @@ export const SHARED_CLASSES: Readonly<Record<string, string>> = {
   'keanu-visually-hidden-phone': 'for screen readers only on a phone: a title that repeats the selected tab',
   'keanu-label-value': 'a label and its value on one line, as the term-list() mixin sets them',
   'keanu-tile-grid': 'a grid of tiles (KPI tiles): one column on a phone, as many as fit on a wider screen',
+  'keanu-story': 'a page told in sections: it sets their width and the space between them; scenes and charts go from edge to edge',
+  'keanu-story-row': 'a section of a story in two columns, words and picture, one under the other on a phone',
   'keanu-workspace': 'a responsive frame for a sidebar and its page, stacked on a phone',
   'keanu-workspace-menu': 'a phone disclosure around a sidebar, open on wider screens',
   'keanu-records': 'a list panel with references, optional covers and statuses',
@@ -79,6 +82,104 @@ export const SHARED_CLASSES: Readonly<Record<string, string>> = {
   'keanu-chip-remove': 'the remove button of an input chip, inside a keanu-chip',
   'keanu-chip-count': 'how many a filter chip holds, after its words; in the tone of the chip (data-tone) where it has one',
   'keanu-segmented': 'a group of chips of which one is selected: on a track with a raised thumb in a style that draws one',
+  'keanu-input-field': 'shared input frame with label, control and feedback',
+  'keanu-control': 'anchor for the input and its popup',
+  'keanu-ic-label': 'visible input label and optional detail',
+  'keanu-ic-hint': 'guidance below a control',
+  'keanu-ic-error-text': 'validation feedback below a control',
+  'keanu-ic-muted': 'subdued field detail',
+  'keanu-ic-secondary': 'secondary text in a period summary',
+  'keanu-ic-input': 'surface around the editable value or picker trigger',
+  'keanu-ic-value': 'formatted selection in the trigger',
+  'keanu-ic-placeholder': 'prompt in an empty trigger',
+  'keanu-ic-invalid': 'input with a validation error',
+  'keanu-ic-disabled': 'unavailable input',
+  'keanu-ic-expanded': 'control with an open popup',
+  'keanu-ic-layer': 'popup surface for a picker or list',
+  'keanu-ic-layer-foot': 'popup footer',
+  'keanu-ic-split-foot': 'popup footer with a count and action',
+  'keanu-ic-icon': 'decorative input icon',
+  'keanu-ic-small': 'small button or icon',
+  'keanu-ic-button': 'button in an input or its popup',
+  'keanu-ic-ghost': 'secondary picker action',
+  'keanu-ic-primary': 'main picker action',
+  'keanu-ic-link-button': 'text action inside a control',
+  'keanu-ic-spinner': 'pending input indicator',
+  'keanu-ic-key': 'keyboard shortcut hint',
+  'keanu-ic-choice-editor': 'native editor in a choice or tag field',
+  'keanu-ic-choice-layer': 'scrollable option list',
+  'keanu-ic-group-label': 'option group heading',
+  'keanu-ic-item': 'selectable option or preset',
+  'keanu-ic-active': 'option targeted by keyboard or pointer',
+  'keanu-ic-check': 'multiple selection indicator',
+  'keanu-ic-tick': 'single selection indicator',
+  'keanu-ic-grow': 'option text that takes the remaining width',
+  'keanu-ic-meta': 'supplementary option text',
+  'keanu-ic-dot': 'status indicator beside an option',
+  'keanu-ic-success': 'positive status indicator',
+  'keanu-ic-warning': 'warning status indicator',
+  'keanu-ic-avatar': 'initials beside a person',
+  'keanu-ic-tiny': 'compact avatar inside an option or token',
+  'keanu-ic-empty-row': 'no matching options',
+  'keanu-ic-add-glyph': 'icon for a new option',
+  'keanu-ic-clear': 'clear the current choice',
+  'keanu-ic-multi': 'input that accepts multiple tokens',
+  'keanu-ic-tokens': 'selected options before the editor',
+  'keanu-ic-token': 'selected item or tag',
+  'keanu-ic-token-text': 'token label',
+  'keanu-ic-token-remove': 'remove a single token',
+  'keanu-ic-plain': 'token without a leading icon or initials',
+  'keanu-ic-date-input': 'date picker trigger',
+  'keanu-ic-time-input': 'time picker trigger',
+  'keanu-ic-range-input': 'date range picker trigger',
+  'keanu-ic-to': 'separator between start and end dates',
+  'keanu-ic-grow-text': 'dates beside a named preset',
+  'keanu-ic-cal-layer': 'single month popup',
+  'keanu-ic-calendar': 'one calendar month',
+  'keanu-ic-cal-head': 'month heading with navigation',
+  'keanu-ic-nav-button': 'previous or next month',
+  'keanu-ic-nav-spacer': 'space reserved for month navigation',
+  'keanu-ic-phone-nav': 'previous month in the narrow range picker',
+  'keanu-ic-cal-grid': 'month laid out in weeks',
+  'keanu-ic-dow': 'weekday heading',
+  'keanu-ic-day': 'calendar day button',
+  'keanu-ic-outside': 'day in an adjacent month',
+  'keanu-ic-is-hover': 'preview of a hovered day',
+  'keanu-ic-selected': 'selected day or selected code digit',
+  'keanu-ic-cal-foot': 'today and clear actions',
+  'keanu-ic-in-range': 'day between the chosen dates',
+  'keanu-ic-range-start': 'start of the chosen period',
+  'keanu-ic-range-end': 'end of the chosen period',
+  'keanu-ic-cap-start': 'start of a range band at a month boundary',
+  'keanu-ic-cap-end': 'end of a range band at a month boundary',
+  'keanu-ic-range-layer': 'period selection popup',
+  'keanu-ic-presets': 'predefined periods',
+  'keanu-ic-months': 'months in the period selector',
+  'keanu-ic-wide-only': 'extra month on a wide screen',
+  'keanu-ic-range-foot': 'period summary and confirmation',
+  'keanu-ic-actions': 'range picker actions',
+  'keanu-ic-time-layer': 'time selection popup',
+  'keanu-ic-time-scroll': 'scrollable list of times',
+  'keanu-ic-stepper': 'numeric input with step buttons',
+  'keanu-ic-affix': 'unit beside a number',
+  'keanu-ic-step': 'decrease or increase a number',
+  'keanu-ic-otp': 'one-time code input',
+  'keanu-ic-cell': 'digit in a one-time code',
+  'keanu-ic-sep': 'separator between groups of digits',
+  'keanu-ic-focus': 'active code digit',
+  'keanu-ic-read': 'formatted slider value beside the label',
+  'keanu-ic-track-wrap': 'slider track and pointer targets',
+  'keanu-ic-single': 'single-thumb slider',
+  'keanu-ic-track': 'slider axis',
+  'keanu-ic-filled': 'selected part of the track',
+  'keanu-ic-stop': 'mark on the track',
+  'keanu-ic-thumb': 'slider handle',
+  'keanu-ic-bubble': 'value above a focused thumb',
+  'keanu-ic-scale': 'labels below slider marks',
+  'keanu-ic-toggle': 'independent toggle button',
+  'keanu-ic-count': 'count inside a toggle button',
+  'keanu-ic-segmented': 'group of related toggles',
+  'keanu-ic-icon-only': 'toggle segment with a labelled icon',
 };
 
 /** The screens of the gallery no component owns: the frame around the others, the formats, the playground. */
@@ -93,7 +194,29 @@ const both = { angular: 'stable', react: 'stable' } as const;
 /** The states of the playground of a component, as the guards name them. */
 const playground = (...names: string[]): string[] => names.map((name) => `playground-${name}`);
 
+/** The browser controls share one renderer in Angular, React and the plain HTML adapter. */
+function inputControl(name: string, apg?: string): ComponentManifest {
+  return {
+    name, parts: ['root'], partClasses: { root: 'keanu-input-' + name },
+    options: {}, states: ['catalogue'], tokens: [], messages: [],
+    ...(apg ? { apg } : {}), status: { angular: 'stable', react: 'stable' },
+  };
+}
+
 export const MANIFEST: readonly ComponentManifest[] = [
+  inputControl('select', 'combobox'),
+  inputControl('combobox', 'combobox'),
+  inputControl('multiselect', 'listbox'),
+  inputControl('tag-input'),
+  inputControl('number-input', 'spinbutton'),
+  inputControl('otp-input'),
+  inputControl('date-picker', 'dialog-modal'),
+  inputControl('date-range-picker', 'dialog-modal'),
+  inputControl('time-picker', 'combobox'),
+  inputControl('slider', 'slider'),
+  inputControl('range-slider', 'slider-multithumb'),
+  inputControl('toggle', 'button'),
+  inputControl('toggle-group', 'toolbar'),
   {
     name: 'assistant',
     parts: [
@@ -180,6 +303,47 @@ export const MANIFEST: readonly ComponentManifest[] = [
     options: {},
     holds: ['button', 'card', 'choice'],
     states: ['catalogue'], tokens: [], messages: [], status: both,
+  },
+  {
+    // A field of light behind what matters. The light is a canvas hidden from readers; its colour is one token.
+    name: 'scene',
+    parts: ['root', 'light', 'content'],
+    options: {
+      layout: { values: SCENE_LAYOUTS, default: 'well', attribute: 'data-layout' },
+      live: flag(false, 'data-live'),
+    },
+    stateAttributes: { 'data-drawn': 'the light is drawn; without it the background of the stylesheet shows' },
+    holds: ['button', 'card', 'headline', 'segmented-control', 'sidebar', 'page-header'],
+    states: ['catalogue'], tokens: [], messages: [], status: both,
+  },
+  {
+    // One thought in one heading: a sentence in full ink and, where it helps, a second one that stands back.
+    name: 'headline',
+    parts: ['root', 'title', 'quiet', 'lead', 'actions'],
+    options: {
+      size: { values: HEADLINE_SIZES, default: 'section', attribute: 'data-size' },
+      align: { values: HEADLINE_ALIGNS, default: 'start', attribute: 'data-align' },
+      level: { values: HEADLINE_LEVELS.map(String), default: '2' },
+    },
+    holds: ['button'],
+    states: ['catalogue'], tokens: [], messages: [], status: both,
+  },
+  {
+    // Vertical tabs that tell a story: the chosen step names the panel beside it.
+    name: 'steps',
+    parts: ['root', 'list', 'step', 'title', 'description', 'panel'],
+    options: {},
+    holds: ['scene'],
+    apg: 'tabs',
+    states: ['catalogue'], tokens: [], messages: [], status: both,
+  },
+  {
+    // The shape of a total over time, as wide as its page; what it shows is said in words for readers.
+    name: 'area-chart',
+    parts: ['root', 'plot', 'area', 'axis', 'summary'],
+    options: { shape: { values: AREA_SHAPES, default: 'step' } },
+    unstyled: ['summary'],
+    states: ['catalogue'], tokens: [], messages: ['keanu.kpi.trend'], status: both,
   },
   {
     name: 'card',

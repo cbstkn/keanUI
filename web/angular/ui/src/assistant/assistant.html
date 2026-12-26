@@ -1,0 +1,160 @@
+@if (layout() === 'floating') {
+  <button kButton class="keanu-assistant-toggle" type="button" [icon]="open() ? 'close' : 'assistant'" icons="leading"
+    [attr.aria-expanded]="open()" (click)="open.set(!open())">{{ open() ? hideLabel : openLabel }}</button>
+}
+@if (layout() !== 'floating' || open()) {
+  <div #log kCard surface="glass" padding="none" class="keanu-assistant-log" (scroll)="following = log.scrollHeight - log.clientHeight - log.scrollTop <= 1" role="log" aria-label="Conversation" i18n-aria-label="@@keanu.assistant.conversation" [attr.aria-busy]="busy()">
+    @for (item of messages(); track item.id; let turnIndex = $index) {
+      <div class="keanu-assistant-turn" [attr.data-role]="item.role">
+        <div class="keanu-assistant-author">
+          <keanu-icon [name]="item.role === 'assistant' ? 'assistant' : 'person'" />
+          {{ item.role === 'assistant' ? assistantLabel : userLabel }}
+        </div>
+        @if (item.tools?.length) {
+          <details class="keanu-assistant-steps">
+            @let progress = item.tools.some(tool => tool.status === 'failed') ? 'failed' : item.tools.some(tool => tool.status === 'running') ? 'running' : 'done';
+            <summary>
+              <keanu-status-chip icons="none" [tone]="progress === 'done' ? 'positive' : progress === 'running' ? 'info' : 'critical'">
+                <span class="keanu-assistant-summary">
+                  <keanu-icon [name]="progress === 'done' ? 'check-circle' : progress === 'running' ? 'time' : 'error'" [label]="statuses[progress]" />
+                  {{ item.summary || stepsLabel }}
+                </span>
+              </keanu-status-chip>
+            </summary>
+            <ul class="keanu-assistant-tools" aria-label="Steps" i18n-aria-label="@@keanu.assistant.steps">
+              @for (tool of item.tools; track $index) {
+                <li class="keanu-assistant-tool" [attr.data-progress]="tool.status">
+                  <keanu-icon [name]="tool.status === 'done' ? 'check-circle' : tool.status === 'running' ? 'time' : 'error'" />
+                  <span><span class="keanu-visually-hidden">{{ statuses[tool.status] }} </span>{{ tool.label }}</span>
+                  @if (tool.detail) {
+                    <small>{{ tool.detail }}</small>
+                  }
+                </li>
+              }
+            </ul>
+          </details>
+        } @else if (item.summary) {
+          <p class="keanu-assistant-steps">{{ item.summary }}</p>
+        }
+        @if (item.text && editId() !== item.id) {
+          <p class="keanu-assistant-body" dir="auto">{{ item.text }}</p>
+        }
+        @if (item.role === 'user' && action.observed) {
+          <div class="keanu-assistant-editor" [hidden]="editId() !== item.id">
+            @if (editId() === item.id) {
+              <textarea #editor class="keanu-assistant-field keanu-textarea" rows="2" aria-label="Edit message" i18n-aria-label="@@keanu.assistant.editor"
+                [value]="editedText()" (input)="editedText.set(editor.value)" (keydown)="cancelEdit($event)"></textarea>
+              <button kButton type="button" data-action="cancel" (click)="finish(false)" i18n="@@keanu.assistant.cancel">Cancel</button>
+              <button kButton type="button" variant="primary" data-action="save" (click)="finish(true)"
+                [disabled]="busy() || !editedText().trim()" i18n="@@keanu.assistant.save">Save</button>
+            }
+          </div>
+        }
+        @if (item.sources?.length) {
+          <div class="keanu-assistant-sources" role="group" aria-label="Sources" i18n-aria-label="@@keanu.assistant.sources">
+            @for (reference of item.sources; track reference.id) {
+              @let shown = detail()?.message === item.id && detail()?.source === reference.id;
+              @let excerpt = help + '-source-' + turnIndex + '-' + $index;
+              <button kButton variant="plain" class="keanu-assistant-source keanu-chip" type="button" [disabled]="!reference.detail && !source.observed"
+                [attr.aria-expanded]="reference.detail ? shown : null" [attr.aria-controls]="reference.detail ? excerpt : null"
+                (click)="inspect(item.id, reference, shown)">
+                <span data-reference>{{ $index + 1 }}</span> {{ reference.label }}
+                @if (reference.detail) {
+                  <keanu-icon [name]="shown ? 'chevron-up' : 'chevron-down'" />
+                }
+              </button>
+              @if (reference.detail) {
+                <div kCard [id]="excerpt" class="keanu-assistant-source-detail" role="note" [attr.aria-label]="reference.label" [hidden]="!shown" dir="auto">
+                  {{ reference.detail }}
+                </div>
+              }
+            }
+          </div>
+        }
+        @if (item.approval; as approval) {
+          <div kCard surface="raised" class="keanu-assistant-approval" role="group" [attr.aria-label]="approval.label">
+            <keanu-icon name="lock" />
+            <strong>{{ approval.label }}</strong>
+            @if (approval.detail) {
+              <p>{{ approval.detail }}</p>
+            }
+            <div class="keanu-assistant-actions">
+              <button kButton type="button" variant="plain" [disabled]="!decision.observed" (click)="decision.emit({ id: approval.id, approved: false })" i18n="@@keanu.assistant.reject">Reject</button>
+              <button kButton type="button" variant="primary" icon="check-circle" icons="leading" [disabled]="!decision.observed" (click)="decision.emit({ id: approval.id, approved: true })" i18n="@@keanu.assistant.approve">Approve</button>
+            </div>
+          </div>
+        }
+        @if (item.text || action.observed) {
+          <div class="keanu-assistant-commands" role="group" aria-label="Message actions" i18n-aria-label="@@keanu.assistant.commands">
+            @if (item.text) {
+              <keanu-copy-feedback [compact]="true" [value]="item.text" label="Copy" i18n-label="@@keanu.assistant.copy"
+                copiedMessage="Message copied" i18n-copiedMessage="@@keanu.assistant.copied"
+                manualMessage="Select and copy the message" i18n-manualMessage="@@keanu.assistant.copyManual" />
+            }
+            @if (action.observed) {
+              @if (item.role === 'user') {
+                <button kButton type="button" data-action="edit" icon="edit" icons="only" class="keanu-icon-button" [disabled]="busy()"
+                  (click)="startEdit(item, $event)" i18n="@@keanu.assistant.edit">Edit</button>
+              }
+              @for (command of commands(item); track command.name) {
+                <button kButton type="button" [icon]="command.icon" icons="only" class="keanu-icon-button" [attr.data-action]="command.name"
+                  [attr.aria-pressed]="command.pressed" [disabled]="busy()" (click)="action.emit(command.action)">{{ names[command.name] }}</button>
+              }
+              @if (item.branch && item.branch.total > 1) {
+                <span class="keanu-assistant-branch">
+                  <button kButton type="button" data-action="previous" icon="chevron-left" icons="only" class="keanu-icon-button" [disabled]="busy() || item.branch.position <= 1"
+                    (click)="action.emit({ id: item.id, type: 'previous' })" i18n="@@keanu.assistant.previous">Previous branch</button>
+                  <span>{{ item.branch.position }} / {{ item.branch.total }}</span>
+                  <button kButton type="button" data-action="next" icon="chevron-right" icons="only" class="keanu-icon-button" [disabled]="busy() || item.branch.position >= item.branch.total"
+                    (click)="action.emit({ id: item.id, type: 'next' })" i18n="@@keanu.assistant.next">Next branch</button>
+                </span>
+              }
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+  <div class="keanu-assistant-activity" role="status">
+    @if (busy()) {
+      <keanu-progress [label]="statusText() || busyLabel" />
+    } @else {
+      {{ statusText() }}
+    }
+  </div>
+  @if (suggestions().length) {
+    <div class="keanu-assistant-suggestions" role="group" aria-label="Suggestions" i18n-aria-label="@@keanu.assistant.suggestions">
+      @for (prompt of suggestions(); track $index) {
+        <button kButton type="button" variant="plain" class="keanu-chip" [disabled]="busy() || sendDisabled() || !send.observed || !prompt.trim()" (click)="suggest(prompt, field)">{{ prompt }}<keanu-icon name="arrow-forward" /></button>
+      }
+    </div>
+  }
+  <ng-content />
+  <div kCard surface="glass" padding="none" class="keanu-assistant-composer">
+    <textarea
+      #field
+      class="keanu-assistant-field keanu-textarea"
+      rows="1"
+      aria-label="Message"
+      i18n-aria-label="@@keanu.assistant.message"
+      [attr.aria-describedby]="shortcut() ? help : null"
+      placeholder="Ask a question…"
+      i18n-placeholder="@@keanu.assistant.placeholder"
+      [value]="draft()"
+      (input)="draft.set(field.value)"
+      (keydown)="keydown($event, field)"
+    ></textarea>
+    <button
+      kButton
+      variant="primary"
+      type="button"
+      [icon]="busy() ? 'stop' : 'arrow-forward'"
+      icons="only"
+      [disabled]="busy() ? !stop.observed : !send.observed || sendDisabled() || (!draft().trim() && !hasAttachments())"
+      (click)="busy() ? stop.emit() : submit(field)"
+    >{{ busy() ? stopLabel : sendLabel }}</button>
+  </div>
+  @if (shortcut()) {
+    <p [id]="help" class="keanu-assistant-help" i18n="@@keanu.assistant.help">Enter to send · Shift + Enter for a new line</p>
+  }
+}

@@ -31,7 +31,7 @@ import { injectAgentThread } from '../thread/store';
  * invitation of its own.
  */
 @Component({
-  selector: 'keanu-agent-messages',
+  selector: 'keanu-agent-messages, div[kAgentMessages]',
   imports: [KeanuButton, KeanuAgentMessage, KeanuAgentSuggestions, KeanuEmptyState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -42,26 +42,7 @@ import { injectAgentThread } from '../thread/store';
     '[attr.data-keanu-following]': 'scroll().following',
     '(scroll)': 'scrolled()',
   },
-  template: `
-    @if (earlier() > 0) {
-      <button type="button" keanuButton class="keanu-agent-messages-earlier" (click)="showEarlier()">{{ earlierLabel() }}</button>
-    }
-    @if (shown().length === 0) {
-      <div class="keanu-agent-messages-empty">
-        <ng-content>
-          <keanu-empty-state kind="first-use" icons="none" [title]="emptyTitle" [headingLevel]="emptyLevel()">{{ emptyHelp }}<keanu-agent-suggestions /></keanu-empty-state>
-        </ng-content>
-      </div>
-    }
-    <div #list class="keanu-agent-messages-list">
-      @for (message of shown(); track message.id) {
-        <keanu-agent-message [message]="message" [headingLevel]="level()" />
-      }
-    </div>
-    <button type="button" keanuButton class="keanu-agent-messages-latest" [hidden]="scroll().following" (click)="jump()">
-      {{ scroll().unseen ? latestUnseen : latest }}
-    </button>
-  `,
+  templateUrl: './messages.html',
 })
 export class KeanuAgentMessages {
   /** The level of the heading of each message; the application's (`provideAgentUi`) without it. */

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { KeanuDatePipe, KeanuPageHeader, KeanuPhoneFold, KeanuScrollRow, KeanuSidebar, type SidebarNavigation, type SidebarSection } from '@keanui/ui';
+import { KeanuButton, KeanuDatePipe, KeanuPageHeader, KeanuPhoneFold, KeanuScrollRow, KeanuSidebar, type SidebarNavigation, type SidebarSection } from '@keanui/ui';
 
 import { LOOK, lookName, screenHref } from '../look';
 
@@ -37,10 +37,10 @@ const TABS = [
 /** The parts of a screen's layout: its header, what a phone folds, a row of tabs, a list of terms. */
 @Component({
   selector: 'gallery-layout',
-  imports: [KeanuPageHeader, KeanuPhoneFold, KeanuScrollRow, KeanuDatePipe, KeanuSidebar],
+  imports: [KeanuButton, KeanuPageHeader, KeanuPhoneFold, KeanuScrollRow, KeanuDatePipe, KeanuSidebar],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <keanu-page-header
+    <div kPageHeader
       data-first-view="status"
       title="Layout"
       i18n-title="@@gallery.layout.heading"
@@ -48,16 +48,16 @@ const TABS = [
       description="The header of a screen with its context, its description and two actions; where a phone has no room, the actions go under the title."
       i18n-description="@@gallery.layout.description"
     >
-      <button type="button" class="keanu-button" i18n="@@gallery.layout.export">Export</button>
-      <button type="button" class="keanu-button keanu-button-primary" data-first-view="action" i18n="@@gallery.layout.new">
+      <button type="button" kButton i18n="@@gallery.layout.export">Export</button>
+      <button type="button" kButton variant="primary" data-first-view="action" i18n="@@gallery.layout.new">
         New project
       </button>
-    </keanu-page-header>
+    </div>
 
     <section class="gallery-section" aria-labelledby="fold-heading">
       <h2 id="fold-heading" i18n="@@gallery.layout.fold">Phone fold</h2>
       <p class="gallery-note" i18n="@@gallery.layout.fold.note">Closed on a phone, open and without its summary on a wider screen.</p>
-      <details keanuPhoneFold class="gallery-fold" data-gallery="fold">
+      <details kPhoneFold class="gallery-fold" data-gallery="fold">
         <summary i18n="@@gallery.layout.filters">Filters</summary>
         <div class="gallery-fields gallery-filters">
           <label class="keanu-field"
@@ -80,7 +80,7 @@ const TABS = [
       <p class="gallery-note" i18n="@@gallery.layout.row.note">
         A row of tabs that scrolls sideways, fading only the ends that hide more.
       </p>
-      <nav keanuScrollRow class="gallery-tabs" data-gallery="tabs" aria-label="Sections of the sample project" i18n-aria-label="@@gallery.layout.row.label">
+      <nav kScrollRow class="gallery-tabs" data-gallery="tabs" aria-label="Sections of the sample project" i18n-aria-label="@@gallery.layout.row.label">
         @for (tab of tabs; track tab.id) {
           <a [href]="href(tab.id)" [attr.aria-current]="tab.id === current ? 'page' : null">{{ tab.name }}</a>
         }
@@ -105,16 +105,15 @@ const TABS = [
       <h2 id="sidebar-heading" i18n="@@gallery.layout.sidebar">Sidebar</h2>
       <p class="gallery-note" i18n="@@gallery.layout.sidebar.note">With its labels, and folded to a rail of icons from 600 px up; on a phone always the whole width.</p>
       <div class="gallery-row" data-gallery="sidebars">
-        <keanu-sidebar label="Main" i18n-label="@@gallery.layout.sidebar.label" [sections]="sidebar" [current]="chosen()" [(collapsed)]="open" headingLevel="3" (navigate)="choose($event)" />
-        <keanu-sidebar
+        <div kSidebar label="Main" i18n-label="@@gallery.layout.sidebar.label" [sections]="sidebar" [current]="chosen()" [(collapsed)]="open" headingLevel="3" (navigate)="choose($event)"></div>
+        <div kSidebar
           label="Main, folded"
           i18n-label="@@gallery.layout.sidebar.folded"
           [sections]="sidebar"
           [current]="chosen()"
           [(collapsed)]="folded"
           headingLevel="3"
-          (navigate)="choose($event)"
-        />
+          (navigate)="choose($event)"></div>
       </div>
     </section>
   `,

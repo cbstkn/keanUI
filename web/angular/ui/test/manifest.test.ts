@@ -9,8 +9,25 @@ import { MANIFEST, partClass } from '@keanui/ui-core/manifest';
 
 /** The sources of each component of the manifest in the adapter. */
 const SOURCES: Record<string, string[]> = {
+  'select': ['forms/select.ts', 'forms/control.ts'],
+  'combobox': ['forms/combobox.ts', 'forms/control.ts'],
+  'multiselect': ['forms/multiselect.ts', 'forms/control.ts'],
+  'tag-input': ['forms/tag-input.ts', 'forms/control.ts'],
+  'number-input': ['forms/number-input.ts', 'forms/control.ts'],
+  'otp-input': ['forms/otp-input.ts', 'forms/control.ts'],
+  'date-picker': ['forms/date-picker.ts', 'forms/control.ts'],
+  'date-range-picker': ['forms/date-range-picker.ts', 'forms/control.ts'],
+  'time-picker': ['forms/time-picker.ts', 'forms/control.ts'],
+  'slider': ['forms/slider.ts', 'forms/control.ts'],
+  'range-slider': ['forms/range-slider.ts', 'forms/control.ts'],
+  'toggle': ['forms/toggle.ts', 'forms/control.ts'],
+  'toggle-group': ['forms/toggle-group.ts', 'forms/control.ts'],
   assistant: ['assistant/assistant.ts'],
   button: ['button/button.ts'],
+  scene: ['scene/scene.ts', '../../../core/ui-inputs/src/scene-light.ts'],
+  headline: ['headline/headline.ts'],
+  steps: ['steps/steps.ts'],
+  'area-chart': ['area-chart/area-chart.ts'],
   carousel: ['carousel/carousel.ts'],
   'password-field': ['forms/password-field.ts'],
   'login-page': ['pages/login-page.ts'],
@@ -53,7 +70,12 @@ const SOURCES: Record<string, string[]> = {
   choices: [],
 };
 const source = (name: string): string =>
-  (SOURCES[name] ?? []).map((file) => readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8')).join('\n');
+  (SOURCES[name] ?? []).map((file) => {
+    const source = new URL(`../src/${file}`, import.meta.url);
+    const code = readFileSync(source, 'utf8');
+    const templates = [...code.matchAll(/templateUrl: '([^']+)'/g)].map(([, path]) => readFileSync(new URL(path!, source), 'utf8'));
+    return [code, ...templates].join('\n');
+  }).join('\n');
 
 test('every component of the manifest is in the adapter', () => {
   assert.deepEqual(MANIFEST.map((entry) => entry.name).filter((name) => !SOURCES[name]), []);
@@ -107,7 +129,10 @@ test('every option of a component is an input, or the density its host directive
     for (const name of Object.keys(entry.options)) {
       if (opened.has(entry.name)) {
         assert.match(code, new RegExp(`\\b${name}\\b`), `${entry.name}.${name}`);
-      } else if (name === 'density' && entry.name !== 'density') {
+      } else if (entry.name === 'density' && name === 'density') {
+        assert.match(code, /readonly kDensity = input\b/);
+        assert.match(code, /readonly keanuDensity = input\b/);
+      } else if (name === 'density') {
         assert.match(code, /inputs: \['keanuDensity: density'\]/, `${entry.name}.density`);
       } else {
         assert.match(code, new RegExp(`readonly ${name} = (input|model)\\b`), `${entry.name}.${name}`);

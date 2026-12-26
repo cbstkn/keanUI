@@ -5,15 +5,10 @@ import { ChangeDetectionStrategy, Component, computed, input, numberAttribute } 
  * technology, under a label said politely ("Loading the list").
  */
 @Component({
-  selector: 'keanu-skeleton',
+  selector: 'keanu-skeleton, div[kSkeleton]',
   host: { class: 'keanu-skeleton' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <span role="status" aria-live="polite">{{ label() }}</span>
-    @for (row of placeholders(); track $index) {
-      <div class="keanu-skeleton-row" aria-hidden="true"></div>
-    }
-  `,
+  templateUrl: './skeleton.html',
 })
 export class KeanuSkeleton {
   readonly label = input.required<string>();

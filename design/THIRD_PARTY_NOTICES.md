@@ -1,6 +1,16 @@
 # Third-party notices
 
-`@keanui/design` contains material from the open-source work below. Its licence travels with the package and with every copy made from it.
+`@keanui/design` contains material from the open-source works below. Each licence travels with the package and with every copy made from it.
+
+## Geist and Geist Mono
+
+| | |
+|---|---|
+| **Used in** | `fonts/*.woff2`, copied to `dist/fonts/` and named by `dist/css/fonts.css` |
+| **Source** | https://github.com/vercel/geist-font, the variable Latin and Latin Extended subsets |
+| **Copyright** | The Geist Project Authors |
+| **Licence** | SIL Open Font License 1.1, in full in `fonts/OFL.txt` and `dist/fonts/OFL.txt` |
+| **Changes** | None to the files |
 
 ## Material Symbols
 

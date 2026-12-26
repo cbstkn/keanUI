@@ -1,0 +1,3 @@
+@if (shown() !== 'none') {
+  <keanu-icon class="keanu-status-icon" [name]="icon() ?? toneIcons[tone()]" />
+}<span class="keanu-status-label" [class.keanu-visually-hidden]="shown() === 'only'"><ng-content /></span>

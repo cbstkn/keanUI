@@ -51,7 +51,7 @@ describe('KeanuAgentMessages', () => {
 
   it('is a named region that holds one article per message, oldest first', async () => {
     const { root } = await render(Alone, threadOf(conversation(turns(4))));
-    const region = root.querySelector('keanu-agent-messages')!;
+    const region = root.querySelector('.keanu-agent-messages')!;
     expect(region.classList.contains('keanu-agent-messages')).toBe(true);
     expect([region.getAttribute('role'), region.getAttribute('aria-label')]).toEqual(['region', 'Messages']);
     const articles = [...region.querySelectorAll('.keanu-agent-messages-list > [role="article"]')];
@@ -109,12 +109,12 @@ describe('KeanuAgentMessages', () => {
     expect(bodies().length).toBe(7);
     expect(earlier()).toBeNull();
     // The button is gone: the focus it had stays in the region, never on the page behind.
-    expect(document.activeElement).toBe(shown.root.querySelector('keanu-agent-messages'));
+    expect(document.activeElement).toBe(shown.root.querySelector('.keanu-agent-messages'));
   });
 
   it('keeps the messages on screen where they were when earlier ones are shown above them', async () => {
     const shown = await render(Alone, [...threadOf(conversation(turns(6))), provideAgentUi({ pageSize: 2 })]);
-    const host = shown.root.querySelector<HTMLElement>('keanu-agent-messages')!;
+    const host = shown.root.querySelector<HTMLElement>('.keanu-agent-messages')!;
     const sizes = layout(host);
     Object.assign(sizes, { scrollHeight: 400, clientHeight: 200, scrollTop: 0 });
     const earlier = shown.root.querySelector<HTMLButtonElement>('.keanu-agent-messages-earlier')!;
@@ -126,7 +126,7 @@ describe('KeanuAgentMessages', () => {
 
   it('takes the keyboard focus only while its messages do not fit', async () => {
     const shown = await render(Alone, threadOf(conversation(turns(4))));
-    const host = shown.root.querySelector<HTMLElement>('keanu-agent-messages')!;
+    const host = shown.root.querySelector<HTMLElement>('.keanu-agent-messages')!;
     expect(host.getAttribute('tabindex')).toBe('-1');
     Object.assign(layout(host), { scrollHeight: 900, clientHeight: 300 });
     grow();
@@ -137,7 +137,7 @@ describe('KeanuAgentMessages', () => {
   it('follows the end of an answer as it grows', async () => {
     const playback = play(answer('word '.repeat(60), 20));
     const shown = await render(Alone, playback.providers);
-    const host = shown.root.querySelector<HTMLElement>('keanu-agent-messages')!;
+    const host = shown.root.querySelector<HTMLElement>('.keanu-agent-messages')!;
     const sizes = layout(host);
     Object.assign(sizes, { scrollHeight: 400, clientHeight: 300 });
     playback.start();
@@ -156,7 +156,7 @@ describe('KeanuAgentMessages', () => {
   it('leaves a reader who scrolled away where they are, and offers the latest', async () => {
     const playback = play(answer('word '.repeat(60), 20));
     const shown = await render(Alone, playback.providers);
-    const host = shown.root.querySelector<HTMLElement>('keanu-agent-messages')!;
+    const host = shown.root.querySelector<HTMLElement>('.keanu-agent-messages')!;
     const sizes = layout(host);
     expect(shown.root.querySelector('.keanu-agent-messages-latest.keanu-button')).not.toBeNull();
     const latest = shown.root.querySelector<HTMLButtonElement>('.keanu-agent-messages-latest')!;
@@ -198,7 +198,7 @@ describe('KeanuAgentMessages', () => {
 
   it('comes back to following when the reader scrolls to the end', async () => {
     const shown = await render(Alone, threadOf(conversation(turns(4))));
-    const host = shown.root.querySelector<HTMLElement>('keanu-agent-messages')!;
+    const host = shown.root.querySelector<HTMLElement>('.keanu-agent-messages')!;
     const sizes = layout(host);
     Object.assign(sizes, { scrollHeight: 1000, clientHeight: 300 });
     grow();
@@ -215,7 +215,7 @@ describe('KeanuAgentMessages', () => {
   it('brings the message the reader sends into view, wherever the list was', async () => {
     const playback = play(answer('Thirty days.'));
     const shown = await page(playback);
-    const host = shown.root.querySelector<HTMLElement>('keanu-agent-messages')!;
+    const host = shown.root.querySelector<HTMLElement>('.keanu-agent-messages')!;
     const sizes = layout(host);
     Object.assign(sizes, { scrollHeight: 1000, clientHeight: 300 });
     grow();
@@ -237,7 +237,7 @@ describe('KeanuAgentMessages', () => {
     Object.defineProperty(Element.prototype, 'clientHeight', { configurable: true, get: () => 300 });
     try {
       const shown = await render(Alone, threadOf(conversation(turns(6))));
-      const host = shown.root.querySelector<HTMLElement>('keanu-agent-messages')!;
+      const host = shown.root.querySelector<HTMLElement>('.keanu-agent-messages')!;
       expect(host.scrollTop).toBe(900);
       expect(host.getAttribute('tabindex')).toBe('0');
     } finally {

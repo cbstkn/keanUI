@@ -1,0 +1,9 @@
+<label class="keanu-progress-field">
+  <span class="keanu-progress-label">
+    <span>{{ label() }}</span>
+    @if (shownValue(); as shown) {
+      <span class="keanu-progress-value" aria-hidden="true">{{ shown }}</span>
+    }
+  </span>
+  <progress class="keanu-progress-bar" max="100" [attr.value]="value()"></progress>
+</label>

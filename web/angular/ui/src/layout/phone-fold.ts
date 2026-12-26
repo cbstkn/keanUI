@@ -10,7 +10,7 @@ import { fromEvent } from 'rxjs';
  * turned on its side), where the `phone-fold()` mixin may hide its summary. Resizing never
  * closes it. A workspace menu also closes on navigation or Escape on a phone.
  */
-@Directive({ selector: 'details[keanuPhoneFold]' })
+@Directive({ selector: 'details[kPhoneFold], details[keanuPhoneFold]' })
 export class KeanuPhoneFold {
   constructor() {
     const details = inject<ElementRef<HTMLDetailsElement>>(ElementRef).nativeElement;

@@ -5,10 +5,10 @@ export type { CardPadding, CardSurface } from '@keanui/ui-core';
 
 /**
  * Group related content on a themed surface. Keep the host's semantics, e.g.
- * `<article keanuCard surface="raised">…</article>`. Choose `padding="none"` for edge-to-edge content.
+ * `<article kCard surface="raised">…</article>`. Choose `padding="none"` for edge-to-edge content.
  */
 @Directive({
-  selector: '[keanuCard]',
+  selector: '[kCard], [keanuCard]',
   host: {
     class: 'keanu-card',
     '[attr.data-surface]': 'surface()',

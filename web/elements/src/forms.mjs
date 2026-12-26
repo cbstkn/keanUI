@@ -33,7 +33,7 @@ class Control extends ElementView {
     control.addEventListener('invalid', () => this.validate(true));
     control.addEventListener('blur', () => this.validate(true));
     control.addEventListener('input', () => this.validate());
-    control.addEventListener('change', () => this.validate());
+    control.addEventListener('change', () => this.validateSelection());
   }
 
   connectedCallback() {
@@ -76,6 +76,19 @@ class Control extends ElementView {
     const ids = [this.describedBy, this.hint?.textContent && this.hint.id, invalid && this.error.id].filter(Boolean);
     if (ids.length) this.control.setAttribute('aria-describedby', ids.join(' '));
     else this.control.removeAttribute('aria-describedby');
+  }
+
+  validateSelection() {
+    this.validate();
+    const { type, name, form } = this.control;
+    if (type !== 'radio' || !name) return;
+    // Only the selected radio fires change, but the whole group's validity can change.
+    for (const choice of this.getRootNode().querySelectorAll('keanu-web-choice')) {
+      const peer = choice.control;
+      if (choice !== this && choice.touched && peer.type === 'radio' && peer.name === name && peer.form === form) {
+        choice.validate();
+      }
+    }
   }
 
   setCustomValidity(message) { this.control.setCustomValidity(message); this.validate(); }
@@ -123,7 +136,7 @@ export class Choice extends Control {
   get checked() { return this.control?.checked ?? this.pending.checked; }
   set checked(value) {
     if (!this.control) this.pending.checked = value;
-    else { this.control.checked = value; this.validate(); }
+    else { this.control.checked = value; this.validateSelection(); }
   }
 }
 

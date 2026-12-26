@@ -47,48 +47,7 @@ interface PanelData {
   selector: 'keanu-agent-sources-panel',
   imports: [KeanuButton, KeanuDialogTitle, KeanuDialogContent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <div class="keanu-agent-sources" [attr.data-width]="data.width">
-      <div class="keanu-dialog-header">
-        <h2 keanuDialogTitle>{{ title }}</h2>
-        <button type="button" keanuButton icon="close" icons="only" class="keanu-dialog-close" [attr.aria-label]="close" (click)="ref.close()">{{ close }}</button>
-      </div>
-      <div keanuDialogContent>
-        @if (data.items().length === 0) {
-          <p>{{ empty }}</p>
-        } @else {
-          <ul class="keanu-agent-sources-list" role="list">
-            @for (item of data.items(); track item.source.id) {
-              <li class="keanu-agent-sources-item" [attr.aria-current]="item.current ? 'true' : null" [attr.tabindex]="item.current ? -1 : null">
-                <h3 class="keanu-agent-sources-title">{{ item.title }}</h3>
-                @if (item.origin) {
-                  <p class="keanu-agent-sources-origin">{{ originWords(item.origin) }}</p>
-                }
-                @if (item.source.snippet) {
-                  <p class="keanu-agent-sources-snippet">{{ item.source.snippet }}</p>
-                }
-                @for (quote of item.quotes; track $index) {
-                  <blockquote class="keanu-agent-sources-quote"><span class="keanu-visually-hidden">{{ quoteLabel }}: </span>{{ quote }}</blockquote>
-                }
-                @for (place of item.locators; track $index) {
-                  <p class="keanu-agent-sources-locator">{{ locatorWords(place) }}</p>
-                }
-                @if (item.link; as link) {
-                  @if (asks(link)) {
-                    <button type="button" keanuButton class="keanu-agent-sources-open" (click)="data.open(item)">{{ openWords(item.title) }}</button>
-                  } @else {
-                    <a keanuButton class="keanu-agent-sources-open" [attr.href]="link.href" rel="noopener noreferrer" referrerpolicy="no-referrer">{{ openWords(item.title) }}</a>
-                  }
-                } @else {
-                  <p>{{ noLink }}</p>
-                }
-              </li>
-            }
-          </ul>
-        }
-      </div>
-    </div>
-  `,
+  templateUrl: './sources-panel.html',
 })
 export class KeanuAgentSourcesPanel {
   protected readonly data = inject<PanelData>(DIALOG_DATA);
@@ -122,9 +81,9 @@ export class KeanuAgentSourcesPanel {
  * Variant: `width` (`narrow`, `regular`, `wide`) of the side sheet.
  */
 @Component({
-  selector: 'keanu-agent-sources',
+  selector: 'keanu-agent-sources, div[kAgentSources]',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: ``,
+  template: '',
 })
 export class KeanuAgentSources {
   readonly width = input<Width | undefined>(undefined);

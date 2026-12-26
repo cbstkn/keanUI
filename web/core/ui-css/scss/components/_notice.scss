@@ -9,7 +9,7 @@
     align-items: flex-start;
     gap: var(--keanu-space-2);
     min-width: 0;
-    color: var(--keanu-notice-ink);
+    color: var(--keanu-notice-text, var(--keanu-notice-ink));
     // A word breaks only where it is wider than the line, never to save room beside an icon.
     overflow-wrap: break-word;
   }
@@ -39,7 +39,7 @@
   }
   // Classic marks a banner with a thick edge of its tone; a modern style with its icon in a well of the tone.
   .keanu-notice[data-surface='banner'] {
-    border-inline-start: var(--keanu-banner-stripe, 4px) solid var(--keanu-notice-ink);
+    border-inline-start: var(--keanu-banner-stripe, 4px) solid var(--keanu-banner-edge, var(--keanu-notice-ink));
   }
   .keanu-notice[data-surface='banner'] .keanu-notice-icon {
     box-sizing: content-box;
@@ -67,6 +67,7 @@
   }
   .keanu-notice {
     .keanu-notice-icon {
+      color: var(--keanu-notice-ink);
       margin-block-start: 0.1rem;
     }
     .keanu-notice-body {

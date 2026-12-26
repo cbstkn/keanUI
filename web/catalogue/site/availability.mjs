@@ -1,11 +1,10 @@
 // Classify each historical task independently of its destination. Several native examples
 // run in both galleries but provide shared CSS only, while some adapters have no live URL.
 const exceptions = {
-  Actions: { 'Toggle': 'core' },
   Inputs: {
     'Form layout and validation': 'shared',
-    'Combobox / autocomplete': 'core', 'File upload / dropzone': 'core',
-    'Field': 'core', 'Text input': 'core', 'Textarea': 'core', 'Select': 'core' },
+    'File upload / dropzone': 'core',
+    'Field': 'core', 'Text input': 'core', 'Textarea': 'core' },
   Choice: { 'Checkbox': 'core', 'Radio': 'core', 'Switch': 'core' },
   Navigation: { 'Tabs': 'core' },
   Feedback: { 'Error state': 'shared' },

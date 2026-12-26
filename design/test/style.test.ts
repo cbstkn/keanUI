@@ -1,22 +1,14 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 
-import { BRANDS, STYLES, THEMES, brandCss, brandScss, brandTokens, contrast, contrastFailures, defineBrand, nativeTokens, resolveTheme } from '../src/index.ts';
+import { BRANDS, STYLES, THEMES, brandCss, brandTokens, contrast, contrastFailures, defineBrand, resolveTheme } from '../src/index.ts';
 
 const modern = STYLES.filter((style) => style !== 'classic');
 
-test('Classic preserves the keanUI token forms byte for byte', () => {
-  const hashes = [
-    '98847efc2f6eb0dc9213ec80d1913f29d5b0a2564c05075d7cee69efc431d473',
-    '4d4395d9cfd7c015d855f75ae81442017e8928c2c66b4c1b22852cc7312d1c85',
-    'e00b5d4bf130f4914a5ac311ebbafbdb185fed99a51d3717dfbe777955b9ce85',
-  ];
-  assert.deepEqual(BRANDS.map((brand) => createHash('sha256').update(JSON.stringify([
-    brandCss(brand), brandScss(brand), resolveTheme(brand, 'light'), resolveTheme(brand, 'dark'), nativeTokens(brand),
-  ])).digest('hex')), hashes);
+test('naming the classic style is the same as naming none', () => {
   const input = { id: 'sample', name: 'Sample' };
   assert.equal(brandCss(defineBrand({ ...input, style: 'classic' })), brandCss(defineBrand(input)));
+  for (const brand of BRANDS) assert.equal(brandCss(defineBrand({ id: brand.id, name: brand.name, style: 'classic' }, brand)), brandCss(brand));
 });
 
 test('styles supply distinct defaults and explicit brand parameters win', () => {
@@ -54,12 +46,12 @@ test('changing an inherited style keeps explicit brand overrides and replaces pr
   assert.equal(form.radius.large, 32);
   assert.equal(form.density, 'comfortable');
   const classic = defineBrand({ id: 'sample', name: 'Sample', style: 'classic' }, form);
-  assert.equal(classic.radius.large, 12);
+  assert.equal(classic.radius.large, 18);
   assert.equal(classic.density, 'standard');
 });
 
-// Round 2: what the shared component CSS reads to make each style visibly its own. Classic declares none of these,
-// so every component falls back to its classic value and classic stays as it was.
+// Round 2: what the shared component CSS reads to make each style visibly its own. The base look of classic has its own
+// list (base-look.test.ts).
 const EFFECT_TOKENS = [
   'canvas', 'surface-glass', 'blur-glass', 'edge', 'shadow-card', 'shadow-card-hover', 'shadow-raised', 'shadow-button',
   'shadow-button-hover', 'focus-glow', 'radius-control', 'radius-field', 'radius-chip', 'control-height', 'field-background',
@@ -68,13 +60,11 @@ const EFFECT_TOKENS = [
   'eyebrow-background', 'banner-stripe', 'toast-radius', 'bubble-background', 'caret',
 ];
 
-test('each modern style declares the effect tokens the shared component CSS reads; classic declares none', () => {
+test('each modern style declares the effect tokens the shared component CSS reads', () => {
   for (const style of modern) {
     const light = resolveTheme(defineBrand({ id: 'sample', name: 'Sample', style }), 'light');
     assert.deepEqual(EFFECT_TOKENS.filter((name) => light[name] === undefined), [], style);
   }
-  const classic = resolveTheme(defineBrand({ id: 'sample', name: 'Sample' }), 'light');
-  assert.deepEqual(EFFECT_TOKENS.filter((name) => classic[name] !== undefined), []);
 });
 
 test('display tracking never brings the letters of a title together, and controls keep the 44 px target', () => {
@@ -169,6 +159,29 @@ test('Quiet and Lucid keep neutral surfaces, plain titles and one calm motion cu
       }
     }
   }
+});
+
+test('Quiet shares an inset selection mark and readable focus across brands and themes', () => {
+  for (const base of BRANDS) {
+    const brand = defineBrand({ id: base.id, name: base.name, style: 'quiet' }, base);
+    for (const theme of THEMES) {
+      const values = resolveTheme(brand, theme);
+      assert.match(values['sidebar-selection'] ?? '', /^inset [1-9]\d*px 0 0 var\(--keanu-color-accent\)$/);
+      assert.equal(values['selection-shadow'], 'var(--keanu-sidebar-selection)');
+      assert.equal(values['selection-ink'], 'var(--keanu-color-accent)');
+      assert.equal(values['choice-fill'], 'var(--keanu-color-surface-accent)');
+      assert.equal(values['dialog-divider'], 'var(--keanu-color-border)');
+      assert.equal(values['choice-divider'], 'var(--keanu-row-divider)');
+      const palette = brand.colours[theme];
+      assert.ok(contrast(palette.focus, palette['surface-accent']) >= 3);
+      if (base.id !== 'default') assert.equal(palette.accent, base.colours[theme].accent);
+    }
+  }
+});
+
+test('Quiet checks focus against the tint behind a checked choice', () => {
+  const brand = defineBrand({ id: 'sample', name: 'Sample', style: 'quiet', colours: { light: { focus: '#8c8c8c' } } });
+  assert.deepEqual(contrastFailures(brand).map(({ rule }) => [rule.foreground, rule.background]), [['focus', 'surface-accent']]);
 });
 
 test('Print keeps crisp offset shadows and numbered tabs, Orchard uses serif type and soft shapes', () => {

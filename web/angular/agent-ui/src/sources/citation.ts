@@ -10,23 +10,23 @@ import { injectSourceContext } from './selection';
 /**
  * The marker of a source in the text of an answer: a toggle button that shows the number of its source and is named
  * by it ("Source 1: Price list"), pressed while that source is the one the reader asked for. Its tooltip shows the
- * title and the origin of the source (`[keanuTooltip]="chip.tooltip()"` beside it, as the markdown of an answer does).
+ * title and the origin of the source (`[kTooltip]="chip.tooltip()"` beside it, as the markdown of an answer does).
  * Pressing it selects its source in the conversation, which marks the passages the source supports and opens the
  * source panel where there is one (`keanu-agent-sources`).
  *
  * A class on a button, not an element: the text of an answer holds only the elements markdown may become.
  */
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'button.keanu-agent-citation',
+  selector: 'button[kAgentCitation], button.keanu-agent-citation',
   exportAs: 'keanuAgentCitation',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    class: 'keanu-agent-citation',
     '[attr.aria-label]': 'label()',
     '[attr.aria-pressed]': 'pressed() ? "true" : "false"',
     '(click)': 'activate()',
   },
-  template: `<span class="keanu-agent-citation-number" aria-hidden="true">{{ number() }}</span>`,
+  templateUrl: './citation.html',
 })
 export class KeanuAgentCitation {
   readonly number = input.required<number>();

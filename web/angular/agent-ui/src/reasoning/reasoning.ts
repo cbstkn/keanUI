@@ -12,24 +12,9 @@ import { injectAgentUi } from '../thread/options';
  * it when they want it, and what arrives in it is not announced.
  */
 @Component({
-  selector: 'keanu-agent-reasoning',
+  selector: 'keanu-agent-reasoning, div[kAgentReasoning]',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    @if (shown) {
-      <details class="keanu-agent-reasoning" [attr.data-keanu-streaming]="part().streaming ? 'true' : null">
-        <summary class="keanu-agent-reasoning-summary">
-          @if (part().streaming) {
-            <span>{{ thinking }}</span>
-          } @else if (seconds(); as taken) {
-            <span class="keanu-agent-reasoning-time">{{ thought(taken) }}</span>
-          } @else {
-            <span>{{ thoughtDone }}</span>
-          }
-        </summary>
-        <p class="keanu-agent-reasoning-text">{{ part().text }}</p>
-      </details>
-    }
-  `,
+  templateUrl: './reasoning.html',
 })
 export class KeanuAgentReasoning {
   readonly part = input.required<ReasoningPart>();

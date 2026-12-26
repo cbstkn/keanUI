@@ -4,7 +4,8 @@
  * the device; a page that lets the user choose sets `data-keanu-theme` to
  * `light` or `dark` on the element the selector names.
  */
-import type { Brand } from './brand.ts';
+import { baseLook } from './base-look.ts';
+import { defaultBrand, type Brand } from './brand.ts';
 import { brandTokens } from './theme.ts';
 import { tokens } from './tokens.ts';
 
@@ -40,6 +41,12 @@ export function scopedBrandCss(brand: Brand, selector: string, base?: Brand): st
     darkLogo.length === 0 ? '' : `@media (prefers-color-scheme: dark) {\n  ${selector}:not([${THEME}='light']) {\n${declarations(darkLogo, '    ')}  }\n}\n`,
     `@media (prefers-reduced-motion: reduce) {\n  ${selector} {\n${declarations(durations, '    ')}  }\n}\n`,
   ].join('');
+}
+
+/** Clears the base look under any style: written once, before the rules of the styles, so what a style does not set
+ * falls back to the component's own CSS. */
+export function clearBaseLook(selector: string): string {
+  return `${selector} {\n${Object.keys(baseLook(defaultBrand)).map((name) => `  --keanu-${name}: initial;\n`).join('')}}\n`;
 }
 
 /**

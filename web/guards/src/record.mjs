@@ -43,7 +43,8 @@ export async function recordTrees({ gallery, screens, looks, visit, runs }) {
   const recording = {};
   for (const look of looks) {
     const trees = {};
-    const page = await gallery.page(look.device, look);
+    // Recorded approval deadlines and home activity use UTC on every contributor's machine.
+    const page = await gallery.page(look.device, { ...look, timezoneId: 'UTC' });
     try {
       for (const screen of screens) {
         const name = screen.name || 'overview';

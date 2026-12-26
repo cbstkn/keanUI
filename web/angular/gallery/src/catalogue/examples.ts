@@ -39,8 +39,10 @@ import { COMMANDS, RESULTS } from '../screens/sheets';
 import { TILES } from '../screens/status';
 import { AssistantDemo } from './assistant';
 import { languageHref, readExample } from './example';
+import { InputsDemo } from './inputs';
 import { NavigationDemo } from './navigation';
 import { PagesDemo } from './pages';
+import { StoryDemo } from './story';
 
 type Project = (typeof PROJECTS)[number];
 
@@ -51,16 +53,30 @@ type Project = (typeof PROJECTS)[number];
     AssistantDemo, KeanuButton, KeanuCard, KeanuCell, KeanuCommandsTrigger, KeanuCopyFeedback, KeanuCountdown, KeanuDensity, KeanuFieldError,
     KeanuFlag, KeanuIcon, KeanuKpi, KeanuLanguageMenu, KeanuMessages, KeanuPasswordField, KeanuPhoneFold, KeanuProgress, KeanuScrollRow,
     KeanuSegmentedControl, KeanuSkeleton, KeanuStatusChip, KeanuSupportCode, KeanuTable, KeanuTooltip,
-    NavigationDemo, PagesDemo, PlaygroundPreview,
+    InputsDemo, NavigationDemo, PagesDemo, PlaygroundPreview, StoryDemo,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './examples.scss',
   template: `
-    <keanu-messages [width]="state.messages().width" [density]="example.density" />
-    <main class="gallery-example" [attr.data-example]="example.name" [keanuDensity]="example.density">
+    <div kMessages [width]="state.messages().width" [density]="example.density"></div>
+    <main class="gallery-example" [attr.data-example]="example.name" [kDensity]="example.density">
       <fieldset class="gallery-example-content" [disabled]="example.disabled">
         @switch (example.name) {
+          @case ('inputs')
+          @case ('select')
+          @case ('combobox')
+          @case ('multiselect')
+          @case ('tag-input')
+          @case ('number-input')
+          @case ('otp-input')
+          @case ('date-picker')
+          @case ('date-range-picker')
+          @case ('time-picker')
+          @case ('slider')
+          @case ('range-slider')
+          @case ('toggle')
+          @case ('toggle-group') { <gallery-inputs /> }
           @case ('assistant') {
             <gallery-assistant [layout]="example.layout" />
           }
@@ -70,39 +86,43 @@ type Project = (typeof PROJECTS)[number];
           @case ('consent') {
             <gallery-pages />
           }
+          @case ('scene')
+          @case ('headline')
+          @case ('steps')
+          @case ('area-chart') { <gallery-story /> }
           @case ('card') {
-            <article keanuCard [surface]="example.surface" [padding]="example.padding">
+            <article kCard [surface]="example.surface" [padding]="example.padding">
               <strong i18n="@@gallery.card.name">North</strong>
               <span i18n="@@gallery.card.detail">Project review</span>
             </article>
           }
           @case ('button')
           @case ('density') {
-            <button type="button" class="keanu-button-primary" keanuButton icon="add" [icons]="icons"
+            <button type="button" kButton variant="primary" icon="add" [icons]="icons"
               [attr.aria-expanded]="panel() === 'create'" (click)="toggle('create')">{{ texts.newProject }}</button>
           }
           @case ('tooltip') {
-            <button type="button" class="keanu-icon-button" (click)="toggle('search')" keanuTooltip="Search" i18n-keanuTooltip="@@gallery.icons.search">
-              <keanu-icon name="search" label="Search" i18n-label="@@gallery.icons.search" />
+            <button type="button" class="keanu-icon-button" (click)="toggle('search')" kTooltip="Search" i18n-kTooltip="@@gallery.icons.search">
+              <span kIcon name="search" label="Search" i18n-label="@@gallery.icons.search"></span>
             </button>
           }
           @case ('icon') {
             <div class="gallery-row">
-              @for (icon of iconsShown; track icon) { <keanu-icon [name]="icon" [label]="icon" /> }
+              @for (icon of iconsShown; track icon) { <span kIcon [name]="icon" [label]="icon"></span> }
             </div>
           }
           @case ('language-menu') {
-            <keanu-language-menu labelled [href]="languageHref" />
+            <span kLanguageMenu labelled [href]="languageHref"></span>
           }
           @case ('flag') {
             <div class="gallery-row">
               @for (language of languages; track language.locale) {
-                <keanu-flag [code]="language.flag" /><span [lang]="language.locale">{{ language.nativeName }}</span>
+                <span kFlag [code]="language.flag"></span><span [lang]="language.locale">{{ language.nativeName }}</span>
               }
             </div>
           }
           @case ('scroll-row') {
-            <nav keanuScrollRow class="gallery-tabs" aria-label="Sections of the sample project" i18n-aria-label="@@gallery.layout.row.label">
+            <nav kScrollRow class="gallery-tabs" aria-label="Sections of the sample project" i18n-aria-label="@@gallery.layout.row.label">
               @for (tab of tabs; track tab.id) {
                 <a [href]="'#' + tab.id" [attr.aria-current]="tab.id === current() ? 'page' : null"
                   (click)="$event.preventDefault(); current.set(tab.id)">{{ tab.name }}</a>
@@ -114,7 +134,7 @@ type Project = (typeof PROJECTS)[number];
             <gallery-navigation />
           }
           @case ('phone-fold') {
-            <details keanuPhoneFold class="gallery-fold">
+            <details kPhoneFold class="gallery-fold">
               <summary i18n="@@gallery.layout.filters">Filters</summary>
               <label class="keanu-field">
                 <span class="keanu-field-label" i18n="@@gallery.layout.state">State</span>
@@ -127,49 +147,49 @@ type Project = (typeof PROJECTS)[number];
             </details>
           }
           @case ('command-palette') {
-            <button type="button" class="keanu-button" keanuCommands [commands]="commands" (chosen)="choose($event)">
-              <keanu-icon name="search" /><span i18n="@@gallery.sheets.commands.open">Search the commands</span>
+            <button type="button" kButton kCommands [commands]="commands" (chosen)="choose($event)">
+              <span kIcon name="search"></span><span i18n="@@gallery.sheets.commands.open">Search the commands</span>
             </button>
           }
           @case ('confirmation') {
-            <button type="button" class="keanu-button" (click)="confirm()" i18n="@@gallery.sheets.archive.open">Archive the project</button>
+            <button type="button" kButton (click)="confirm()" i18n="@@gallery.sheets.archive.open">Archive the project</button>
           }
           @case ('question') {
-            <button type="button" class="keanu-button" (click)="question()" i18n="@@gallery.messages.ask">Ask about a new version</button>
+            <button type="button" kButton (click)="question()" i18n="@@gallery.messages.ask">Ask about a new version</button>
           }
           @case ('support-code') {
-            <keanu-support-code code="GA-3C7E19A0B5D2F846" />
+            <span kSupportCode code="GA-3C7E19A0B5D2F846"></span>
           }
           @case ('copy-feedback') {
             <div class="gallery-copy">
               <span>ORD-2026-1042</span>
-              <keanu-copy-feedback value="ORD-2026-1042"
+              <span kCopyFeedback value="ORD-2026-1042"
                 label="Copy the reference" i18n-label="@@gallery.copy.label"
                 copiedMessage="Reference copied" i18n-copiedMessage="@@gallery.copy.copied"
-                manualMessage="Select the reference and copy it." i18n-manualMessage="@@gallery.copy.manual" />
+                manualMessage="Select the reference and copy it." i18n-manualMessage="@@gallery.copy.manual"></span>
             </div>
           }
           @case ('countdown') {
-            <keanu-countdown [deadline]="deadline" />
+            <span kCountdown [deadline]="deadline"></span>
           }
           @case ('skeleton') {
             <div class="gallery-form">
-              <keanu-skeleton label="Loading the projects" i18n-label="@@gallery.lists.loadingLabel" [rows]="4" />
+              <div kSkeleton label="Loading the projects" i18n-label="@@gallery.lists.loadingLabel" [rows]="4"></div>
             </div>
           }
           @case ('progress') {
             <div class="gallery-form">
-              <keanu-progress label="Uploading the file" i18n-label="@@gallery.lists.uploading" [value]="40" percentage />
+              <div kProgress label="Uploading the file" i18n-label="@@gallery.lists.uploading" [value]="40" percentage></div>
             </div>
           }
           @case ('password-field') {
             <div class="keanu-field gallery-form">
               <label class="keanu-field-label" for="sample-password" i18n="@@gallery.pages.password">Password</label>
-              <keanu-password-field showLabel="Show password" i18n-showLabel="@@gallery.pages.showPassword"
+              <span kPasswordField showLabel="Show password" i18n-showLabel="@@gallery.pages.showPassword"
                 hideLabel="Hide password" i18n-hideLabel="@@gallery.pages.hidePassword" [disabled]="example.disabled">
                 <input class="keanu-input" type="password" id="sample-password" autocomplete="new-password"
                   [disabled]="example.disabled" autocapitalize="none" spellcheck="false" />
-              </keanu-password-field>
+              </span>
             </div>
           }
           @case ('field')
@@ -179,7 +199,7 @@ type Project = (typeof PROJECTS)[number];
               <input id="project-name" class="keanu-input" autocomplete="off" [attr.aria-invalid]="invalid() || null"
                 [attr.aria-describedby]="invalid() ? 'project-error' : null" #name (input)="invalid.set(name.value.trim().length < 3)" />
               @if (invalid()) {
-                <p id="project-error" keanuFieldError i18n="@@gallery.lists.nameError">Write a name of at least three letters.</p>
+                <p id="project-error" kFieldError i18n="@@gallery.lists.nameError">Write a name of at least three letters.</p>
               }
             </div>
             @if (example.name === 'field') {
@@ -222,23 +242,23 @@ type Project = (typeof PROJECTS)[number];
             </fieldset>
           }
           @case ('segmented-control') {
-            <keanu-segmented-control label="Period" i18n-label="@@gallery.lists.period" [options]="periods" value="week" />
+            <div kSegmentedControl label="Period" i18n-label="@@gallery.lists.period" [options]="periods" value="week"></div>
           }
           @case ('table') {
             <div class="gallery-stack">
-              <keanu-table label="Projects" i18n-label="@@gallery.lists.tableLabel"
+              <div kTable label="Projects" i18n-label="@@gallery.lists.tableLabel"
                 [rows]="projects" [columns]="columns" [rowKey]="key" [size]="5" [sizes]="[5, 10, 25]">
-                <ng-template keanuCell="tone" let-row>
-                  <keanu-status-chip [tone]="project(row).tone">{{ states[project(row).tone] }}</keanu-status-chip>
+                <ng-template kCell="tone" let-row>
+                  <span kStatusChip [tone]="project(row).tone">{{ states[project(row).tone] }}</span>
                 </ng-template>
-              </keanu-table>
+              </div>
             </div>
           }
           @case ('kpi') {
             @if (tile; as figure) {
               <div class="gallery-form">
-                <keanu-kpi [label]="figure.label" [value]="figure.value" [delta]="figure.delta"
-                  period="on last month" i18n-period="@@gallery.kpi.period" [series]="figure.series ?? []" />
+                <div kKpi [label]="figure.label" [value]="figure.value" [delta]="figure.delta"
+                  period="on last month" i18n-period="@@gallery.kpi.period" [series]="figure.series ?? []"></div>
               </div>
             }
           }

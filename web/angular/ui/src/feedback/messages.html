@@ -1,0 +1,66 @@
+<div class="keanu-visually-hidden" role="status" aria-live="polite" aria-atomic="true">{{ polite() }}</div>
+<div class="keanu-visually-hidden" role="alert" aria-live="assertive" aria-atomic="true">{{ urgent() }}</div>
+@if (shown()) {
+  <aside
+    #region
+    class="keanu-messages"
+    aria-label="Messages"
+    i18n-aria-label="@@keanu.messages.region"
+    animate.leave="keanu-messages-leaving"
+    (pointerenter)="hover.set(true)"
+    (pointerleave)="hover.set(false)"
+    (focusin)="entered($event)"
+    (focusout)="focused.set(false)"
+  >
+    <div class="keanu-messages-list">
+      <keanu-question [announce]="false" (answered)="keepFocus()" />
+      @if (shownOffline()) {
+        <keanu-notice
+          surface="toast"
+          tone="warning"
+          [message]="offlineMessage"
+          [announce]="false"
+          dismissible
+          animate.leave="keanu-notice-leaving"
+          (dismissed)="keepFocus(); offlineNotice.set(null)"
+        />
+      }
+      @for (item of shownIncidents(); track item.kind) {
+        <keanu-notice
+          surface="toast"
+          [tone]="tone(item)"
+          [message]="item.message"
+          [code]="item.code"
+          [announce]="false"
+          dismissible
+          animate.leave="keanu-notice-leaving"
+          (dismissed)="keepFocus(); feedback.dismiss(item)"
+        >
+          @if (item.deadline; as deadline) {
+            <keanu-countdown [deadline]="deadline" (elapsed)="expire(item)" />
+          }
+        </keanu-notice>
+      }
+      @if (shownOutcome(); as outcome) {
+        <keanu-notice
+          tone="success"
+          surface="toast"
+          [announce]="false"
+          [message]="outcome.message"
+          dismissible
+          animate.leave="keanu-notice-leaving"
+          (dismissed)="keepFocus(); feedback.dismissOutcome(outcome)"
+        >
+          @if (outcome.undo) {
+            <button type="button" class="keanu-button" (click)="keepFocus(); feedback.undo(outcome)" i18n="@@keanu.messages.undo">Undo</button>
+          }
+        </keanu-notice>
+      }
+      @if (folded().length; as count) {
+        <button type="button" class="keanu-button keanu-messages-more" (click)="unfold()" i18n="@@keanu.messages.more"
+          >More messages: {{ count // i18n(ph="count") }}</button
+        >
+      }
+    </div>
+  </aside>
+}

@@ -27,8 +27,8 @@ function declarations(selector: string): Record<string, string> {
 test('the group is one track without the browser frame', () => {
   const root = declarations('.keanu-segmented-control');
   assert.equal(root['display'], 'inline-flex');
-  assert.equal(root['border'], '1px solid var(--keanu-color-border-control)');
-  assert.equal(root['background-color'], 'var(--keanu-color-surface-subtle)');
+  assert.equal(root['border'], 'var(--keanu-segment-frame, 1px solid var(--keanu-color-border-control))');
+  assert.equal(root['background-color'], 'var(--keanu-segment-track, var(--keanu-color-surface-subtle))');
   assert.equal(root['min-width'], '0');
   assert.equal(declarations('.keanu-segmented-control[data-fill]')['display'], 'flex');
   // Positioned, so the hidden legend never stretches the page; only a shown legend is laid out as a caption.
@@ -41,10 +41,12 @@ test('each segment is a 44 px target, and the chosen one is lifted on the surfac
   const option = declarations('.keanu-segmented-control-option');
   assert.equal(option['min-height'], 'var(--keanu-target-size)');
   assert.equal(option['min-width'], 'var(--keanu-target-size)');
+  assert.equal(option['padding'], '0 var(--keanu-segment-padding, var(--keanu-space-3))');
   const chosen = declarations('.keanu-segmented-control-option:has(> .keanu-segmented-control-input:checked)');
-  assert.equal(chosen['background-color'], 'var(--keanu-color-surface)');
+  assert.equal(chosen['color'], 'var(--keanu-selection-ink, var(--keanu-color-text))');
+  assert.equal(chosen['background-color'], 'var(--keanu-segment-current-fill, var(--keanu-color-surface))');
   assert.equal(chosen['box-shadow'], 'var(--keanu-segment-shadow, var(--keanu-shadow-1))');
-  assert.equal(chosen['border-color'], 'var(--keanu-color-border-control)');
+  assert.equal(chosen['border-color'], 'var(--keanu-segment-current-edge, var(--keanu-color-border-control))');
   assert.equal(declarations('.keanu-segmented-control[data-fill] .keanu-segmented-control-option')['flex'], '1 1 0');
 });
 

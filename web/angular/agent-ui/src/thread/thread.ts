@@ -29,7 +29,7 @@ export type AgentThreadLayout = 'fill' | 'flow';
  * Variants: `layout` (`fill`, `flow`), `width` (`narrow`, `regular`, `wide`) for the column, `density` for its spacing.
  */
 @Component({
-  selector: 'keanu-agent-thread',
+  selector: 'keanu-agent-thread, div[kAgentThread]',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [KeanuButton, KeanuAgentApproval],
   hostDirectives: [{ directive: KeanuDensity, inputs: ['keanuDensity: density'] }],
@@ -42,25 +42,7 @@ export type AgentThreadLayout = 'fill' | 'flow';
     '[attr.data-width]': 'width()',
     '[attr.data-keanu-status]': 'agent.status()',
   },
-  template: `
-    <div class="keanu-agent-thread-status" role="status" aria-live="polite" aria-atomic="true">{{ said() }}</div>
-    <ng-content select="keanu-agent-messages" />
-    @if (agent.interrupts().length > 0) {
-      <ul class="keanu-agent-thread-approvals" role="list" [attr.aria-label]="decisionsHeading">
-        @for (interrupt of agent.interrupts(); track interrupt.id) {
-          <li><keanu-agent-approval [interrupt]="interrupt" /></li>
-        }
-      </ul>
-      @if (agent.interrupts().length > 1) {
-        <div class="keanu-agent-thread-decisions">
-          <span>{{ decisionsLeft() }}</span>
-          <span>{{ decisionsHelp }}</span>
-          <button type="button" keanuButton class="keanu-button-primary" [disabled]="!complete()" (click)="send()">{{ decisionsSend }}</button>
-        </div>
-      }
-    }
-    <ng-content />
-  `,
+  templateUrl: './thread.html',
 })
 export class KeanuAgentThread implements AgentDecisions {
   readonly layout = input<AgentThreadLayout>('fill');

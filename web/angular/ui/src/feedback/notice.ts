@@ -47,48 +47,12 @@ const ICONS: Record<NoticeTone, IconName> = {
  * of the tone (a notice keeps its words, so `only` draws the icon before them); `density` for its padding.
  */
 @Component({
-  selector: 'keanu-notice',
+  selector: 'keanu-notice, div[kNotice]',
   imports: [KeanuSupportCode, KeanuIcon, KeanuTooltip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: KeanuDensity, inputs: ['keanuDensity: density'] }],
   host: { class: 'keanu-notice', '[attr.data-tone]': 'tone()', '[attr.data-surface]': 'surface()' },
-  template: `
-    @if (!repeated() && shownIcons() !== 'none') {
-      <svg class="keanu-icon keanu-notice-icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false">
-        <path [attr.d]="icon()" />
-      </svg>
-    }
-    <div class="keanu-notice-body">
-      @if (!repeated()) {
-        <span
-          class="keanu-notice-message"
-          [attr.id]="messageId() || null"
-          [attr.role]="own() ? (tone() === 'error' ? 'alert' : 'status') : null"
-          [attr.aria-live]="own() ? (tone() === 'error' ? 'assertive' : 'polite') : null"
-          [attr.aria-atomic]="own() || null"
-          >@if (heading()) {
-            <strong class="keanu-notice-heading">{{ heading() }}</strong>&ngsp;
-          }{{ message() }}</span
-        >
-        @if (code(); as code) {
-          <keanu-support-code [code]="code" />
-        }
-      }
-      <div class="keanu-notice-actions"><ng-content /></div>
-    </div>
-    @if (dismissible()) {
-      <button
-        type="button"
-        class="keanu-icon-button keanu-notice-close"
-        aria-label="Close message"
-        i18n-aria-label="@@keanu.notice.close"
-        keanuTooltip
-        (click)="dismissed.emit()"
-      >
-        <keanu-icon name="close" />
-      </button>
-    }
-  `,
+  templateUrl: './notice.html',
 })
 export class KeanuNotice {
   readonly tone = input<NoticeTone>('info');
@@ -139,7 +103,7 @@ export class KeanuNotice {
 
   /** Whether the live regions of the messages say it: in a page where they are placed, not among them. */
   private voiced(): boolean {
-    return this.voice.speakers() > 0 && !this.inDialog() && !this.element.nativeElement.closest('keanu-messages');
+    return this.voice.speakers() > 0 && !this.inDialog() && !this.element.nativeElement.closest('.keanu-messages-host');
   }
 
   /** While a floating message says the same failure, its place shows only what can be done about it. */

@@ -1,0 +1,18 @@
+@if (earlier() > 0) {
+  <button type="button" kButton class="keanu-agent-messages-earlier" (click)="showEarlier()">{{ earlierLabel() }}</button>
+}
+@if (shown().length === 0) {
+  <div class="keanu-agent-messages-empty">
+    <ng-content>
+      <keanu-empty-state kind="first-use" icons="none" [title]="emptyTitle" [headingLevel]="emptyLevel()">{{ emptyHelp }}<keanu-agent-suggestions /></keanu-empty-state>
+    </ng-content>
+  </div>
+}
+<div #list class="keanu-agent-messages-list">
+  @for (message of shown(); track message.id) {
+    <keanu-agent-message [message]="message" [headingLevel]="level()" />
+  }
+</div>
+<button type="button" kButton class="keanu-agent-messages-latest" [hidden]="scroll().following" (click)="jump()">
+  {{ scroll().unseen ? latestUnseen : latest }}
+</button>

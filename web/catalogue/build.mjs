@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { buildGuide } from './guide.mjs';
@@ -28,10 +28,11 @@ if (!process.argv.includes('--assemble-only')) {
 run(root, 'node', 'web/elements/build.mjs');
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output);
-const copy = (from, to) => cpSync(from, join(output, to), { recursive: true, filter: path => !path.endsWith('.test.mjs') });
+const copy = (from, to) => cpSync(from, join(output, to), { recursive: true, filter: path => !/\.(test\.mjs|d\.mts)$/.test(path) });
 copy(join(here, 'site'), '.');
 copy(join(root, 'web/elements/dist'), 'elements');
-copy(join(here, 'components.mjs'), 'components.mjs');
+writeFileSync(join(output, 'components.mjs'), readFileSync(join(here, 'components.mjs'), 'utf8')
+  .replace("'./site/inputs.mjs'", "'./inputs.mjs'"));
 copy(join(here, 'desktop'), 'desktop');
 copy(join(root, 'skills/keanu-ui/SKILL.md'), 'SKILL.md');
 copy(join(root, 'skills/keanu-refactor/SKILL.md'), 'skills/keanu-refactor/SKILL.md');
@@ -42,7 +43,6 @@ const notices = ['design', 'web/angular/ui', 'web/react/ui', 'web/core/agent-mar
 writeFileSync(join(output, 'NOTICE.md'), notices.map(folder =>
   readFileSync(join(root, folder, 'THIRD_PARTY_NOTICES.md'), 'utf8')).join('\n\n'));
 copy(join(studies, 'mockups/fonts'), 'fonts');
-copy(join(studies, 'screens'), 'screens');
 
 // Keep this historical design inventory distinct from the versioned API.
 const inventory = [];
@@ -57,7 +57,7 @@ for (const line of readFileSync(join(studies, 'inventory.md'), 'utf8').split('\n
 const { STYLES, ICON_NAMES } = await import('../../design/dist/index.js');
 const { MANIFEST } = await import('../core/ui-core/dist/src/manifest.js');
 writeFileSync(join(output, 'guide.json'), JSON.stringify(buildGuide(MANIFEST), null, 2) + '\n');
-const metadata = { inventory, styles: STYLES, icons: ICON_NAMES, manifest: MANIFEST, screens: readdirSync(join(output, 'screens')) };
+const metadata = { inventory, styles: STYLES, icons: ICON_NAMES, manifest: MANIFEST };
 writeFileSync(join(output, 'data.mjs'), 'export default ' + JSON.stringify(metadata) + ';\n');
 
 // A preview iframe is a separate document. Restrict its own requests even when opened outside

@@ -9,34 +9,11 @@ import { KeanuCopyFeedback } from './copy-feedback';
  * label it moves to the next line whole; it breaks only where it is wider than a line.
  */
 @Component({
-  selector: 'keanu-support-code',
+  selector: 'keanu-support-code, span[kSupportCode]',
   host: { class: 'keanu-support-code' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [KeanuCopyFeedback],
-  template: `
-    <span class="keanu-support-code-reference"
-      ><span class="keanu-support-code-label" i18n="@@keanu.supportCode.label">Support code</span>&ngsp;<code
-        class="keanu-support-code-value"
-        dir="ltr"
-        [attr.aria-hidden]="shortCode() ? 'true' : null"
-        [class.keanu-support-code-short]="!!shortCode()"
-        >{{ shortCode() ?? code() }}</code
-      >@if (shortCode()) {
-        <span class="keanu-visually-hidden" dir="ltr">{{ code() }}</span>
-      }</span
-    >
-    <keanu-copy-feedback
-      [value]="code()"
-      label="Copy code"
-      i18n-label="@@keanu.supportCode.copy"
-      copiedMessage="Code copied"
-      i18n-copiedMessage="@@keanu.supportCode.copied"
-      manualMessage="Copy the selected code by hand."
-      i18n-manualMessage="@@keanu.supportCode.manual"
-      fieldLabel="Full code"
-      i18n-fieldLabel="@@keanu.supportCode.field"
-    />
-  `,
+  templateUrl: './support-code.html',
 })
 export class KeanuSupportCode {
   readonly code = input.required<string>();

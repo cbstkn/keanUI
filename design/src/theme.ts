@@ -4,9 +4,10 @@
  * export (native.ts) are written from the same list, so they cannot disagree.
  */
 import { effectColour, GRADIENT_ACCENT_PERCENT, GRAIN, presets, styleMetrics, type EffectColour, type Effects, type ShadowLayer } from './styles.ts';
+import { baseLook } from './base-look.ts';
 import type { Brand } from './brand.ts';
 import { COLOUR_ROLES, tokens, type FontSize, type ThemeName } from './tokens.ts';
-import { titleGradientEnd } from './contrast.ts';
+import { sceneColour, titleGradientEnd } from './contrast.ts';
 
 /** One token: its name without the `--keanu-` prefix, its value per theme, and its CSS value. */
 export interface Token {
@@ -33,6 +34,38 @@ function fontSize({ rem, maxRem }: FontSize): string {
 const same = (name: string, value: string): Token => ({ name, light: value, dark: value, css: value });
 const url = (address: string): string => `url("${address}")`;
 
+// The compact input family has its own surface steps and original Quiet palette.
+// Other styles and custom brands inherit the nearest equivalent brand roles.
+const inputs = [
+  ['background', '#f7f7f8', '#121214', 'background'],
+  ['surface', '#ffffff', '#18181b', 'surface'],
+  ['surface-subtle', '#f4f4f5', '#1e1e21', 'surface-subtle'],
+  ['surface-raised', '#ffffff', '#222226', 'surface'],
+  ['surface-accent', '#eef3ff', '#1b2236', 'surface-accent'],
+  ['text', '#18181b', '#ededef', 'text'],
+  ['text-secondary', '#52525b', '#a8a8b2', 'text-muted'],
+  ['text-muted', '#6b6b74', '#8d8d97', 'text-muted'],
+  ['border', '#18181b14', '#ffffff12', 'border'],
+  ['border-strong', '#18181b24', '#ffffff1f', 'border'],
+  ['border-control', '#8a8a93', '#6e6e78', 'border-control'],
+  ['accent', '#2457d6', '#7ea4ff', 'accent'],
+  ['accent-soft', '#2457d61f', '#7ea4ff24', 'surface-accent'],
+  ['on-accent', '#ffffff', '#0b1633', 'on-accent'],
+  ['focus', '#2457d6', '#7ea4ff', 'focus'],
+  ['success', '#13753a', '#4cc38a', 'success'],
+  ['warning', '#a65a06', '#e9b25a', 'warning'],
+  ['danger', '#d22c2c', '#f07070', 'danger'],
+] as const;
+
+function inputTokens(brand: Brand): Token[] {
+  if (brand.style !== 'quiet') return [];
+  return inputs.map(([name, day, night, role]) => {
+    const light = brand.id === 'default' ? day : brand.colours.light[role];
+    const dark = brand.id === 'default' ? night : brand.colours.dark[role];
+    return { name: 'input-color-' + name, light, dark, css: `light-dark(${light}, ${dark})` };
+  });
+}
+
 /** Every token of a brand, in the order the CSS declares them. */
 export function brandTokens(brand: Brand): readonly Token[] {
   const { light, dark } = brand.colours;
@@ -40,13 +73,14 @@ export function brandTokens(brand: Brand): readonly Token[] {
   const style = brand.style ?? 'classic';
   const metrics = styleMetrics(style);
   const preset = style === 'classic' ? undefined : presets[style];
-  return [
+  const base = [
     ...COLOUR_ROLES.map((role) => ({
       name: `color-${role}`,
       light: light[role],
       dark: dark[role],
       css: `light-dark(${light[role]}, ${dark[role]})`,
     })),
+    ...inputTokens(brand),
     same('font-sans', brand.type.sans),
     same('font-display', brand.type.display),
     same('font-mono', brand.type.mono),
@@ -71,12 +105,27 @@ export function brandTokens(brand: Brand): readonly Token[] {
       dark: `0 ${y}px ${blur}px ${night}`,
       css: `0 ${y}px ${blur}px light-dark(${shade}, ${night})`,
     })),
+    // A scene is the same dark field in both themes: its words, its glass and the light that falls on it are too.
+    same('scene-color', sceneColour(brand)),
+    same('scene-ink', '#ffffff'),
+    same('scene-action', '#ffffff'),
+    same('scene-on-action', '#0d0d0d'),
+    same('scene-glass', '#0000003d'),
+    same('scene-glass-strong', '#0000005c'),
+    same('scene-lit', '#ffffff4d'),
+    same('scene-shade', '#0000003d'),
+    // What floats over a scene or a page: a hairline and a deep soft shadow.
+    same('shadow-floating', '0 0 0 1px color-mix(in srgb, var(--keanu-color-text) 8%, transparent), 0 2px 6px #0418401a, 0 30px 70px -30px #04184099'),
     ...Object.entries(metrics.duration).map(([name, ms]) => same(`duration-${name}`, `${ms}ms`)),
     ...Object.entries(metrics.easing).map(([name, curve]) => same(`easing-${name}`, curve)),
     ...(preset ? [
       same('tracking-display', preset.tracking),
       same('font-size-display-phone', `${preset.title.rem}rem`),
       ...effectTokens(brand, preset.effects),
+      ...(style === 'quiet' ? [
+        same('input-highlight', 'inset 0 1px 0 light-dark(#ffffff, #ffffff0f)'),
+        same('input-shadow', '0 2px 4px light-dark(#18181b0f, #ffffff14), 0 24px 48px light-dark(#18181b24, #00000080)'),
+      ] : []),
       ...(style === 'haze' ? [
         same('accent-gradient', `linear-gradient(115deg in srgb, var(--keanu-color-accent), color-mix(in srgb, var(--keanu-color-accent) ${GRADIENT_ACCENT_PERCENT}%, var(--keanu-color-text)))`),
       ] : []),
@@ -84,6 +133,12 @@ export function brandTokens(brand: Brand): readonly Token[] {
     brand.logo === null
       ? same('logo', 'none')
       : { name: 'logo', light: url(brand.logo.light), dark: url(brand.logo.dark), css: url(brand.logo.light) },
+  ];
+  // Without a style the page takes the base look; one value may refine a shared token.
+  const look = preset ? {} : baseLook(brand);
+  return [
+    ...base.map((token) => (token.name in look ? same(token.name, look[token.name] ?? '') : token)),
+    ...Object.entries(look).filter(([name]) => !base.some((token) => token.name === name)).map(([name, value]) => same(name, value)),
   ];
 }
 

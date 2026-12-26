@@ -49,55 +49,55 @@ export function codeOf(choice: Choice): string {
   switch (choice.component) {
     case 'button':
       return [
-        `<button type="button" keanuButton class="keanu-button-primary" icon="add"${inputs(choice)}>${t.newProject}</button>`,
-        `<button type="button" keanuButton icon="filter"${inputs(choice)}>${t.filters}</button>`,
+        `<button type="button" kButton variant="primary" icon="add"${inputs(choice)}>${t.newProject}</button>`,
+        `<button type="button" kButton icon="filter"${inputs(choice)}>${t.filters}</button>`,
       ].join('\n');
     case 'page-header': {
       const details = valueOf(choice, 'details') === 'on' ? ' phoneDetails' : '';
       return [
-        `<keanu-page-header title="${escape(t.projects)}" context="${escape(t.projectsContext)}" description="${escape(t.projectsDescription)}"${inputs(choice, ['details'])}${details}>`,
-        `  <button type="button" keanuButton icon="filter">${t.filters}</button>`,
-        `  <button type="button" keanuButton class="keanu-button-primary" icon="add">${t.newProject}</button>`,
-        `</keanu-page-header>`,
+        `<div kPageHeader title="${escape(t.projects)}" context="${escape(t.projectsContext)}" description="${escape(t.projectsDescription)}"${inputs(choice, ['details'])}${details}>`,
+        `  <button type="button" kButton icon="filter">${t.filters}</button>`,
+        `  <button type="button" kButton variant="primary" icon="add">${t.newProject}</button>`,
+        `</div>`,
       ].join('\n');
     }
     case 'notice': {
       const heading = valueOf(choice, 'heading') === 'on' ? ` heading="${escape(t.noticeHeading)}"` : '';
       const dismissible = valueOf(choice, 'surface') === 'toast' ? ' dismissible' : '';
       return [
-        `<keanu-notice tone="warning"${inputs(choice, ['heading'])}${heading} message="${escape(t.noticeMessage)}"${dismissible}>`,
-        `  <button type="button" class="keanu-button">${t.retry}</button>`,
-        `</keanu-notice>`,
+        `<div kNotice tone="warning"${inputs(choice, ['heading'])}${heading} message="${escape(t.noticeMessage)}"${dismissible}>`,
+        `  <button type="button" kButton>${t.retry}</button>`,
+        `</div>`,
       ].join('\n');
     }
     case 'empty-state': {
-      const open = `<keanu-empty-state kind="first-use"${inputs(choice, ['action'])}`;
-      if (valueOf(choice, 'action') === 'off') return `${open} />`;
+      const open = `<div kEmptyState kind="first-use"${inputs(choice, ['action'])}`;
+      if (valueOf(choice, 'action') === 'off') return `${open}></div>`;
       return [
         `${open}>`,
-        `  <button type="button" keanuButton class="keanu-button-primary" icon="add">${t.addProject}</button>`,
-        `</keanu-empty-state>`,
+        `  <button type="button" kButton variant="primary" icon="add">${t.addProject}</button>`,
+        `</div>`,
       ].join('\n');
     }
     case 'status-chip':
       return [
-        `<keanu-status-chip tone="positive"${inputs(choice)}>${t.approved}</keanu-status-chip>`,
-        `<keanu-status-chip tone="attention"${inputs(choice)}>${t.waiting}</keanu-status-chip>`,
-        `<keanu-status-chip tone="critical"${inputs(choice)}>${t.rejected}</keanu-status-chip>`,
+        `<span kStatusChip tone="positive"${inputs(choice)}>${t.approved}</span>`,
+        `<span kStatusChip tone="attention"${inputs(choice)}>${t.waiting}</span>`,
+        `<span kStatusChip tone="critical"${inputs(choice)}>${t.rejected}</span>`,
       ].join('\n');
     case 'pager':
       return [
-        `<keanu-pager label="${escape(t.pagerLabel)}" [(page)]="page" [(size)]="size" [total]="143" [sizes]="[10, 25, 50]"`,
-        `  [top]="heading"${inputs(choice)} />`,
+        `<div kPager label="${escape(t.pagerLabel)}" [(page)]="page" [(size)]="size" [total]="143" [sizes]="[10, 25, 50]"`,
+        `  [top]="heading"${inputs(choice)}></div>`,
       ].join('\n');
     case 'language-menu': {
       const labelled = valueOf(choice, 'label') === 'name' ? ' labelled' : '';
       const flags = valueOf(choice, 'flags') === 'off' ? ' [flags]="false"' : '';
-      return `<keanu-language-menu${inputs(choice, ['label', 'flags'])}${labelled}${flags} />`;
+      return `<span kLanguageMenu${inputs(choice, ['label', 'flags'])}${labelled}${flags}></span>`;
     }
     case 'messages':
       return [
-        `<keanu-messages${inputs(choice)} />`,
+        `<div kMessages${inputs(choice)}></div>`,
         ``,
         `feedback.success('${quoted(t.saved)}');`,
         `feedback.report('GET /projects', { kind: 'unavailable', code: 'GA-7F3A', message: '${quoted(t.unavailable)}', deadline: null });`,

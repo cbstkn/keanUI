@@ -56,12 +56,12 @@ import { SCREENS } from './screens';
   template: `
     <a class="skip keanu-visually-hidden" href="#main" (click)="skip($event)" i18n="@@gallery.skip">Skip to the content</a>
     <!-- On the playground the floating messages take the width and the density chosen there. -->
-    <keanu-messages [width]="playground.messages().width" [density]="playground.messages().density" />
+    <div kMessages [width]="playground.messages().width" [density]="playground.messages().density"></div>
     <header class="keanu-shell-header">
       <a class="name" [href]="href('')" i18n="@@gallery.name">Component gallery</a>
-      <keanu-language-menu [labelled]="!phone()" />
+      <span kLanguageMenu [labelled]="!phone()"></span>
     </header>
-    <nav keanuScrollRow class="gallery-screens" aria-label="Screens" i18n-aria-label="@@gallery.screens">
+    <nav kScrollRow class="gallery-screens" aria-label="Screens" i18n-aria-label="@@gallery.screens">
       @for (screen of screens; track screen.slug) {
         <a [href]="href(screen.slug)" [attr.aria-current]="screen.slug === slug ? 'page' : null">{{ screen.name }}</a>
       }

@@ -53,7 +53,8 @@ test('the catalogue and both adapters have no unsolicited browser storage or ext
   page.setDefaultTimeout(20000);
   page.on('websocket', socket => faults.push(['socket', new URL(socket.url()).origin]));
   page.on('pageerror', error => faults.push(error.message));
-  page.on('response', r => { if (!r.ok()) faults.push([r.status(), new URL(r.url()).pathname]); });
+  // Several visible tiles revalidate the same local fonts, styles and gallery chunks.
+  page.on('response', r => { if (!r.ok() && r.status() !== 304) faults.push([r.status(), new URL(r.url()).pathname]); });
   await page.addInitScript(() => {
     window.violations = [];
     document.addEventListener('securitypolicyviolation', event => window.violations.push(event.effectiveDirective));
@@ -72,7 +73,12 @@ test('the catalogue and both adapters have no unsolicited browser storage or ext
   }
   for (const path of ['', 'desktop/', 'elements/', 'privacy.html']) {
     await page.goto(origin + '/' + path);
-    if (!path) await page.locator('#search').waitFor();
+    if (!path) {
+      await page.locator('[data-sample=button] iframe').waitFor();
+      for (const sample of await page.locator('[data-sample] iframe').all()) {
+        await sample.contentFrame().locator('main[data-example]').waitFor();
+      }
+    }
     await check(path);
   }
   const { components } = JSON.parse(readFileSync(new URL('guide.json', dist), 'utf8'));

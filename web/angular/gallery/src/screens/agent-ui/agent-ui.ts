@@ -53,10 +53,10 @@ export function recordedThread(name: string, at: string | null): Thread {
     }),
   ],
   template: `
-    <keanu-agent-thread [layout]="layout" data-gallery="agent-thread">
-      <keanu-agent-messages />
-      <keanu-agent-composer data-first-view="action" />
-    </keanu-agent-thread>
+    <div kAgentThread [layout]="layout" data-gallery="agent-thread">
+      <div kAgentMessages></div>
+      <div kAgentComposer data-first-view="action"></div>
+    </div>
   `,
 })
 export class GalleryAgentRecording {
@@ -70,7 +70,7 @@ export class GalleryAgentRecording {
   imports: [KeanuAgentMarkdown],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideAgentUi({ policy: renderPolicy({ math: true }) })],
-  template: `<keanu-agent-markdown [text]="text()" [streaming]="streaming()" />`,
+  template: `<div kAgentMarkdown [text]="text()" [streaming]="streaming()"></div>`,
 })
 export class GalleryMathMarkdown {
   readonly text = input.required<string>();
@@ -89,33 +89,31 @@ export class GalleryMathMarkdown {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (corpus) {
-      <keanu-page-header
+      <div kPageHeader
         title="Markdown attacks"
         i18n-title="@@gallery.agent.corpusHeading"
         [context]="lookName"
         description="Every attack of the corpus, drawn by the markdown of the agent interface."
-        i18n-description="@@gallery.agent.corpusDescription"
-      />
+        i18n-description="@@gallery.agent.corpusDescription"></div>
       <ol class="gallery-agent-corpus" data-gallery="agent-corpus">
         @for (attack of attacks; track attack.name) {
           <li [attr.data-attack]="attack.name">
             @if (attack.math) {
               <gallery-agent-markdown [text]="attack.markdown" [streaming]="streaming" />
             } @else {
-              <keanu-agent-markdown [text]="attack.markdown" [streaming]="streaming" />
+              <div kAgentMarkdown [text]="attack.markdown" [streaming]="streaming"></div>
             }
           </li>
         }
       </ol>
     } @else {
-      <keanu-page-header
+      <div kPageHeader
         data-first-view="status"
         title="Agent interface"
         i18n-title="@@gallery.agent.heading"
         [context]="lookName"
         description="A recorded conversation, drawn as the interface shows it: answers, sources, tools and decisions."
-        i18n-description="@@gallery.agent.description"
-      />
+        i18n-description="@@gallery.agent.description"></div>
       <details class="gallery-section gallery-disclosure" data-gallery="agent-recordings">
         <summary i18n="@@gallery.agent.recordings">Other recordings</summary>
         <ul class="gallery-choices">

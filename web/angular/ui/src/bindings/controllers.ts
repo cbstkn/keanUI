@@ -1,11 +1,10 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, LOCALE_ID, signal, type Signal } from '@angular/core';
+import { DestroyRef, inject, LOCALE_ID, signal, type Signal } from '@angular/core';
 import {
   createAutocomplete, createDataTable, createDragDrop, createFilters, createPreferences, createTheme,
-  createUpload, createHotkeyHandler, type Hotkeys, type Appearance, type AutocompleteOptions, type DataTable, type DataTableState,
+  createUpload, createHotkeyHandler, type Hotkeys, type Appearance, type AutocompleteOptions,
   type DataTableOptions, type Store, type UploadOptions,
 } from '@keanui/ui-core';
-import { KeanuTable } from '../table/table';
 
 /** Synchronous, read-only view over a plain store. The injector owns its subscription. */
 export function injectStore<T>(store: Store<T>): Signal<T> {
@@ -17,26 +16,6 @@ export function injectStore<T>(store: Store<T>): Signal<T> {
 export function injectDataTable<T>(options: Omit<DataTableOptions<T>, 'locale'> & {locale?: string}) {
   const table = createDataTable({...options, locale: options.locale ?? inject(LOCALE_ID)});
   return {...table, state: injectStore(table)};
-}
-
-/** The controlled table is still available for custom actions and cell templates. */
-@Component({
-  selector: 'keanu-data-table',
-  imports: [KeanuTable],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    @let table = controller();
-    @let view = table.state();
-    <keanu-table [label]="label()" [rows]="view.filtered" [columns]="table.columns" [rowKey]="table.rowKey"
-      [sort]="view.sort" (sortChange)="table.setSort($event)"
-      [selected]="view.selected" (selectedChange)="table.setSelected($event)"
-      [page]="view.page" (pageChange)="table.setPage($event)"
-      [size]="view.size" (sizeChange)="table.setSize($event)" />
-  `,
-})
-export class KeanuDataTable<T> {
-  readonly label = input.required<string>();
-  readonly controller = input.required<DataTable<T> & {readonly state: Signal<DataTableState<T>>}>();
 }
 
 export function injectFilters<T extends object>(initial: T) {

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { KeanuNotice, KeanuPageHeader, type NoticeSurface, type NoticeTone } from '@keanui/ui';
+import { KeanuButton, KeanuNotice, KeanuPageHeader, type NoticeSurface, type NoticeTone } from '@keanui/ui';
 
 import { LOOK, lookName } from '../look';
 
@@ -17,23 +17,22 @@ const TONES: readonly { tone: NoticeTone; message: string }[] = [
  */
 @Component({
   selector: 'gallery-notices',
-  imports: [KeanuNotice, KeanuPageHeader],
+  imports: [KeanuButton, KeanuNotice, KeanuPageHeader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <keanu-page-header
+    <div kPageHeader
       data-first-view="status"
       title="Notices"
       i18n-title="@@gallery.notices.heading"
       [context]="lookName"
       description="A message at its severity: in a page, as a banner over a region, and floating."
-      i18n-description="@@gallery.notices.description"
-    />
+      i18n-description="@@gallery.notices.description"></div>
     @for (surface of surfaces; track surface.id; let first = $first) {
       <section class="gallery-section" [attr.aria-labelledby]="surface.id + '-heading'">
         <h2 [id]="surface.id + '-heading'">{{ surface.name }}</h2>
         <div class="gallery-stack" [attr.data-gallery]="'notices-' + surface.id" [attr.data-first-view]="first ? 'status' : null">
           @for (item of tones; track item.tone) {
-            <keanu-notice
+            <div kNotice
               [tone]="item.tone"
               [surface]="surface.id"
               [message]="item.message"
@@ -42,9 +41,9 @@ const TONES: readonly { tone: NoticeTone; message: string }[] = [
               [code]="item.tone === 'error' && surface.id !== 'inline' ? 'GA-3C7E19A0B5D2F846' : undefined"
             >
               @if (item.tone === 'error' && surface.id !== 'inline') {
-                <button type="button" class="keanu-button" i18n="@@gallery.retry">Try again</button>
+                <button type="button" kButton i18n="@@gallery.retry">Try again</button>
               }
-            </keanu-notice>
+            </div>
           }
         </div>
       </section>

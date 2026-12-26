@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, LOCALE_ID, signal } from '@angular/core';
 import {
+  KeanuButton,
   KeanuEmptyState,
   KeanuFieldError,
   KeanuNotice,
@@ -115,17 +116,16 @@ const FILTERS: readonly StatusTone[] = ['critical', 'attention', 'positive'];
  */
 @Component({
   selector: 'gallery-lists',
-  imports: [KeanuEmptyState, KeanuFieldError, KeanuNotice, KeanuPageHeader, KeanuPager, KeanuProgress, KeanuSegmentedControl, KeanuSkeleton, KeanuStatusChip, KeanuTable, KeanuCell],
+  imports: [KeanuButton, KeanuEmptyState, KeanuFieldError, KeanuNotice, KeanuPageHeader, KeanuPager, KeanuProgress, KeanuSegmentedControl, KeanuSkeleton, KeanuStatusChip, KeanuTable, KeanuCell],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <keanu-page-header
+    <div kPageHeader
       data-first-view="status"
       title="States of a list"
       i18n-title="@@gallery.lists.heading"
       [context]="lookName"
       description="The same list of projects while it loads, when it is empty, when it fails, and with its rows."
-      i18n-description="@@gallery.lists.description"
-    />
+      i18n-description="@@gallery.lists.description"></div>
 
     <section class="gallery-section" aria-labelledby="content-heading">
       <h2 id="content-heading" #top tabindex="-1" i18n="@@gallery.lists.content">With content</h2>
@@ -134,19 +134,18 @@ const FILTERS: readonly StatusTone[] = ['critical', 'attention', 'positive'];
           <li>
             <span class="gallery-row-name">{{ project.name }}</span>
             <span class="gallery-row-reference">{{ project.reference }}</span>
-            <keanu-status-chip [tone]="project.tone">{{ states[project.tone] }}</keanu-status-chip>
+            <span kStatusChip [tone]="project.tone">{{ states[project.tone] }}</span>
           </li>
         }
       </ul>
-      <keanu-pager
+      <div kPager
         label="Pages of the projects"
         i18n-label="@@gallery.lists.pages"
         [(page)]="page"
         [(size)]="size"
         [total]="projects.length"
         [sizes]="[5, 10, 25]"
-        [top]="top"
-      />
+        [top]="top"></div>
     </section>
     <section class="gallery-section" aria-labelledby="orders-heading">
       <h2 id="orders-heading" i18n="@@gallery.lists.orders">Orders</h2>
@@ -178,7 +177,7 @@ const FILTERS: readonly StatusTone[] = ['critical', 'attention', 'positive'];
             <span class="gallery-row-name"
               ><strong>{{ order.party }}</strong> <span class="gallery-row-reference">{{ order.reference }}</span></span
             >
-            <keanu-status-chip [tone]="order.tone">{{ states[order.tone] }}</keanu-status-chip>
+            <span kStatusChip [tone]="order.tone">{{ states[order.tone] }}</span>
             <span class="gallery-amount">{{ money.format(order.amount) }}</span>
           </li>
         }
@@ -187,12 +186,12 @@ const FILTERS: readonly StatusTone[] = ['critical', 'attention', 'positive'];
 
     <section class="gallery-section" aria-labelledby="loading-heading">
       <h2 id="loading-heading" i18n="@@gallery.lists.loading">Loading</h2>
-      <keanu-skeleton label="Loading the projects" i18n-label="@@gallery.lists.loadingLabel" [rows]="4" />
+      <div kSkeleton label="Loading the projects" i18n-label="@@gallery.lists.loadingLabel" [rows]="4"></div>
     </section>
 
     <section class="gallery-section" aria-labelledby="error-heading">
       <h2 id="error-heading" i18n="@@gallery.lists.error">Failed</h2>
-      <keanu-notice
+      <div kNotice
         tone="error"
         surface="banner"
         [announce]="false"
@@ -200,29 +199,29 @@ const FILTERS: readonly StatusTone[] = ['critical', 'attention', 'positive'];
         i18n-message="@@gallery.lists.failed"
         code="GA-7B10E4C2A95D3F68"
       >
-        <button type="button" class="keanu-button" i18n="@@gallery.retry">Try again</button>
-      </keanu-notice>
+        <button type="button" kButton i18n="@@gallery.retry">Try again</button>
+      </div>
     </section>
 
     <section class="gallery-section" aria-labelledby="empty-heading">
       <h2 id="empty-heading" i18n="@@gallery.lists.empty">Empty</h2>
       <div class="gallery-stack" data-gallery="empty">
-        <keanu-empty-state kind="first-use" headingLevel="3">
-          <button type="button" class="keanu-button keanu-button-primary" i18n="@@gallery.lists.new">New project</button>
-        </keanu-empty-state>
-        <keanu-empty-state kind="filtered-empty" headingLevel="3">
-          <button type="button" class="keanu-button" i18n="@@gallery.lists.clear">Clear the filters</button>
-        </keanu-empty-state>
-        <keanu-empty-state kind="no-permission" headingLevel="3" />
-        <keanu-empty-state kind="no-data" headingLevel="3" />
+        <div kEmptyState kind="first-use" headingLevel="3">
+          <button type="button" kButton variant="primary" i18n="@@gallery.lists.new">New project</button>
+        </div>
+        <div kEmptyState kind="filtered-empty" headingLevel="3">
+          <button type="button" kButton i18n="@@gallery.lists.clear">Clear the filters</button>
+        </div>
+        <div kEmptyState kind="no-permission" headingLevel="3"></div>
+        <div kEmptyState kind="no-data" headingLevel="3"></div>
       </div>
     </section>
 
     <section class="gallery-section" aria-labelledby="progress-heading">
       <h2 id="progress-heading" i18n="@@gallery.lists.progress">Progress</h2>
       <div class="gallery-stack">
-        <keanu-progress label="Preparing the export" i18n-label="@@gallery.lists.preparing" />
-        <keanu-progress label="Uploading the file" i18n-label="@@gallery.lists.uploading" [value]="40" percentage />
+        <div kProgress label="Preparing the export" i18n-label="@@gallery.lists.preparing"></div>
+        <div kProgress label="Uploading the file" i18n-label="@@gallery.lists.uploading" [value]="40" percentage></div>
       </div>
     </section>
 
@@ -231,7 +230,7 @@ const FILTERS: readonly StatusTone[] = ['critical', 'attention', 'positive'];
       <div class="keanu-field gallery-form">
         <label class="keanu-field-label" for="project-name" i18n="@@gallery.lists.name">Name of the project</label>
         <input id="project-name" class="keanu-input" aria-invalid="true" aria-describedby="project-name-error" autocomplete="off" />
-        <p id="project-name-error" keanuFieldError i18n="@@gallery.lists.nameError">Write a name of at least three letters.</p>
+        <p id="project-name-error" kFieldError i18n="@@gallery.lists.nameError">Write a name of at least three letters.</p>
       </div>
     </section>
 
@@ -292,23 +291,22 @@ const FILTERS: readonly StatusTone[] = ['critical', 'attention', 'positive'];
     <section class="gallery-section" aria-labelledby="segmented-heading">
       <h2 id="segmented-heading" i18n="@@gallery.lists.segmented">Segmented control</h2>
       <div class="gallery-stack" data-gallery="segmented">
-        <keanu-segmented-control label="Period" i18n-label="@@gallery.lists.period" [options]="periods" [(value)]="period" />
-        <keanu-segmented-control
+        <div kSegmentedControl label="Period" i18n-label="@@gallery.lists.period" [options]="periods" [(value)]="period"></div>
+        <div kSegmentedControl
           label="Projects to show"
           i18n-label="@@gallery.lists.show"
           [options]="shows"
           [(value)]="show"
           icons="leading"
-          showLabel
-        />
-        <keanu-segmented-control label="View" i18n-label="@@gallery.lists.view" [options]="views" [(value)]="view" fill />
+          showLabel></div>
+        <div kSegmentedControl label="View" i18n-label="@@gallery.lists.view" [options]="views" [(value)]="view" fill></div>
       </div>
     </section>
 
     <section class="gallery-section" aria-labelledby="table-heading">
       <h2 id="table-heading" i18n="@@gallery.lists.table">Table</h2>
       <div class="gallery-stack" data-gallery="table">
-        <keanu-table
+        <div kTable
           label="Projects"
           i18n-label="@@gallery.lists.tableLabel"
           [rows]="records"
@@ -322,21 +320,20 @@ const FILTERS: readonly StatusTone[] = ['critical', 'attention', 'positive'];
           [sizes]="[5, 10, 25]"
           headingLevel="3"
         >
-          <ng-template keanuCell="tone" let-row>
-            <keanu-status-chip [tone]="asRecord(row).tone">{{ states[asRecord(row).tone] }}</keanu-status-chip>
+          <ng-template kCell="tone" let-row>
+            <span kStatusChip [tone]="asRecord(row).tone">{{ states[asRecord(row).tone] }}</span>
           </ng-template>
-          <button type="button" keanuTableActions class="keanu-button" i18n="@@gallery.lists.archive">Archive</button>
-        </keanu-table>
-        <keanu-table label="Projects loading" i18n-label="@@gallery.lists.tableLoading" [rows]="records" [columns]="columns" [rowKey]="recordKey" state="loading" [size]="3" />
-        <keanu-table
+          <button type="button" kTableActions kButton i18n="@@gallery.lists.archive">Archive</button>
+        </div>
+        <div kTable label="Projects loading" i18n-label="@@gallery.lists.tableLoading" [rows]="records" [columns]="columns" [rowKey]="recordKey" state="loading" [size]="3"></div>
+        <div kTable
           label="Projects not loaded"
           i18n-label="@@gallery.lists.tableFailed"
           [rows]="records"
           [columns]="columns"
           [rowKey]="recordKey"
           state="error"
-          code="GA-3C9E21B07D4F8A56"
-        />
+          code="GA-3C9E21B07D4F8A56"></div>
       </div>
     </section>
   `,

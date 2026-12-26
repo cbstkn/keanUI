@@ -8,7 +8,7 @@ import type { Width } from '../variants/variants';
 
 @Component({
   imports: [KeanuMessages],
-  template: `<keanu-messages [paused]="paused()" [connection]="connection()" />`,
+  template: `<div kMessages [paused]="paused()" [connection]="connection()"></div>`,
 })
 class Host {
   readonly paused = signal(false);
@@ -325,8 +325,8 @@ describe('the column of the floating messages', () => {
 
 /** What each live region of the messages says: the polite one and the one that interrupts. */
 const said = (root: HTMLElement) => ({
-  polite: root.querySelector('keanu-messages > [role=status]')?.textContent?.replace(/\u200B/g, '').trim(),
-  urgent: root.querySelector('keanu-messages > [role=alert]')?.textContent?.replace(/\u200B/g, '').trim(),
+  polite: root.querySelector('.keanu-messages-host > [role=status]')?.textContent?.replace(/\u200B/g, '').trim(),
+  urgent: root.querySelector('.keanu-messages-host > [role=alert]')?.textContent?.replace(/\u200B/g, '').trim(),
 });
 
 describe('the messages are said by live regions that are in the page before them', () => {
@@ -337,7 +337,7 @@ describe('the messages are said by live regions that are in the page before them
     const { root, shown } = mount();
     shown();
     expect(said(root)).toEqual({ polite: '', urgent: '' });
-    expect(root.querySelector('keanu-messages > [role=alert]')?.getAttribute('aria-live')).toBe('assertive');
+    expect(root.querySelector('.keanu-messages-host > [role=alert]')?.getAttribute('aria-live')).toBe('assertive');
   });
 
   it('says an error at once and a warning politely, and the floating notices have no live region of their own', () => {

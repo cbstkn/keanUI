@@ -29,51 +29,10 @@ const STATES: Readonly<Record<ToolState, AgentLabelId>> = {
  * `density`.
  */
 @Component({
-  selector: 'keanu-agent-tool-call',
+  selector: 'keanu-agent-tool-call, div[kAgentToolCall]',
   imports: [KeanuButton, KeanuCard, KeanuIcon, KeanuStatusChip, NgComponentOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <details keanuCard padding="none" class="keanu-agent-tool-call" [attr.data-keanu-state]="part().state" [attr.data-icons]="shownIcons()" [attr.data-keanu-density]="density() ?? null">
-      <summary class="keanu-agent-tool-call-summary">
-        <keanu-icon name="settings" />
-        @if (label(); as words) {
-          <span class="keanu-agent-tool-call-label">{{ words }}</span>
-        }
-        @if (part().name !== '') {
-          <code class="keanu-agent-tool-call-name">{{ part().name }}</code>
-        }
-        <keanu-status-chip [tone]="tone()">{{ stateWords() }}</keanu-status-chip>
-      </summary>
-      @if (part().subagentRunId !== undefined) {
-        <p class="keanu-agent-tool-call-subagent">{{ subagentLabel }}</p>
-      }
-      @if (renderer(); as component) {
-        <ng-container *ngComponentOutlet="component; inputs: { part: part() }" />
-      } @else {
-        @if (args(); as shown) {
-          <p>{{ argumentsHeading }}</p>
-          <pre class="keanu-agent-tool-call-arguments" tabindex="0">{{ shown.text }}</pre>
-          @if (shown.truncated || (expanded() && argsLong())) {
-            <button type="button" keanuButton class="keanu-agent-tool-call-more" (click)="toggle()">{{ moreWords(argsLength()) }}</button>
-          }
-        } @else {
-          <p>{{ noArguments }}</p>
-        }
-        @if (result(); as shown) {
-          <p>{{ resultHeading }}</p>
-          <pre class="keanu-agent-tool-call-result" tabindex="0">{{ shown.text }}</pre>
-          @if (shown.truncated || (expanded() && resultLong())) {
-            <button type="button" keanuButton class="keanu-agent-tool-call-more" (click)="toggle()">{{ moreWords(resultLength()) }}</button>
-          }
-        } @else if (part().state !== 'failed' && part().state !== 'denied' && part().state !== 'cancelled') {
-          <p>{{ noResult }}</p>
-        }
-        @if (part().error; as error) {
-          <p class="keanu-agent-tool-call-error"><strong>{{ errorHeading }}</strong> {{ error }}</p>
-        }
-      }
-    </details>
-  `,
+  templateUrl: './tool-call.html',
 })
 export class KeanuAgentToolCall {
   readonly part = input.required<ToolPart>();

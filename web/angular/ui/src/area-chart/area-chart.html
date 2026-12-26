@@ -1,0 +1,7 @@
+<svg class="keanu-area-chart-plot" aria-hidden="true" focusable="false" preserveAspectRatio="none" [attr.viewBox]="viewBox">
+  <path class="keanu-area-chart-area" [attr.d]="drawing().area" />
+</svg>
+<ol class="keanu-area-chart-axis" aria-hidden="true">
+  @for (tick of drawing().ticks; track $index) { <li>{{ tick }}</li> }
+</ol>
+@if (words(); as text) { <p class="keanu-area-chart-summary keanu-visually-hidden" [id]="id">{{ text }}</p> }

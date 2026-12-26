@@ -26,55 +26,11 @@ const BUILD_PER_LOCALE: LanguageHref = (language, path) => `/${language.locale}$
  * the language's name for assistive technology, which a tooltip shows on hover and focus.
  */
 @Component({
-  selector: 'keanu-language-menu',
+  selector: 'keanu-language-menu, span[kLanguageMenu]',
   host: { class: 'keanu-language-menu' },
   imports: [CdkMenuTrigger, CdkMenu, CdkMenuItemRadio, KeanuFlag, KeanuIcon, KeanuTooltip],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <button
-      type="button"
-      class="keanu-icon-button keanu-language-trigger"
-      [cdkMenuTriggerFor]="menu"
-      [keanuTooltip]="shown() === 'only' ? tooltip() : null"
-    >
-      <span class="keanu-visually-hidden" i18n="@@keanu.language.label">Language</span>&ngsp;
-      @if (shown() !== 'none') {
-        <keanu-icon name="language" />
-      }
-      @if (shown() === 'only') {
-        <span class="keanu-visually-hidden" translate="no" [attr.lang]="current().locale">{{ current().nativeName }}</span>
-      } @else if (labelled()) {
-        <span class="keanu-language-value" translate="no" [attr.lang]="current().locale">{{ current().nativeName }}</span>
-        <keanu-icon name="chevron-down" />
-      } @else {
-        <span class="keanu-language-code">{{ current().locale.toUpperCase() }}</span>
-      }
-    </button>
-    <ng-template #menu>
-      <!-- The menu opens at the end of the page, in the overlay: a navigation keeps it in a landmark. -->
-      <nav aria-label="Language" i18n-aria-label="@@keanu.language.label">
-        <div cdkMenu class="keanu-language-menu-panel">
-          @for (language of languages(); track language.locale) {
-            <a
-              cdkMenuItemRadio
-              class="keanu-language-option"
-              [cdkMenuItemChecked]="language === current()"
-              [attr.href]="language === current() ? null : address(language)"
-              [attr.hreflang]="language.locale"
-            >
-              @if (flags()) {
-                <keanu-flag [code]="language.flag" />
-              }
-              <span class="keanu-language-name" translate="no" [attr.lang]="language.locale">{{ language.nativeName }}</span>
-              @if (language === current()) {
-                <keanu-icon class="keanu-language-check" name="check" />
-              }
-            </a>
-          }
-        </div>
-      </nav>
-    </ng-template>
-  `,
+  templateUrl: './language-menu.html',
 })
 export class KeanuLanguageMenu {
   /** The languages offered; the ones the package ships unless the application narrows them. */

@@ -47,6 +47,25 @@ In a [workspace](../../core/ui-css/README.md#an-application-workspace), wrap a s
 1. Opening `LanguageMenu` reads the current URL under the application's HTML base, or under the locale prefix when the base has no path of its own (`/`) or there is none.
 2. The link builder receives that path with its query and fragment. By default it adds the target locale prefix, and the shared stylesheet sizes the menu panel.
 
+## Pages that tell something
+
+Put `className="keanu-story"` on `main` and give each section one direct child: a `Scene`, a `Headline` with what it introduces, `Steps` or an `AreaChart`.
+
+```tsx
+<main className="keanu-story">
+  <Scene layout="opening" live>
+    <Headline size="display" align="center" level={1} heading="Every order in one place." quiet="And you always know the next." />
+    <Card surface="floating"><Table label="Orders" rows={orders} columns={columns} rowKey={(order) => order.id} /></Card>
+  </Scene>
+  <section>
+    <Headline heading="The month," quiet="without opening a spreadsheet." />
+    <AreaChart label="Received in December" points={points} />
+  </section>
+</main>
+```
+
+For an application, `<Scene layout="screen">` goes around a `keanu-workspace`. See the whole page in the catalogue at `#scene`.
+
 ## Pages, carousel and consent
 
 Pass a `<Carousel layout="poster" label={label} slides={slides} />` as a child of `LoginPage` to show a collection beside the task on wide screens. Omit the child for a standalone card. Pass `<SupportCode code={reference} />` inside `CourtesyPage` when a safe incident reference is available. Both pages use `PageHeader`. To offer password visibility elsewhere wrap one native password input in `PasswordField` with translated `showLabel` and `hideLabel`. Keep validation and autocomplete on the input.
@@ -88,6 +107,27 @@ const feedback = useFeedback();
 feedback.report('GET /items', { kind: 'unavailable', code: 'S-D', message: 'The service does not answer.', deadline: null });
 feedback.success('Draft saved.');
 ```
+
+### Shared inputs
+
+Render the input under `UiProvider`. Pass options directly as props. Keep the project's ID in state and receive the selected value in `onValueChange`.
+
+```tsx
+import { useState } from 'react';
+import { Select } from '@keanui/ui-react';
+
+const options = [
+  { value: 'ny', label: 'North Yard' },
+  { value: 'hf', label: 'Harbour' },
+];
+
+export function ProjectPicker() {
+  const [project, setProject] = useState('ny');
+  return <Select label="Project" name="project" options={options} value={project} onValueChange={setProject} />;
+}
+```
+
+The [13 shared inputs](../../core/ui-inputs/README.md) render in the browser. Pass `defaultValue` for an initial selection managed by the control, or keep `value` in the application for external updates and resets. Supply translated `label`, `hint` and `error` props. With React Hook Form, map the field's `value` and `onChange` to `value` and `onValueChange`.
 
 ### Validate a form
 

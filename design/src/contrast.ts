@@ -86,6 +86,20 @@ export function titleGradientEnd(brand: Brand, theme: ThemeName): string | undef
   return ratio >= TITLE_RULE.minimum ? end : undefined;
 }
 
+/** White words on the ground of a scene. */
+const SCENE_MINIMUM = 4.5;
+
+/** The ground of a scene: the one the brand names, or the accent of its light theme, darkened until white words read. */
+export function sceneColour(brand: Brand): string {
+  if (brand.scene) return brand.scene;
+  const { accent } = brand.colours.light;
+  for (let ink = 0; ink < 1; ink += 0.05) {
+    const ground = mixRgb('#000000', accent, ink);
+    if (contrast('#ffffff', ground) >= SCENE_MINIMUM) return ground;
+  }
+  return '#000000';
+}
+
 /** Every rule a brand breaks, in either theme; an empty list means it may ship. */
 export function contrastFailures(brand: Brand): readonly ContrastFailure[] {
   const effects = brand.style && brand.style !== 'classic' ? presets[brand.style].effects : undefined;
@@ -98,7 +112,11 @@ export function contrastFailures(brand: Brand): readonly ContrastFailure[] {
       failures.push({ theme, rule, ratio, message });
     };
     for (const rule of CONTRAST_RULES) check(rule, contrast(palette[rule.foreground], palette[rule.background]));
+    check(text('on-accent', 'accent'), contrast('#ffffff', sceneColour(brand)), 'scene', 'white');
     if (!effects) return failures;
+    if (effects.details?.['choice-fill']) {
+      check(ui('focus', 'surface-accent'), contrast(palette.focus, palette['surface-accent']));
+    }
     if (effects.glass) {
       const opacity = effects.glass / 100;
       const overGlass = (fill: string): readonly [string, string] =>

@@ -9,23 +9,22 @@ import { LOOK, lookName } from '../look';
   imports: [KeanuLanguageMenu, KeanuPageHeader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <keanu-page-header
+    <div kPageHeader
       data-first-view="status"
       title="Language menu"
       i18n-title="@@gallery.language.heading"
       [context]="lookName"
       description="Every language by its own name and flag; the page's language is checked and has no link."
-      i18n-description="@@gallery.language.description"
-    />
+      i18n-description="@@gallery.language.description"></div>
     <section class="gallery-section" aria-labelledby="compact-heading">
       <h2 id="compact-heading" i18n="@@gallery.language.compact">Compact</h2>
       <p class="gallery-note" i18n="@@gallery.language.compact.note">The icon and the code of the page's language, for a top bar on a phone.</p>
-      <keanu-language-menu data-first-view="action" data-gallery="compact" />
+      <span kLanguageMenu data-first-view="action" data-gallery="compact"></span>
     </section>
     <section class="gallery-section" aria-labelledby="labelled-heading">
       <h2 id="labelled-heading" i18n="@@gallery.language.labelled">With the name</h2>
       <p class="gallery-note" i18n="@@gallery.language.labelled.note">The name of the page's language, where there is room.</p>
-      <keanu-language-menu labelled data-gallery="labelled" />
+      <span kLanguageMenu labelled data-gallery="labelled"></span>
     </section>
   `,
 })

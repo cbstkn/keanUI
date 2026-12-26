@@ -51,8 +51,10 @@
     top: 0;
     padding: 0 var(--keanu-space-3);
     border-bottom: 1px solid var(--keanu-color-border);
-    background-color: var(--keanu-color-surface-subtle);
-    font-weight: var(--keanu-font-weight-medium);
+    background-color: var(--keanu-table-head-fill, var(--keanu-color-surface-subtle));
+    color: var(--keanu-table-head-ink, inherit);
+    font-size: var(--keanu-table-head-size, inherit);
+    font-weight: var(--keanu-table-head-weight, var(--keanu-font-weight-medium));
     text-align: start;
     white-space: nowrap;
   }
@@ -69,6 +71,19 @@
     font: inherit;
     cursor: pointer;
   }
+  .keanu-table-header:is([aria-sort=ascending], [aria-sort=descending]) {
+    color: var(--keanu-color-text);
+  }
+  // Under a pointer that rests, a style may keep the arrow of a column that is not sorted until the pointer or the
+  // focus reaches it. A touch screen always shows it.
+  @media (hover: hover) {
+    .keanu-table-header:not([aria-sort=ascending], [aria-sort=descending]) .keanu-table-sort:not(:hover, :focus-visible) .keanu-icon {
+      opacity: var(--keanu-table-sort-rest, 1);
+    }
+    .keanu-table-row:hover:not(:has(> .keanu-table-select :checked)) {
+      background-color: var(--keanu-table-row-hover, transparent);
+    }
+  }
   // Drawn inside the button: the scroll region would cut a ring drawn outside a header at its edge.
   .keanu-table-sort:focus-visible {
     outline: 2px solid var(--keanu-color-focus);
@@ -79,10 +94,18 @@
     padding: 0 var(--keanu-space-2);
     text-align: center;
   }
+  // The corner over the checkboxes, in line with the headers beside it.
+  thead .keanu-table-select {
+    border-bottom: var(--keanu-table-corner-rule, 0 solid transparent);
+  }
   .keanu-table-row:has(> .keanu-table-select :checked) {
     background-color: var(--keanu-color-surface-accent);
   }
+  .keanu-table-row > .keanu-table-select:has(:checked) {
+    box-shadow: var(--keanu-selection-shadow, none);
+  }
   .keanu-table-cell {
+    height: var(--keanu-table-row-height, auto);
     padding: var(--keanu-control-padding-block) var(--keanu-space-3);
     vertical-align: middle;
   }
@@ -100,6 +123,12 @@
   }
   .keanu-table-cell[data-format=number] {
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  // A status stays on one line: the region scrolls sideways before a word breaks.
+  .keanu-table-cell {
+    --keanu-chip-wrap: nowrap;
+    --keanu-chip-limit: none;
   }
   .keanu-table-cell[data-format=date] {
     white-space: nowrap;
@@ -114,27 +143,44 @@
   }
   .keanu-table-cards {
     display: none;
-    gap: var(--keanu-space-2);
+    gap: var(--keanu-table-card-gap, var(--keanu-space-2));
     margin: 0;
     padding: 0;
+    border: var(--keanu-table-cards-frame, 0 solid transparent);
+    border-radius: var(--keanu-radius-medium);
+    background-color: var(--keanu-table-cards-fill, transparent);
     list-style: none;
   }
   .keanu-table-card {
     display: grid;
     gap: var(--keanu-space-1);
     padding: var(--keanu-space-2) var(--keanu-space-3);
-    border: 1px solid var(--keanu-color-border);
-    border-radius: var(--keanu-radius-medium);
+    border: var(--keanu-table-card-edge, 1px solid var(--keanu-color-border));
+    border-radius: var(--keanu-table-card-radius, var(--keanu-radius-medium));
     background-color: var(--keanu-color-surface);
+  }
+  .keanu-table-card + .keanu-table-card {
+    border-block-start: var(--keanu-table-card-divider, var(--keanu-table-card-edge, 1px solid var(--keanu-color-border)));
+  }
+  .keanu-table-card:first-child {
+    border-start-start-radius: var(--keanu-radius-medium);
+    border-start-end-radius: var(--keanu-radius-medium);
+  }
+  .keanu-table-card:last-child {
+    border-end-start-radius: var(--keanu-radius-medium);
+    border-end-end-radius: var(--keanu-radius-medium);
   }
   .keanu-table-card:has(:checked) {
     border-color: var(--keanu-color-accent);
     background-color: var(--keanu-color-surface-accent);
+    box-shadow: var(--keanu-selection-shadow, none);
   }
   // Each detail is a term over its value, side by side as room allows: a long value (a status at twice the text size)
   // takes a line of its own instead of pushing the page sideways.
   .keanu-table-card-details {
-    display: grid;
+    display: var(--keanu-table-card-flow, grid);
+    flex-wrap: wrap;
+    align-items: var(--keanu-table-card-pair-align, stretch);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
     gap: var(--keanu-space-1) var(--keanu-space-3);
     margin: 0;
@@ -142,7 +188,10 @@
     font-size: var(--keanu-font-size-small);
   }
   .keanu-table-card-details > div {
-    display: grid;
+    display: var(--keanu-table-card-pair, grid);
+    flex-wrap: wrap;
+    align-items: var(--keanu-table-card-pair-align, stretch);
+    gap: 0 var(--keanu-table-card-pair-gap, 0);
     align-content: start;
     min-width: 0;
   }

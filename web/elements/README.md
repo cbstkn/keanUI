@@ -10,7 +10,7 @@
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm --filter @keanui/design --filter @keanui/ui-core build
+pnpm --filter @keanui/ui-inputs... --filter @keanui/ui-core build
 node web/elements/build.mjs
 pnpm --filter ./web/guards exec playwright install chromium
 node --test web/elements/test/*.test.mjs
@@ -44,6 +44,7 @@ The module registers the elements when the browser loads it. Its exported `defin
 1. A field uses a supplied native input, select or textarea. Without one it creates an input from attributes such as `name`, `type`, `required`, `pattern` and `value`. A choice uses a checkbox or radio. A switch uses a checkbox with the switch role. A group of segments uses the native arrow-key behaviour of labelled radio buttons.
 2. The control lives in the light DOM. Listen to ordinary bubbling `input` and `change` events. Use `.control` for direct native operations and read the complete form with `new FormData(form)`. Use the wrapper's `.value` or `.checked` after connection for a live update. The HTML attributes provide defaults for reset.
 3. Errors appear after blur or a failed validity check. Use `error` for localized copy or omit it to use the browser's validation message. Call `.setCustomValidity(message)` for application validation and pass an empty string when resolved. The server must validate submissions independently. Reset restores native values and hides inline errors. Removing the field releases the form listener.
+4. For a radio group, put `keanu-web-choice type="radio"` elements in a fieldset with a legend. Give them the same `name` and distinct values. Selecting a radio or setting its wrapper's `.checked` refreshes existing errors on its peers in the same form. Reset hides the group's errors until the next blur or validity check.
 
 ```html
 <keanu-web-field label="Subject" name="subject" required></keanu-web-field>
@@ -53,6 +54,29 @@ The module registers the elements when the browser loads it. Its exported `defin
   <label><input type="radio" value="week">Weekly</label>
 </keanu-web-segments>
 ```
+
+### Shared inputs
+
+Open **Project scheduling** in the [standalone example](http://127.0.0.1:3000/?lang=en&style=quiet) to try the thirteen controls with synthetic data.
+
+Supply a translated `label` for every input. Use `name` for form submission and `value` for the reset default. String values use plain text, including leading zeros in a one-time code. Numbers, booleans and arrays use JSON. Set `lang="it"` or `lang="en"` on the document or a parent for built-in messages.
+
+```html
+<form id="schedule">
+  <keanu-web-select name="project" label="Project" value="ny"
+    config='{"options":[{"value":"ny","label":"North yard","group":"Active","meta":"NY-12","tone":"success"},{"value":"ws","label":"West school","group":"Closed","disabled":true}]}'>
+  </keanu-web-select>
+  <keanu-web-tag-input name="tags" label="Labels" value='["permits","phase 2"]'
+    placeholder="Add a label"></keanu-web-tag-input>
+  <keanu-web-number-input name="size" label="Crew size" min="1" max="40" value="12" unit="people">
+  </keanu-web-number-input>
+  <button type="reset">Reset</button>
+</form>
+```
+
+Use the `config` JSON object for additional [input options](../core/ui-inputs/src/shared.ts), including `options` for choices, `allowCreate` for a combobox, `multiple` for a toggle group and `marks` for a slider. Option labels and values are strings. Set `hint`, `placeholder`, `error` and `disabled` directly on the element. Escape dynamic attribute text or use `setAttribute('config', JSON.stringify(options))`.
+
+Read or assign `.value` with its JavaScript type. A user edit emits a bubbling `change` with that value in `event.detail`. Assignment and reset are silent. `new FormData(form).getAll(name)` returns one string per array item in order. Disabled controls, unchecked toggles and empty numeric values add no entries.
 
 ### Data
 
@@ -92,6 +116,13 @@ This optional browser adapter covers a subset of the component manifest. The Ang
 | Tag after `keanu-web-` | Input |
 |---|---|
 | `field`, `choice`, `switch`, `segments` | Native field semantics and labels as above |
+| `select`, `combobox` | One option value as a string |
+| `multiselect`, `tag-input`, `toggle-group` | Array of strings |
+| `number-input`, `slider` | Number, or `null` for an empty number input |
+| `otp-input` | Digit string, six digits by default |
+| `date-picker`, `time-picker` | Date in YYYY-MM-DD or time in HH:mm |
+| `date-range-picker`, `range-slider` | Pair of date strings or pair of numbers |
+| `toggle` | Boolean |
 | `button` | Button contents, type, disabled, variant primary or danger |
 | `header` | Heading, context, description, layout, child actions |
 | `kpi` | Label, numeric value, format number, compact or percent |

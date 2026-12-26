@@ -28,6 +28,10 @@ export { LoginPage, type LoginPageProps } from './pages/login-page.tsx';
 export { CourtesyPage, type CourtesyPageProps } from './pages/courtesy-page.tsx';
 export { Consent, type ConsentProps } from './consent/consent.tsx';
 export { Card, type CardProps, type CardPadding, type CardSurface } from './card/card.tsx';
+export { Scene, type SceneLayout, type SceneProps } from './scene/scene.tsx';
+export { Headline, type HeadlineAlign, type HeadlineLevel, type HeadlineProps, type HeadlineSize } from './headline/headline.tsx';
+export { type StepItem, Steps, type StepsProps } from './steps/steps.tsx';
+export { AreaChart, type AreaChartProps, type AreaPoint, type AreaShape } from './area-chart/area-chart.tsx';
 export { PageHeader, type PageHeaderHandle, type PageHeaderLayout, type PageHeaderProps } from './layout/page-header.tsx';
 export { PhoneFold, type PhoneFoldProps } from './layout/phone-fold.tsx';
 export { ScrollRow, type ScrollRowProps } from './layout/scroll-row.tsx';
@@ -102,3 +106,5 @@ export { useForm, useSegmentedField, type FieldBinding, type Form } from './form
 export { useAutocomplete, useDataTable, useDragDrop, useFilters, useHotkeys, usePreferences, useTheme, useUpload } from './bindings/controllers.ts';
 export { useOnline } from './bindings/online.ts';
 export { usePhone } from './bindings/media.ts';
+export { type InputProps, Select, Combobox, Multiselect, TagInput, NumberInput, OtpInput, DatePicker, DateRangePicker, TimePicker, Slider, RangeSlider, Toggle, ToggleGroup } from './forms/inputs.tsx';
+export type { InputOption, InputOptions, InputValues } from '@keanui/ui-inputs';

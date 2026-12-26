@@ -13,14 +13,10 @@ import { injectToolLabels } from '../tool-call/registry';
  * (`provideAgentToolLabels`), or as the stream named it, as text.
  */
 @Component({
-  selector: 'keanu-agent-activity',
+  selector: 'keanu-agent-activity, div[kAgentActivity]',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'keanu-agent-activity', '[attr.data-keanu-status]': 'agent.status()' },
-  template: `
-    @if (words(); as line) {
-      <span class="keanu-agent-activity-label">{{ line }}</span>
-    }
-  `,
+  templateUrl: './activity.html',
 })
 export class KeanuAgentActivity {
   protected readonly agent = injectAgentThread();

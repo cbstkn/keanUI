@@ -73,8 +73,9 @@ export function playground(config, styles) {
         await visit(page, gallery.origin, { locale: 'en' }, '', { style });
         const root = page.locator('html');
         assert.equal(await root.getAttribute('data-keanu-style'), expected, style);
-        const radius = await root.evaluate((element) => getComputedStyle(element).getPropertyValue('--keanu-radius-control'));
-        assert.equal(Boolean(radius), style !== 'classic', `style tokens for ${style}`);
+        const track = await root.evaluate((element) => getComputedStyle(element).getPropertyValue('--keanu-segment-track'));
+        // Only the base look draws its tabs without a track: a style clears that value.
+        assert.equal(Boolean(track), style === 'classic', `style tokens for ${style}`);
 
         await page.locator('main .keanu-page-header a').click();
         await page.locator('[data-control=component]').selectOption('pager');

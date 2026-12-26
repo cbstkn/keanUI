@@ -48,7 +48,21 @@ export function chosenDensity(
 }
 
 /** Surface and spacing of a card on its application's host element. */
-export const CARD_SURFACES = ['panel', 'raised', 'glass'] as const;
+export const CARD_SURFACES = ['panel', 'raised', 'glass', 'floating'] as const;
 export type CardSurface = (typeof CARD_SURFACES)[number];
+/**
+ * How a scene sits in its page: a rounded well inside a section, the opening or the closing of a page from edge to
+ * edge, or the ground of a whole screen, with the workspace floating over it.
+ */
+export const SCENE_LAYOUTS = ['well', 'opening', 'closing', 'screen'] as const;
+export type SceneLayout = (typeof SCENE_LAYOUTS)[number];
+
+/** The size of a headline: of a page, or of one of its sections. */
+export const HEADLINE_SIZES = ['section', 'display'] as const;
+export type HeadlineSize = (typeof HEADLINE_SIZES)[number];
+export const HEADLINE_ALIGNS = ['start', 'center'] as const;
+export type HeadlineAlign = (typeof HEADLINE_ALIGNS)[number];
+export const HEADLINE_LEVELS = [1, 2, 3] as const;
+export type HeadlineLevel = (typeof HEADLINE_LEVELS)[number];
 export const CARD_PADDINGS = ['none', 'standard'] as const;
 export type CardPadding = (typeof CARD_PADDINGS)[number];

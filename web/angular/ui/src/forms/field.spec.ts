@@ -9,9 +9,9 @@ import { KeanuField, KeanuSegmentedControl } from '../public-api';
   imports: [ReactiveFormsModule, KeanuField, KeanuSegmentedControl],
   template: `<form [formGroup]="form">
     <label for="email">Email</label>
-    <input id="email" aria-describedby="hint" formControlName="email" [keanuField]="{required:'Enter an email', email:'Check the address',reserved:'Reserved address',taken:'Already taken'}" />
+    <input id="email" aria-describedby="hint" formControlName="email" [kField]="{required:'Enter an email', email:'Check the address',reserved:'Reserved address',taken:'Already taken'}" />
     <p id="hint">Work address</p>
-    <keanu-segmented-control label="View" [options]="views" formControlName="view" />
+    <div kSegmentedControl label="View" [options]="views" formControlName="view"></div>
     <button type="submit">Save</button>
   </form>`,
 })

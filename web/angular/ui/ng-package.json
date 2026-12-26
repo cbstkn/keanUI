@@ -11,5 +11,5 @@
     "THIRD_PARTY_NOTICES.md",
     "LICENSE"
   ],
-  "allowedNonPeerDependencies": ["@keanui/design", "@keanui/ui-core", "@keanui/ui-css"]
+  "allowedNonPeerDependencies": ["@keanui/design", "@keanui/ui-core", "@keanui/ui-css", "@keanui/ui-inputs"]
 }

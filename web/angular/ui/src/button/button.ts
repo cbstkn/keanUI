@@ -6,30 +6,32 @@ import { KeanuDensity } from '../variants/density';
 import { KeanuTooltip } from '../variants/tooltip';
 import { chosenIcons, KEANU_UI_OPTIONS, KeanuIconsAround, type Icons } from '../variants/variants';
 
+/** The shared button styles. The unmodified button is secondary. */
+export type ButtonVariant = 'secondary' | 'primary' | 'danger' | 'plain';
+
 /**
- * A button of the set with an icon and words: `<button type="button" keanuButton icon="add">New project</button>`,
- * drawn as `keanu-button` (add `keanu-button-primary` or `keanu-button-danger` as before). `icons` says where the
- * icon goes: before the words (`leading`, the default when it has one), nowhere (`none`), or in their place
- * (`only`): a 44 px square whose words stay its name for assistive technology and show in a tooltip on hover and
- * focus. Without an icon it shows its words whatever it is asked. A page header chooses for the actions inside it,
- * the application for every button (`provideKeanuUi`); the button's own input wins. Also on a link: `a[keanuButton]`.
+ * Native button or link, e.g. `<button kButton variant="primary" icon="add">New project</button>`.
+ * With icons="only", the projected text remains the accessible name and keyboard tooltip.
+ * The local icon preference wins over the page header and application defaults.
  */
 @Component({
   // An attribute: a button stays a button (its type, its form, its focus), and a link a link.
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'button[keanuButton], a[keanuButton]',
+  selector: 'button[kButton], a[kButton], button[keanuButton], a[keanuButton]',
   imports: [KeanuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: KeanuDensity, inputs: ['keanuDensity: density'] }, KeanuTooltip],
   host: {
     class: 'keanu-button keanu-button-host',
+    '[class.keanu-button-primary]': "variant() === 'primary'",
+    '[class.keanu-button-danger]': "variant() === 'danger'",
+    '[class.keanu-button-plain]': "variant() === 'plain'",
     '[class.keanu-button-icon-only]': "shown() === 'only'",
   },
-  template: `@if (shown() !== 'none') {
-      <keanu-icon [name]="icon()!" />
-    }<span class="keanu-button-label" [class.keanu-visually-hidden]="shown() === 'only'"><ng-content /></span>`,
+  templateUrl: './button.html',
+  styleUrl: './button.scss',
 })
 export class KeanuButton {
+  readonly variant = input<ButtonVariant>('secondary');
   /** An icon of the @keanui/design set. */
   readonly icon = input<IconName | undefined>(undefined);
   readonly icons = input<Icons | undefined>(undefined);

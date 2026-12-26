@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { KeanuFeedback, KeanuPageHeader } from '@keanui/ui';
+import { KeanuButton, KeanuFeedback, KeanuPageHeader } from '@keanui/ui';
 
 import { LOOK, lookName } from '../look';
 
@@ -9,10 +9,10 @@ import { LOOK, lookName } from '../look';
  */
 @Component({
   selector: 'gallery-messages',
-  imports: [KeanuPageHeader],
+  imports: [KeanuButton, KeanuPageHeader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <keanu-page-header
+    <div kPageHeader
       data-first-view="status"
       title="Floating messages"
       i18n-title="@@gallery.messages.heading"
@@ -22,7 +22,7 @@ import { LOOK, lookName } from '../look';
     >
       <button
         type="button"
-        class="keanu-button keanu-button-primary"
+        kButton variant="primary"
         data-first-view="action"
         data-gallery-message="all"
         (click)="all()"
@@ -30,15 +30,15 @@ import { LOOK, lookName } from '../look';
       >
         Every message
       </button>
-    </keanu-page-header>
+    </div>
     <p class="gallery-result" role="status">{{ answer() }}</p>
     <section class="gallery-section" aria-labelledby="outcome-heading">
       <h2 id="outcome-heading" i18n="@@gallery.messages.outcomes">Outcomes</h2>
       <div class="gallery-row">
-        <button type="button" class="keanu-button" data-gallery-message="success" (click)="success()" i18n="@@gallery.messages.success">
+        <button type="button" kButton data-gallery-message="success" (click)="success()" i18n="@@gallery.messages.success">
           Save the draft
         </button>
-        <button type="button" class="keanu-button" data-gallery-message="undo" (click)="undoable()" i18n="@@gallery.messages.undoable">
+        <button type="button" kButton data-gallery-message="undo" (click)="undoable()" i18n="@@gallery.messages.undoable">
           Remove an item
         </button>
       </div>
@@ -46,23 +46,23 @@ import { LOOK, lookName } from '../look';
     <section class="gallery-section" aria-labelledby="incident-heading">
       <h2 id="incident-heading" i18n="@@gallery.messages.incidents">Failures</h2>
       <div class="gallery-row">
-        <button type="button" class="keanu-button" data-gallery-message="warning" (click)="warning()" i18n="@@gallery.messages.warning">
+        <button type="button" kButton data-gallery-message="warning" (click)="warning()" i18n="@@gallery.messages.warning">
           A busy service
         </button>
-        <button type="button" class="keanu-button" data-gallery-message="error" (click)="error()" i18n="@@gallery.messages.error">
+        <button type="button" kButton data-gallery-message="error" (click)="error()" i18n="@@gallery.messages.error">
           A service that does not answer
         </button>
       </div>
     </section>
     <section class="gallery-section" aria-labelledby="question-heading">
       <h2 id="question-heading" i18n="@@gallery.messages.questions">Question</h2>
-      <button type="button" class="keanu-button" data-gallery-message="question" (click)="question()" i18n="@@gallery.messages.ask">
+      <button type="button" kButton data-gallery-message="question" (click)="question()" i18n="@@gallery.messages.ask">
         Ask about a new version
       </button>
     </section>
     <section class="gallery-section" aria-labelledby="clear-heading">
       <h2 id="clear-heading" i18n="@@gallery.messages.clearing">Clearing</h2>
-      <button type="button" class="keanu-button" data-gallery-message="clear" (click)="clear()" i18n="@@gallery.messages.clear">
+      <button type="button" kButton data-gallery-message="clear" (click)="clear()" i18n="@@gallery.messages.clear">
         Clear the messages
       </button>
     </section>

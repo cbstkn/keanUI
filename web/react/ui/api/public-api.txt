@@ -1,12 +1,40 @@
 # @keanui/ui-react
 
+const Combobox: ({ value, defaultValue, onValueChange, ...options }: InputProps<string>) => Element
+
+const DatePicker: ({ value, defaultValue, onValueChange, ...options }: InputProps<string>) => Element
+
+const DateRangePicker: ({ value, defaultValue, onValueChange, ...options }: InputProps<readonly [string, string]>) => Element
+
 const ICONS: readonly ['none', 'leading', 'only']
 
 const KEANU_LANGUAGES: ReadonlyArray<Language>
 
+const Multiselect: ({ value, defaultValue, onValueChange, ...options }: InputProps<ReadonlyArray<string>>) => Element
+
+const NumberInput: ({ value, defaultValue, onValueChange, ...options }: InputProps<number | null>) => Element
+
+const OtpInput: ({ value, defaultValue, onValueChange, ...options }: InputProps<string>) => Element
+
+const RangeSlider: ({ value, defaultValue, onValueChange, ...options }: InputProps<readonly [number, number]>) => Element
+
+const Select: ({ value, defaultValue, onValueChange, ...options }: InputProps<string>) => Element
+
+const Slider: ({ value, defaultValue, onValueChange, ...options }: InputProps<number>) => Element
+
+const TagInput: ({ value, defaultValue, onValueChange, ...options }: InputProps<ReadonlyArray<string>>) => Element
+
+const TimePicker: ({ value, defaultValue, onValueChange, ...options }: InputProps<string>) => Element
+
+const Toggle: ({ value, defaultValue, onValueChange, ...options }: InputProps<boolean>) => Element
+
+const ToggleGroup: ({ value, defaultValue, onValueChange, ...options }: InputProps<ReadonlyArray<string>>) => Element
+
 const WIDTHS: readonly ['narrow', 'regular', 'wide']
 
 function applyDensity(element: HTMLElement, density: 'compact' | 'standard' | 'comfortable' | undefined): void
+
+function AreaChart(props: AreaChartProps): ReactNode
 
 function Assistant(props: AssistantProps): ReactNode
 
@@ -52,6 +80,8 @@ function FieldError(props: FieldErrorProps): ReactElement<unknown, string | JSXE
 
 function Flag(props: { readonly code: FlagCode; }): ReactElement<unknown, string | JSXElementConstructor<any>>
 
+function Headline(props: HeadlineProps): ReactNode
+
 function Icon(props: IconProps): ReactElement<unknown, string | JSXElementConstructor<any>>
 
 function IconsAround(props: { readonly icons: 'none' | 'leading' | 'only' | undefined; readonly children?: ReactNode; }): ReactNode
@@ -90,6 +120,8 @@ function Question(props: QuestionProps): ReactNode
 
 function ReferenceText(props: ReferenceTextProps): ReactNode
 
+function Scene(props: SceneProps): ReactNode
+
 function ScrollRow(props: ScrollRowProps): ReactNode
 
 function SegmentedControl(props: SegmentedControlProps): ReactNode
@@ -99,6 +131,8 @@ function Sidebar(props: SidebarProps): ReactNode
 function Skeleton(props: SkeletonProps): ReactElement<unknown, string | JSXElementConstructor<any>>
 
 function StatusChip(props: StatusChipProps): ReactNode
+
+function Steps(props: StepsProps): ReactNode
 
 function SupportCode(props: SupportCodeProps): ReactNode
 
@@ -146,6 +180,17 @@ function useTheme(initial?: Appearance | undefined, target?: HTMLElement | undef
 
 function useUpload<T>(options: UploadOptions<T>): { state: UploadState<T>; upload(file: File): Promise<void>; retry(): Promise<void>; cancel(): void; reset(): void; get(): UploadState<T>; subscribe(listener: () => void): () => void; }
 
+interface AreaChartProps extends DataAttributes
+  className?: string | undefined
+  label: string
+  points: ReadonlyArray<AreaPoint>
+  shape?: 'step' | 'line' | undefined
+  summary?: string | undefined
+
+interface AreaPoint
+  label: string
+  value: number
+
 interface AssistantApproval
   detail?: string | undefined
   id: string
@@ -174,7 +219,7 @@ interface AssistantProps extends DataAttributes
   busy?: boolean | undefined
   children?: ReactNode
   hasAttachments?: boolean | undefined
-  layout?: 'inline' | 'chat' | 'workbench' | 'sidecar' | 'floating' | undefined
+  layout?: 'floating' | 'inline' | 'chat' | 'workbench' | 'sidecar' | undefined
   messages: ReadonlyArray<AssistantMessage>
   onAction?: ((action: AssistantAction) => void) | undefined
   onDecision?: ((decision: AssistantDecision) => void) | undefined
@@ -207,7 +252,7 @@ interface CardProps extends HTMLAttributes<HTMLElement>
   padding?: 'standard' | 'none' | undefined
   ref?: Ref<HTMLElement> | undefined
   render?: RenderProp | undefined
-  surface?: 'panel' | 'raised' | 'glass' | undefined
+  surface?: 'panel' | 'raised' | 'glass' | 'floating' | undefined
 
 interface CarouselProps extends DataAttributes
   className?: string | undefined
@@ -360,10 +405,80 @@ interface FieldErrorProps extends HTMLAttributes<HTMLElement>
   children?: ReactNode
   render?: RenderProp | undefined
 
+interface HeadlineProps extends DataAttributes
+  align?: 'start' | 'center' | undefined
+  children?: ReactNode
+  className?: string | undefined
+  heading: string
+  lead?: string | undefined
+  level?: 3 | 2 | 1 | undefined
+  quiet?: string | undefined
+  size?: 'section' | 'display' | undefined
+
 interface IconProps
   className?: string | undefined
   label?: string | undefined
   name: 'assistant' | 'fork' | 'thumb-up' | 'thumb-down' | 'add' | 'arrow-back' | 'arrow-forward' | 'attachment' | 'calendar' | 'call' | 'camera' | 'check' | 'check-circle' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'close' | 'contacts' | 'copy' | 'dark-mode' | 'delete' | 'document' | 'download' | 'drag-handle' | 'edit' | 'error' | 'filter' | 'first-page' | 'help' | 'home' | 'image' | 'inbox' | 'info' | 'keyboard' | 'language' | 'last-page' | 'light-mode' | 'location' | 'lock' | 'mail' | 'meal' | 'menu' | 'mic' | 'mic-off' | 'more-horizontal' | 'more-vertical' | 'music' | 'notifications' | 'offline' | 'open-in-new' | 'pause' | 'people' | 'person' | 'play' | 'receipt' | 'refresh' | 'remove' | 'search' | 'search-off' | 'send' | 'settings' | 'shopping-cart' | 'sign-in' | 'sign-out' | 'sort' | 'stock' | 'stop' | 'time' | 'tune' | 'upload' | 'visibility' | 'visibility-off' | 'volume' | 'warning'
+
+interface InputOption
+  avatar?: string | undefined
+  count?: number | undefined
+  disabled?: boolean | undefined
+  group?: string | undefined
+  icon?: string | undefined
+  invalid?: boolean | undefined
+  label: string
+  meta?: string | undefined
+  tone?: 'warning' | 'success' | 'muted' | undefined
+  value: string
+
+interface InputOptions
+  activeIndex?: number | undefined
+  allowCreate?: boolean | undefined
+  count?: number | undefined
+  detail?: string | undefined
+  disabled?: boolean | undefined
+  error?: string | undefined
+  hint?: string | undefined
+  icon?: string | undefined
+  label: string
+  length?: number | undefined
+  loading?: boolean | undefined
+  locale?: string | undefined
+  marks?: ReadonlyArray<number> | undefined
+  max?: string | number | undefined
+  min?: string | number | undefined
+  multiple?: boolean | undefined
+  name?: string | undefined
+  open?: boolean | undefined
+  optionName?: string | undefined
+  options?: ReadonlyArray<InputOption> | undefined
+  placeholder?: string | undefined
+  query?: string | undefined
+  step?: number | undefined
+  today?: string | undefined
+  total?: number | undefined
+  unit?: string | undefined
+
+interface InputProps extends InputOptions
+  defaultValue?: T | undefined
+  onValueChange?: ((value: T) => void) | undefined
+  value?: T | undefined
+
+interface InputValues
+  combobox: string
+  date-picker: string
+  date-range-picker: readonly [string, string]
+  multiselect: ReadonlyArray<string>
+  number-input: number | null
+  otp-input: string
+  range-slider: readonly [number, number]
+  select: string
+  slider: number
+  tag-input: ReadonlyArray<string>
+  time-picker: string
+  toggle-group: ReadonlyArray<string>
+  toggle: boolean
 
 interface KnownPerson
   id: string
@@ -508,6 +623,13 @@ interface ReferenceTextProps
   person?: KnownPerson | null | undefined
   value: string | null | undefined
 
+interface SceneProps extends DataAttributes
+  children?: ReactNode
+  className?: string | undefined
+  layout?: 'well' | 'opening' | 'closing' | 'screen' | undefined
+  live?: boolean | undefined
+  seed?: number | undefined
+
 interface ScrollRowProps extends HTMLAttributes<HTMLElement>
   ref?: Ref<HTMLElement> | undefined
   render?: RenderProp | undefined
@@ -600,6 +722,19 @@ interface StatusChipProps extends DataAttributes
   icons?: 'none' | 'leading' | 'only' | undefined
   tone: StatusTone
 
+interface StepItem
+  description?: string | undefined
+  id: string
+  title: string
+
+interface StepsProps extends DataAttributes
+  children?: ReactNode
+  className?: string | undefined
+  items: ReadonlyArray<StepItem>
+  label: string
+  onValueChange?: ((value: string) => void) | undefined
+  value?: string | undefined
+
 interface SupportCodeProps extends DataAttributes
   code: string
 
@@ -659,17 +794,19 @@ interface UiProviderProps
   supportCodePrefix?: string | undefined
   timeZone?: string | undefined
 
+type AreaShape = 'step' | 'line'
+
 type AssistantAction = { readonly id: string; readonly type: 'edit'; readonly text: string; } | { readonly id: string; readonly type: 'fork' | 'retry' | 'previous' | 'next'; } | { readonly id: string; readonly type: 'feedback'; readonly value: AssistantFeedback; }
 
 type AssistantFeedback = 'up' | 'down' | null
 
-type AssistantLayout = 'inline' | 'chat' | 'workbench' | 'sidecar' | 'floating'
+type AssistantLayout = 'floating' | 'inline' | 'chat' | 'workbench' | 'sidecar'
 
 type AutoFocus = 'first-tabbable' | 'dialog' | (string & {})
 
 type CardPadding = 'standard' | 'none'
 
-type CardSurface = 'panel' | 'raised' | 'glass'
+type CardSurface = 'panel' | 'raised' | 'glass' | 'floating'
 
 type CarouselLayout = 'compact' | 'feature' | 'poster'
 
@@ -692,6 +829,12 @@ type FlagCode = 'it' | 'gb'
 
 type Form = UseFormReturn<T, Context, Output> & { field<Name extends FieldPath<T>>(name: Name, rules?: RegisterOptions<T, Name> | undefined, hintId?: string | undefined): FieldBinding<Name>; error(name: FieldPath<T>): ReactElement<unknown, string | JSXElementConstructor<any>> | null; errorId(name: FieldPath<T>): string | undefined; }
 
+type HeadlineAlign = 'start' | 'center'
+
+type HeadlineLevel = 3 | 2 | 1
+
+type HeadlineSize = 'section' | 'display'
+
 type Icons = 'none' | 'leading' | 'only'
 
 type IncidentTone = 'error' | 'warning'
@@ -713,6 +856,8 @@ type PageHeaderLayout = 'inline' | 'stacked'
 type PagerLayout = 'full' | 'minimal'
 
 type RenderProp = ReactElement<unknown, string | JSXElementConstructor<any>> | ((props: HTMLAttributes<HTMLElement>) => ReactElement<unknown, string | JSXElementConstructor<any>>)
+
+type SceneLayout = 'well' | 'opening' | 'closing' | 'screen'
 
 type SidebarLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { readonly ref?: RefCallback<HTMLElement> | undefined; }
 

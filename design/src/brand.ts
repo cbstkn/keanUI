@@ -34,6 +34,10 @@ export interface Logo {
   readonly dark: string;
 }
 
+/** What fills the main action of a page: the ink of the text, or the brand's accent. */
+export const ACTIONS = ['text', 'accent'] as const;
+export type Action = (typeof ACTIONS)[number];
+
 export interface Brand {
   /** Lower-case letters, digits and hyphens: names the brand's files and selectors. */
   readonly id: string;
@@ -44,6 +48,10 @@ export interface Brand {
   readonly radius: Radius;
   readonly density: Density;
   readonly logo: Logo | null;
+  /** The fill of the main action in the base look; a style of its own always uses the accent. */
+  readonly action: Action;
+  /** The ground of a scene, dark enough for white words in both themes; without it, the accent of the light theme. */
+  readonly scene?: string;
   readonly style?: Style;
 }
 
@@ -56,6 +64,10 @@ export interface BrandInput {
   readonly type?: Partial<BrandType>;
   readonly radius?: Partial<Radius>;
   readonly density?: Density;
+  /** Left out, a brand that names its accent puts it on the main action. */
+  readonly action?: Action;
+  /** The ground of a scene (#rrggbb), under white words. Left out, it follows the accent. */
+  readonly scene?: string;
   /** `dark` may be left out when one logo reads on both themes. */
   readonly logo?: { readonly light: string; readonly dark?: string } | null;
 }
@@ -71,10 +83,73 @@ export class BrandError extends Error {
 }
 
 /**
- * The neutral brand every other one starts from: cool greys, a blue accent,
- * the system fonts. Each pair below passes the contrast guard (contrast.ts).
+ * The neutral brand every other one starts from: warm greys, ink actions and one blue accent, in Geist where the
+ * application loads it (`@keanui/design/css/fonts.css`). Each pair below passes the contrast guard (contrast.ts).
  */
 export const defaultBrand: Brand = {
+  id: 'default',
+  name: 'Default',
+  colours: {
+    light: {
+      background: '#f4f4f2',
+      surface: '#ffffff',
+      'surface-subtle': '#f5f5f3',
+      'surface-accent': '#eef1ff',
+      text: '#0d0d0d',
+      'text-muted': '#62625f',
+      border: '#e6e6e2',
+      'border-control': '#868681',
+      accent: '#2f4be0',
+      'on-accent': '#ffffff',
+      focus: '#2f4be0',
+      info: '#2f4be0',
+      'info-surface': '#eef1ff',
+      success: '#13704f',
+      'success-surface': '#ebf6f0',
+      warning: '#874900',
+      'warning-surface': '#fff1dc',
+      danger: '#b32c0a',
+      'danger-surface': '#fdf0eb',
+      'on-danger': '#ffffff',
+    },
+    dark: {
+      background: '#0c0c0c',
+      surface: '#151515',
+      'surface-subtle': '#212120',
+      'surface-accent': '#1b2444',
+      text: '#f3f3f1',
+      'text-muted': '#a8a8a4',
+      border: '#2c2c2a',
+      'border-control': '#7a7a76',
+      accent: '#94a8ff',
+      'on-accent': '#0b1130',
+      focus: '#94a8ff',
+      info: '#94a8ff',
+      'info-surface': '#1b2444',
+      success: '#6fd3a6',
+      'success-surface': '#14271f',
+      warning: '#f2b45c',
+      'warning-surface': '#33230d',
+      danger: '#ff9a7d',
+      'danger-surface': '#371a11',
+      'on-danger': '#2c0d05',
+    },
+  },
+  type: {
+    sans: 'Geist, system-ui, sans-serif',
+    display: 'Geist, system-ui, sans-serif',
+    mono: '"Geist Mono", ui-monospace, Menlo, Consolas, monospace',
+    displayWeight: 500,
+  },
+  radius: { small: 10, medium: 14, large: 18 },
+  density: 'standard',
+  logo: null,
+  action: 'text',
+  scene: '#1557e0',
+};
+
+/** The neutral values every style of `styles.ts` was drawn on: what a preset leaves out comes from here. */
+const presetBase: Brand = {
   id: 'default',
   name: 'Default',
   colours: {
@@ -132,6 +207,7 @@ export const defaultBrand: Brand = {
   radius: { small: 4, medium: 8, large: 12 },
   density: 'standard',
   logo: null,
+  action: 'accent',
 };
 
 const ID = /^[a-z][a-z0-9-]*$/;
@@ -139,7 +215,7 @@ const FONT_LIST = /^[^;{}\n\r]+$/;
 const ADDRESS = /^[^"\\\n\r]+$/;
 const TYPE_FONTS = ['sans', 'display', 'mono'] as const;
 const RADII = ['small', 'medium', 'large'] as const;
-const PARAMETERS = ['id', 'name', 'colours', 'type', 'radius', 'density', 'logo', 'style'];
+const PARAMETERS = ['id', 'name', 'colours', 'type', 'radius', 'density', 'logo', 'action', 'scene', 'style'];
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const has = (list: readonly string[], value: string): boolean => list.includes(value);
@@ -151,7 +227,7 @@ const definitions = new WeakMap<Brand, { input: BrandInput; base: Brand }>();
 function baseForStyle(base: Brand, style: Style): Brand {
   if ((base.style ?? 'classic') === style) return base;
   if (base === defaultBrand && style !== 'classic') {
-    return mergeBrand({ ...presets[style].brand, id: base.id, name: base.name }, base, style, []);
+    return mergeBrand({ ...presets[style].brand, id: base.id, name: base.name }, presetBase, style, []);
   }
   const definition = definitions.get(base);
   if (!definition) return base;
@@ -250,6 +326,19 @@ function mergeBrand(input: BrandInput, base: Brand, style: Style, problems: stri
     }
   }
 
+  const { light, dark } = input.colours ?? {};
+  let action: Action = light?.accent !== undefined || dark?.accent !== undefined ? 'accent' : base.action;
+  if (raw.action !== undefined) {
+    if (typeof raw.action !== 'string' || !has(ACTIONS, raw.action)) problems.push(`action must be one of ${ACTIONS.join(', ')}`);
+    else action = raw.action as Action;
+  }
+
+  let scene = light?.accent === undefined ? base.scene : undefined;
+  if (raw.scene !== undefined) {
+    if (typeof raw.scene !== 'string' || !HEX_COLOUR.test(raw.scene)) problems.push('scene must be a colour written #rrggbb');
+    else scene = raw.scene;
+  }
+
   if (problems.length > 0) throw new BrandError(problems);
-  return { id: input.id, name: input.name, colours, type, radius, density, logo, ...(style === 'classic' ? {} : { style }) };
+  return { id: input.id, name: input.name, colours, type, radius, density, logo, action, ...(scene ? { scene } : {}), ...(style === 'classic' ? {} : { style }) };
 }

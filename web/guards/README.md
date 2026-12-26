@@ -64,6 +64,7 @@ node web/guards/bin/keanu-ui-guards.mjs compare-pictures before/ web/angular/gal
 
 - Dependencies: `playwright` 1.63.0 (Apache-2.0), `axe-core` 4.14.1 (MPL-2.0), `pixelmatch` 8.0.0 (ISC), `pngjs` 7.0.0 (MIT).
 - The guards find what they press by `data-gallery-*` hooks and the part classes of the [manifest](../core/ui-core/README.md); a few still name Angular's elements (`keanu-notice`, `keanu-pager`), which the React gallery's slice turns into part classes.
+- The Angular gallery reads both selectors from compiled components for parity. A short attribute such as `div[kTable]` and its original `keanu-table` element identify the same host when matching boxes, styles and focus paths. The browser still measures the actual DOM and accessibility tree. Native buttons and links retain their own semantics.
 
 ## Working on this package
 

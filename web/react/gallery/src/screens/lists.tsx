@@ -5,6 +5,7 @@
  * projects with its sort, selection and pager, then loading and failed.
  */
 import {
+  Button,
   EmptyState,
   FieldError,
   Notice,
@@ -212,9 +213,9 @@ export function ListsScreen(): ReactNode {
     <section className="gallery-section" aria-labelledby="error-heading">
       <h2 id="error-heading">{t('gallery.lists.error')}</h2>
       <Notice tone="error" surface="banner" announce={false} message={t('gallery.lists.failed')} code="GA-7B10E4C2A95D3F68">
-        <button type="button" className="keanu-button">
+        <Button type="button">
           {t('gallery.retry')}
-        </button>
+        </Button>
       </Notice>
     </section>,
 
@@ -222,14 +223,14 @@ export function ListsScreen(): ReactNode {
       <h2 id="empty-heading">{t('gallery.lists.empty')}</h2>
       <div className="gallery-stack" data-gallery="empty">
         <EmptyState kind="first-use" headingLevel={3}>
-          <button type="button" className="keanu-button keanu-button-primary">
+          <Button type="button" className="keanu-button-primary">
             {t('gallery.lists.new')}
-          </button>
+          </Button>
         </EmptyState>
         <EmptyState kind="filtered-empty" headingLevel={3}>
-          <button type="button" className="keanu-button">
+          <Button type="button">
             {t('gallery.lists.clear')}
-          </button>
+          </Button>
         </EmptyState>
         <EmptyState kind="no-permission" headingLevel={3} />
         <EmptyState kind="no-data" headingLevel={3} />
@@ -339,9 +340,9 @@ export function ListsScreen(): ReactNode {
           headingLevel={3}
           cells={CELLS}
           actions={
-            <button type="button" className="keanu-button">
+            <Button type="button">
               {t('gallery.lists.archive')}
-            </button>
+            </Button>
           }
         />
         <Table label={t('gallery.lists.tableLoading')} rows={RECORDS} columns={COLUMNS} rowKey={recordKey} state="loading" size={3} />

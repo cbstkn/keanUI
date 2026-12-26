@@ -20,8 +20,8 @@ export interface SegmentedOption {
 let groups = 0;
 
 /**
- * One choice of a few, as segments of one track: `<keanu-segmented-control label="View" [options]="views"
- * [(value)]="view" />`. A radio group (APG radio) of native radios, each in the label that is its segment, so the
+ * One choice of a few, as segments of one track: `<div kSegmentedControl label="View" [options]="views"
+ * [(value)]="view"></div>`. A radio group (APG radio) of native radios, each in the label that is its segment, so the
  * browser gives the keys: Tab reaches the chosen one, the arrows move and choose. `label` names the group, visually
  * hidden unless `showLabel`. Variants: `icons="leading"` draws each option's icon before its words, `fill` shares the
  * width of the row between the segments, `density` their padding. For more than five options, use a list
@@ -31,46 +31,13 @@ let groups = 0;
  * sizes are set on the host and inherited; its name is shown on the fieldset for the segments' padding.
  */
 @Component({
-  selector: 'keanu-segmented-control',
+  selector: 'keanu-segmented-control, div[kSegmentedControl]',
   imports: [KeanuIcon],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => KeanuSegmentedControl), multi: true }],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: KeanuDensity, inputs: ['keanuDensity: density'] }],
-  host: { style: 'display: contents' },
-  template: `<fieldset
-    class="keanu-segmented-control"
-    role="radiogroup"
-    [attr.aria-busy]="formPending() || null"
-    [attr.aria-invalid]="formInvalid() || null"
-    [attr.aria-describedby]="formDescription()"
-    (focusout)="leave($event)"
-    [attr.data-keanu-density]="densityInUse()"
-    [attr.data-icons]="shownIcons()"
-    [attr.data-fill]="fill() ? '' : null"
-    [attr.data-show-label]="showLabel() ? '' : null"
-  >
-    <legend class="keanu-segmented-control-legend" [class.keanu-visually-hidden]="!showLabel()">{{ label() }}</legend>
-    @for (option of options(); track option.value) {
-      <label class="keanu-segmented-control-option">
-        <input
-          type="radio"
-          class="keanu-segmented-control-input"
-          [name]="groupName()"
-          [value]="option.value"
-          [checked]="option.value === selected()"
-          [disabled]="formDisabled() || !!option.disabled"
-          (change)="choose(option.value)"
-        />
-        @if (shownIcons() === 'leading' && option.icon) {
-          <keanu-icon [name]="option.icon" />
-        }
-        <span class="keanu-segmented-control-label">{{ option.label }}</span>
-        @if (option.count !== undefined) {
-          <span class="keanu-segmented-control-count">{{ count(option.count) }}</span>
-        }
-      </label>
-    }
-  </fieldset>`,
+  styleUrl: './segmented-control.scss',
+  templateUrl: './segmented-control.html',
 })
 export class KeanuSegmentedControl implements ControlValueAccessor {
   readonly formPending = signal(false);

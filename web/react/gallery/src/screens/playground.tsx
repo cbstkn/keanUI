@@ -3,7 +3,7 @@
  * language; the preview beside the controls, and under it the code of what it shows. On a phone the preview comes
  * first and the controls open in a bottom sheet. The address holds every choice.
  */
-import { CopyFeedback, DialogActions, DialogClose, DialogContent, DialogTitle, PageHeader, useSheets, useStore } from '@keanui/ui-react';
+import { Button, CopyFeedback, DialogActions, DialogClose, DialogContent, DialogTitle, PageHeader, useSheets, useStore } from '@keanui/ui-react';
 import type { ReactNode } from 'react';
 
 import { element } from '../element.ts';
@@ -26,9 +26,9 @@ function ControlsSheet(): ReactNode {
       <PlaygroundControls />
     </DialogContent>,
     <DialogActions>
-      <DialogClose className="keanu-button keanu-button-primary" result={true}>
+      <Button render={<DialogClose result={true} />} className="keanu-button-primary">
         {t('gallery.playground.done')}
-      </DialogClose>
+      </Button>
     </DialogActions>,
   );
 }
@@ -44,15 +44,15 @@ export function PlaygroundScreen(): ReactNode {
     null,
     <PageHeader data-first-view="status" title={t('gallery.playground.heading')} context={lookName(look)} description={t('gallery.playground.description')}>
       {phone ? (
-        <button
+        <Button
           type="button"
-          className="keanu-button keanu-button-primary"
+          className="keanu-button-primary"
           data-first-view="action"
           data-gallery-open="controls"
           onClick={() => sheets.openSideSheet(ControlsSheet, null)}
         >
           {t('gallery.playground.options')}
-        </button>
+        </Button>
       ) : null}
     </PageHeader>,
     <div className="gallery-playground">

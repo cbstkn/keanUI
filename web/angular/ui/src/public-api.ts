@@ -13,6 +13,10 @@ export { KeanuLoginPage } from './pages/login-page';
 export { KeanuCourtesyPage } from './pages/courtesy-page';
 export { KeanuConsent } from './consent/consent';
 export { KeanuCard, type CardPadding, type CardSurface } from './card/card';
+export { KeanuScene, type SceneLayout } from './scene/scene';
+export { KeanuHeadline, type HeadlineAlign, type HeadlineLevel, type HeadlineSize } from './headline/headline';
+export { KeanuSteps, type StepItem } from './steps/steps';
+export { KeanuAreaChart, type AreaPoint, type AreaShape } from './area-chart/area-chart';
 export { KeanuPageHeader, type PageHeaderLayout } from './layout/page-header';
 export { KeanuPhoneFold } from './layout/phone-fold';
 export { KeanuScrollRow } from './layout/scroll-row';
@@ -73,7 +77,7 @@ export { KEANU_LANGUAGES, languageOf, type Language } from './i18n/languages';
 export { KeanuIcon } from './icon/icon';
 
 // Variants: the options of every component, a button with an icon, the tooltip of an icon-only control
-export { KeanuButton } from './button/button';
+export { KeanuButton, type ButtonVariant } from './button/button';
 export { applyDensity, KeanuDensity } from './variants/density';
 export { KeanuTooltip, KeanuTooltipPane } from './variants/tooltip';
 export {
@@ -94,4 +98,19 @@ export type { AssistantAction, AssistantApproval, AssistantBranch, AssistantDeci
 
 // Reactive form validation
 export { KeanuField } from './forms/field';
-export { injectAutocomplete, injectDataTable, injectDragDrop, injectFilters, injectHotkeys, injectPreferences, injectStore, injectTheme, injectUpload, KeanuDataTable } from './bindings/controllers';
+export { injectAutocomplete, injectDataTable, injectDragDrop, injectFilters, injectHotkeys, injectPreferences, injectStore, injectTheme, injectUpload } from './bindings/controllers';
+export { KeanuDataTable } from './bindings/data-table';
+export { KeanuSelect } from './forms/select';
+export { KeanuCombobox } from './forms/combobox';
+export { KeanuMultiselect } from './forms/multiselect';
+export { KeanuTagInput } from './forms/tag-input';
+export { KeanuNumberInput } from './forms/number-input';
+export { KeanuOtpInput } from './forms/otp-input';
+export { KeanuDatePicker } from './forms/date-picker';
+export { KeanuDateRangePicker } from './forms/date-range-picker';
+export { KeanuTimePicker } from './forms/time-picker';
+export { KeanuSlider } from './forms/slider';
+export { KeanuRangeSlider } from './forms/range-slider';
+export { KeanuToggle } from './forms/toggle';
+export { KeanuToggleGroup } from './forms/toggle-group';
+export type { InputOption, InputOptions, InputValues } from '@keanui/ui-inputs';

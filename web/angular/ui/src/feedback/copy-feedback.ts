@@ -23,39 +23,11 @@ import { KeanuTooltip } from '../variants/tooltip';
  * before, ready for the next; the value offered to copy by hand stays.
  */
 @Component({
-  selector: 'keanu-copy-feedback',
+  selector: 'keanu-copy-feedback, span[kCopyFeedback]',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [KeanuIcon, KeanuTooltip],
   host: { class: 'keanu-copy-feedback', '[class.keanu-compact]': 'compact()' },
-  template: `
-    @if (compact()) {
-      <button type="button" class="keanu-icon-button" [attr.aria-label]="label()" keanuTooltip (click)="copy()">
-        <keanu-icon [name]="result() === 'copied' ? 'check' : 'copy'" />
-      </button>
-    } @else {
-      <button type="button" class="keanu-link-button" (click)="copy()">{{ label() }}</button>
-    }
-    <span role="status" aria-live="polite" class="keanu-copy-result" [class.keanu-visually-hidden]="compact()">
-      @if (result() === 'copied') {
-        {{ copiedMessage() }}
-      }
-      @if (result() === 'manual') {
-        {{ manualMessage() }}
-      }
-    </span>
-    @if (result() === 'manual') {
-      <label class="keanu-copy-feedback-field">
-        @if (compact()) {
-          {{ manualMessage() }}
-        } @else if (fieldLabel()) {
-          {{ fieldLabel() }}
-        } @else {
-          <span i18n="@@keanu.copy.field">Full text</span>
-        }
-        <input class="keanu-copy-feedback-input" #field readonly dir="ltr" [value]="value()" (focus)="field.select()" />
-      </label>
-    }
-  `,
+  templateUrl: './copy-feedback.html',
 })
 export class KeanuCopyFeedback {
   readonly value = input.required<string>();

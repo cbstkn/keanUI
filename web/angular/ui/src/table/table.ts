@@ -34,12 +34,14 @@ import { KeanuDensity } from '../variants/density';
 export type TableState = 'ready' | 'loading' | 'empty' | 'error';
 
 /**
- * A cell drawn by the application for one column: `<ng-template keanuCell="status" let-row>…</ng-template>` inside
- * `keanu-table`. The other columns are written by the table, numbers and dates in the language of the page.
+ * A cell drawn by the application for one column: `<ng-template kCell="status" let-row>…</ng-template>` inside
+ * `<div kTable>`. The other columns are written by the table, numbers and dates in the language of the page.
  */
-@Directive({ selector: 'ng-template[keanuCell]' })
+@Directive({ selector: 'ng-template[kCell], ng-template[keanuCell]' })
 export class KeanuCell {
-  readonly key = input.required<string>({ alias: 'keanuCell' });
+  readonly kCell = input<string>();
+  readonly keanuCell = input<string>();
+  readonly key = computed(() => this.kCell() ?? this.keanuCell() ?? '');
   readonly template = inject<TemplateRef<{ $implicit: unknown }>>(TemplateRef);
 }
 
@@ -50,160 +52,23 @@ const sameSort = (a: TableSort | null, b: TableSort | null): boolean => a?.key =
 const sameIds = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && a.every((id, index) => id === b[index]);
 
 /**
- * Rows of records: `<keanu-table label="Projects" [rows]="projects" [columns]="columns" [rowKey]="byId"
- * [(sort)]="sort" [(selected)]="chosen" [(page)]="page" [(size)]="size" />`. On a wide column a real table, a sort
+ * Rows of records: `<div kTable label="Projects" [rows]="projects" [columns]="columns" [rowKey]="byId"
+ * [(sort)]="sort" [(selected)]="chosen" [(page)]="page" [(size)]="size"></div>`. On a wide column a real table, a sort
  * button in each sortable header (APG sortable table, `aria-sort` on the sorted column) and a checkbox column; on a
  * narrow one the same rows as cards and a sort list. Both are drawn and the stylesheet shows one, by the table's own
- * width. A bar shows the count of the chosen rows, the actions given with `keanuTableActions` and a way to clear them;
+ * width. A bar shows the count of the chosen rows, the actions given with `kTableActions` and a way to clear them;
  * the pager of the set turns the pages. `state` shows a list loading, empty (`emptyKind`) or failed (`code`, and
  * `retry`) instead of its rows. A new sort is said by the live regions of the messages.
  *
  * The logic is the table store of @keanui/ui-core, shared with the React twin. The host takes no box.
  */
 @Component({
-  selector: 'keanu-table',
+  selector: 'keanu-table, div[kTable]',
   imports: [NgTemplateOutlet, KeanuIcon, KeanuPager, KeanuSkeleton, KeanuEmptyState, KeanuNotice],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: KeanuDensity, inputs: ['keanuDensity: density'] }],
-  host: { style: 'display: contents' },
-  template: `<div class="keanu-table" [attr.data-keanu-density]="densityInUse()">
-    @switch (state()) {
-      @case ('loading') {
-        <keanu-skeleton [label]="loadingText" [rows]="size()" />
-      }
-      @case ('empty') {
-        <keanu-empty-state [kind]="emptyKind()" [headingLevel]="headingLevel()" />
-      }
-      @case ('error') {
-        <keanu-notice tone="error" surface="banner" [message]="failedText" [code]="code()">
-          <button type="button" class="keanu-button keanu-table-retry" (click)="retry.emit()">{{ retryText }}</button>
-        </keanu-notice>
-      }
-    }
-    @if (state() === 'ready' && view(); as view) {
-      @if (selectable() && view.selected.length) {
-        <div class="keanu-table-selection">
-          <span class="keanu-table-count">{{ selectedText(view.selected.length) }}</span>
-          <ng-content select="[keanuTableActions]" />
-          <button type="button" class="keanu-link-button keanu-table-clear" (click)="store().clear()">{{ clearText }}</button>
-        </div>
-      }
-
-      @if (sortable().length) {
-        <div class="keanu-table-sorting">
-          <label class="keanu-field">
-            <span class="keanu-field-label">{{ sortByText }}</span>
-            <select class="keanu-select" (change)="sortFromList($event)">
-              @if (!view.sort) {
-                <option value="" selected></option>
-              }
-              @for (column of sortable(); track column.key) {
-                <option [value]="column.key" [selected]="view.sort?.key === column.key">{{ column.header }}</option>
-              }
-            </select>
-          </label>
-          <button type="button" class="keanu-button" [disabled]="!view.sort" (click)="flip()">
-            <keanu-icon [name]="view.sort?.direction === 'descending' ? 'chevron-down' : 'chevron-up'" />
-            {{ directionText }}
-          </button>
-        </div>
-      }
-
-      <div class="keanu-table-scroll" role="region" tabindex="0" [attr.aria-labelledby]="id + '-caption'">
-        <table class="keanu-table-grid">
-          <caption class="keanu-table-caption keanu-visually-hidden" tabindex="-1" [id]="id + '-caption'" #caption>{{ label() }}</caption>
-          <thead>
-            <tr>
-              @if (selectable()) {
-                <th class="keanu-table-select" scope="col">
-                  <label class="keanu-choice">
-                    <input
-                      type="checkbox"
-                      class="keanu-checkbox"
-                      [checked]="view.pageSelection === 'all'"
-                      [indeterminate]="view.pageSelection === 'some'"
-                      [attr.aria-label]="selectPageText"
-                      (change)="store().togglePage()"
-                    />
-                  </label>
-                </th>
-              }
-              @for (column of columns(); track column.key) {
-                <th class="keanu-table-header" scope="col" [attr.aria-sort]="ariaSort(column, view.sort)" [attr.data-align]="column.align === 'end' ? 'end' : null">
-                  @if (column.sortable) {
-                    <button type="button" class="keanu-table-sort" (click)="sortBy(column)">
-                      {{ column.header }}<keanu-icon [name]="sortIcon(column, view.sort)" />
-                    </button>
-                  } @else {
-                    {{ column.header }}
-                  }
-                </th>
-              }
-            </tr>
-          </thead>
-          <tbody>
-            @for (row of view.shown; track keyOf(row)) {
-              <tr class="keanu-table-row">
-                @if (selectable()) {
-                  <td class="keanu-table-select">
-                    <label class="keanu-choice">
-                      <input
-                        type="checkbox"
-                        class="keanu-checkbox"
-                        [checked]="view.selected.includes(keyOf(row))"
-                        [attr.aria-label]="selectRowText(row)"
-                        (change)="store().toggle(keyOf(row))"
-                      />
-                    </label>
-                  </td>
-                }
-                @for (column of columns(); track column.key) {
-                  <td class="keanu-table-cell" [attr.data-align]="column.align === 'end' ? 'end' : null" [attr.data-format]="column.format ?? null">
-                    <ng-container *ngTemplateOutlet="cellTemplate; context: { $implicit: row, column }" />
-                  </td>
-                }
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-
-      <ul class="keanu-table-cards" tabindex="-1" [attr.aria-label]="label()" #cards>
-        @for (row of view.shown; track keyOf(row)) {
-          <li class="keanu-table-card">
-            @if (selectable()) {
-              <label class="keanu-choice">
-                <input type="checkbox" class="keanu-checkbox" [checked]="view.selected.includes(keyOf(row))" (change)="store().toggle(keyOf(row))" />
-                <span class="keanu-table-card-title">{{ cardTitle(row) }}</span>
-              </label>
-            } @else {
-              <span class="keanu-table-card-title">{{ cardTitle(row) }}</span>
-            }
-            @if (details().length) {
-              <dl class="keanu-table-card-details">
-                @for (column of details(); track column.key) {
-                  <div>
-                    <dt>{{ column.header }}</dt>
-                    <dd><ng-container *ngTemplateOutlet="cellTemplate; context: { $implicit: row, column }" /></dd>
-                  </div>
-                }
-              </dl>
-            }
-          </li>
-        }
-      </ul>
-
-      <keanu-pager [label]="label()" [total]="view.total" [page]="view.page" (pageChange)="store().setPage($event)" [size]="view.size" (sizeChange)="store().setSize($event)" [sizes]="sizes()" [top]="top" />
-    }
-
-    <ng-template #cellTemplate let-row let-column="column">
-      @if (templateOf(column.key); as template) {
-        <ng-container *ngTemplateOutlet="template; context: { $implicit: row }" />
-      } @else {
-        {{ cell(column, row) }}
-      }
-    </ng-template>
-  </div>`,
+  templateUrl: './table.html',
+  styleUrl: './table.scss',
 })
 export class KeanuTable<Row = unknown> {
   /** The name of the table: its caption, and the name of its pager and of its cards. */

@@ -86,79 +86,12 @@ function say(region: WritableSignal<string>, words: string[]): void {
  * margins); `density` for the messages and their buttons.
  */
 @Component({
-  selector: 'keanu-messages',
+  selector: 'keanu-messages, div[kMessages]',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [KeanuNotice, KeanuQuestion, KeanuCountdown],
   hostDirectives: [{ directive: KeanuDensity, inputs: ['keanuDensity: density'] }],
   host: { class: 'keanu-messages-host', '(document:keydown.escape)': 'close($event)', '[attr.data-width]': 'shownWidth()' },
-  template: `
-    <div class="keanu-visually-hidden" role="status" aria-live="polite" aria-atomic="true">{{ polite() }}</div>
-    <div class="keanu-visually-hidden" role="alert" aria-live="assertive" aria-atomic="true">{{ urgent() }}</div>
-    @if (shown()) {
-      <aside
-        #region
-        class="keanu-messages"
-        aria-label="Messages"
-        i18n-aria-label="@@keanu.messages.region"
-        animate.leave="keanu-messages-leaving"
-        (pointerenter)="hover.set(true)"
-        (pointerleave)="hover.set(false)"
-        (focusin)="entered($event)"
-        (focusout)="focused.set(false)"
-      >
-        <div class="keanu-messages-list">
-          <keanu-question [announce]="false" (answered)="keepFocus()" />
-          @if (shownOffline()) {
-            <keanu-notice
-              surface="toast"
-              tone="warning"
-              [message]="offlineMessage"
-              [announce]="false"
-              dismissible
-              animate.leave="keanu-notice-leaving"
-              (dismissed)="keepFocus(); offlineNotice.set(null)"
-            />
-          }
-          @for (item of shownIncidents(); track item.kind) {
-            <keanu-notice
-              surface="toast"
-              [tone]="tone(item)"
-              [message]="item.message"
-              [code]="item.code"
-              [announce]="false"
-              dismissible
-              animate.leave="keanu-notice-leaving"
-              (dismissed)="keepFocus(); feedback.dismiss(item)"
-            >
-              @if (item.deadline; as deadline) {
-                <keanu-countdown [deadline]="deadline" (elapsed)="expire(item)" />
-              }
-            </keanu-notice>
-          }
-          @if (shownOutcome(); as outcome) {
-            <keanu-notice
-              tone="success"
-              surface="toast"
-              [announce]="false"
-              [message]="outcome.message"
-              dismissible
-              animate.leave="keanu-notice-leaving"
-              (dismissed)="keepFocus(); feedback.dismissOutcome(outcome)"
-            >
-              @if (outcome.undo) {
-                <button type="button" class="keanu-button" (click)="keepFocus(); feedback.undo(outcome)" i18n="@@keanu.messages.undo">Undo</button>
-              }
-            </keanu-notice>
-          }
-          @if (folded().length; as count) {
-            <button type="button" class="keanu-button keanu-messages-more" (click)="unfold()" i18n="@@keanu.messages.more"
-              >More messages: {{ count // i18n(ph="count") }}</button
-            >
-          }
-        </div>
-      </aside>
-    }
-  `,
+  templateUrl: './messages.html',
 })
 export class KeanuMessages {
   /** Stops the time of every message, as while the application asks the reader to sign in again. */
@@ -345,8 +278,8 @@ export class KeanuMessages {
     if (!region || !(active instanceof HTMLElement) || !region.contains(active)) return;
     if (this.modality.mostRecentModality !== 'keyboard') return;
     // The messages before the control: the place of its message, or of the first one it unfolds.
-    const own = active.closest('keanu-notice');
-    const place = Array.from(region.querySelectorAll('keanu-notice')).filter(
+    const own = active.closest('.keanu-notice');
+    const place = Array.from(region.querySelectorAll('.keanu-notice')).filter(
       (notice) => notice !== own && notice.compareDocumentPosition(active) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).length;
     const back = this.returnTo;
@@ -360,7 +293,7 @@ export class KeanuMessages {
     // The reader has gone somewhere else, or the control stayed (another message took the place of its own).
     if (focus && focus !== this.document.body && focus !== active) return;
     if (focus === active && !gone(active)) return;
-    const left = Array.from(this.region()?.nativeElement.querySelectorAll<HTMLElement>('keanu-notice') ?? []).filter(
+    const left = Array.from(this.region()?.nativeElement.querySelectorAll<HTMLElement>('.keanu-notice') ?? []).filter(
       (notice) => !gone(notice),
     );
     const next = left[place] ?? left[place - 1];

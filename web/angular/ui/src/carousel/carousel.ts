@@ -18,11 +18,11 @@ export type CarouselSlide = Slide<IconName>;
 
 /**
  * Browse a small ordered collection at the reader's pace. Supply local image paths and a label for the group.
- * `<keanu-carousel label="Projects" [slides]="projects" />` manages its own position. Bind `[(index)]` to
+ * `<div kCarousel label="Projects" [slides]="projects"></div>` manages its own position. Bind `[(index)]` to
  * synchronize a zero-based position with the application. Arrow keys, Home and End work on either button.
  */
 @Component({
-  selector: 'keanu-carousel',
+  selector: 'keanu-carousel, div[kCarousel]',
   imports: [KeanuButton, KeanuCard, KeanuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -33,36 +33,7 @@ export type CarouselSlide = Slide<IconName>;
     '[attr.aria-roledescription]': 'slide() ? role : null',
     '(keydown)': 'keydown($event)',
   },
-  template: `
-    @if (slide(); as item) {
-      <div keanuCard surface="raised" padding="none">
-        <div class="keanu-carousel-slide" role="group" aria-roledescription="slide" i18n-aria-roledescription="@@keanu.carousel.slide"
-          [attr.aria-label]="position()" (touchstart)="begin($event)" (touchend)="end($event)" (touchcancel)="cancel()">
-          @if (image(); as src) {
-            <img class="keanu-carousel-image" [src]="src" [alt]="item.alt ?? ''" draggable="false" />
-          } @else if (item.icon) {
-            <div class="keanu-carousel-image"><keanu-icon [name]="item.icon" /></div>
-          }
-          <div class="keanu-carousel-content">
-            <strong class="keanu-carousel-title">{{ item.title }}</strong>
-            @if (item.description) { <p class="keanu-carousel-description">{{ item.description }}</p> }
-          </div>
-        </div>
-        @if (slides().length > 1) {
-          <div class="keanu-carousel-controls">
-            <button type="button" keanuButton icon="chevron-left" icons="only" class="keanu-icon-button"
-              [attr.aria-disabled]="current() === 0" (click)="select(current() - 1)" i18n="@@keanu.carousel.previous">Previous slide</button>
-            <span class="keanu-carousel-position" role="status" aria-atomic="true">
-              {{ position() }}<span class="keanu-visually-hidden"> · {{ item.title }}</span>
-              <progress class="keanu-carousel-progress" [value]="current() + 1" [max]="slides().length" aria-hidden="true"></progress>
-            </span>
-            <button type="button" keanuButton icon="chevron-right" icons="only" class="keanu-icon-button"
-              [attr.aria-disabled]="current() === slides().length - 1" (click)="select(current() + 1)" i18n="@@keanu.carousel.next">Next slide</button>
-          </div>
-        }
-      </div>
-    }
-  `,
+  templateUrl: './carousel.html',
 })
 export class KeanuCarousel {
   readonly label = input.required<string>();

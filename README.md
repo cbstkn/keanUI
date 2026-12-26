@@ -14,6 +14,10 @@ pnpm catalogue:serve
 
 Open [the catalogue](http://127.0.0.1:4173/) or jump to [styles](http://127.0.0.1:4173/#styles), [the desktop demo](http://127.0.0.1:4173/#desktop) or [a document with an assistant](http://127.0.0.1:4173/#assistant?style=ai-native&layout=sidecar). The server binds to loopback. The catalogue includes local fonts and demo data. The build output is `web/catalogue/dist/`.
 
+Start with the [12 essentials](http://127.0.0.1:4173/#overview?group=essentials&lang=en) or add a task in [My list](http://127.0.0.1:4173/#list?lang=en). Use **+** to collect configured controls, give repeated fields distinct roles and copy an example or instructions for an agent. The [catalogue guide](web/catalogue/README.md) covers the Angular, React and HTML options.
+
+Try all 13 [interactive inputs](http://127.0.0.1:4173/#inputs?lang=en) together or open the [form cards](http://127.0.0.1:4173/#overview?group=forms&lang=en) for individual examples. The catalogue has 59 live examples across Angular and React. The HTML bundle registers 27 custom elements.
+
 ## Use the library
 
 The source is available under MIT. The package manifests set `private: true` to prevent accidental registry publication. Import them from a pnpm workspace containing the packages and their dependencies. Package names in examples identify local modules. No registry account or published release is required. Use `workspace:*` for local dependencies and build dependencies before starting your application.
@@ -23,12 +27,13 @@ The source is available under MIT. The package manifests set `private: true` to 
 | Angular components, directives and providers | [@keanui/ui](web/angular/ui/README.md) |
 | React components and hooks | [@keanui/ui-react](web/react/ui/README.md) |
 | Standalone custom elements | [HTML integration](web/elements/README.md) |
+| Selection, tags, numbers, codes, dates, times, sliders and toggles | [Shared inputs and value types](web/core/ui-inputs/README.md) |
 | Form validation, keyboard controls, data and appearance | [Controllers](web/controllers.md) |
 | Streaming, cancellation, attachments, MCP and approvals | [Client](web/core/agent-core/README.md), [Angular](web/angular/agent-ui/README.md), [React](web/react/agent-ui/README.md) |
 | Home panels | [Angular](web/angular/home-ui/README.md), [React](web/react/home-ui/README.md) |
 | Design, integration and refactoring skills | [Design](skills/keanu-design/SKILL.md), [Use components](skills/keanu-ui/SKILL.md), [Refactor](skills/keanu-refactor/SKILL.md) |
 
-Use `@keanui` for packages and `keanu` for UI selectors. For example, an Angular component imports `KeanuCard` from `@keanui/ui` and uses `<article keanuCard>…</article>`. Its React counterpart imports `Card` from `@keanui/ui-react`. Both render the `.keanu-card` class. CSS variables begin with `--keanu-`. With the style presets loaded, select a visual style with `data-keanu-style="spatial"` and the theme independently with `data-keanu-theme="dark"` on the document root.
+Use `@keanui` for packages. In Angular import `KeanuButton`, `KeanuTable` or `KeanuCard` from `@keanui/ui` and write `<button kButton variant="primary" icon="add">New project</button>`, `<div kTable …></div>` or `<article kCard>…</article>`. See the [Angular migration guide](web/angular/ui/README.md#angular-template-migration). The React card imports `Card` from `@keanui/ui-react`. Both render the `.keanu-card` class. CSS variables begin with `--keanu-`. With the style presets loaded, select a visual style with `data-keanu-style="spatial"` and the theme independently with `data-keanu-theme="dark"` on the document root.
 
 The [catalogue guide](web/catalogue/README.md) explains how to copy a working example. Assistant demos use synthetic inputs. Production transports require your own authenticated endpoints. The [agent stream](contracts/agent-stream/README.md) and [home](contracts/home/README.md) directories contain frontend contract references and test fixtures. No backend is bundled.
 

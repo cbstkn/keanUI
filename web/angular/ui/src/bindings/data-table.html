@@ -1,0 +1,7 @@
+@let table = controller();
+@let view = table.state();
+<div kTable [label]="label()" [rows]="view.filtered" [columns]="table.columns" [rowKey]="table.rowKey"
+  [sort]="view.sort" (sortChange)="table.setSort($event)"
+  [selected]="view.selected" (selectedChange)="table.setSelected($event)"
+  [page]="view.page" (pageChange)="table.setPage($event)"
+  [size]="view.size" (sizeChange)="table.setSize($event)"></div>

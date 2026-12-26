@@ -21,7 +21,7 @@ type NamedLabel = 'keanu.agentAttachments.uploading' | 'keanu.agentAttachments.p
  * `drop`; `pick` opens the picker of the browser.
  */
 @Component({
-  selector: 'keanu-agent-attachments',
+  selector: 'keanu-agent-attachments, div[kAgentAttachments]',
   imports: [KeanuButton, KeanuProgress],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -31,35 +31,7 @@ type NamedLabel = 'keanu.agentAttachments.uploading' | 'keanu.agentAttachments.p
     '[attr.hidden]': "empty() ? '' : null",
     '[attr.data-keanu-dragging]': "dragging() ? 'true' : null",
   },
-  template: `
-    <input #picker type="file" multiple hidden tabindex="-1" (change)="picked($event)" />
-    @for (item of items(); track item.id) {
-      <div class="keanu-agent-attachments-item" role="listitem" [attr.data-keanu-state]="state(item)">
-        @if (previews().get(item.id); as address) {
-          <img class="keanu-agent-attachments-preview" alt="" [src]="address" />
-        }
-        <span class="keanu-agent-attachments-name">{{ item.name }}</span>
-        <span class="keanu-agent-attachments-size">{{ size(item) }}</span>
-        @switch (state(item)) {
-          @case ('uploading') {
-            <span class="keanu-visually-hidden">{{ label('keanu.agentAttachments.uploading', item) }}</span>
-            <keanu-progress class="keanu-agent-attachments-progress" [label]="label('keanu.agentAttachments.progress', item)" [value]="percent(item)" />
-          }
-          @case ('ready') {
-            <span class="keanu-visually-hidden">{{ label('keanu.agentAttachments.ready', item) }}</span>
-          }
-          @case ('failed') {
-            <span class="keanu-agent-attachments-error">{{ failure(item) }}</span>
-          }
-        }
-        <button type="button" keanuButton class="keanu-agent-attachments-remove" icon="close" icons="only" (click)="remove(item)">{{ label('keanu.agentAttachments.remove', item) }}</button>
-      </div>
-    }
-    @if (tooMany(); as most) {
-      <div class="keanu-agent-attachments-error" role="listitem">{{ tooManyLabel(most) }}</div>
-    }
-    <div class="keanu-agent-attachments-drop" aria-hidden="true">{{ dropLabel }}</div>
-  `,
+  templateUrl: './attachments.html',
 })
 export class KeanuAgentAttachments {
   /** A file was taken away. */

@@ -9,6 +9,7 @@ import ts from 'typescript';
 import { MANIFEST, partClass } from '../../core/ui-core/src/manifest.ts';
 import { components, setup, courtesyExample } from '../components.mjs';
 import { bindings } from '../site/bindings.mjs';
+import { angularFiles, canDisable, configuredExample } from '../site/example.mjs';
 import { recipes } from '../site/recipes.mjs';
 import { inventoryEntry } from '../site/inventory.mjs';
 
@@ -76,9 +77,24 @@ test('inventory translations and links resolve for every row of the design study
     count++;
   }
   assert.equal(count, 116);
-  assert.equal(inventoryEntry('Inputs', 'Combobox / autocomplete').component, null);
+  assert.equal(inventoryEntry('Inputs', 'Combobox / autocomplete').component, 'combobox');
   assert.equal(inventoryEntry('Overlays', 'Bottom sheet').component, 'bottom-sheet');
   assert.equal(inventoryEntry('Screens', 'MFA').screen, 'screen-auth');
+});
+
+test('copying a control keeps the example selections and disabled year', () => {
+  for (const framework of ['angular', 'react', 'html']) {
+    const example = id => configuredExample(components.find(item => item.id === id), {framework});
+    for (const id of ['choice','switch', ...framework === 'html' ? [] : ['choices']]) {
+      assert.match(example(id), framework === 'react' ? /defaultChecked/ : /\bchecked\b/);
+    }
+    assert.match(example('choice'), /Notification on the phone/);
+    assert.match(example('switch'), /Read the answers aloud/);
+    const period = example('segmented-control');
+    assert.match(period, /Day[\s\S]*Week[\s\S]*Month[\s\S]*Year/);
+    assert.match(period, framework === 'html' ? /"week" checked/ : /(?:= |useState\()'week'/);
+    assert.match(period, /year.*disabled|disabled.*year/);
+  }
 });
 
 for (const framework of ['angular', 'react']) {
@@ -113,7 +129,7 @@ for (const framework of ['angular', 'react']) {
     assert.match(sidebar, /current/);
     assert.match(sidebar, /"keanu-workspace"/);
     assert.match(sidebar, /"keanu-workspace-body"/);
-    assert.match(sidebar, framework === 'angular' ? /<keanu-page-header/ : /<PageHeader/);
+    assert.match(sidebar, framework === 'angular' ? /<div kPageHeader/ : /<PageHeader/);
   });
 
   test(`${framework} setup uses the workspace, a theme and provider`, () => {
@@ -143,6 +159,10 @@ for (const framework of ['angular', 'react']) {
     const sources = new Map(components.map((entry) => [
       join(gallery, 'src', `example-${entry.id}.${angular ? 'ts' : 'tsx'}`), entry[framework],
     ]));
+    for (const item of components.filter(item => canDisable.includes(item.id))) {
+      sources.set(join(gallery, 'src', `disabled-${item.id}.${angular ? 'ts' : 'tsx'}`),
+        configuredExample(item, {framework, disabled: 'true'}));
+    }
     for (const [id, recipe] of Object.entries(recipes)) {
       sources.set(join(gallery, 'src', `recipe-${id}.${angular ? 'ts' : 'tsx'}`), recipe[framework]);
     }
@@ -168,9 +188,21 @@ for (const framework of ['angular', 'react']) {
         : { '@keanui/agent-ui-react': [join(gallery, '../agent-ui/dist/index.d.ts')] }),
       },
     };
+    // Compile the actual files people copy, with each pair in its own directory.
+    const templates = new Map();
+    if (angular) {
+      for (const [path, source] of [...sources]) {
+        const {html, ts} = angularFiles(source);
+        const folder = path.slice(0, -3);
+        sources.set(join(folder, 'example.ts'), ts);
+        templates.set(join(folder, 'example.html'), html);
+      }
+    }
     const host = ts.createCompilerHost(options);
+    const exists = host.fileExists;
+    host.fileExists = file => templates.has(file) || sources.has(file) || exists(file);
     const read = host.readFile;
-    host.readFile = (file) => sources.get(file) ?? read(file);
+    host.readFile = (file) => sources.get(file) ?? templates.get(file) ?? read(file);
     const rootNames = [...sources.keys()];
     let diagnostics;
     if (angular) {
@@ -210,7 +242,7 @@ test('the design study links Card to both reusable surfaces in the offline guide
   assert.equal(row.component, 'card');
   assert.equal(availability('Data display', 'Card', row), 'shared');
   const { card, assistant } = buildGuide(MANIFEST).components;
-  assert.equal(card.adapters.angular.binding, 'keanuCard');
+  assert.equal(card.adapters.angular.binding, 'kCard');
   assert.equal(card.adapters.react.binding, 'Card');
   for (const adapter of Object.values(card.adapters)) {
     assert.match(adapter.code, /surface="panel" padding="standard"/);
@@ -259,4 +291,48 @@ test('the inventory distinguishes missing controls from partial and working equi
     assert.equal(row.component, null);
   }
   assert.equal(extensions.find(item => item.id === 'list-panel')?.status, 'core');
+});
+
+test('angularFiles separates the template from each complete example and recipe and keeps configuration', () => {
+  for (const {angular} of [...components, ...Object.values(recipes)]) {
+    const files = angularFiles(angular);
+    assert.ok(files?.html.startsWith('<') || files?.html.startsWith('@'), angular);
+    assert.match(files.ts, /templateUrl: '\.\/example\.html'/);
+    assert.doesNotMatch(files.ts, /\btemplate:/);
+    assert.match(files.ts, /export class/);
+  }
+  const button = components.find(item => item.id === 'button');
+  const disabled = configuredExample(button, {framework: 'angular', disabled: 'true'});
+  assert.match(angularFiles(disabled).html, /<button [^>]*disabled/);
+  for (const code of [setup.angular, button.react, '<keanu-web-button></keanu-web-button>', '', null]) {
+    assert.equal(angularFiles(code), null);
+  }
+});
+
+test('Angular examples expose short selectors, host markup and copyable files in the AI guide', async () => {
+  const { buildGuide } = await import('../guide.mjs');
+  const catalogue = buildGuide(MANIFEST).components;
+  for (const [id, selector] of Object.entries({
+    button: 'kButton', table: 'kTable', card: 'kCard', pager: 'kPager', 'page-header': 'kPageHeader',
+    sidebar: 'kSidebar', assistant: 'kAssistant', 'date-picker': 'kDatePicker',
+  })) {
+    const { angular, react, html } = catalogue[id].adapters;
+    assert.equal(angular.binding, selector);
+    assert.ok(angular.files.html.includes(selector));
+    assert.match(angular.files.ts, /templateUrl: '\.\/example\.html'/);
+    assert.ok(!react.files && !html?.files);
+  }
+  const button = catalogue.button.adapters.angular;
+  assert.match(button.files.html, /kButton variant="primary" icon="add">New project<\/button>/);
+  assert.doesNotMatch(button.files.html, /keanu-button/);
+  const table = catalogue.table.adapters.angular.files.html;
+  assert.match(table, /<div kTable /);
+  assert.match(table, /<ng-template kCell=/);
+  for (const {id, angular} of components) {
+    assert.doesNotMatch(angular, /<keanu-|\bkeanu[A-Z]\w*\b|class="keanu-button(?:[ "-])/, id);
+    if (canDisable.includes(id)) {
+      const configured = configuredExample({id, angular}, { framework: 'angular', disabled: 'true' });
+      assert.notEqual(configured, angular, id);
+    }
+  }
 });

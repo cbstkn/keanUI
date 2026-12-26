@@ -43,7 +43,12 @@ test('the grid scrolls sideways inside its region only, with the ring of the set
   assert.equal(declarations('.keanu-table-scroll:focus-visible')['outline'], '2px solid var(--keanu-color-focus)');
   const header = declarations('.keanu-table-header');
   assert.equal(header['position'], 'sticky');
-  assert.equal(header['background-color'], 'var(--keanu-color-surface-subtle)');
+  assert.equal(header['background-color'], 'var(--keanu-table-head-fill, var(--keanu-color-surface-subtle))');
+});
+
+test('a status and a figure stay on one line in the grid, which scrolls before a word breaks', () => {
+  assert.equal(declarations('.keanu-table-cell')['--keanu-chip-wrap'], 'nowrap');
+  assert.equal(declarations('.keanu-table-cell[data-format=number]')['white-space'], 'nowrap');
 });
 
 test('a sort button is a 44 px target that shows the ring of the set', () => {
@@ -64,4 +69,10 @@ test('a chosen row or card is tinted from its checkbox; figures read evenly and 
 
 test('the table writes no colour of its own', () => {
   for (const match of css.matchAll(/([^{};]+)\{([^{}]*)\}/g)) assert.doesNotMatch(match[2] ?? '', /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i, match[1]);
+});
+
+test('selected rows and narrow cards show the same optional inset mark without moving the cells', () => {
+  for (const selector of ['.keanu-table-row > .keanu-table-select:has(:checked)', '.keanu-table-card:has(:checked)']) {
+    assert.equal(declarations(selector)['box-shadow'], 'var(--keanu-selection-shadow, none)', selector);
+  }
 });

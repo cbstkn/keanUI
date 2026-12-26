@@ -10,7 +10,7 @@ import { SCREENS } from '../screens';
   imports: [KeanuButton, KeanuPageHeader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <keanu-page-header
+    <div kPageHeader
       data-first-view="status"
       title="Component gallery"
       i18n-title="@@gallery.overview.heading"
@@ -18,8 +18,8 @@ import { SCREENS } from '../screens';
       description="Every component of the set, in every state, with synthetic texts."
       i18n-description="@@gallery.overview.description"
     >
-      <a keanuButton class="keanu-button-primary" [href]="screenHref('playground', look)" i18n="@@gallery.overview.playground">Try the options</a>
-    </keanu-page-header>
+      <a kButton variant="primary" [href]="screenHref('playground', look)" i18n="@@gallery.overview.playground">Try the options</a>
+    </div>
     <section class="gallery-section" aria-labelledby="brand-heading">
       <h2 id="brand-heading" i18n="@@gallery.overview.brand">Brand</h2>
       <ul class="gallery-choices" data-first-view="action" data-gallery="brands">

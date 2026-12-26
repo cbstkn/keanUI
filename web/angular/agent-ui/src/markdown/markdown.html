@@ -1,0 +1,11 @@
+@for (block of blocks(); track block.key) {
+  <div
+    class="keanu-agent-markdown-block"
+    [nodes]="block.nodes"
+    [base]="options.headingLevel"
+    [after]="before()[$index]"
+    [confirmExternal]="options.policy.links.confirmExternal"
+    (linkActivated)="ask($event)"
+    (citationActivated)="cite($event)"
+  ></div>
+}

@@ -88,6 +88,15 @@ test('the choices write no colour of their own: every colour is a token', () => 
   for (const rule of rules) assert.doesNotMatch(rule[2] ?? '', /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|oklch\(/i, rule[1]);
 });
 
+test('an enabled checked choice marks the row in a group and leaves standalone choices alone', () => {
+  const grouped = '.keanu-choices > .keanu-choice';
+  const selected = declarations(grouped + ':has(> :checked:enabled)');
+  assert.equal(selected['box-shadow'], 'var(--keanu-selection-shadow, none)');
+  assert.equal(selected['background-color'], 'var(--keanu-choice-fill, transparent)');
+  assert.equal(declarations(grouped + ' + .keanu-choice')['border-block-start'], 'var(--keanu-choice-divider, none)');
+  assert.equal(declarations('.keanu-choice')['inline-size'], 'fit-content');
+});
+
 test('field hints use the measured muted colour at full opacity on both types of text input', () => {
   for (const selector of ['.keanu-input::placeholder', '.keanu-textarea::placeholder']) {
     const hint = declarations(selector);

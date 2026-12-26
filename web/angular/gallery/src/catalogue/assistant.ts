@@ -42,11 +42,11 @@ const tasks = [
   template: `
     <div class="gallery-assistant-demo" [attr.data-placement]="layout()">
       @if (layout() === 'sidecar' || layout() === 'floating') {
-        <article keanuCard surface="raised" class="gallery-project" data-gallery="project">
-          <keanu-page-header title="North review plan" i18n-title="@@gallery.assistant.heading" [context]="detail" phoneDetails
+        <article kCard surface="raised" class="gallery-project" data-gallery="project">
+          <div kPageHeader title="North review plan" i18n-title="@@gallery.assistant.heading" [context]="detail" phoneDetails
             description="Prepare the final draft for Friday’s handoff. Record any changes in the review notes."
-            i18n-description="@@gallery.assistant.brief" />
-          <keanu-progress label="Review progress" i18n-label="@@gallery.assistant.progress" [value]="view().progress" percentage />
+            i18n-description="@@gallery.assistant.brief"></div>
+          <div kProgress label="Review progress" i18n-label="@@gallery.assistant.progress" [value]="view().progress" percentage></div>
           <fieldset class="keanu-choices">
             <legend class="keanu-choices-legend" i18n="@@gallery.assistant.checklist">Before delivery</legend>
             @for (task of tasks; track task; let index = $index) {
@@ -61,22 +61,22 @@ const tasks = [
               <strong i18n="@@gallery.assistant.handoffHeading">Delivery note</strong>
               @if (view().note) {
                 <p data-gallery="handoff" role="status">{{ view().note }}</p>
-                <button keanuButton type="button" icon="delete" (click)="demo.remove()" i18n="@@gallery.assistant.removeHandoff">Remove handoff</button>
+                <button kButton type="button" icon="delete" (click)="demo.remove()" i18n="@@gallery.assistant.removeHandoff">Remove handoff</button>
               } @else {
                 <p i18n="@@gallery.assistant.preview">Review the draft in chat before inserting it.</p>
-                <button keanuButton type="button" icon="assistant" class="keanu-button-primary" [disabled]="view().busy"
+                <button kButton type="button" icon="assistant" variant="primary" [disabled]="view().busy"
                   (click)="demo.draft(); reviewDraft($event.currentTarget)">{{ handoff }}</button>
               }
             </section>
           }
           @if (view().reminder) {
-            <keanu-status-chip tone="positive" i18n="@@gallery.assistant.reminder">Thursday reminder</keanu-status-chip>
+            <span kStatusChip tone="positive" i18n="@@gallery.assistant.reminder">Thursday reminder</span>
           }
         </article>
       }
-      <keanu-assistant [messages]="view().messages" [layout]="layout()" [suggestions]="view().suggestions"
+      <div kAssistant [messages]="view().messages" [layout]="layout()" [suggestions]="view().suggestions"
         [busy]="view().busy" (send)="demo.send($event)" (stop)="demo.stop()"
-        (decision)="demo.decide($event)" (action)="demo.act($event)" />
+        (decision)="demo.decide($event)" (action)="demo.act($event)"></div>
     </div>
   `,
 })

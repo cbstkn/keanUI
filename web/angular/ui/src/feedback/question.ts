@@ -10,22 +10,11 @@ import { KeanuNotice } from './notice';
  * said when it appears, unless its host says it itself (`announce`, as `keanu-messages` does).
  */
 @Component({
-  selector: 'keanu-question',
+  selector: 'keanu-question, div[kQuestion]',
   host: { class: 'keanu-question' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [KeanuNotice],
-  template: `
-    @if (feedback.question(); as question) {
-      <keanu-notice surface="toast" tone="info" [message]="question.message" [announce]="announce()" animate.leave="keanu-notice-leaving">
-        <button type="button" class="keanu-button keanu-button-primary" (click)="reply(question, true)">
-          {{ question.accept }}
-        </button>
-        <button type="button" class="keanu-button" (click)="reply(question, false)">
-          {{ question.decline }}
-        </button>
-      </keanu-notice>
-    }
-  `,
+  templateUrl: './question.html',
 })
 export class KeanuQuestion {
   /** Whether the question is said when it appears; its host may say it itself. */

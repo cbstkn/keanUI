@@ -17,31 +17,10 @@ export interface ConfirmationOptions {
 
 /** Requires an explicit choice before an operation with lasting effects (`KeanuSheets.confirm`). */
 @Component({
-  selector: 'keanu-confirmation',
+  selector: 'keanu-confirmation, div[kConfirmation]',
   imports: [KeanuDialogTitle, KeanuDialogContent, KeanuDialogActions, KeanuDialogClose, KeanuPreventClickThrough],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <h2 keanuDialogTitle>{{ data.title }}</h2>
-    <div keanuDialogContent [id]="ref.id + '-message'">{{ data.message }}</div>
-    <div keanuDialogActions>
-      <button class="keanu-button" type="button" data-keanu-cancel [keanuDialogClose]="false" keanuPreventClickThrough>
-        @if (data.cancelLabel) {
-          {{ data.cancelLabel }}
-        } @else {
-          <ng-container i18n="@@keanu.confirmation.cancel">Cancel</ng-container>
-        }
-      </button>
-      <button
-        class="keanu-button keanu-button-primary"
-        type="button"
-        [class.keanu-button-danger]="data.destructive"
-        [keanuDialogClose]="true"
-        keanuPreventClickThrough
-      >
-        {{ data.confirmLabel }}
-      </button>
-    </div>
-  `,
+  templateUrl: './confirmation.html',
 })
 export class KeanuConfirmation {
   protected readonly data = inject<ConfirmationOptions>(DIALOG_DATA);

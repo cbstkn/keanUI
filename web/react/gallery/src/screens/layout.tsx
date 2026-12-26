@@ -1,5 +1,5 @@
 /** The parts of a screen's layout: its header, what a phone folds, a row of tabs, a list of terms. */
-import { DateText, PageHeader, PhoneFold, ScrollRow, Sidebar, type SidebarItem, type SidebarSection } from '@keanui/ui-react';
+import { Button, DateText, PageHeader, PhoneFold, ScrollRow, Sidebar, type SidebarItem, type SidebarSection } from '@keanui/ui-react';
 import { type MouseEvent, type ReactNode, useState } from 'react';
 
 import { element } from '../element.ts';
@@ -53,12 +53,12 @@ export function LayoutScreen(): ReactNode {
     'gallery-layout',
     null,
     <PageHeader data-first-view="status" title={t('gallery.layout.heading')} context={lookName(LOOK)} description={t('gallery.layout.description')}>
-      <button type="button" className="keanu-button">
+      <Button type="button">
         {t('gallery.layout.export')}
-      </button>
-      <button type="button" className="keanu-button keanu-button-primary" data-first-view="action">
+      </Button>
+      <Button type="button" className="keanu-button-primary" data-first-view="action">
         {t('gallery.layout.new')}
-      </button>
+      </Button>
     </PageHeader>,
 
     <section className="gallery-section" aria-labelledby="fold-heading">

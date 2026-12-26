@@ -39,6 +39,6 @@ test('the downloadable guide maps every live component to its checked code and a
     }
     if (item.adapters.html) tags.add(item.adapters.html.binding);
   }
-  assert.equal(tags.size, 14);
+  assert.equal(tags.size, 27);
   assert.ok(!guide.components.assistant.adapters.html);
 });

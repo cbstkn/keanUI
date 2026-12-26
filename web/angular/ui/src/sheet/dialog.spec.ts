@@ -9,11 +9,11 @@ import { clearOverlays, onPhone } from '../testing/overlays';
 @Component({
   imports: [KeanuDialogTitle, KeanuDialogContent, KeanuDialogActions, KeanuDialogClose],
   template: `
-    <h2 keanuDialogTitle>Archive “North”?</h2>
-    <div keanuDialogContent>The data stay.</div>
-    <div keanuDialogActions>
+    <h2 kDialogTitle>Archive “North”?</h2>
+    <div kDialogContent>The data stay.</div>
+    <div kDialogActions>
       <button type="button" [keanuDialogClose]="false">Keep</button>
-      <button type="button" [keanuDialogClose]="true">Archive</button>
+      <button type="button" [kDialogClose]="true">Archive</button>
     </div>
   `,
 })

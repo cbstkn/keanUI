@@ -1,0 +1,211 @@
+// keanu-scene: a field of light behind what matters. Parts: -light (the canvas @keanui/ui-inputs draws on; data-drawn
+// once it has), -content. State: data-layout (well, opening, closing, screen); data-live is read by the drawing.
+//
+// Its colours are tokens of @keanui/design, one dark field in both themes. One of them makes it another brand's:
+// --keanu-scene-color, dark enough for the light words on it. A veil of the same colour keeps the crests of the
+// light away from the words of an opening and a closing. A card and the body of a workspace lie on the scene as
+// sheets: inside them everything keeps its own colours.
+@mixin scene() {
+  .keanu-scene {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    overflow: clip;
+    background-color: var(--keanu-scene-color);
+    background-image: radial-gradient(90% 120% at 88% 0%, var(--keanu-scene-lit), transparent 58%), radial-gradient(70% 90% at 0% 100%, color-mix(in srgb, var(--keanu-scene-lit) 55%, transparent), transparent 60%), linear-gradient(200deg, transparent, var(--keanu-scene-shade));
+    color: var(--keanu-scene-ink);
+  }
+  .keanu-scene-light {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+  }
+  .keanu-scene-light[data-drawn] {
+    opacity: 1;
+  }
+  .keanu-scene-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    justify-items: center;
+    gap: var(--keanu-space-6);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .keanu-scene-content > .keanu-card {
+    inline-size: 100%;
+  }
+
+  // Sheets lie on the light with their own ink.
+  .keanu-scene .keanu-card,
+  .keanu-scene .keanu-workspace-body {
+    color: var(--keanu-color-text);
+  }
+
+  .keanu-scene[data-layout='well'] {
+    min-block-size: clamp(24rem, 40vw, 32.5rem);
+    border-radius: calc(var(--keanu-radius-large) * 1.5);
+  }
+  .keanu-scene[data-layout='well'] > .keanu-scene-content {
+    padding: clamp(1rem, 4vw, 3rem);
+  }
+
+  .keanu-scene:is([data-layout='opening'], [data-layout='closing']) {
+    --keanu-scene-corner: clamp(1.75rem, 3vw, 2.75rem);
+  }
+  .keanu-scene:is([data-layout='opening'], [data-layout='closing'])::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(62% 30rem at 50% 18rem, color-mix(in srgb, var(--keanu-scene-color) 95%, transparent) 30%, color-mix(in srgb, var(--keanu-scene-color) 74%, transparent) 62%, transparent), linear-gradient(color-mix(in srgb, var(--keanu-scene-color) 85%, transparent), transparent 10rem);
+  }
+  .keanu-scene[data-layout='opening'] {
+    border-radius: 0 0 var(--keanu-scene-corner) var(--keanu-scene-corner);
+  }
+  .keanu-scene[data-layout='opening'] > .keanu-scene-content {
+    align-content: start;
+    gap: clamp(2.75rem, 5vw, 4.25rem);
+    inline-size: min(75rem, 100% - 2 * clamp(1.25rem, 4vw, 2rem));
+    margin-inline: auto;
+    padding-block: clamp(4.5rem, 9vw, 7rem) clamp(2.25rem, 4vw, 3.5rem);
+  }
+  .keanu-scene[data-layout='closing'] {
+    min-block-size: clamp(28rem, 44vw, 35rem);
+    border-radius: var(--keanu-scene-corner) var(--keanu-scene-corner) 0 0;
+  }
+  .keanu-scene[data-layout='closing'] > .keanu-scene-content {
+    padding: 5rem clamp(1.25rem, 4vw, 2rem);
+  }
+  .keanu-scene[data-layout='closing']::after {
+    background: radial-gradient(62% 62% at 50% 50%, color-mix(in srgb, var(--keanu-scene-color) 92%, transparent) 40%, transparent);
+  }
+
+  // The ground of a whole screen: the navigation lies on the light, the page is a sheet over it.
+  .keanu-scene[data-layout='screen'] {
+    min-block-size: 100dvh;
+    overflow: visible;
+  }
+  .keanu-scene[data-layout='screen'] > .keanu-scene-light {
+    position: fixed;
+  }
+  // The veil lies under the navigation: over the page on a narrow screen, down its side on a wide one.
+  .keanu-scene[data-layout='screen']::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: color-mix(in srgb, var(--keanu-scene-color) 84%, transparent);
+  }
+  @media (min-width: 860px) {
+    .keanu-scene[data-layout='screen']::after {
+      background: linear-gradient(90deg, color-mix(in srgb, var(--keanu-scene-color) 84%, transparent) 15rem, transparent 28rem);
+    }
+  }
+  .keanu-scene[data-layout='screen'] > .keanu-scene-content {
+    align-content: stretch;
+    justify-items: stretch;
+    padding: var(--keanu-space-2);
+  }
+  .keanu-scene[data-layout='screen'] .keanu-workspace {
+    gap: var(--keanu-space-2);
+    min-block-size: 100%;
+    align-items: stretch;
+  }
+  .keanu-scene[data-layout='screen'] .keanu-workspace-body {
+    box-sizing: border-box;
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: calc(var(--keanu-radius-large) * 1.33);
+    background-color: var(--keanu-color-surface);
+    box-shadow: var(--keanu-shadow-floating);
+  }
+
+  // Controls that lie on the light itself: the main action is the lightest, the others are glass darker than the field.
+  // Up to a sheet only; a browser without @scope draws the controls as anywhere else, which read on the light too.
+  @scope (.keanu-scene) to (.keanu-card, .keanu-workspace-body) {
+    .keanu-button,
+    .keanu-icon-button,
+    .keanu-scene-content a {
+      --keanu-color-focus: var(--keanu-scene-ink);
+    }
+    .keanu-button {
+      --keanu-button-secondary-background: var(--keanu-scene-glass);
+      --keanu-button-secondary-hover: var(--keanu-scene-glass-strong);
+      --keanu-button-secondary-border: transparent;
+      --keanu-plain-ink: var(--keanu-scene-ink);
+      --keanu-plain-hover: var(--keanu-scene-glass);
+      --keanu-shadow-raised: none;
+      color: var(--keanu-scene-ink);
+    }
+    .keanu-button-primary {
+      --keanu-action: var(--keanu-scene-action);
+      --keanu-on-action: var(--keanu-scene-on-action);
+      --keanu-action-shade: var(--keanu-scene-color);
+      --keanu-accent-gradient: none;
+      color: var(--keanu-on-action);
+    }
+    .keanu-segmented-control {
+      --keanu-color-text: var(--keanu-scene-ink);
+      --keanu-color-text-muted: var(--keanu-scene-ink);
+      --keanu-color-focus: var(--keanu-scene-ink);
+      --keanu-segment-track: var(--keanu-scene-glass-strong);
+      --keanu-segment-frame: 0 solid transparent;
+      --keanu-segment-inset: 5px;
+      --keanu-segment-rest-ink: var(--keanu-scene-ink);
+      --keanu-segment-current-fill: var(--keanu-scene-action);
+      --keanu-segment-current-edge: transparent;
+      --keanu-selection-ink: var(--keanu-scene-on-action);
+      border-radius: calc(var(--keanu-radius-control, var(--keanu-radius-medium)) + 5px);
+    }
+    .keanu-sidebar {
+      --keanu-color-text: var(--keanu-scene-ink);
+      --keanu-color-text-muted: var(--keanu-scene-ink);
+      --keanu-color-focus: var(--keanu-scene-ink);
+      --keanu-sidebar-rest-ink: var(--keanu-scene-ink);
+      --keanu-sidebar-icon: var(--keanu-scene-ink);
+      --keanu-sidebar-solid: transparent;
+      --keanu-sidebar-glass: transparent;
+      --keanu-workspace-rail: transparent;
+      --keanu-workspace-glass: transparent;
+      --keanu-workspace-rail-shadow: none;
+      --keanu-sidebar-frame: none;
+      --keanu-sidebar-current-ink: var(--keanu-scene-ink);
+      --keanu-sidebar-current-fill: var(--keanu-scene-glass);
+      --keanu-sidebar-hover: var(--keanu-scene-glass);
+      --keanu-sidebar-count-ink: var(--keanu-scene-on-action);
+      --keanu-sidebar-count-fill: var(--keanu-scene-action);
+      color: var(--keanu-scene-ink);
+    }
+    .keanu-page-header {
+      --keanu-color-text: var(--keanu-scene-ink);
+      --keanu-color-text-muted: var(--keanu-scene-ink);
+      --keanu-color-focus: var(--keanu-scene-ink);
+      --keanu-title-fill: none;
+      --keanu-title-ink: var(--keanu-scene-ink);
+      color: var(--keanu-scene-ink);
+    }
+    .keanu-headline {
+      --keanu-headline-ink: var(--keanu-scene-ink);
+      --keanu-headline-quiet: color-mix(in srgb, var(--keanu-scene-ink) 76%, var(--keanu-scene-color));
+      --keanu-headline-lead: var(--keanu-scene-ink);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .keanu-scene {
+      background-image: none;
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+    .keanu-scene > .keanu-scene-light,
+    .keanu-scene::after {
+      display: none;
+    }
+  }
+}

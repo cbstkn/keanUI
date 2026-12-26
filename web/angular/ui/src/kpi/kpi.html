@@ -1,0 +1,32 @@
+<p class="keanu-kpi-label" [id]="labelId">{{ label() }}</p>
+@switch (state()) {
+  @case ('loading') {
+    <keanu-skeleton [label]="loadingLabel" rows="2" />
+  }
+  @case ('empty') {
+    <p class="keanu-kpi-empty" i18n="@@keanu.kpi.empty">No data yet</p>
+  }
+  @default {
+    <p class="keanu-kpi-value">{{ shownValue() }}</p>
+    @if (delta(); as change) {
+      <p class="keanu-kpi-delta" [attr.data-tone]="change.tone">
+        <keanu-icon [name]="directionIcon()" />
+        <span class="keanu-kpi-change">{{ shownDelta() }}</span>
+        @if (period()) {
+          <span class="keanu-kpi-period">{{ period() }}</span>
+        }
+      </p>
+    }
+    @if (drawing().line) {
+      <svg class="keanu-kpi-sparkline" aria-hidden="true" focusable="false" [attr.viewBox]="viewBox">
+        <path [attr.d]="drawing().line" />
+        @if (drawing().last; as last) {
+          <circle [attr.cx]="last.x" [attr.cy]="last.y" r="2.5" />
+        }
+      </svg>
+    }
+    @if (summary(); as trend) {
+      <p class="keanu-kpi-summary keanu-visually-hidden">{{ trend }}</p>
+    }
+  }
+}

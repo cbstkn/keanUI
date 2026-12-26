@@ -24,6 +24,7 @@
     "@keanui/design": "workspace:^",
     "@keanui/ui-core": "workspace:^",
     "@keanui/ui-css": "workspace:^",
+    "@keanui/ui-inputs": "workspace:^",
     "tslib": "^2.9.1"
   },
   "peerDependencies": {

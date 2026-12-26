@@ -73,7 +73,7 @@ export function codeOf(choice: Choice, text: Text): string {
       const dismissible = valueOf(choice, 'surface') === 'toast' ? ' dismissible' : '';
       return [
         `<Notice tone="warning"${props(choice, ['heading'])}${heading} message="${attribute(t('noticeMessage'))}"${dismissible}>`,
-        `  <button type="button" className="keanu-button">${words(t('retry'))}</button>`,
+        `  <Button type="button">${words(t('retry'))}</Button>`,
         `</Notice>`,
       ].join('\n');
     }

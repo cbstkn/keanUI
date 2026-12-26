@@ -18,7 +18,7 @@ const ICONS: Record<StatusTone, IconName> = {
 };
 
 /**
- * A status as a small label: `<keanu-status-chip tone="attention">Waiting</keanu-status-chip>`.
+ * A status as a small label: `<span kStatusChip tone="attention">Waiting</span>`.
  * The screen maps its own states to a label and a tone; the words keep statuses
  * apart without the colour. Text, not a control: it takes no focus and has no role.
  *
@@ -27,7 +27,7 @@ const ICONS: Record<StatusTone, IconName> = {
  * the chip takes the focus. `density` for its height.
  */
 @Component({
-  selector: 'keanu-status-chip',
+  selector: 'keanu-status-chip, span[kStatusChip]',
   imports: [KeanuIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{ directive: KeanuDensity, inputs: ['keanuDensity: density'] }, KeanuTooltip],
@@ -37,9 +37,7 @@ const ICONS: Record<StatusTone, IconName> = {
     '[attr.data-icons]': 'shown()',
     '[attr.tabindex]': "shown() === 'only' ? 0 : null",
   },
-  template: `@if (shown() !== 'none') {
-      <keanu-icon class="keanu-status-icon" [name]="icon() ?? toneIcons[tone()]" />
-    }<span class="keanu-status-label" [class.keanu-visually-hidden]="shown() === 'only'"><ng-content /></span>`,
+  templateUrl: './status-chip.html',
 })
 export class KeanuStatusChip {
   readonly tone = input.required<StatusTone>();

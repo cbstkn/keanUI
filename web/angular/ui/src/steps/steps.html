@@ -1,0 +1,11 @@
+<div #list class="keanu-steps-list" role="tablist" [attr.aria-label]="label()" aria-orientation="vertical">
+  @for (item of items(); track item.id; let index = $index) {
+    <button type="button" role="tab" class="keanu-steps-step" [id]="id + '-' + index" [attr.aria-controls]="id + '-panel'"
+      [attr.aria-labelledby]="id + '-' + index + '-title'" [attr.aria-describedby]="item.description ? id + '-' + index + '-description' : null"
+      [attr.aria-selected]="index === current()" [tabIndex]="index === current() ? 0 : -1" (click)="choose(index)" (keydown)="keydown($event)">
+      <span class="keanu-steps-title" [id]="id + '-' + index + '-title'">{{ item.title }}</span>
+      @if (item.description) { <span class="keanu-steps-description" [id]="id + '-' + index + '-description'">{{ item.description }}</span> }
+    </button>
+  }
+</div>
+<div class="keanu-steps-panel" role="tabpanel" [id]="id + '-panel'" tabindex="0" [attr.aria-labelledby]="current() < 0 ? null : id + '-' + current() + '-title'"><ng-content /></div>
