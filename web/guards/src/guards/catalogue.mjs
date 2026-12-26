@@ -174,7 +174,7 @@ export function catalogue(config) {
           });
           const picture = (await page.screenshot({ scale: 'css' })).toString('base64');
           const ratios = await page.evaluate(async ({ picture: data, words: list }) => {
-            const image = new Image();
+            const image = document.createElement('img');
             image.src = `data:image/png;base64,${data}`;
             await image.decode();
             const canvas = document.createElement('canvas');
