@@ -11,3 +11,6 @@ coverage/
 dist-test/
 .angular/
 .cache/
+
+# What the gallery guards write when they run.
+web/*/gallery/screenshots/
